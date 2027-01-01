@@ -158,6 +158,8 @@ data class CatalogReferenceProfile(
     val redFlagsFa: String? = null,
     val storageFa: String,
     val afterOpeningNoteFa: String? = null,
+    val packageStorageFa: String? = null,
+    val foreignLabelOnly: Boolean = false,
     val storageExact: Boolean,
     val recallNoticeFa: String?,
     val g6pdRiskFa: String?,
@@ -354,6 +356,11 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
             storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
             afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            packageStorageFa = obj.optJSONObject("packageStorageReview20270101")?.takeIf {
+                it.optString("scope") == "matching_edition_only" && it.optString("key") == key &&
+                    it.opt("pack") == obj.opt("reportedPackFa") && it.opt("strength") == obj.opt("reportedStrengthFa")
+            }?.let { optNullableString(it, "text") },
+            foreignLabelOnly = obj.optJSONObject("storageReview147")?.optString("scope") == "foreign_label_only",
             storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
@@ -512,7 +519,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = if (profile.storageExact) "نگهداری (ثبت‌شده)" else "نگهداری (عمومی)",
-            value = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+            value = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else (profile.packageStorageFa ?: profile.storageFa),
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         )
@@ -820,7 +827,7 @@ fun AtlasProfileDetailSections(
             family = storageFam,
         ) {
             Text(
-                text = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+                text = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else (profile.packageStorageFa ?: profile.storageFa),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -854,7 +861,7 @@ fun AtlasProfileDetailSections(
                     AtlasFieldLine(label, note.optString("text"))
                 }
             }
-            (if (isPharmacistOnlyStorage(profile.key)) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
+            (if (hideReferenceStorageFromFamily(profile) || profile.packageStorageFa != null) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)
             }
@@ -1296,3 +1303,7 @@ internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
     "family:stadin-dc-raha-200",
     "family:stadin-d-raha-200",
 )
+
+internal fun hideReferenceStorageFromFamily(profile: CatalogReferenceProfile): Boolean =
+    isPharmacistOnlyStorage(profile.key) ||
+        profile.foreignLabelOnly

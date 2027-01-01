@@ -148,8 +148,10 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
   if (!profile) return null;
   const guidance = sharedNotes.get(profile.key);
   const variant = sharedStorage.tuttiFruttiLabel;
-  const staffStorage = isPharmacistOnlyStorage(profile.key);
-  const afterOpeningDisplayNoteFa = staffStorage ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
+  const restrictedKey = isPharmacistOnlyStorage(profile.key);
+  // A scoped foreign label is not an Iranian package instruction.
+  const staffStorage = restrictedKey || profile.foreignLabelOnly;
+  const afterOpeningDisplayNoteFa = staffStorage || profile.packageStorageFa ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 
   const missingLabels: Record<string, string> = {
@@ -353,7 +355,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
             ? 'شرایط نگهداری و ماندگاری (مستند)'
             : 'شرایط نگهداری (راهنمای عمومی دسته)'}
         </h3>
-        <p className="text-sm leading-6">{staffStorage ? 'برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.' : profile.storageFa}</p>
+        <p className="text-sm leading-6">{staffStorage ? 'برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.' : (profile.packageStorageFa ?? profile.storageFa)}</p>
         {profile.key === variant.key && profile.reportedStrengthFa === variant.strength &&
           profile.reportedPackFa === variant.pack && profile.manufacturerFa === variant.manufacturerFa && (
             <details key={profile.key} data-testid="tutti-frutti-label" className="rounded-lg border border-[var(--mano-plum-border)] p-3 text-sm leading-6">
@@ -362,7 +364,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
               <p className="font-semibold">{variant.note}</p>
             </details>
         )}
-        {!staffStorage && guidance && !profile.storageExact && (
+        {!restrictedKey && guidance && !profile.storageExact && (
           <aside data-testid="shared-storage-guidance" className="border-t border-[var(--mano-plum-border)] pt-2 text-sm leading-6">
             <strong>{guidance.scope === 'secondary' ? 'نگهداری به نقل از منبع ثانویه' : 'نکتهٔ عمومی نگهداری'}</strong>
             <p>{guidance.text}</p>
