@@ -72,6 +72,7 @@ function VolumeCheck({product}:{product:AtlasProduct}) {
           href={'#/product-atlas/' + encodeURIComponent(product.key)}>مشخصات همین شربت در اطلس</a>
         {approvedPeliomReference && visual && !photoFailed && <p className="text-xs">مرجع ظاهر بستهٔ ۱۲۰ میلی‌لیتری. غلظت و فرمول را با برچسب بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
         {thymexPlusReference && visual && !photoFailed && <p className="text-xs">تصویر سازنده برای تیمکس پلاس ۱۴۰ میلی‌لیتری. نام و غلظت را از برچسب همین بطری تطبیق دهید و مقدار مصرف را از تصویر تعیین نکنید.</p>}
+        {product.key === 'family:thymex-irandarouk' && <p className="text-xs">برای تیمکس ساده، بسته‌های ۱۲۰ و ۱۴۰ میلی‌لیتری ثبت شده‌اند. حجم کل بطری را از روی همان بسته تطبیق دهید و در کادر حجم هر نوبت وارد نکنید.</p>}
         {(!visual || photoFailed) && <p className="text-xs">تصویر دقیق این بسته در دسترس نیست.</p>}
       </div>
     </div>
