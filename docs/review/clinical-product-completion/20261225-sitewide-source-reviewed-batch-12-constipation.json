@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-25",
+  "batch": 12,
+  "state": "review_only_no_clinical_approval_no_runtime_change",
+  "sources": [
+    {
+      "id": "joint2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13446596/",
+      "kind": "joint society guideline",
+      "fact": "Maintenance functional constipation: PEG with or without electrolytes strong recommendation/moderate certainty; lactulose therapeutic role is a good-practice statement. Separate disimpaction from maintenance; product licensing and parameters do not follow from guideline."
+    },
+    {
+      "id": "nice",
+      "url": "https://www.nice.org.uk/guidance/cg99/chapter/Recommendations",
+      "kind": "official UK guideline",
+      "fact": "Product licences differ. Red flag triage must precede routine constipation pathway; distension with vomiting, onset at birth/early weeks and delayed meconium should not be treated as ordinary functional constipation."
+    }
+  ],
+  "records": [
+    {
+      "key": "family:lactulose-kimazi-120",
+      "variant": "Kimazi/Kimia Kala Razi lactulose oral syrup 120 mL",
+      "links": [
+        "https://kimiakalarazi.com/%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%D8%B2/",
+        "joint2026",
+        "nice"
+      ],
+      "confidence": "Primary same-product manufacturer page, no current carton/leaflet",
+      "confirmed": "10 g/15 mL, 120 mL; general storage <30°C, away from light and freezing; reclose after use. Constipation listed.",
+      "hold": "No PAO duration shown. Manufacturer HTML includes a skin-stinging sentence incongruous with oral product and an undifferentiated pediatric dose block; do not import either. Numeric licensed age, exact excipients, gas/diarrhea/electrolyte counselling and indication-specific directions need qualified review."
+    },
+    {
+      "key": "family:lactulose-alborz",
+      "variant": "Alborz Darou lactulose oral syrup 240 mL",
+      "links": [
+        "https://pillix.ir/medicine/med-2tsi",
+        "joint2026",
+        "nice"
+      ],
+      "confidence": "Registry mirror only",
+      "confirmed": "Mirror lists 10 g/15 mL, 240 mL; not lot-confirmed.",
+      "hold": "Do not transfer Kimazi storage, PAO, ingredients or dose. Current Alborz label needed."
+    },
+    {
+      "key": null,
+      "variant": "Sepidaj Pidrolax 10 g powder sachet",
+      "links": [
+        "https://pillix.ir/medicine/med-xdkb",
+        "joint2026",
+        "nice"
+      ],
+      "confidence": "Registration mirror, no exact current manufacturer leaflet or active-key binding; 70-g can entry also exists separately.",
+      "confirmed": "Label lead 10 g unit mass, oral powder; neither unit mass nor a household spoon is a pediatric dose.",
+      "hold": "Do not infer molecular grade, electrolyte content, dilution, age, storage, or transferable regimen from generic PEG guidance or seller. Do not expose bowel-preparation instructions in family constipation path."
+    },
+    {
+      "key": null,
+      "variant": "Sepidaj Pidrolax 70 g powder sachet",
+      "links": [
+        "https://pillix.ir/medicine/med-d5xg",
+        "https://mosbatesabz.com/product/sepidaj-pidrolax-powder/",
+        "joint2026",
+        "nice"
+      ],
+      "confidence": "Registration mirror, no exact current manufacturer leaflet or active-key binding; 70-g can entry also exists separately.",
+      "confirmed": "Label lead 70 g unit mass, oral powder; neither unit mass nor a household spoon is a pediatric dose.",
+      "hold": "Do not infer molecular grade, electrolyte content, dilution, age, storage, or transferable regimen from generic PEG guidance or seller. Do not expose bowel-preparation instructions in family constipation path."
+    }
+  ],
+  "accessNote": "No retrieved Medscape, WebMD or UpToDate source verified these Iranian pack instructions; do not attribute them. Primary original society guidance supported pediatric context only."
+}
