@@ -226,6 +226,37 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     await shelf.getByText('تصویر بارگیری نشد',{exact:true}).waitFor();
     assert.equal(await shelf.locator('figcaption').innerText(),'۲');
     assert.equal(await shelf.locator('li').count(),2);
+
+    // Use a fresh tab for direct deep links and comparison from the atlas landing.
+    const mobile = await context.newPage();
+    await mobile.goto(origin + '/?autostart=1#/product-atlas/family%3Anan-comfort');
+    const sizeLabel = mobile.getByText('حجم یا اندازه بسته', { exact: true }).first();
+    await sizeLabel.waitFor({ state: 'attached' });
+    const grams = /(?:400|۴۰۰)\s*گرم/;
+    assert.match(await sizeLabel.evaluate(el => el.nextElementSibling.textContent), grams);
+    assert.match(await mobile.locator('[aria-label="مشخصات بسته و سازنده"]').first().textContent(), grams);
+
+    await mobile.goto(origin + '/?autostart=1#/product-atlas');
+    const compare = mobile.getByTestId('atlas-comparison');
+    await compare.locator('summary').waitFor();
+    await mobile.keyboard.press('Escape');
+    if (!await compare.evaluate(el => el.open)) await compare.locator('summary').click();
+    for (const key of ['family:nystatin-kimazi', 'family:nystat-jaber']) {
+      await compare.getByPlaceholder('نام، برند یا غلظت').fill('نیستاتین');
+      await compare.locator('[data-atlas-choice="' + key + '"]').click();
+    }
+    await compare.getByRole('button', { name: 'مشاهده نتیجهٔ مقایسه', exact: true }).click();
+    const results = compare.getByTestId('atlas-difference-first-results');
+    await results.waitFor();
+    const identities = await results.getByTestId('atlas-compare-selected-identity').allInnerTexts();
+    assert.equal(identities.length, 2);
+    assert.match(identities[0], /کیمازی/);
+    assert.match(identities[1], /جابر/);
+    for (const title of identities) assert.match(title, /(?:12|۱۲)\s*(?:mL|میلی[‌ ]*لیتر)/i);
+    const copy = await results.innerText();
+    assert.doesNotMatch(copy, /حجم بسته نامعلوم/);
+    assert.doesNotMatch(copy, /تفاوت‌های ثبت‌شده:[^\n]*حجم یا اندازه بسته/);
+    await mobile.close();
   } finally {
     await context.close();
   }
