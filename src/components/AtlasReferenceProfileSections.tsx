@@ -150,7 +150,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
   const variant = sharedStorage.tuttiFruttiLabel;
   const restrictedKey = isPharmacistOnlyStorage(profile.key);
   // A scoped foreign label is not an Iranian package instruction.
-  const staffStorage = restrictedKey || profile.storageFa.trimStart().startsWith('مرجع خارجی؛ نه تأیید بستهٔ ایران');
+  const staffStorage = restrictedKey || profile.foreignLabelOnly;
   const afterOpeningDisplayNoteFa = staffStorage ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 

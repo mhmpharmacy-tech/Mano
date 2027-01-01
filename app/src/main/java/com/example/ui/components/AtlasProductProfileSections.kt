@@ -158,6 +158,7 @@ data class CatalogReferenceProfile(
     val redFlagsFa: String? = null,
     val storageFa: String,
     val afterOpeningNoteFa: String? = null,
+    val foreignLabelOnly: Boolean = false,
     val storageExact: Boolean,
     val recallNoticeFa: String?,
     val g6pdRiskFa: String?,
@@ -354,6 +355,7 @@ fun parseCatalogReferenceProfiles(raw: String, counselingRaw: String = "{}", pac
             redFlagsFa = optNullableString(obj, "redFlagsFa"),
             storageFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "طبق صفحهٔ سازنده، زیر ۲۵ درجه و دور از نور، رطوبت و یخ‌زدگی؛ مهلت اختصاصی پس از بازکردن در همان صفحه اعلام نشده است." else obj.optString("storageFa"),
             afterOpeningNoteFa = if (storageHeld) storageLabelPending else if (ownerConfirmedFort) "مهلت اختصاصی پس از بازکردن تأیید نشده است." else optNullableString(obj, "afterOpeningNoteFa"),
+            foreignLabelOnly = obj.optJSONObject("storageReview147")?.optString("scope") == "foreign_label_only",
             storageExact = !storageHeld && obj.optBoolean("storageExact", false),
             recallNoticeFa = optNullableString(obj, "recallNoticeFa"),
             g6pdRiskFa = optNullableString(obj, "g6pdRiskFa"),
@@ -1299,4 +1301,4 @@ internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
 
 internal fun hideReferenceStorageFromFamily(profile: CatalogReferenceProfile): Boolean =
     isPharmacistOnlyStorage(profile.key) ||
-        profile.storageFa.trimStart().startsWith("مرجع خارجی؛ نه تأیید بستهٔ ایران")
+        profile.foreignLabelOnly
