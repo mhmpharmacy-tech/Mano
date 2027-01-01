@@ -512,7 +512,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = if (profile.storageExact) "نگهداری (ثبت‌شده)" else "نگهداری (عمومی)",
-            value = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+            value = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         )
@@ -820,7 +820,7 @@ fun AtlasProfileDetailSections(
             family = storageFam,
         ) {
             Text(
-                text = if (isPharmacistOnlyStorage(profile.key)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
+                text = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else profile.storageFa,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -854,7 +854,7 @@ fun AtlasProfileDetailSections(
                     AtlasFieldLine(label, note.optString("text"))
                 }
             }
-            (if (isPharmacistOnlyStorage(profile.key)) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
+            (if (hideReferenceStorageFromFamily(profile)) null else atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa))?.let { afterOpen ->
                 HorizontalDivider(color = storageFam.border)
                 AtlasFieldLine("ماندگاری و نکات پس از بازشدن یا آماده‌سازی", afterOpen)
             }
@@ -1296,3 +1296,7 @@ internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
     "family:stadin-dc-raha-200",
     "family:stadin-d-raha-200",
 )
+
+internal fun hideReferenceStorageFromFamily(profile: CatalogReferenceProfile): Boolean =
+    isPharmacistOnlyStorage(profile.key) ||
+        profile.storageFa.trimStart().startsWith("مرجع خارجی؛ نه تأیید بستهٔ ایران")

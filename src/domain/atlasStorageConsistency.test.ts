@@ -32,3 +32,11 @@ test('Hydroderm Baby 75 g: reviewed weight must also replace the conflicting sel
   assert.match(view, /۷۵ گرمی هیدرودرم بیبی حاوی ۱۰٪ زینک اکساید/);
   assert.doesNotMatch(view, /نامک ۷۵ گرم|عنوان ۷۵ میلی‌لیتر/);
 });
+
+test('foreign-only reference temperatures and opening periods stay off family cards', () => {
+  for (const productKey of ["base:biomil-plus-1", "base:biomil-2", "base:biomil-soy", "family:ketof-behestan", "pack:nutricia-nutrinidrink-vanilla-400", "pack:neo-peques-probiotic-eight-vials", "pack:drasanvi-sananitos-appetite-150"]) {
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+    assert.match(html, /برای شرایط اختصاصی نگهداری با داروساز مشورت کنید/, productKey);
+    assert.doesNotMatch(html, /مرجع خارجی؛ نه تأیید بستهٔ ایران/, productKey);
+  }
+});

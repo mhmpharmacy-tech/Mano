@@ -148,7 +148,9 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
   if (!profile) return null;
   const guidance = sharedNotes.get(profile.key);
   const variant = sharedStorage.tuttiFruttiLabel;
-  const staffStorage = isPharmacistOnlyStorage(profile.key);
+  const restrictedKey = isPharmacistOnlyStorage(profile.key);
+  // A scoped foreign label is not an Iranian package instruction.
+  const staffStorage = restrictedKey || profile.storageFa.trimStart().startsWith('مرجع خارجی؛ نه تأیید بستهٔ ایران');
   const afterOpeningDisplayNoteFa = staffStorage ? null : atlasAfterOpeningDisplayNoteFa(profile.afterOpeningNoteFa);
   const timingDisplayNoteFa = atlasTimingDisplayNoteFa(profile.timingNoteFa);
 
@@ -362,7 +364,7 @@ export function AtlasReferenceProfileSections({ productKey }: { productKey: stri
               <p className="font-semibold">{variant.note}</p>
             </details>
         )}
-        {!staffStorage && guidance && !profile.storageExact && (
+        {!restrictedKey && guidance && !profile.storageExact && (
           <aside data-testid="shared-storage-guidance" className="border-t border-[var(--mano-plum-border)] pt-2 text-sm leading-6">
             <strong>{guidance.scope === 'secondary' ? 'نگهداری به نقل از منبع ثانویه' : 'نکتهٔ عمومی نگهداری'}</strong>
             <p>{guidance.text}</p>

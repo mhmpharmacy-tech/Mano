@@ -22,6 +22,15 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun foreignStorageLabelsAreNotFamilyInstructions() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        for (key in listOf("base:biomil-plus-1", "base:biomil-2", "base:biomil-soy", "family:ketof-behestan", "pack:nutricia-nutrinidrink-vanilla-400", "pack:neo-peques-probiotic-eight-vials", "pack:drasanvi-sananitos-appetite-150")) {
+            assertTrue(key, com.example.ui.components.hideReferenceStorageFromFamily(records.getValue(key)))
+        }
+        assertFalse(com.example.ui.components.hideReferenceStorageFromFamily(records.getValue("family:minophen-minoo")))
+    }
+
+    @Test
     fun ownerPackOverlayOnlyChangesConfirmedSizes() {
         val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
         val packs = readText("src/data/clinical-rules/catalog-owner-confirmed-packs.json")
