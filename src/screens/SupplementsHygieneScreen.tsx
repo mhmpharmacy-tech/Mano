@@ -310,7 +310,7 @@ const SupplementGuides: React.FC<{
 
         {activeTab === 'supplements' && (
           <nav className="mano-sheet-section" aria-label="راهنمای خانواده درباره مکمل">
-            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" data-testid="nutrition-family-guide">آیا کودک به مکمل نیاز دارد؟</a>
+            <a href="#/faq?guide=nutrition" className="mano-btn-outline min-h-[44px]" >آیا کودک به مکمل نیاز دارد؟</a>
           </nav>
         )}
 
@@ -931,6 +931,7 @@ export const SupplementsHygieneScreen: React.FC<{
       titleFa="مکمل‌های کودک" descriptionFa="ترکیبات، شکل و غلظت مکمل را با بسته خود تطبیق دهید."
       onBackHome={() => navigate({ name: 'home' })}/>
     <FamilyMedicationCatalog groups={SUPPLEMENT_CATALOG_GROUPS}/>
+    <a href="#/faq?guide=nutrition" data-testid="nutrition-family-guide" className="mano-btn-outline min-h-[44px]">آیا کودک به مکمل نیاز دارد؟</a>
     <CatalogToolsDisclosure title="راهنماها و سایر محصولات کودک" description="راهنمای مکمل، شیرخشک، غذا و بهداشت">
       <SupplementGuides {...props}/>
     </CatalogToolsDisclosure>
