@@ -2116,7 +2116,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:firooz-nappy-cream-calendula",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "base:mustela-vitamin-barrier-123": {
       "group": "skin_care",
@@ -2128,7 +2140,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:mustela-vitamin-barrier-123",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/changing-diapers/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "base:sudocrem-125g": {
       "group": "skin_care",
@@ -2140,7 +2164,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:sudocrem-125g",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://digionlinepharmacy.com/product/sudocrem-antiseptic-healing/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "base:irox-sweet-sleep-hair-body": {
       "group": "skin_care",
@@ -2152,7 +2188,33 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "base:irox-sweet-sleep-hair-body",
+        "storageFa": "در دمای اتاق، دور از دسترس کودکان نگهداری شود.",
+        "formFa": "شامپو سر و بدن",
+        "referenceLead": "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "شامپو سر و بدن",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:irox-sweet-sleep-hair-body",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
+        "comparisonGroupFa": "شوینده سر و بدن",
+        "approvalGranted": false,
+        "packEvidence": {
+          "key": "base:irox-sweet-sleep-hair-body",
+          "pack": "200 گرم",
+          "status": "resolved_prior_review",
+          "scope": "package_size_only"
+        }
+      }
     },
     "base:irox-sweet-sleep-shampoo": {
       "group": "skin_care",
@@ -2176,7 +2238,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:irox-baby-body-lotion",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/irox-baby-body-lotion-100g/",
+        "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
+        "approvalGranted": false
+      }
     },
     "base:firooz-baby-lotion": {
       "group": "skin_care",
@@ -2188,7 +2262,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:firooz-baby-lotion",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B2%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
+        "approvalGranted": false
+      }
     },
     "base:firooz-baby-moisturizing-cream": {
       "group": "skin_care",
@@ -2224,7 +2310,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:seagull-kids-sunscreen-spf30",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/seagull-sunscreen-cream-kids-spf30-50ml/",
+        "comparisonGroupFa": "ضدآفتاب",
+        "approvalGranted": false,
+        "spfAsNamed": "SPF30"
+      }
     },
     "base:seagull-kids-sunscreen-spray-spf50": {
       "group": "skin_care",
@@ -2236,7 +2335,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "اسپری موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:seagull-kids-sunscreen-spray-spf50",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-spf50-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-200-%D9%85%DB%8C/",
+        "comparisonGroupFa": "ضدآفتاب",
+        "approvalGranted": false,
+        "spfAsNamed": "SPF50"
+      }
     },
     "base:aptamil-1": {
       "group": "formula",
@@ -2258,6 +2370,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو صفحه ۴ هفته نوشته‌اند؛ این عدد جایگزین برچسب نیست."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:aptamil-1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://digionlinepharmacy.com/product/aptamil-1-infant-milk-formula/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:aptamil-2": {
@@ -2280,6 +2410,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:aptamil-2",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%B1%D8%A7%D9%86-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:aptamil-3": {
@@ -2302,6 +2450,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:aptamil-3",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 3
       }
     },
     "base:aptamil-pepti-1": {
@@ -2337,7 +2498,35 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "base:aptamil-pepti-2",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: طبق صفحه بریتانیا: جای خنک و خشک، نه یخچال؛ چهار هفته پس از بازشدن.",
+        "formFa": "پودر شیر خشک",
+        "referenceLead": "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
+        "status": "foreign_reference_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:aptamil-pepti-2",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "variantAsNamed": "Pepti",
+        "packEvidence": {
+          "key": "base:aptamil-pepti-2",
+          "pack": "400 گرم",
+          "status": "resolved_owner_confirmed",
+          "scope": "package_size_only"
+        }
+      }
     },
     "base:nan-optipro-1": {
       "group": "formula",
@@ -2359,6 +2548,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:nan-optipro-1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://rx1.ir/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-1-400-%DA%AF%D8%B1%D9%85%DB%8C/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:nan-optipro-2": {
@@ -2441,6 +2648,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: گزارش‌ها ۳ و ۴ هفته‌اند؛ وزن بسته در منبع اول روشن نیست."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-1/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:bebelac-2": {
@@ -2463,6 +2688,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-2",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-2/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:bebelac-3": {
@@ -2509,6 +2752,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-ar",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "AR"
       }
     },
     "base:bebelac-lf": {
@@ -2531,6 +2787,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-lf",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "LF"
       }
     },
     "base:bebelac-comfort": {
@@ -2553,6 +2822,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:bebelac-comfort",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Comfort"
       }
     },
     "base:biomil-plus-1": {
@@ -2575,6 +2857,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:biomil-plus-1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B1-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%DB%B0-%D8%AA%D8%A7-%DB%B6-%D9%85%D8%A7%D9%87-%DB%B4%DB%B0/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:biomil-2": {
@@ -2597,6 +2897,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:biomil-2",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product-category/%D9%85%DA%A9%D9%85%D9%84%D9%87%D8%A7%DB%8C-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C/%D9%85%DA%A9%D9%85%D9%84-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%85%DA%A9%DB%8C-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-%DB%8C%DA%A9%D8%B3%D8%A7%D9%84/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:biomil-soy": {
@@ -2619,6 +2937,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:biomil-soy",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%B3%D9%88%DB%8C-biomil-soy-milk-powder/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Soy"
       }
     },
     "base:supramil-1": {
@@ -2665,6 +2996,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "base:supramil-2",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7-%D8%A7%D8%B2-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87-%DB%B4/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "base:guigoz-1": {
@@ -2701,7 +3050,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-wheat-apple-milk": {
       "group": "food",
@@ -2713,7 +3083,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-apple-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر",
+          "سیب"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-rice-milk": {
       "group": "food",
@@ -2725,7 +3117,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر فرنی کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-rice-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "شیر",
+          "برنج"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-wheat-date-milk": {
       "group": "food",
@@ -2737,7 +3150,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-date-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر",
+          "خرما"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:tru-vital-rice-milk": {
       "group": "food",
@@ -2749,7 +3184,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tru-vital-rice-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-nutrition/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "شیر",
+          "برنج"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:trulac-wheat-milk": {
       "group": "food",
@@ -3338,7 +3794,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-fruit-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر",
+          "میوه"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-wheat-honey-milk": {
       "group": "food",
@@ -3350,7 +3828,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-honey-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://digionlinepharmacy.com/product/cerelac-wheat-and-honey-with-milk/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر",
+          "عسل"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-wheat-banana-milk": {
       "group": "food",
@@ -3362,7 +3862,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-banana-milk",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/سرلاک-مناسب-در-هر-سن-کودک",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "شیر",
+          "موز"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-multigrain-fruit": {
       "group": "food",
@@ -3374,7 +3896,29 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-multigrain-fruit",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "شیر",
+          "میوه",
+          "غله"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:cerelac-almond-puree": {
       "group": "food",
@@ -3399,6 +3943,26 @@
           "https://asamdaroo.com/wp-content/uploads/2024/06/Nestle-Cerelac-Almond-with-Milk-400.jpg",
           "https://asamdaroo.com/product/nestle-cerelac-almond-with-milk/"
         ]
+      },
+      "formReportedFa": "پودر غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-almond-puree",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/cerelac-6-months",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "بادام"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
       }
     },
     "family:cerelac-nutribiscuit": {
@@ -3411,7 +3975,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "بیسکوئیت کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-nutribiscuit",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "بیسکویت"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:acetaminophen-soha": {
       "group": "medicine",
@@ -6106,7 +6690,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ژل",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dentikid-barij",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
+        "comparisonGroupFa": "ژل دهانی",
+        "approvalGranted": false
+      }
     },
     "family:adt-baby-vanilla": {
       "group": "teething",
@@ -6118,7 +6714,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ژل",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:adt-baby-vanilla",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/baby-adt-gel/",
+        "comparisonGroupFa": "ژل دهانی",
+        "approvalGranted": false
+      }
     },
     "family:vione-bubblegum-60": {
       "group": "oral_care",
@@ -6153,7 +6761,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "خمیردندان",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:misswake-kitty-50",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://ebneyamin.ir/Store/%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%DB%8C%D8%AA%DB%8C/",
+        "comparisonGroupFa": "بهداشت دندان",
+        "approvalGranted": false
+      }
     },
     "family:misswake-labubu-50": {
       "group": "oral_care",
@@ -6212,7 +6832,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ardene-nappy",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "family:proderma-cicavest": {
       "group": "diaper_care",
@@ -6224,7 +6856,25 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:proderma-cicavest",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D9%BE%D8%B1%D9%88%D8%AF%D8%B1%D9%85%D8%A7-%D9%85%D8%AF%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false,
+        "packEvidence": {
+          "key": "family:proderma-cicavest",
+          "pack": "100 میلی‌لیتر",
+          "status": "resolved_prior_review",
+          "scope": "package_size_only"
+        }
+      }
     },
     "family:seagull-babyfirst-nappy": {
       "group": "diaper_care",
@@ -6236,7 +6886,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-nappy",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%DB%8C-%DA%AF%D9%84-%D9%85%D8%AF%D9%84-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "family:matilda-nappy-3in1": {
       "group": "diaper_care",
@@ -6248,7 +6910,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-nappy-3in1",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-3-%D8%AF%D8%B1-1/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "family:eczacin-atopy-control-50": {
       "group": "skin_care",
@@ -6284,7 +6958,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-atopic-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/matilda-baby-atopic-emollient-cream/",
+        "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
+        "approvalGranted": false
+      }
     },
     "family:matilda-cradle-cap-50": {
       "group": "skin_care",
@@ -6296,7 +6982,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-cradle-cap-50",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/matilda-baby-cradle-cap/",
+        "comparisonGroupFa": "مراقبت پوست سر",
+        "approvalGranted": false
+      }
     },
     "family:matilda-atopic-cleanser": {
       "group": "baby_cleanser",
@@ -6308,7 +7006,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-atopic-cleanser",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "family:matilda-gentle-shampoo": {
       "group": "baby_cleanser",
@@ -6320,7 +7030,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-gentle-shampoo",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
+        "comparisonGroupFa": "شامپو",
+        "approvalGranted": false
+      }
     },
     "family:babyline-hair-body-shampoo": {
       "group": "baby_cleanser",
@@ -6332,7 +7054,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:babyline-hair-body-shampoo",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
+        "comparisonGroupFa": "شوینده سر و بدن",
+        "approvalGranted": false
+      }
     },
     "family:my-kids-roll-spf50plus": {
       "group": "sun_care",
@@ -6344,7 +7078,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "رول موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:my-kids-roll-spf50plus",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/%D8%B1%D9%88%D9%84-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%DB%8C-%D8%A8%D8%A7-spf50/",
+        "comparisonGroupFa": "ضدآفتاب",
+        "approvalGranted": false,
+        "spfAsNamed": "SPF50+"
+      }
     },
     "family:matilda-kids-roll-spf50plus": {
       "group": "sun_care",
@@ -6356,7 +7103,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:matilda-kids-roll-spf50plus",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/d984d988d8b3db8cd988d986-d8b1d988d984db8c-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-d8a8d8a7-spf50/",
+        "comparisonGroupFa": "ضدآفتاب",
+        "approvalGranted": false,
+        "spfAsNamed": "SPF50+"
+      }
     },
     "family:hydroderm-kids-spf30": {
       "group": "sun_care",
@@ -6368,7 +7128,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydroderm-kids-spf30",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://sabads.com/product/daa9d8b1d985-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9d8a7d986-d987db8cd8afd8b1d988d8afd8b1d985-d8a8d8a7-spf30/",
+        "comparisonGroupFa": "ضدآفتاب",
+        "approvalGranted": false,
+        "spfAsNamed": "SPF30"
+      }
     },
     "family:sunsafe-kids-spf30": {
       "group": "sun_care",
@@ -6478,6 +7251,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guigoz-2-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B2-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "family:guigoz-3-400": {
@@ -6500,6 +7291,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guigoz-3-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 3
       }
     },
     "family:biomil-plus-3-400": {
@@ -6522,6 +7326,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیر خشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:biomil-plus-3-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 3
       }
     },
     "family:majan-rice-135": {
@@ -6534,7 +7351,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "فرنی آمادهٔ مصرف",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-rice-135",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "برنج"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:majan-grains-date": {
       "group": "food",
@@ -6546,7 +7383,34 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پوره غذایی کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-grains-date",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "خرما",
+          "غله"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        },
+        "packEvidence": {
+          "key": "family:majan-grains-date",
+          "pack": "135 گرم",
+          "status": "resolved_prior_review",
+          "scope": "package_size_only"
+        }
+      }
     },
     "family:zadiron-30": {
       "group": "supplement",
@@ -6663,7 +7527,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "صابون",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:firooz-soap-aloe",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "family:firooz-shampoo-tropical": {
       "group": "baby_cleanser",
@@ -6675,7 +7551,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:firooz-shampoo-tropical",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
+        "comparisonGroupFa": "شامپو",
+        "approvalGranted": false
+      }
     },
     "family:firooz-soap-blueberry": {
       "group": "baby_cleanser",
@@ -6687,7 +7575,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "صابون",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:firooz-soap-blueberry",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d9%81%db%8c%d8%b1%d9%88%d8%b2-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%84%d9%88/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "family:majan-wheat-honey-135": {
       "group": "food",
@@ -6699,7 +7599,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "فرنی آمادهٔ مصرف",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-wheat-honey-135",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://lifepulsepharma.com/product/kaleh-majan-wheat-and-honey-puree/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "عسل"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:amorax-dana-125": {
       "group": "medicine",
@@ -11799,7 +12720,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "فرنی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-wheat-135",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.daromaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:majan-almond-135": {
       "group": "food",
@@ -11811,7 +12752,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "حریره",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:majan-almond-135",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9/",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "بادام"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:majan-kid-350": {
       "group": "food",
@@ -11933,6 +12894,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیرخشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:truvital-1-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-1/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "family:truvital-2-400": {
@@ -11955,6 +12934,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر شیرخشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:truvital-2-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "family:truvital-3-400": {
@@ -11967,7 +12964,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر کودکان در حال رشد",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:truvital-3-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-3/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 3
+      }
     },
     "family:aptamil-pepti-junior-400": {
       "group": "special_formula",
@@ -12011,6 +13021,20 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر فرمول تخصصی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptamil-ha2-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-2/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "variantAsNamed": "HA"
       }
     },
     "family:aptamil-pdf-400": {
@@ -12056,6 +13080,24 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: منبع اول ۳۰ روز و منبع دوم ۳ هفته نوشته است."
+      },
+      "formReportedFa": "پودر شیرخشک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:biomil-plus-2-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-2/",
+        "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
+        "approvalGranted": false,
+        "stageAsNamed": 2,
+        "generalPreparationReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
+          "scope": "general_powdered_infant_formula",
+          "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        }
       }
     },
     "family:biomil-lf-400": {
@@ -12078,6 +13120,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر فرمول تخصصی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:biomil-lf-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "LF"
       }
     },
     "family:biomil-ar-400": {
@@ -12114,7 +13169,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر کودکان در حال رشد",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bebjunior-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/",
+        "comparisonGroupFa": "شیر رشد",
+        "approvalGranted": false
+      }
     },
     "family:pre-nan-400": {
       "group": "special_formula",
@@ -12160,6 +13227,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pre-aptamil-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Premature"
       }
     },
     "family:bebelac-premature-400": {
@@ -12182,6 +13262,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bebelac-premature-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Premature"
       }
     },
     "family:sma-pro-1-400": {
@@ -12266,7 +13359,20 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر شیر کودکان در حال رشد",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptakid-pronutra-3plus-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%DA%A9%DB%8C%D8%AF-%D9%BE%D8%B1%D9%88%D9%86%D9%88%D8%AA%D8%B1%D8%A7-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7/",
+        "comparisonGroupFa": "شیر رشد",
+        "approvalGranted": false,
+        "ageClaimFa": "بالای ۳ سال در عنوان"
+      }
     },
     "family:aptamil-fms": {
       "group": "special_nutrition",
@@ -12289,6 +13395,19 @@
         "canGrams": 200,
         "hold": "identity_check_required",
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۲۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptamil-fms",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
+        "comparisonGroupFa": "FMS با هویت نیازمند تطبیق",
+        "approvalGranted": false,
+        "variantAsNamed": "FMS"
       }
     },
     "family:nan-ha-2": {
@@ -12317,7 +13436,7 @@
     },
     "family:truvital-ar": {
       "group": "special_formula",
-      "nameFa": "تروویتال AR — بسته نامشخص",
+      "nameFa": "تروویتال AR — ۴۰۰ گرم",
       "pack": "400 گرم",
       "manufacturerReported": "نیکسان سلامت بهبود",
       "licenseCountryCandidate": null,
@@ -12335,6 +13454,26 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:truvital-ar",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/",
+        "comparisonGroupFa": "فرمول AR",
+        "approvalGranted": false,
+        "variantAsNamed": "AR",
+        "packEvidence": {
+          "key": "family:truvital-ar",
+          "pack": "400 گرم",
+          "status": "resolved_owner_confirmed",
+          "scope": "package_size_only"
+        },
+        "originalNameFa": "تروویتال AR — بسته نامشخص"
       }
     },
     "family:alfamino-400-recall-review": {
@@ -12380,6 +13519,19 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bebelac-ha-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "HA"
       }
     },
     "family:aptamil-ha1-400": {
@@ -12402,6 +13554,20 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:aptamil-ha1-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "stageAsNamed": 1,
+        "variantAsNamed": "HA"
       }
     },
     "family:biomil-plus-junior-400": {
@@ -12438,7 +13604,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kidowit-junior-vitap-500",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%DA%A9%DB%8C%D8%AF%D9%88%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%BE%DB%8C-500-%DA%AF%D8%B1%D9%85/",
+        "comparisonGroupFa": "پودر تغذیه",
+        "approvalGranted": false
+      }
     },
     "family:farabiotic-ramnoflor-drops-5": {
       "group": "supplement",
@@ -13692,7 +14870,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:hydroderm-diaper-75",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "family:seagull-babyfirst-nappy-lotion-125": {
       "group": "diaper_care",
@@ -13704,7 +14894,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-nappy-lotion-125",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-125-%D9%85%DB%8C/",
+        "comparisonGroupFa": "محافظ ناحیه پوشک",
+        "approvalGranted": false
+      }
     },
     "family:seagull-babyfirst-moisture-100": {
       "group": "skin_care",
@@ -13716,7 +14918,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "کرم موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-moisture-100",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-cream-100ml/",
+        "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
+        "approvalGranted": false
+      }
     },
     "family:seagull-babyfirst-urea-6-100": {
       "group": "skin_care",
@@ -13752,7 +14966,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "لوسیون موضعی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:seagull-babyfirst-moisture-lotion-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-lotion-200ml/",
+        "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
+        "approvalGranted": false
+      }
     },
     "family:lovesea-kids-hairbody-pink-300": {
       "group": "baby_cleanser",
@@ -13764,7 +14990,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو سر و بدن",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:lovesea-kids-hairbody-pink-300",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/",
+        "comparisonGroupFa": "شوینده سر و بدن",
+        "approvalGranted": false
+      }
     },
     "family:stemcell-kids-hairbody-250": {
       "group": "baby_cleanser",
@@ -13776,7 +15014,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو سر و بدن",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:stemcell-kids-hairbody-250",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/stem-cell-kids-shampoo-hair-body-250ml/",
+        "comparisonGroupFa": "شوینده سر و بدن",
+        "approvalGranted": false
+      }
     },
     "family:elvina-baby-hairbody-250": {
       "group": "baby_cleanser",
@@ -13863,7 +15113,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "پن غیرصابونی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:medipain-baby-syndet-100",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.davacenter.com/product/medipain-hypersensitive-baby-syndet-bar-100g/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "family:ardene-solaris-newgen-kids-100": {
       "group": "sun_care",
@@ -14586,7 +15848,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "ژل دندان",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:irox-kids-dental-banana",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price",
+        "comparisonGroupFa": "بهداشت دندان",
+        "approvalGranted": false
+      }
     },
     "family:cerelac-wheat-date-pieces": {
       "group": "food",
@@ -14598,7 +15872,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "غذای غله‌ای کودک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cerelac-wheat-date-pieces",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/cerelac-8months",
+        "comparisonGroupFa": "غذای کمکی",
+        "approvalGranted": false,
+        "namedIngredientsFa": [
+          "گندم",
+          "خرما"
+        ],
+        "generalFeedingReference": {
+          "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
+          "scope": "general_only",
+          "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        }
+      }
     },
     "family:lactulose-kimazi-120": {
       "group": "medicine",
@@ -15126,11 +16421,32 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "family:nan-althera",
+        "storageFa": "شواهد ۲۰۲۶۱۲۲۳: برای قوطی ۴۰۰ گرمی بریتانیا: سه هفته، پس از بستن مجدد در جای خنک و خشک.",
+        "formFa": "پودر",
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
+        "status": "foreign_reference_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nan-althera",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Althéra"
+      }
     },
     "family:nan-comfort": {
       "group": "special_formula",
-      "nameFa": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق",
+      "nameFa": "شیرخشک نان کامفورت — ۴۰۰ گرم؛ نسخه نیازمند تطبیق",
       "pack": "400 گرم",
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
@@ -15138,7 +16454,37 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "family:nan-comfort",
+        "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران برای NAN Comfort چهارصد گرمی، جای خشک و خنک تا انقضای چاپ‌شده؛ از گرمای طولانی اجتناب شود؛ تطبیق بسته واقعی لازم است. | پس از بازشدن/آماده‌سازی: درب قوطی بعد از هر مصرف محکم بسته شود؛ جای خشک و خنک. شیر آماده هر وعده فوراً مصرف و باقیمانده دور ریخته شود. | مهلت دورریختن: طبق همان صفحه برای پودر قوطی بازشده تا ۳ هفته و پیش از انقضا؛ نه مهلت نگهداری شیر آماده.",
+        "formFa": "پودر",
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-comfort",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nan-comfort",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-comfort",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "Comfort",
+        "packEvidence": {
+          "key": "family:nan-comfort",
+          "pack": "400 گرم",
+          "status": "resolved_prior_review",
+          "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+          "note": "Manufacturer-confirmed catalog pack weight only. Confirm the physical pack revision independently.",
+          "scope": "package_size_only"
+        },
+        "originalNameFa": "شیرخشک نان کامفورت — نسخه و وزن نیازمند تطبیق"
+      }
     },
     "family:nan-expertpro-lf": {
       "group": "special_formula",
@@ -15150,7 +16496,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "family:nan-expertpro-lf",
+        "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران برای NAN LF چهارصد گرمی، جای خشک و خنک تا انقضای چاپ‌شده؛ تطبیق بسته واقعی ضروری است. | پس از بازشدن/آماده‌سازی: طبق همان صفحه، درب قوطی پس از هر بار استفاده محکم بسته و خشک و خنک نگهداری شود. شیر آماده هر وعده بلافاصله مصرف و باقیمانده دور ریخته شود؛ مهلت پودر با شیر آماده متفاوت است. | مهلت دورریختن: طبق صفحه رسمی برای پودر قوطی بازشده تا ۳ هفته و پیش از انقضا؛ تطبیق قوطی واقعی ضروری است. به AL 110 یا شیر آماده تعمیم داده نشود.",
+        "formFa": "پودر",
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-lf",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nan-expertpro-lf",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-lf",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "LF"
+      }
     },
     "family:sam-health-colostrum-lysine-30": {
       "group": "supplement",
@@ -15293,7 +16660,28 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "family:nan-ar-iran-370",
+        "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران، قوطی در جای خشک و خنک نگهداری شود؛ برچسب نسخه فیزیکی هنوز بررسی نشده. | پس از بازشدن/آماده‌سازی: درب پس از هر بار استفاده محکم بسته شود و پودر در جای خشک و خنک بماند؛ این دستور نگهداری پودر است نه شیر آماده. | مهلت دورریختن: طبق صفحه سازنده تا ۳ هفته پس از باز کردن قوطی؛ مهلت شیر آماده نیست و برچسب بسته باید تطبیق شود.",
+        "formFa": "پودر",
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-ar",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "پودر",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nan-ar-iran-370",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nestle.ir/fa/brands/nan-ar",
+        "comparisonGroupFa": "فرمول با نام تخصصی",
+        "approvalGranted": false,
+        "variantAsNamed": "AR"
+      }
     },
     "family:dayonix-irofix-forte-drops-30": {
       "group": "supplement",
@@ -15618,6 +17006,18 @@
         "weeks": 3,
         "canGrams": 400,
         "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      },
+      "formReportedFa": "پودر تغذیه پزشکی",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:nutricia-nutrinidrink-vanilla-400",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://www.nutricia.com/el-gr/product/nutrinidrink-powder-400g",
+        "comparisonGroupFa": "پودر تغذیه",
+        "approvalGranted": false
       }
     },
     "pack:vitabiotics-wellbaby-multivitamin-liquid-150": {
@@ -15903,7 +17303,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شیشه‌شیر گردن‌باریک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:dr-browns-options-plus-narrow-120",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://drbrownsbaby.com/products/dr-browns-natural-flow-anti-colic-options-baby-bottle-4oz-120ml",
+        "comparisonGroupFa": "شیشه‌شیر",
+        "approvalGranted": false
+      }
     },
     "pack:dayonix-kidssi-colic-strawberry-30": {
       "group": "colic_support",
@@ -17561,7 +18973,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:irox-baby-shampoo",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://iranavandfar.com/en/product/irox-baby-shampoo/",
+        "comparisonGroupFa": "شامپو",
+        "approvalGranted": false
+      }
     },
     "pack:irox-kids-anti-dandruff-200": {
       "group": "baby_cleanser",
@@ -17573,7 +18997,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:irox-kids-anti-dandruff-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://iranavandfar.com/product/شامپو-ضد-شوره-اطفال/",
+        "comparisonGroupFa": "مراقبت پوست سر",
+        "approvalGranted": false
+      }
     },
     "pack:irox-baby-moisturizer-50": {
       "group": "skin_care",
@@ -17597,7 +19033,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "شامپو بدن",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:irox-creamy-baby-body-wash",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://ninisalam.com/product/3926/شامپو-بدن-کرمی-بچه-ایروکس/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "pack:cinere-baby-moisturizer-75": {
       "group": "skin_care",
@@ -17657,7 +19105,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "pack:cerita-kids-anti-dandruff-200",
+        "storageFa": "در جای خشک و خنک، دور از نور مستقیم خورشید و دسترس کودکان نگهداری شود.",
+        "formFa": "شامپو",
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo.jpg",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:cerita-kids-anti-dandruff-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Cerita-Anti-Dandruff-For-Kids-Shampoo.jpg",
+        "comparisonGroupFa": "مراقبت پوست سر",
+        "approvalGranted": false
+      }
     },
     "pack:babyland-aloe-shampoo-200": {
       "group": "baby_cleanser",
@@ -17669,7 +19137,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "pack:babyland-aloe-shampoo-200",
+        "storageFa": "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+        "formFa": "شامپو",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Aloe-vera-Extract-Baby-Shampoo.jpg",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:babyland-aloe-shampoo-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Aloe-vera-Extract-Baby-Shampoo.jpg",
+        "comparisonGroupFa": "شامپو",
+        "approvalGranted": false
+      }
     },
     "pack:babyland-lavender-shampoo-200": {
       "group": "baby_cleanser",
@@ -17681,7 +19169,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "pack:babyland-lavender-shampoo-200",
+        "storageFa": "در دمای مناسب و دور از دسترس اطفال نگهداری شود.",
+        "formFa": "شامپو",
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo.jpg",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "شامپو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:babyland-lavender-shampoo-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/Babyland-Hypoallergenic-Lavender-Extract-Shampoo.jpg",
+        "comparisonGroupFa": "شامپو",
+        "approvalGranted": false
+      }
     },
     "pack:babyland-detangling-200": {
       "group": "baby_cleanser",
@@ -17705,7 +19213,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "محلول",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:babyland-cleansing-water-200",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://mer30daru.com/product/509669/babyland-cleansing-water/",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "pack:nini-love-kids-body-lotion-200": {
       "group": "skin_care",
@@ -17729,7 +19249,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "فوم شست‌وشو",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:nini-love-hair-body-foam-150",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/ninilove-hairand-body/",
+        "comparisonGroupFa": "شوینده سر و بدن",
+        "approvalGranted": false
+      }
     },
     "pack:firooz-baby-powder-120": {
       "group": "skin_care",
@@ -17876,7 +19408,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "مسواک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:babyland-kids-toothbrush-379",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://mosbatesabz.com/product/baby-land-kids-toothbrush-code-379-3-5-years/",
+        "comparisonGroupFa": "مسواک",
+        "approvalGranted": false
+      }
     },
     "pack:rejoy-reborn-toothbrush-202": {
       "group": "oral_care",
@@ -17894,7 +19438,19 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "formReportedFa": "مسواک",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:rejoy-reborn-toothbrush-202",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://bazaarshiraz.ir/product/مسواک-کودک-ریجوی-مدل-reborn-با-برس-فوق-نرم/",
+        "comparisonGroupFa": "مسواک",
+        "approvalGranted": false
+      }
     },
     "pack:misswake-kids-snowman-50": {
       "group": "oral_care",
@@ -19313,7 +20869,27 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "storageReview": {
+        "sourceKey": "pack:firooz-glycerin-soap-100",
+        "storageFa": "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
+        "formFa": "صابون جامد",
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/07/16511215422202592721.webp",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false
+      },
+      "formReportedFa": "صابون جامد",
+      "productIdentityReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:firooz-glycerin-soap-100",
+        "sourceFields": [
+          "name",
+          "dosageFormFa"
+        ],
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/07/16511215422202592721.webp",
+        "comparisonGroupFa": "شوینده پوست",
+        "approvalGranted": false
+      }
     },
     "pack:wee-care-honey-argan-200": {
       "group": "skin_care",
