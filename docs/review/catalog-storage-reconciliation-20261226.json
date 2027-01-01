@@ -809,14 +809,14 @@
       "releaseApproved": false,
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
         "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       }
     },
     {
@@ -1613,10 +1613,26 @@
           "https://www.darukade.com"
         ]
       },
-      "status": "exact_package_source_required",
-      "candidateEvidenceFa": null,
-      "candidateSources": [],
-      "releaseApproved": false
+      "status": "package_photo_review_pending_approval",
+      "candidateEvidenceFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال نگهداری شود. نماد ظرف باز روی تیوب، مهلت ۱۲ ماه پس از بازشدن را نشان می‌دهد.",
+      "candidateSources": [
+        "https://bizma.ir/product/prodentine-brave-ice-cream-gel-toothpaste-for-children-70g/",
+        "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp"
+      ],
+      "releaseApproved": false,
+      "packagePhotoReview": {
+        "sourceType": "retailer_hosted_package_photo",
+        "sourceUrl": "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp",
+        "sourcePage": "https://bizma.ir/product/prodentine-brave-ice-cream-gel-toothpaste-for-children-70g/",
+        "sha256": "770b795c39f9935e3781f5e51c1ee16a0aa548c0386878daf5214da9d4960c59",
+        "storageFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال نگهداری شود.",
+        "inUseFa": "نماد ظرف باز روی تیوب، مهلت ۱۲ ماه پس از بازشدن را نشان می‌دهد.",
+        "periodAfterOpeningMonths": 12,
+        "manufactureShelfLifeYears": 3,
+        "reviewOnly": true,
+        "releaseApproved": false,
+        "noteFa": "تصویر پشت تیوب بستنی ۷۰ گرمی بیزما بازخوانی شد؛ نماد 12M با انقضای سه سال از تولید متفاوت است. تصویر فروشگاهی است، نه بروشور رسمی سازنده."
+      }
     },
     {
       "key": "pack:vivakids-lacinfant-baby-15",
@@ -2747,6 +2763,6 @@
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
     "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for three powders remains unconfirmed."
   }
 }

@@ -38,14 +38,14 @@
     },
     {
       "key": "family:cefixime-tehranchemie",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "trigger": "after_reconstitution",
       "sourceType": "owner_package_attestation",
       "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
       "independentlyVerified": false,
       "confirmedOn": "2027-01-01",
-      "unopenedStorageConfirmed": false
+      "unopenedStorageConfirmed": true
     },
     {
       "key": "family:cefixigen-behestan",

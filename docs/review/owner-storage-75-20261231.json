@@ -579,7 +579,7 @@
     {
       "key": "family:cefixime-tehranchemie",
       "product": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر • 50 میلی‌لیتر",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است.",
@@ -600,16 +600,16 @@
       },
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
         "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       },
-      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "storageVerificationStatus": "owner_package_attested",
       "inUseVerificationStatus": "owner_package_attested"
     },
     {
@@ -1183,15 +1183,17 @@
     {
       "key": "pack:prodentine-kids-icecream-70",
       "product": "خمیردندان ژلی کودک پرودنتین مدل بستنی • ۷۰ گرم",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
-      "noteFa": "تصویر تیوب بستنی با طرح Brave یافت شد. برای بررسی دما و علامت مدت مصرف پس از بازشدن، پشت همین تیوب ۷۰ گرمی لازم است.",
+      "storageFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال نگهداری شود.",
+      "inUseFa": "نماد ظرف باز روی تیوب، مهلت ۱۲ ماه پس از بازشدن را نشان می‌دهد.",
+      "statusFa": "برچسب تصویری بازخوانی‌شده؛ برای بررسی نهایی",
+      "noteFa": "تصویر پشت تیوب بستنی ۷۰ گرمی بیزما بازخوانی شد؛ نماد 12M با انقضای سه سال از تولید متفاوت است. تصویر فروشگاهی است، نه بروشور رسمی سازنده.",
       "sources": [
         "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
         "https://mer30daru.com/wp-content/uploads/2022/06/Mer30daru-prodentine-gel-toothpaste-3.jpg",
         "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
-        "https://prodentine.co/product/pineapple-gel-toothpaste/"
+        "https://prodentine.co/product/pineapple-gel-toothpaste/",
+        "https://bizma.ir/product/prodentine-brave-ice-cream-gel-toothpaste-for-children-70g/",
+        "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp"
       ],
       "reviewOnly": true,
       "imageEvidence": [
@@ -1202,7 +1204,26 @@
         }
       ],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "packagePhotoReview": {
+        "sourceType": "retailer_hosted_package_photo",
+        "sourceUrl": "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp",
+        "sourcePage": "https://bizma.ir/product/prodentine-brave-ice-cream-gel-toothpaste-for-children-70g/",
+        "sha256": "770b795c39f9935e3781f5e51c1ee16a0aa548c0386878daf5214da9d4960c59",
+        "storageFa": "در دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال نگهداری شود.",
+        "inUseFa": "نماد ظرف باز روی تیوب، مهلت ۱۲ ماه پس از بازشدن را نشان می‌دهد.",
+        "periodAfterOpeningMonths": 12,
+        "manufactureShelfLifeYears": 3,
+        "reviewOnly": true,
+        "releaseApproved": false,
+        "noteFa": "تصویر پشت تیوب بستنی ۷۰ گرمی بیزما بازخوانی شد؛ نماد 12M با انقضای سه سال از تولید متفاوت است. تصویر فروشگاهی است، نه بروشور رسمی سازنده."
+      },
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "تصویر تیوب بستنی با طرح Brave یافت شد. برای بررسی دما و علامت مدت مصرف پس از بازشدن، پشت همین تیوب ۷۰ گرمی لازم است."
+      }
     },
     {
       "key": "pack:vivakids-lacinfant-baby-15",
@@ -2028,6 +2049,6 @@
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
     "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for three powders remains unconfirmed."
   }
 }
