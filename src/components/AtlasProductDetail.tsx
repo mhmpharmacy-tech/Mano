@@ -1,3 +1,4 @@
+import { ProductCriteria } from './ProductCriteria.tsx';
 import { atlasPackageRevisionsFor } from '../domain/atlasPackageRevisions.ts';
 import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
@@ -82,6 +83,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>}
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {!product.packageIdentificationOnly && <ProductCriteria key={productKey} productKey={productKey}/>}
       {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
         <summary className="min-h-[44px] cursor-pointer py-2 font-bold">اطلاعات مرجع خارجی سازنده</summary>
         <div className="space-y-2">
