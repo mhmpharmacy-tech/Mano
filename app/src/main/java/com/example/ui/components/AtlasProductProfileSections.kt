@@ -803,11 +803,26 @@ fun AtlasProfileDetailSections(
                 color = MaterialTheme.colorScheme.onSurface,
             )
             val storageAssets = androidx.compose.ui.platform.LocalContext.current.assets
-            val sharedNotes = remember(storageAssets) {
+            val storageData = remember(storageAssets) {
                 runCatching {
                     val data = storageAssets.open("storage-guidance-shared.json").bufferedReader().use { JSONObject(it.readText()) }
-                    data.takeIf { it.optString("audience") == "shared" }?.getJSONObject("entries")
+                    data.takeIf { it.optString("audience") == "shared" }
                 }.getOrNull()
+            }
+            val sharedNotes = storageData?.optJSONObject("entries")
+            storageData?.optJSONObject("tuttiFruttiLabel")?.takeIf {
+                it.optString("key") == profile.key && it.optString("strength") == profile.reportedStrengthFa &&
+                    it.optString("pack") == profile.reportedPackFa && it.optString("manufacturerFa") == profile.manufacturerFa
+            }?.let { label ->
+                var matched by remember(profile.key) { mutableStateOf(false) }
+                Text(label.getString("title"), style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = { matched = !matched }) {
+                    Text(if (matched) "بستن راهنمای این بسته" else label.getString("match"))
+                }
+                if (matched) {
+                    Text(label.getString("text"))
+                    Text(label.getString("note"))
+                }
             }
             if (!isPharmacistOnlyStorage(profile.key) && !profile.storageExact) {
                 sharedNotes?.optJSONObject(profile.key)?.takeIf {
