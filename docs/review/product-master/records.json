@@ -1565,7 +1565,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-1",
+        "edition": "آپتامیل ۱ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو صفحه ۴ هفته نوشته‌اند؛ این عدد جایگزین برچسب نیست."
+      }
     },
     "base:aptamil-2": {
       "group": "formula",
@@ -1577,7 +1587,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-2",
+        "edition": "آپتامیل ۲ نوتریشیا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:aptamil-3": {
       "group": "formula",
@@ -1589,7 +1609,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-3",
+        "edition": "آپتامیل ۳ نوتریشیا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:aptamil-pepti-1": {
       "group": "special_formula",
@@ -1625,7 +1655,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:nan-optipro-1",
+        "edition": "نان اپتی‌پرو ۱ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      }
     },
     "base:nan-optipro-2": {
       "group": "formula",
@@ -1673,7 +1713,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-1",
+        "edition": "ببلاک ۱ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: گزارش‌ها ۳ و ۴ هفته‌اند؛ وزن بسته در منبع اول روشن نیست."
+      }
     },
     "base:bebelac-2": {
       "group": "formula",
@@ -1685,7 +1735,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-2",
+        "edition": "ببلاک ۲ میلوپا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:bebelac-3": {
       "group": "formula",
@@ -1709,7 +1769,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-ar",
+        "edition": "ببلاک AR (آنتی‌رفلاکس) میلوپا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:bebelac-lf": {
       "group": "formula",
@@ -1721,7 +1791,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-lf",
+        "edition": "ببلاک LF (بدون لاکتوز) میلوپا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:bebelac-comfort": {
       "group": "formula",
@@ -1733,7 +1813,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-comfort",
+        "edition": "ببلاک کامفورت میلوپا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:biomil-plus-1": {
       "group": "formula",
@@ -1745,7 +1835,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-plus-1",
+        "edition": "بیومیل پلاس ۱ فاسکا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:biomil-2": {
       "group": "formula",
@@ -1757,7 +1857,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-2",
+        "edition": "بیومیل ۲ فاسکا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:biomil-soy": {
       "group": "formula",
@@ -1769,7 +1879,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-soy",
+        "edition": "بیومیل سوی فاسکا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:supramil-1": {
       "group": "formula",
@@ -1793,7 +1913,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:supramil-2",
+        "edition": "سوپرامیل ۲ فاسکا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "base:guigoz-1": {
       "group": "formula",
@@ -2824,6 +2954,16 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-csf6",
         "approvalGranted": false
+      },
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:cefixime-tehranchemie",
+        "edition": "سفیکسیم تهران‌شیمی ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۵۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       }
     },
     "family:afaxim-afachemi": {
@@ -2902,6 +3042,16 @@
         "original": "100 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-wxp4",
         "approvalGranted": false
+      },
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:cefixigen-behestan",
+        "edition": "سفکسی‌ژن ۱۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       }
     },
     "family:clavicillin-kowsar": {
@@ -2990,6 +3140,17 @@
         "original": "200 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-bvdj",
         "approvalGranted": false
+      },
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:azithromycin-toliddaru",
+        "edition": "آزیترومایسین تولید دارو ۲۰۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۳۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "exclude": "tutti_frutti_preferred_refrigeration",
+        "noteFa": "فقط برای بسته با دستور الزامی یخچال؛ نه نسخهٔ توتی‌فروتی با عبارت «ترجیحاً در یخچال». خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       }
     },
     "family:azithromycin-farabi": {
@@ -4196,7 +4357,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:guigoz-2-400",
+        "edition": "گیگوز ۲ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      }
     },
     "family:guigoz-3-400": {
       "group": "formula",
@@ -4208,7 +4379,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:guigoz-3-400",
+        "edition": "گیگوز ۳ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: هر دو منبع ۳ هفته گزارش کرده‌اند."
+      }
     },
     "family:biomil-plus-3-400": {
       "group": "formula",
@@ -4220,7 +4401,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-plus-3-400",
+        "edition": "بیومیل پلاس ۳ فاسبل — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:majan-rice-135": {
       "group": "food",
@@ -4440,6 +4631,16 @@
         "original": "125 mg/5 mL",
         "referenceLead": "https://pillix.ir/medicine/med-wu33",
         "approvalGranted": false
+      },
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:amoxicillin-tehranchemie-125",
+        "edition": "آموکسی‌سیلین تهران‌شیمی ۱۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
       }
     },
     "family:coamoxiclav-tehranchemie-125": {
@@ -4490,7 +4691,17 @@
       "amountsByServing": [],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:coamoxiclav-shafa-125",
+        "edition": "کوآموکسی‌کلاو شفا ۱۲۵ + ۳۱٫۲۵ میلی‌گرم در ۵ میلی‌لیتر، بطری ۱۰۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
+      }
     },
     "family:coamoxiclav-afachemi-125": {
       "group": "medicine",
@@ -7436,7 +7647,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-1-400",
+        "edition": "تروویتال ۱ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:truvital-2-400": {
       "group": "formula",
@@ -7448,7 +7669,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-2-400",
+        "edition": "تروویتال ۲ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:truvital-3-400": {
       "group": "food",
@@ -7484,7 +7715,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:aptamil-ha2-400",
+        "edition": "آپتامیل HA ۲ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:aptamil-pdf-400": {
       "group": "special_formula",
@@ -7508,7 +7749,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-plus-2-400",
+        "edition": "بیومیل پلاس ۲ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "طبق خوانش داروساز از برچسب همین قوطی ۴۰۰ گرمی: مهلت پودر پس از اولین بازکردن ۳ هفته است، نه شیر آماده. منبع ثانویه، نیازمند تطبیق با قوطی: منبع اول ۳۰ روز و منبع دوم ۳ هفته نوشته است."
+      }
     },
     "family:biomil-lf-400": {
       "group": "special_formula",
@@ -7520,7 +7771,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-lf-400",
+        "edition": "بیومیل LF — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:biomil-ar-400": {
       "group": "special_formula",
@@ -7568,7 +7829,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:pre-aptamil-400",
+        "edition": "پره آپتامیل — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:bebelac-premature-400": {
       "group": "special_formula",
@@ -7580,7 +7851,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:bebelac-premature-400",
+        "edition": "ببلاک پری مچور — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:sma-pro-1-400": {
       "group": "formula",
@@ -7640,7 +7921,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:aptamil-fms",
+        "edition": "آپتامیل FMS — هویت دقیق بسته نیازمند تطبیق",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 200,
+        "hold": "identity_check_required",
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۲۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:nan-ha-2": {
       "group": "special_formula",
@@ -7664,7 +7956,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-ar",
+        "edition": "تروویتال AR — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:alfamino-400-recall-review": {
       "group": "special_formula",
@@ -7676,7 +7978,18 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:alfamino-400-recall-review",
+        "edition": "آلفامینو — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "hold": "recall_check_required",
+        "noteFa": "هشدار فراخوان آلفامینو: ابتدا سری ساخت و اطلاعیهٔ جاری بررسی شود. این یادداشت مجوز مصرف یا عرضه نیست. خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:bebelac-ha-400": {
       "group": "special_formula",
@@ -7688,7 +8001,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:bebelac-ha-400",
+        "edition": "ببلاک HA — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:aptamil-ha1-400": {
       "group": "special_formula",
@@ -7700,7 +8023,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:aptamil-ha1-400",
+        "edition": "آپتامیل HA ۱ — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "family:biomil-plus-junior-400": {
       "group": "food",
@@ -9740,7 +10073,17 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/pack:nutricia-nutrinidrink-vanilla-400",
+        "edition": "نوترینیدرینک وانیلی نوتریشیا — ۴۰۰ گرم",
+        "scope": "matching_label_only",
+        "stage": "dry_powder_after_first_opening_only",
+        "weeks": 3,
+        "canGrams": 400,
+        "noteFa": "خوانش برچسب توسط داروساز: مهلت پودر قوطی ۴۰۰ گرمی پس از اولین بازکردن ۳ هفته است. این مهلت برای شیر آماده نیست. برچسب قوطی در دست خانواده را تطبیق دهید."
+      }
     },
     "pack:vitabiotics-wellbaby-multivitamin-liquid-150": {
       "group": "supplement",
@@ -11921,7 +12264,17 @@
       "amountsByServing": [],
       "strengthReported": "۴۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فاموتیدین)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "pharmacistStorageReview": {
+        "audience": "pharmacist_only",
+        "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/pack:pepsomid-omid-50",
+        "edition": "پپسومید امید بهبود ۴۰ میلی‌گرم در ۵ میلی‌لیتر، بطری ۵۰ میلی‌لیتری",
+        "scope": "matching_label_only",
+        "stage": "reconstituted_suspension_only",
+        "storage": "refrigerator_only",
+        "discardDays": null,
+        "noteFa": "خوانش داروساز از برچسب همین بسته: سوسپانسیون پس از آماده‌سازی فقط در یخچال نگهداری شود. این دستور برای پودر خشک نیست. مهلت دورریزی و دمای دقیق را از بروشور همین بسته بررسی کنید."
+      }
     },
     "pack:hydroxyzine-alborz-120": {
       "group": "medicine",
