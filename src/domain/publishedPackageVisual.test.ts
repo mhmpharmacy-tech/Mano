@@ -47,7 +47,7 @@ test('reconstruction retains its visual provenance on product cards', () => {
     const [origin, id] = entry.productKey.split(':');
     const visual = lookup(origin, id);
     assert.ok(visual);
-    assert.equal(publishedPackageVisualCaption(visual), entry.labelTextVerified === false ? 'بازسازی تصویری بسته · متن برچسب معتبر نیست' : 'بازسازی تصویری بسته');
+    assert.equal(publishedPackageVisualCaption(visual), entry.labelTextVerified === false ? 'متن برچسب معتبر نیست' : 'مرجع ظاهر بسته');
   }
 });
 

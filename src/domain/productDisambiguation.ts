@@ -222,7 +222,7 @@ export function resolveAssetProvenance(
     row.variantId === canonicalId && row.path === photoPath &&
     row.visualKind === 'reference_reconstruction' && /^[a-f0-9]{64}$/.test(row.sha256));
   if (reconstruction) {
-    return { kind: 'PENDING_VERIFICATION', labelFa: 'بازسازی تصویری', detailFa: 'فقط برای شناخت ظاهر بسته؛ متن برچسب و اطلاعات بالینی تأیید نشده‌اند.', assetId: reconstruction.variantId };
+    return { kind: 'PENDING_VERIFICATION', labelFa: 'مرجع ظاهر بسته', detailFa: 'فقط برای شناخت ظاهر بسته؛ متن برچسب و اطلاعات بالینی تأیید نشده‌اند.', assetId: reconstruction.variantId };
   }
   const byProductId = REGISTRY_ASSETS.find(
     (entry) =>
