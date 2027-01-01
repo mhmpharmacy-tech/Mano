@@ -25,3 +25,10 @@ test('Majan plain wheat 135 g: unresolved honey panel rules out a six-month sugg
   assert.match(plain, /حداکثر تا ۲ ساعت/);
   assert.match(view('family:majan-wheat-honey-135'), /مصرف زیر یک سال مجاز نیست/);
 });
+
+test('Hydroderm Baby 75 g: reviewed weight must also replace the conflicting seller text in the indication', () => {
+  const view = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey: 'family:hydroderm-diaper-75' }));
+  assert.match(view, /محافظت از پوست ناحیهٔ پوشک/);
+  assert.match(view, /۷۵ گرمی هیدرودرم بیبی حاوی ۱۰٪ زینک اکساید/);
+  assert.doesNotMatch(view, /نامک ۷۵ گرم|عنوان ۷۵ میلی‌لیتر/);
+});
