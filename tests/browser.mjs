@@ -1081,6 +1081,11 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
   assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
+  await page.getByTestId("pharmacist-quick-atlas").click();
+  await page.getByTestId("product-atlas-screen").waitFor();
+  assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible(), "Opening atlas preserves the pharmacist workspace");
+  await page.goBack();
+  await page.getByTestId("pharmacist-portal-screen").waitFor();
   const familyReturn = page.getByTestId("pharmacist-portal-screen").getByRole("button", { name: "بازگشت به فضای خانواده", exact: true });
   assert.equal(await familyReturn.count(), 1);
   await familyReturn.click();
