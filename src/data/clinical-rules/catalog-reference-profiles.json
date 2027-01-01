@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 725,
     "withActiveOrComposition": 579,
-    "withExactStorage": 440,
+    "withExactStorage": 441,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -12102,18 +12102,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "فرآورده‌های ترکیبی حاوی استامینوفن؛ خطر دریافت تکراری. وارفارین؛ نیازمند بررسی داروساز.",
       "warningsFa": "خطر آسیب کبدی در مصرف بیش از حد یا هم‌زمانی با فرآورده حاوی استامینوفن. بیماری کبدی و حساسیت به ترکیبات باید بررسی شوند. در شک به مصرف بیش از حد، ارزیابی فوری حتی بدون علامت لازم است. طبق AAP (2026)، مصرف زیر دو سال بدون راهنمایی پزشک توصیه نمی‌شود؛ تب در ۱۲ هفته نخست زندگی نیازمند ارزیابی فوری است. در واکنش پوستی شدید مانند تاول یا راش جدید، مصرف متوقف و ارزیابی پزشکی فوری انجام شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید. پیش از هر مصرف شیشه را خوب تکان دهید و بعد از مصرف در آن را محکم ببندید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg",
+        "https://zibalife.ir/drug-search/app/img/8c670134-05a8-4e38-8b07-5a82fa13d17b.jpg",
         "https://pillix.ir/medicine/med-c8kf",
         "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=46ddbfde-54ab-4373-b832-b9c0620b1e9d",
         "https://www.darooyab.ir",
@@ -12132,13 +12133,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "پس از آماده‌سازی طبق دستور بروشور، پیش از هر بار اندازه‌گیری بطری خوب تکان داده شود و فقط از سرنگ/پیمانه مدرج استاندارد استفاده گردد.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۲۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "استامینوفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg",
+          "https://zibalife.ir/drug-search/app/img/8c670134-05a8-4e38-8b07-5a82fa13d17b.jpg"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
