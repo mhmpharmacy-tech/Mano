@@ -1910,10 +1910,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "120 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:tylofen-exir",
+        "sourceField": "reportedStrengthFa",
+        "original": "120 mg/5mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg",
+        "approvalGranted": false
+      }
     },
     "family:minophen-minoo": {
       "group": "medicine",
@@ -1942,10 +1956,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "120 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:volotil-kharazmi",
+        "sourceField": "reportedStrengthFa",
+        "original": "120 mg/5mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg",
+        "approvalGranted": false
+      }
     },
     "family:acetaminophen-shafa": {
       "group": "medicine",
@@ -2239,10 +2267,24 @@
       "manufacturerReported": "فارماشیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "120 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sasfen-pharmachemi",
+        "sourceField": "reportedStrengthFa",
+        "original": "120 mg/5mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg",
+        "approvalGranted": false
+      }
     },
     "family:novafen-children-alhavi": {
       "group": "medicine",
@@ -2251,10 +2293,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "120 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:novafen-children-alhavi",
+        "sourceField": "reportedStrengthFa",
+        "original": "120 mg/5mL",
+        "referenceLead": "https://pillix.ir/medicine/med-dl8m",
+        "approvalGranted": false
+      }
     },
     "family:acetaminophen-hakim": {
       "group": "medicine",
@@ -2283,10 +2339,24 @@
       "manufacturerReported": "داروسازی الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ایبوپروفن",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:adwikid-alhavi",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ibukim-hakim": {
       "group": "medicine",
@@ -2355,10 +2425,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ستیریزین",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cetirizine-amin",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg",
+        "approvalGranted": false
+      }
     },
     "family:cetirizine-daroupakhsh": {
       "group": "medicine",
@@ -2367,10 +2451,24 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ستیریزین",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://dppharma.com/content/uploads/files/leaflet%2F%D8%B3%DB%8C%D8%B3%D8%AA%D9%85%20%D8%B9%D8%B5%D8%A8%DB%8C%20%D8%AE%D9%88%D8%AF%D9%85%D8%AE%D8%AA%D8%A7%D8%B1%2Fcetirizine.pdf",
+        "approvalGranted": false
+      }
     },
     "family:cetirizine-nixada": {
       "group": "medicine",
@@ -2379,10 +2477,24 @@
       "manufacturerReported": "نیک سامان دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ستیریزین",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cetirizine-nixada",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ketotifen-alborz": {
       "group": "medicine",
@@ -2391,10 +2503,24 @@
       "manufacturerReported": "داروسازی البرز دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketotifen-alborz",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg",
+        "approvalGranted": false
+      }
     },
     "family:amiten-amin": {
       "group": "medicine",
@@ -2403,10 +2529,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amiten-amin",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ketotifen-kharazmi-60": {
       "group": "medicine",
@@ -2433,10 +2573,24 @@
       "manufacturerReported": "داروسازی دکتر عبیدی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketotifen-abidi",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg",
+        "approvalGranted": false
+      }
     },
     "family:zadikid-alhavi": {
       "group": "medicine",
@@ -2445,10 +2599,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zadikid-alhavi",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ketof-behestan": {
       "group": "medicine",
@@ -2457,10 +2625,24 @@
       "manufacturerReported": "HEXAL",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن",
+          "1 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "foreign_only",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ketof-behestan",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ftk9",
+        "approvalGranted": false
+      }
     },
     "family:amoxicillin-kowsar": {
       "group": "medicine",
@@ -2469,10 +2651,24 @@
       "manufacturerReported": "داروسازی کوثر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-kowsar",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf",
+        "approvalGranted": false
+      }
     },
     "family:amoxicillin-farabi": {
       "group": "medicine",
@@ -2481,10 +2677,24 @@
       "manufacturerReported": "دارو سازی فارابی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-farabi",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://farabipharma.ir/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86/",
+        "approvalGranted": false
+      }
     },
     "family:amoxicillin-loghman": {
       "group": "medicine",
@@ -2493,10 +2703,24 @@
       "manufacturerReported": "داروئی و بهداشتی لقمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-loghman",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-%D8%AC%D8%B9%D8%A8%D9%87.png",
+        "approvalGranted": false
+      }
     },
     "family:amorax-dana": {
       "group": "medicine",
@@ -2505,10 +2729,24 @@
       "manufacturerReported": "داروسازی دانا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amorax-dana",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg",
+        "approvalGranted": false
+      }
     },
     "family:afamox-afachemi": {
       "group": "medicine",
@@ -2517,10 +2755,24 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:afamox-afachemi",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://afachemi.com/products/afamox-suspension/",
+        "approvalGranted": false
+      }
     },
     "family:amoxil-jaber": {
       "group": "medicine",
@@ -2529,10 +2781,24 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxil-jaber",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png",
+        "approvalGranted": false
+      }
     },
     "family:cefixime-tehranchemie": {
       "group": "medicine",
@@ -2541,10 +2807,24 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفیکسیم",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cefixime-tehranchemie",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-csf6",
+        "approvalGranted": false
+      }
     },
     "family:afaxim-afachemi": {
       "group": "medicine",
@@ -2553,10 +2833,24 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفیکسیم",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg",
+        "approvalGranted": false
+      }
     },
     "family:loprax-exir": {
       "group": "medicine",
@@ -2565,10 +2859,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفیکسیم",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loprax-exir",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-29kk",
+        "approvalGranted": false
+      }
     },
     "family:cefixigen-behestan": {
       "group": "medicine",
@@ -2577,10 +2885,24 @@
       "manufacturerReported": "داروسازی ژنیان فارمد",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفیکسیم",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cefixigen-behestan",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-wxp4",
+        "approvalGranted": false
+      }
     },
     "family:clavicillin-kowsar": {
       "group": "medicine",
@@ -2625,10 +2947,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آزیترومایسین",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zimexir-exir",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg",
+        "approvalGranted": false
+      }
     },
     "family:azithromycin-toliddaru": {
       "group": "medicine",
@@ -2637,10 +2973,24 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آزیترومایسین",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:azithromycin-toliddaru",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-bvdj",
+        "approvalGranted": false
+      }
     },
     "family:azithromycin-farabi": {
       "group": "medicine",
@@ -2649,10 +2999,24 @@
       "manufacturerReported": "دارو سازی فارابی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آزیترومایسین",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-wjia",
+        "approvalGranted": false
+      }
     },
     "family:ondansetron-exir": {
       "group": "medicine",
@@ -2661,10 +3025,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اندانسترون",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ondansetron-exir",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ondansetron-asa": {
       "group": "medicine",
@@ -2673,10 +3051,24 @@
       "manufacturerReported": "آسا دارو طوس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اندانسترون",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ondansetron-asa",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ondansetron-daroupakhsh": {
       "group": "medicine",
@@ -2685,10 +3077,24 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اندانسترون",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ur14",
+        "approvalGranted": false
+      }
     },
     "family:simethicone-amin": {
       "group": "medicine",
@@ -2697,10 +3103,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:simethicone-amin",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-tlmr",
+        "approvalGranted": false
+      }
     },
     "family:dimetin-toliddaru": {
       "group": "medicine",
@@ -2709,10 +3129,24 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dimetin-toliddaru",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-fve8",
+        "approvalGranted": false
+      }
     },
     "family:dimetimax-shahrdaru": {
       "group": "medicine",
@@ -2721,10 +3155,24 @@
       "manufacturerReported": "لابراتوارهای شهردارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-b8c6",
+        "approvalGranted": false
+      }
     },
     "family:dicolic-kharazmi": {
       "group": "medicine",
@@ -2733,10 +3181,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dicolic-kharazmi",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-2bxt",
+        "approvalGranted": false
+      }
     },
     "family:dicolic-gut-kharazmi": {
       "group": "medicine",
@@ -2745,10 +3207,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/leaflet_DicolicGut_30ml_V03.pdf",
+        "approvalGranted": false
+      }
     },
     "family:salinal-sehat": {
       "group": "medicine",
@@ -2757,10 +3233,24 @@
       "manufacturerReported": "صحت دارو پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سایمتیکون",
+          "40 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salinal-sehat",
+        "sourceField": "reportedStrengthFa",
+        "original": "40 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-a25u",
+        "approvalGranted": false
+      }
     },
     "family:lactulose-exir": {
       "group": "medicine",
@@ -2853,10 +3343,24 @@
       "manufacturerReported": "عماد درمان پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مترونیدازول",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-emad",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ze53",
+        "approvalGranted": false
+      }
     },
     "family:metronidazole-pakdaru": {
       "group": "medicine",
@@ -2865,10 +3369,24 @@
       "manufacturerReported": "داروسازی پاک دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مترونیدازول",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-pakdaru",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-4ase",
+        "approvalGranted": false
+      }
     },
     "family:metromax-tehranchemie": {
       "group": "medicine",
@@ -2877,10 +3395,24 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مترونیدازول",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metromax-tehranchemie",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-4krm",
+        "approvalGranted": false
+      }
     },
     "family:metronidazole-alhavi": {
       "group": "medicine",
@@ -2889,10 +3421,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مترونیدازول",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metronidazole-alhavi",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-wqd6",
+        "approvalGranted": false
+      }
     },
     "family:nystat-jaber": {
       "group": "medicine",
@@ -2901,10 +3447,24 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "نیستاتین",
+          "100000 IU",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nystat-jaber",
+        "sourceField": "reportedStrengthFa",
+        "original": "100000 IU/mL",
+        "referenceLead": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112",
+        "approvalGranted": false
+      }
     },
     "family:nystatin-emad": {
       "group": "medicine",
@@ -2913,10 +3473,24 @@
       "manufacturerReported": "داروسازی عماد درمان پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "نیستاتین",
+          "100000 IU",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:nystatin-emad",
+        "sourceField": "reportedStrengthFa",
+        "original": "100000 IU/mL",
+        "referenceLead": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/",
+        "approvalGranted": false
+      }
     },
     "family:saline-ani-spray-065": {
       "group": "medicine",
@@ -3823,10 +4397,24 @@
       "manufacturerReported": "داروسازی دانا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amorax-dana-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg",
+        "approvalGranted": false
+      }
     },
     "family:amoxicillin-tehranchemie-125": {
       "group": "medicine",
@@ -3835,10 +4423,24 @@
       "manufacturerReported": "آفا شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-wu33",
+        "approvalGranted": false
+      }
     },
     "family:coamoxiclav-tehranchemie-125": {
       "group": "medicine",
@@ -3859,10 +4461,24 @@
       "manufacturerReported": "داروئی و بهداشتی لقمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png",
+        "approvalGranted": false
+      }
     },
     "family:coamoxiclav-shafa-125": {
       "group": "medicine",
@@ -3895,10 +4511,24 @@
       "manufacturerReported": "دارو سازی فارابی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آموکسی‌سیلین",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:faramox-bd-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-98oj",
+        "approvalGranted": false
+      }
     },
     "family:vivakids-ferosis-drops-30": {
       "group": "supplement",
@@ -4390,10 +5020,24 @@
       "manufacturerReported": "فارماشیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://shayganpharma.com/wp-content/uploads/2025/08/Fexofenadine-Leaflet-QR-040515.pdf",
+        "approvalGranted": false
+      }
     },
     "family:fexofenadine-kharazmi-120": {
       "group": "medicine",
@@ -4402,10 +5046,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/05/Leaflet_Fexofenadine_120ml_V01.pdf",
+        "approvalGranted": false
+      }
     },
     "family:fexofenadine-amin-120": {
       "group": "medicine",
@@ -4414,10 +5072,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:fexofenadine-amin-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://aminpharma.com/wp-content/uploads/2024/06/Fexofenadine.pdf",
+        "approvalGranted": false
+      }
     },
     "family:kidofast-alhavi-120": {
       "group": "medicine",
@@ -4426,10 +5098,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:kidofast-alhavi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ij99",
+        "approvalGranted": false
+      }
     },
     "family:allerband-darudarman-120": {
       "group": "medicine",
@@ -4438,10 +5124,24 @@
       "manufacturerReported": "دارودرمان پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:allerband-darudarman-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-j3qh",
+        "approvalGranted": false
+      }
     },
     "family:allegrax-omid-100": {
       "group": "medicine",
@@ -4450,10 +5150,24 @@
       "manufacturerReported": "دارویی امید بهبود",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فکسوفنادین هیدروکلراید",
+          "30 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:allegrax-omid-100",
+        "sourceField": "reportedStrengthFa",
+        "original": "30 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-lyoc",
+        "approvalGranted": false
+      }
     },
     "family:dezokid-alhavi-120": {
       "group": "medicine",
@@ -4462,10 +5176,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دس لوراتادین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dezokid-alhavi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "2.5 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-imnh",
+        "approvalGranted": false
+      }
     },
     "family:desloratadine-asa-60": {
       "group": "medicine",
@@ -4474,10 +5202,24 @@
       "manufacturerReported": "آسا دارو طوس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دس لوراتادین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "2.5 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-fqtq",
+        "approvalGranted": false
+      }
     },
     "family:loratadine-tehranchemie-60": {
       "group": "medicine",
@@ -4486,10 +5228,24 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لوراتادین",
+          "5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loratadine-tehranchemie-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-kjdm",
+        "approvalGranted": false
+      }
     },
     "family:loratadine-nixada-60": {
       "group": "medicine",
@@ -4498,10 +5254,24 @@
       "manufacturerReported": "نیک سامان دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لوراتادین",
+          "5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:loratadine-nixada-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "5 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-36h8",
+        "approvalGranted": false
+      }
     },
     "family:domperidone-sinapishgam-120": {
       "group": "medicine",
@@ -4510,10 +5280,24 @@
       "manufacturerReported": "سینا پیشگام دارو نوین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دومپریدون",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-rax7",
+        "approvalGranted": false
+      }
     },
     "family:domperidone-nona-100": {
       "group": "medicine",
@@ -4522,10 +5306,24 @@
       "manufacturerReported": "نونا دارو پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دومپریدون",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-nona-100",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-zcvn",
+        "approvalGranted": false
+      }
     },
     "family:motilomid-omid-100": {
       "group": "medicine",
@@ -4534,10 +5332,24 @@
       "manufacturerReported": "داروئی امید بهبود",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دومپریدون",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-j89d",
+        "approvalGranted": false
+      }
     },
     "family:domperidone-ofogh-200": {
       "group": "medicine",
@@ -4546,10 +5358,24 @@
       "manufacturerReported": "Wockhardt",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دومپریدون",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:domperidone-ofogh-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-2tvv",
+        "approvalGranted": false
+      }
     },
     "family:metoclopramide-daroupakhsh-15": {
       "group": "medicine",
@@ -4558,10 +5384,24 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-yhfw",
+        "approvalGranted": false
+      }
     },
     "family:metoclopramide-amin-15": {
       "group": "medicine",
@@ -4570,10 +5410,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-amin-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-e8n7",
+        "approvalGranted": false
+      }
     },
     "family:metoclopramide-behsa-15": {
       "group": "medicine",
@@ -4582,10 +5436,24 @@
       "manufacturerReported": "داروسازی بهسا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-7zia",
+        "approvalGranted": false
+      }
     },
     "family:metoclopramide-hakim-15": {
       "group": "medicine",
@@ -4594,10 +5462,24 @@
       "manufacturerReported": "دارو سازی حکیم",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-0lzg",
+        "approvalGranted": false
+      }
     },
     "family:plamid-gut-kharazmi-15": {
       "group": "medicine",
@@ -4606,10 +5488,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf",
+        "approvalGranted": false
+      }
     },
     "family:plazilin-zahravi-15": {
       "group": "medicine",
@@ -4618,10 +5514,24 @@
       "manufacturerReported": "داروسازی زهراوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "متوکلوپرامید هیدروکلراید",
+          "4 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:plazilin-zahravi-15",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-1up9",
+        "approvalGranted": false
+      }
     },
     "family:salbutamol-kharazmi-120": {
       "group": "medicine",
@@ -4630,10 +5540,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "2 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-bemz",
+        "approvalGranted": false
+      }
     },
     "family:salbudic-caspian-120": {
       "group": "medicine",
@@ -4642,7 +5566,13 @@
       "manufacturerReported": "داروسازی کاسپین تأمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "edition_only",
       "evidenceIds": [],
@@ -4657,6 +5587,14 @@
           "https://caspiantamin.com/product/salbodic/",
           "https://caspiantamin.com/wp-content/uploads/2024/07/بروشور-شربت-سالبودیک-1.pdf"
         ]
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbudic-caspian-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "2 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-gxg4",
+        "approvalGranted": false
       }
     },
     "family:salbutamol-emad-120": {
@@ -4666,10 +5604,24 @@
       "manufacturerReported": "عماد درمان پارس",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "2 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbutamol-emad-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "2 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-b2bd",
+        "approvalGranted": false
+      }
     },
     "family:bromhexine-kharazmi-60": {
       "group": "medicine",
@@ -4678,10 +5630,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "برم هگزین هیدروکلراید",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf",
+        "approvalGranted": false
+      }
     },
     "family:bromhexine-kharazmi-120": {
       "group": "medicine",
@@ -4690,10 +5656,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "برم هگزین هیدروکلراید",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromhexine-kharazmi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-6tna",
+        "approvalGranted": false
+      }
     },
     "family:bromhexine-ramo-60": {
       "group": "medicine",
@@ -4702,10 +5682,24 @@
       "manufacturerReported": "رامو فارمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "برم هگزین هیدروکلراید",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromhexine-ramo-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-b2k7",
+        "approvalGranted": false
+      }
     },
     "family:mucolin-toliddaru-60": {
       "group": "medicine",
@@ -4714,10 +5708,24 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "برم هگزین هیدروکلراید",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:mucolin-toliddaru-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-f9b0",
+        "approvalGranted": false
+      }
     },
     "family:bromosil-daroupakhsh-60": {
       "group": "medicine",
@@ -4726,10 +5734,24 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "برم هگزین هیدروکلراید",
+          "4 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:bromosil-daroupakhsh-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "4 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-erbo",
+        "approvalGranted": false
+      }
     },
     "family:dextromethorphan-exir-60": {
       "group": "medicine",
@@ -4738,10 +5760,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان هیدروبروماید",
+          "15 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dextromethorphan-exir-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "15 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-1t5s",
+        "approvalGranted": false
+      }
     },
     "family:dextromethorphan-exir-120": {
       "group": "medicine",
@@ -4750,10 +5786,24 @@
       "manufacturerReported": "داروسازی اکسیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان هیدروبروماید",
+          "15 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dextromethorphan-exir-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "15 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-1z8e",
+        "approvalGranted": false
+      }
     },
     "family:dextromethorphan-amin-60": {
       "group": "medicine",
@@ -4762,10 +5812,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان هیدروبروماید",
+          "15 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dextromethorphan-amin-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "15 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-jzyc",
+        "approvalGranted": false
+      }
     },
     "family:dex-debet-alhavi-60": {
       "group": "medicine",
@@ -4774,10 +5838,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان هیدروبروماید",
+          "15 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dex-debet-alhavi-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "15 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-9oh1",
+        "approvalGranted": false
+      }
     },
     "family:dex-debet-alhavi-120": {
       "group": "medicine",
@@ -4786,10 +5864,24 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دکسترومتورفان هیدروبروماید",
+          "15 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:dex-debet-alhavi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "15 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-mytw",
+        "approvalGranted": false
+      }
     },
     "family:guaiaphax-kharazmi-60": {
       "group": "medicine",
@@ -4798,10 +5890,24 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "گایافنزین",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaiaphax-kharazmi-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-l4pp",
+        "approvalGranted": false
+      }
     },
     "family:guaifenesin-amin-60": {
       "group": "medicine",
@@ -4810,10 +5916,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "گایافنزین",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaifenesin-amin-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-4xuz",
+        "approvalGranted": false
+      }
     },
     "family:guaifenesin-ramo-60": {
       "group": "medicine",
@@ -4822,10 +5942,24 @@
       "manufacturerReported": "رامو فارمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "گایافنزین",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaifenesin-ramo-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://ramopharmin.org/fa/products/cold-respiratory/guaifenesin-100-mg-5-ml-syrup/",
+        "approvalGranted": false
+      }
     },
     "family:guaifenesin-shahrdaru-60": {
       "group": "medicine",
@@ -4834,10 +5968,24 @@
       "manufacturerReported": "لابراتوارهای شهردارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "گایافنزین",
+          "100 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:guaifenesin-shahrdaru-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-dwjn",
+        "approvalGranted": false
+      }
     },
     "family:stadin-g-raha-200": {
       "group": "medicine",
@@ -4888,10 +6036,24 @@
       "manufacturerReported": "Beximco Pharmaceuticals",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "100 µg",
+          "1 dose"
+        ]
+      ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:asmasol-arang-mdi-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 µg/dose",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/2d848a95-7bbf-4d50-b36d-e9d9eef36c75.jpg",
+        "approvalGranted": false
+      }
     },
     "family:starix-pars-mdi-200": {
       "group": "medicine",
@@ -4900,10 +6062,24 @@
       "manufacturerReported": "Brix Biopharma",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "100 µg",
+          "1 dose"
+        ]
+      ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:starix-pars-mdi-200",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 µg/dose",
+        "referenceLead": "https://pillix.ir/medicine/med-wdd8",
+        "approvalGranted": false
+      }
     },
     "family:salbutamol-ghazi-neb-2p5": {
       "group": "medicine",
@@ -4912,10 +6088,24 @@
       "manufacturerReported": "داروسازی شهید قاضی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "2.5 mg",
+          "2.5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۲٫۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "sourceField": "reportedStrengthFa",
+        "original": "2.5 mg/2.5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-zj13",
+        "approvalGranted": false
+      }
     },
     "family:astalin-rayan-neb-2p5": {
       "group": "medicine",
@@ -4924,10 +6114,24 @@
       "manufacturerReported": "Cipla Ltd",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سالبوتامول (به صورت سولفات)",
+          "2.5 mg",
+          "2.5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۲٫۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "sourceField": "reportedStrengthFa",
+        "original": "2.5 mg/2.5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-tzcb",
+        "approvalGranted": false
+      }
     },
     "family:pulmicort-cobel-neb-05": {
       "group": "medicine",
@@ -4936,10 +6140,24 @@
       "manufacturerReported": "AstraZeneca",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بودزوناید",
+          "0.5 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۰٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "sourceField": "reportedStrengthFa",
+        "original": "0.5 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-3fk8",
+        "approvalGranted": false
+      }
     },
     "family:pulmicort-cobel-neb-025": {
       "group": "medicine",
@@ -4948,10 +6166,24 @@
       "manufacturerReported": "AstraZeneca",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بودزوناید",
+          "0.25 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۰٫۲۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:pulmicort-cobel-neb-025",
+        "sourceField": "reportedStrengthFa",
+        "original": "0.25 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-9ugn",
+        "approvalGranted": false
+      }
     },
     "family:budecort-koushan-neb-05": {
       "group": "medicine",
@@ -4960,10 +6192,24 @@
       "manufacturerReported": "Cipla",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بودزوناید",
+          "0.5 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۰٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:budecort-koushan-neb-05",
+        "sourceField": "reportedStrengthFa",
+        "original": "0.5 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-49jj",
+        "approvalGranted": false
+      }
     },
     "family:combiprasal-pars-neb-2p5": {
       "group": "medicine",
@@ -5200,10 +6446,24 @@
       "manufacturerReported": "GlaxoSmithKline (GSK)",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فلوتیکازون پروپیونات",
+          "125 µg",
+          "1 dose"
+        ]
+      ],
       "strengthReported": "۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "review",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:flixotide-armad-mdi-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 µg/dose",
+        "referenceLead": "https://pillix.ir/medicine/med-tecc",
+        "approvalGranted": false
+      }
     },
     "family:catosin-plus-sina-mdi-25-125": {
       "group": "medicine",
@@ -5350,10 +6610,24 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پلی وینیل الکل",
+          "14 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:sinatears-sina-10",
+        "sourceField": "reportedStrengthFa",
+        "original": "14 mg/mL",
+        "referenceLead": "https://pillix.ir/medicine/med-2n8k",
+        "approvalGranted": false
+      }
     },
     "family:phenolglycerin-kimiagar-10": {
       "group": "medicine",
@@ -5900,10 +7174,24 @@
       "manufacturerReported": "داروسازی روژین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آسیکلوویر",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cloviraz-razan-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://razanpharmed.com/wp-content/uploads/2025/09/10-1.webp",
+        "approvalGranted": false
+      }
     },
     "family:zoviramin-amin-120": {
       "group": "medicine",
@@ -5912,10 +7200,24 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آسیکلوویر",
+          "200 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "200 mg/5 mL",
+        "referenceLead": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/",
+        "approvalGranted": false
+      }
     },
     "family:asflu-dorna-75": {
       "group": "medicine",
@@ -7495,10 +8797,24 @@
       "manufacturerReported": "دانا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-r99p",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-dana-250": {
       "group": "medicine",
@@ -7507,10 +8823,24 @@
       "manufacturerReported": "دانا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-8z3x",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-jaber-125": {
       "group": "medicine",
@@ -7519,10 +8849,24 @@
       "manufacturerReported": "جابر ابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-jlpu",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-jaber-250": {
       "group": "medicine",
@@ -7531,10 +8875,24 @@
       "manufacturerReported": "جابر ابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-jaber-250",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-0suo",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-loghman-125": {
       "group": "medicine",
@@ -7543,10 +8901,24 @@
       "manufacturerReported": "لقمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-ugvl",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-loghman-250": {
       "group": "medicine",
@@ -7555,10 +8927,24 @@
       "manufacturerReported": "لقمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-loghman-250",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-fwnt",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-kowsar-125": {
       "group": "medicine",
@@ -7567,10 +8953,24 @@
       "manufacturerReported": "کوثر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "125 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-125",
+        "sourceField": "reportedStrengthFa",
+        "original": "125 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-mksd",
+        "approvalGranted": false
+      }
     },
     "family:cephalexin-kowsar-250": {
       "group": "medicine",
@@ -7579,10 +8979,24 @@
       "manufacturerReported": "کوثر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سفالکسین",
+          "250 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cephalexin-kowsar-250",
+        "sourceField": "reportedStrengthFa",
+        "original": "250 mg/5 mL",
+        "referenceLead": "https://pillix.ir/medicine/med-nt4u",
+        "approvalGranted": false
+      }
     },
     "family:bsk-colief-30": {
       "group": "colic_support",
@@ -7720,10 +9134,24 @@
       "manufacturerReported": "داروسازی دکتر عبیدی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دس لوراتادین",
+          "2.5 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:neotadine-abidi-120",
+        "sourceField": "reportedStrengthFa",
+        "original": "2.5 mg/5 mL",
+        "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/02/Dr.Abidi-Neotadin-Leaflet.pdf",
+        "approvalGranted": false
+      }
     },
     "family:cetirizine-abidi-60": {
       "group": "medicine",
@@ -7732,10 +9160,24 @@
       "manufacturerReported": "داروسازی دکتر عبیدی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ستیریزین",
+          "1 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:cetirizine-abidi-60",
+        "sourceField": "reportedStrengthFa",
+        "original": "1 mg/mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg",
+        "approvalGranted": false
+      }
     },
     "family:nystatin-kimazi": {
       "group": "medicine",
@@ -8133,10 +9575,24 @@
       "manufacturerReported": "دارویی و نهاده های زاگرس دارو پارسیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "استامینوفن",
+          "100 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": "۱۰۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:acetagrophen-drops-100",
+        "sourceField": "reportedStrengthFa",
+        "original": "100 mg/mL",
+        "referenceLead": "https://zibalife.ir/drug-search/app/img/6476b572-770f-4977-987d-bfc3d5c10411.jpg",
+        "approvalGranted": false
+      }
     },
     "family:ibuprofen-pharmachemi-100": {
       "group": "medicine",
