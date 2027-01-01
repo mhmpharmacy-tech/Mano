@@ -7,7 +7,7 @@ import { findActiveAtlasProduct, findPublicAtlasProduct } from './publicAtlasPro
 
 const digest = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex');
 test('eye and supplement photographs remain identity-only and match their sources', () => {
-  assert.equal(new Set(manifest.entries.map(row => row.key)).size, 7);
+  assert.equal(new Set(manifest.entries.map(row => row.key)).size, 8);
   for (const row of manifest.entries) {
     assert.equal(digest(row.sourceOriginal), row.sourceSha256);
     assert.equal(digest('public' + row.path), row.sha256);
