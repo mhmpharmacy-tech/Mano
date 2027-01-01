@@ -147,7 +147,7 @@ export function CatalogToolsDisclosure({ title, description, children }: {
   const [open, setOpen] = useState(false);
   return <details className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3"
     onToggle={event => setOpen(event.currentTarget.open)}>
-    <summary className="min-h-[48px] cursor-pointer py-2">
+    <summary role="button" aria-expanded={open} className="min-h-[48px] cursor-pointer py-2">
       <span className="font-bold">{title}</span>
       <span className="block text-xs text-[var(--mano-muted)]">{description}</span>
     </summary>
