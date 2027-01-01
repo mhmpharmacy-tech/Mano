@@ -3281,7 +3281,14 @@
         ],
         "archivedNoticeFa": "اطلاعیه فراخوان ثبت‌شده (2025-09-17 — بازار: IR):",
         "archivedLotCodes": [],
-        "currentRecallStatus": "unverified"
+        "currentRecallStatus": "unverified",
+        "reportedCompositionFa": "فاقد ملاتونین (فرمولاسیون گیاهی)، عصاره آبی بادرنجبویه — 50 mg / وعده پایه سازنده، عصاره آبی گل ساعتی — 50 mg / وعده پایه سازنده، عصاره آبی بابونه، منیزیم (سولفات)، فسفر (منوسدیم فسفات)، ویتامین B1 و B6 (مقادیر دقیق نیازمند تطبیق جعبه)",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 120,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       },
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "آرشام دارو"
@@ -3507,11 +3514,19 @@
         "sourceKey": "base:firooz-nappy-cream-calendula",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://darumika.com/product/کرم-محافظ-پای-کودک-حاوی-عصاره-کالندولا/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "زینک اکساید (درصد نامعلوم)، کالاندولا، پترولاتوم، لانولین، گلیسیرین، دایمتیکون، اسانس",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 65,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "base:mustela-vitamin-barrier-123": {
@@ -3531,11 +3546,19 @@
         "sourceKey": "base:mustela-vitamin-barrier-123",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://shirazbaby.ir/shop/baby-bath-accessories/shampoo-lotion-cream/changing-diapers/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "Zinc oxide",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "base:sudocrem-125g": {
@@ -3559,7 +3582,13 @@
         ],
         "referenceLead": "https://digionlinepharmacy.com/product/sudocrem-antiseptic-healing/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 125,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:irox-sweet-sleep-hair-body": {
@@ -3587,7 +3616,8 @@
         "sourceKey": "base:irox-sweet-sleep-hair-body",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://iroxcare.com/product/شامپو-سر-و-بدن-بچه-سوییت-اسلیپ-ایروکس/",
         "comparisonGroupFa": "شوینده سر و بدن",
@@ -3597,6 +3627,13 @@
           "pack": "200 گرم",
           "status": "resolved_prior_review",
           "scope": "package_size_only"
+        },
+        "reportedCompositionFa": "کوکامیدوپروپیل بتائین، سدیم لوریل سارکوزینات، لوریل گلوکوزید، گلیسیرین، دکسپانتنول، اسانس، متیل کلروایزوتیازولینون/متیل ایزوتیازولینون",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 200,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -3659,11 +3696,19 @@
         "sourceKey": "base:irox-baby-body-lotion",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/irox-baby-body-lotion-100g/",
         "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "د-پانتنول، آلانتوئین، روغن آووکادو",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 100,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "base:firooz-baby-lotion": {
@@ -3687,7 +3732,13 @@
         ],
         "referenceLead": "https://daroomaroo.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%DB%B2%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
         "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:firooz-baby-moisturizing-cream": {
@@ -3758,12 +3809,20 @@
         "sourceKey": "base:seagull-kids-sunscreen-spf30",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/seagull-sunscreen-cream-kids-spf30-50ml/",
         "comparisonGroupFa": "ضدآفتاب",
         "approvalGranted": false,
-        "spfAsNamed": "SPF30"
+        "spfAsNamed": "SPF30",
+        "reportedCompositionFa": "Butyl methoxydibenzoylmethane، Octyl methoxycinnamate، Methylbenzylidene camphor",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "base:seagull-kids-sunscreen-spray-spf50": {
@@ -3783,12 +3842,20 @@
         "sourceKey": "base:seagull-kids-sunscreen-spray-spf50",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-spf50-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-200-%D9%85%DB%8C/",
         "comparisonGroupFa": "ضدآفتاب",
         "approvalGranted": false,
-        "spfAsNamed": "SPF50"
+        "spfAsNamed": "SPF50",
+        "reportedCompositionFa": "Octocrylene، Homosalate، Butyl methoxydibenzoylmethane، Alcohol denat.",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "base:aptamil-1": {
@@ -3828,7 +3895,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:aptamil-2": {
@@ -3858,7 +3931,8 @@
         "sourceKey": "base:aptamil-2",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%B1%D8%A7%D9%86-%DB%B6-%D8%AA%D8%A7-%DB%B1%DB%B2-%D9%85%D8%A7/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
@@ -3868,6 +3942,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        },
+        "reportedCompositionFa": "GOS، FOS",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -3903,7 +3984,13 @@
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%DB%B3-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%A8/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
         "approvalGranted": false,
-        "stageAsNamed": 3
+        "stageAsNamed": 3,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:aptamil-pepti-1": {
@@ -4019,7 +4106,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:nan-optipro-2": {
@@ -4151,7 +4244,14 @@
           "52680017A1",
           "52690017A1"
         ],
-        "currentRecallStatus": "unverified"
+        "currentRecallStatus": "unverified",
+        "reportedCompositionFa": "آب پنیر، لاکتوز، مالتودکسترین، روغن ماهی، لستین سویا، Bifidobacterium lactis، نوکلئوتیدها",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       },
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نستله (Nestlé)",
@@ -4207,7 +4307,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:bebelac-2": {
@@ -4247,7 +4353,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:bebelac-3": {
@@ -4333,7 +4445,13 @@
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "AR"
+        "variantAsNamed": "AR",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:bebelac-lf": {
@@ -4368,7 +4486,13 @@
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%D9%84-%D8%A7%D9%81/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "LF"
+        "variantAsNamed": "LF",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:bebelac-comfort": {
@@ -4403,7 +4527,13 @@
         "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "Comfort"
+        "variantAsNamed": "Comfort",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:biomil-plus-1": {
@@ -4443,7 +4573,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       },
       "inUseReview": {
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
@@ -4493,7 +4629,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       },
       "inUseReview": {
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
@@ -4538,7 +4680,13 @@
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%B3%D9%88%DB%8C-biomil-soy-milk-powder/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "Soy"
+        "variantAsNamed": "Soy",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       },
       "inUseReview": {
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
@@ -4639,7 +4787,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "base:guigoz-1": {
@@ -4723,7 +4877,18 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-wheat-apple-milk": {
@@ -4757,7 +4922,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "سیب",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-rice-milk": {
@@ -4790,7 +4967,18 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "برنج",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-wheat-date-milk": {
@@ -4824,7 +5012,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "خرما",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:tru-vital-rice-milk": {
@@ -5826,7 +6026,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "میوه",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-wheat-honey-milk": {
@@ -5860,7 +6072,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "عسل",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-wheat-banana-milk": {
@@ -5894,7 +6118,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "موز",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-multigrain-fruit": {
@@ -5928,7 +6164,19 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "چند غله",
+          "میوه",
+          "شیر"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-almond-puree": {
@@ -5973,7 +6221,18 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "بادام",
+          "بادام"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:cerelac-nutribiscuit": {
@@ -6005,7 +6264,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 80,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:acetaminophen-soha": {
@@ -10389,7 +10654,13 @@
         ],
         "referenceLead": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
         "comparisonGroupFa": "ژل دهانی",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 5,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:adt-baby-vanilla": {
@@ -10413,7 +10684,13 @@
         ],
         "referenceLead": "https://sabads.com/product/baby-adt-gel/",
         "comparisonGroupFa": "ژل دهانی",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 15,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:vione-bubblegum-60": {
@@ -10437,6 +10714,28 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "خمیردندان",
         "storageFa": "در جای خشک و خنک، دور از تابش مستقیم نور خورشید و دور از دسترس کودکان نگهداری شود."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:vione-bubblegum-60",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/11/vi-one-kids-toothpaste-60-g-description-توضیحات-خمیر-دندان-کودک-وی-وان-60-گرم.webp",
+        "comparisonGroupFa": "بهداشت دهان و دندان کودک",
+        "formFa": "خمیردندان",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://mosbatesabz.com/product/vi-one-kids-toothpaste-for-2-12-years-60-g/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true,
+        "variantIngredientLeadFa": "سوربیتول",
+        "catalogPack": {
+          "value": 60,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:misswake-kitty-50": {
@@ -10460,7 +10759,13 @@
         ],
         "referenceLead": "https://ebneyamin.ir/Store/%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%DB%8C%D8%AA%DB%8C/",
         "comparisonGroupFa": "بهداشت دندان",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:misswake-labubu-50": {
@@ -10484,6 +10789,28 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "خمیردندان",
         "storageFa": "فقط مدل آبی توتی‌فروتی: در محل خشک و خنک، دمای ۲۰ تا ۳۰ درجه سانتی‌گراد و دور از تابش مستقیم نور خورشید نگهداری شود."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:misswake-labubu-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://darunet.com/wp-content/uploads/2026/09/خمیر-دندان-ژله-ای-کودک-لبوبو-میس-3.jpg",
+        "comparisonGroupFa": "بهداشت دهان و دندان کودک",
+        "formFa": "خمیردندان",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://beautymallrg.com/misswake-labubu-kids-toothpaste-50ml/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true,
+        "variantIngredientLeadFa": "فلوراید",
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:firooz-zinc-10-50": {
@@ -10591,7 +10918,13 @@
           "pack": "100 میلی‌لیتر",
           "status": "resolved_prior_review",
           "scope": "package_size_only"
-        }
+        },
+        "catalogPack": {
+          "value": 100,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:seagull-babyfirst-nappy": {
@@ -10678,6 +11011,28 @@
           "value": 12,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:eczacin-atopy-control-50",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Holistica-Eczacin-Atopy-Control-1.jpg",
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "کرم",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://ebneyamin.ir/Store/exacin-atopic-eczema-complex-for-children-50-ml/",
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "جو دوسر کلوئیدی، شی باتر",
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:matilda-atopic-200": {
@@ -10701,7 +11056,13 @@
         ],
         "referenceLead": "https://sabads.com/product/matilda-baby-atopic-emollient-cream/",
         "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:matilda-cradle-cap-50": {
@@ -10725,7 +11086,13 @@
         ],
         "referenceLead": "https://sabads.com/product/matilda-baby-cradle-cap/",
         "comparisonGroupFa": "مراقبت پوست سر",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:matilda-atopic-cleanser": {
@@ -10749,7 +11116,13 @@
         ],
         "referenceLead": "https://sabads.com/product/%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-%D9%85%D8%AF%D9%84-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9/",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:matilda-gentle-shampoo": {
@@ -10773,7 +11146,13 @@
         ],
         "referenceLead": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
         "comparisonGroupFa": "شامپو",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:babyline-hair-body-shampoo": {
@@ -10797,7 +11176,13 @@
         ],
         "referenceLead": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
         "comparisonGroupFa": "شوینده سر و بدن",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 500,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:my-kids-roll-spf50plus": {
@@ -10847,7 +11232,13 @@
         "referenceLead": "https://sabads.com/product/d984d988d8b3db8cd988d986-d8b1d988d984db8c-d8b6d8af-d8a2d981d8aad8a7d8a8-daa9d988d8afdaa9-d985d8a7d8aadb8cd984d8afd8a7-d8a8d8a7-spf50/",
         "comparisonGroupFa": "ضدآفتاب",
         "approvalGranted": false,
-        "spfAsNamed": "SPF50+"
+        "spfAsNamed": "SPF50+",
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:hydroderm-kids-spf30": {
@@ -11106,7 +11497,12 @@
         "formFa": "پودر مکمل غذایی",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-pediasure-3.jpg",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:guigoz-2-400": {
@@ -11146,7 +11542,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:guigoz-3-400": {
@@ -11181,7 +11583,13 @@
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-%DB%B3-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%DB%B1%DB%B2-%D9%85%D8%A7%D9%87%DA%AF%DB%8C/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
         "approvalGranted": false,
-        "stageAsNamed": 3
+        "stageAsNamed": 3,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:biomil-plus-3-400": {
@@ -11216,7 +11624,13 @@
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B3-%D9%81%D8%A7%D8%B3%D8%A8%D9%84-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DB%B1-%D8%AA%D8%A7-%DB%B3/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
         "approvalGranted": false,
-        "stageAsNamed": 3
+        "stageAsNamed": 3,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:majan-rice-135": {
@@ -11248,7 +11662,17 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 135,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "برنج"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:majan-grains-date": {
@@ -11287,7 +11711,18 @@
           "pack": "135 گرم",
           "status": "resolved_prior_review",
           "scope": "package_size_only"
-        }
+        },
+        "catalogPack": {
+          "value": 135,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "چندغله",
+          "خرما"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:zadiron-30": {
@@ -11470,7 +11905,13 @@
         ],
         "referenceLead": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d8%a8%da%86%d9%87-%d8%ad%d8%a7%d9%88%db%8c-%d8%b9%d8%b5%d8%a7%d8%b1%d9%87-%d8%a2%d9%84%d9%88%d8%a6%d9%87-%d9%88%d8%b1%d8%a7/",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 120,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:firooz-shampoo-tropical": {
@@ -11494,7 +11935,13 @@
         ],
         "referenceLead": "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
         "comparisonGroupFa": "شامپو",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 300,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:firooz-soap-blueberry": {
@@ -11518,7 +11965,13 @@
         ],
         "referenceLead": "https://firooz.com/product/%d8%b5%d8%a7%d8%a8%d9%88%d9%86-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d9%81%db%8c%d8%b1%d9%88%d8%b2-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d8%a8%d9%84%d9%88/",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 75,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:majan-wheat-honey-135": {
@@ -11551,7 +12004,18 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 135,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "عسل"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:amorax-dana-125": {
@@ -12398,7 +12862,12 @@
         "formFa": "قطره خوراکی",
         "referenceLead": "https://www.davacenter.com/product/pedia-best-multi-vitamin-drop-30ml/",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 30,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:vitane-vitaglobin-drops-30": {
@@ -12582,7 +13051,12 @@
         "formFa": "قطره خوراکی",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Apovital-Multivitamin-for-Kids-30.jpg",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 30,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:eadeh-sunactin-forte-30": {
@@ -20932,7 +21406,17 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 135,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:majan-almond-135": {
@@ -20952,7 +21436,8 @@
         "sourceKey": "family:majan-almond-135",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://daroomaroo.com/product/%D8%AD%D8%B1%DB%8C%D8%B1%D9%87-%D8%A8%D8%A7%D8%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9/",
         "comparisonGroupFa": "غذای کمکی",
@@ -20964,6 +21449,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
+        },
+        "reportedCompositionFa": "شیر + بادام + برنج؛ آلرژن‌های شیر و بادام نیازمند تطبیق برچسب",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 135,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -21177,7 +21669,8 @@
         "sourceKey": "family:truvital-1-400",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-1/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
@@ -21187,6 +21680,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
+        },
+        "reportedCompositionFa": "فرمول بر پایه شیر گاو؛ مرحله ۱",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -21227,7 +21727,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:truvital-3-400": {
@@ -21252,7 +21758,13 @@
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-3/",
         "comparisonGroupFa": "شیر و فرمول مرحله‌دار",
         "approvalGranted": false,
-        "stageAsNamed": 3
+        "stageAsNamed": 3,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -21321,13 +21833,21 @@
         "sourceKey": "family:aptamil-ha2-400",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-2/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
         "stageAsNamed": 2,
-        "variantAsNamed": "HA"
+        "variantAsNamed": "HA",
+        "reportedCompositionFa": "پروتئین هیدرولیزشده؛ درجه هیدرولیز و ترکیب دقیق نامشخص",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:aptamil-pdf-400": {
@@ -21380,7 +21900,12 @@
         "formFa": "پودر فرمول تخصصی",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:biomil-plus-2-400": {
@@ -21420,7 +21945,13 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html",
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:biomil-lf-400": {
@@ -21455,7 +21986,13 @@
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "LF"
+        "variantAsNamed": "LF",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:biomil-ar-400": {
@@ -21534,7 +22071,13 @@
         ],
         "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1/",
         "comparisonGroupFa": "شیر رشد",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:pre-nan-400": {
@@ -21620,7 +22163,13 @@
         "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%B1%D9%87-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "Premature"
+        "variantAsNamed": "Premature",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:bebelac-premature-400": {
@@ -21655,7 +22204,13 @@
         "referenceLead": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "Premature"
+        "variantAsNamed": "Premature",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:sma-pro-1-400": {
@@ -21709,7 +22264,12 @@
         "formFa": "پودر",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D8%B4%DB%8C%D8%B1%D8%AE%D9%88%D8%A7%D8%B1%D8%A7%D9%86-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-%D8%A7%D8%B3-%D8%A7%D9%85-%D8%A7%DB%8C-%D9%BE%D8%B1%D9%88-SMA-Pro-First-Infant-Milk-From-Birth-2.jpg",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:sma-pro-2-400": {
@@ -21757,13 +22317,20 @@
         "sourceFields": [
           "classNameFa",
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "formFa": "پودر",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/شیر-خشک-تکمیلی-از-شش-ماهگی-به-بعد-اس-ام-ای-پرو-SMA-Pro-Follow-on-Milk-6-Plus-Months-2.jpg",
-        "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "compositionScope": "catalog_partial",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "فرمول تکمیلی؛ DHA و AA گزارش‌شده",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:supramil-3-400": {
@@ -21847,7 +22414,13 @@
         "referenceLead": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%DA%A9%DB%8C%D8%AF-%D9%BE%D8%B1%D9%88%D9%86%D9%88%D8%AA%D8%B1%D8%A7-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-%D9%85%D9%86%D8%A7/",
         "comparisonGroupFa": "شیر رشد",
         "approvalGranted": false,
-        "ageClaimFa": "بالای ۳ سال در عنوان"
+        "ageClaimFa": "بالای ۳ سال در عنوان",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:aptamil-fms": {
@@ -21878,12 +22451,15 @@
         "sourceKey": "family:aptamil-fms",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.daroosazi.com/drug-brands/aptamil-fms-milk-powder/",
         "comparisonGroupFa": "FMS با هویت نیازمند تطبیق",
         "approvalGranted": false,
-        "variantAsNamed": "FMS"
+        "variantAsNamed": "FMS",
+        "reportedCompositionFa": "مالتودکسترین، پروتئین وی و کازئین هیدرولیزشده، املاح کلسیم، منیزیم، سدیم و پتاسیم، ویتامین‌ها و عناصر کم‌مقدار (طبق منبع ایرانی)",
+        "compositionScope": "catalog_partial"
       }
     },
     "family:nan-ha-2": {
@@ -21937,7 +22513,12 @@
         "formFa": "پودر",
         "referenceLead": "https://www.nestle.ir/fa/brands/nan-ha2",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:truvital-ar": {
@@ -22026,7 +22607,14 @@
           "52060017Y1",
           "52090017Y1"
         ],
-        "currentRecallStatus": "unverified"
+        "currentRecallStatus": "unverified",
+        "reportedCompositionFa": "فرمول آمینواسیدی؛ ترکیب دقیق نیازمند برچسب",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       },
       "formReportedFa": "پودر",
       "authorizationHolderReported": "Nestrade S.A"
@@ -22058,12 +22646,20 @@
         "sourceKey": "family:bebelac-ha-400",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "HA"
+        "variantAsNamed": "HA",
+        "reportedCompositionFa": "پروتئین وی هیدرولیزشده؛ درجه هیدرولیز نیازمند تطبیق",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:aptamil-ha1-400": {
@@ -22099,7 +22695,13 @@
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
         "stageAsNamed": 1,
-        "variantAsNamed": "HA"
+        "variantAsNamed": "HA",
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:biomil-plus-junior-400": {
@@ -22164,7 +22766,13 @@
         ],
         "referenceLead": "https://daroomaroo.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%DA%A9%DB%8C%D8%AF%D9%88%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D9%BE%DB%8C-500-%DA%AF%D8%B1%D9%85/",
         "comparisonGroupFa": "پودر تغذیه",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 500,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:farabiotic-ramnoflor-drops-5": {
@@ -24228,11 +24836,19 @@
         "sourceKey": "family:seagull-babyfirst-nappy-lotion-125",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-125-%D9%85%DB%8C/",
         "comparisonGroupFa": "محافظ ناحیه پوشک",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "بیولین، روغن آفتابگردان، بادام شیرین، زیتون، بابونه",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 125,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:seagull-babyfirst-moisture-100": {
@@ -24252,11 +24868,19 @@
         "sourceKey": "family:seagull-babyfirst-moisture-100",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-cream-100ml/",
         "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "روغن بادام شیرین و نارگیل؛ ترکیب کامل نامشخص",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 100,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:seagull-babyfirst-urea-6-100": {
@@ -24324,11 +24948,19 @@
         "sourceKey": "family:seagull-babyfirst-moisture-lotion-200",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.davacenter.com/product/seagull-baby-first-moisturizing-lotion-200ml/",
         "comparisonGroupFa": "مرطوب‌کننده و لوسیون",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "روغن جوجوبا، کالاندولا، گلیسیرین و سایر ترکیبات؛ تطبیق برچسب لازم",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:lovesea-kids-hairbody-pink-300": {
@@ -24352,7 +24984,13 @@
         ],
         "referenceLead": "https://www.davacenter.com/product/love-sea-kids-hair-body-pink/",
         "comparisonGroupFa": "شوینده سر و بدن",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 300,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:stemcell-kids-hairbody-250": {
@@ -24376,7 +25014,13 @@
         ],
         "referenceLead": "https://www.davacenter.com/product/stem-cell-kids-shampoo-hair-body-250ml/",
         "comparisonGroupFa": "شوینده سر و بدن",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 250,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:elvina-baby-hairbody-250": {
@@ -24415,6 +25059,27 @@
         "status": "catalog_transcription_only",
         "approvalGranted": false,
         "requiresPackCheck": true
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:elvina-baby-hairbody-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/07/1729111950220269621.webp",
+        "comparisonGroupFa": "شوینده و شامپو کودک",
+        "formFa": "شامپو سر و بدن",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=8",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 250,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:seagull-babyfirst-shampoo-250g": {
@@ -24493,6 +25158,29 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "formFa": "شوینده بدن",
         "storageFa": "در دمای مناسب و دور از دسترس کودکان نگهداری شود. از قرار دادن در معرض تابش مستقیم آفتاب خودداری کنید."
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:adra-baby-gel-250",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/07/Adra-Baby-Bath-Gel-250-ml.jpg",
+        "comparisonGroupFa": "شوینده و شامپو کودک",
+        "formFa": "شوینده بدن",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://adrahealthcare.com/shop-online/%D8%A8%D9%87%D8%AF%D8%A7%D8%B4%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9/kids/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true,
+        "variantIngredientLeadFa": "عصاره کالاندولا",
+        "packNoteFa": "وزن ۲۵۰ گرم در صفحه سازنده با حجم گزارش‌شده قابل تبدیل مستقیم نیست.",
+        "catalogPack": {
+          "value": 250,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:medipain-baby-syndet-100": {
@@ -24516,7 +25204,13 @@
         ],
         "referenceLead": "https://www.davacenter.com/product/medipain-hypersensitive-baby-syndet-bar-100g/",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 100,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:ardene-solaris-newgen-kids-100": {
@@ -24559,7 +25253,12 @@
         "formFa": "لوسیون ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 100,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:hydroderm-baby-sun-spray-100": {
@@ -24602,7 +25301,12 @@
         "formFa": "اسپری ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-100ml/",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 100,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:babyskin-kids-sun-35-50": {
@@ -24645,7 +25349,12 @@
         "formFa": "کرم ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D8%A7%D8%B3%DA%A9%DB%8C%D9%86/",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 50,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:elvina-kids-sun-spray-150": {
@@ -24688,7 +25397,12 @@
         "formFa": "اسپری ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
         "compositionScope": "needs_label",
-        "requiresPackCheck": true
+        "requiresPackCheck": true,
+        "catalogPack": {
+          "value": 150,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:aras-co-night-60": {
@@ -25741,6 +26455,28 @@
           "value": 6,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "family:irox-kids-dental-strawberry",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+        "comparisonGroupFa": "بهداشت دهان و دندان کودک",
+        "formFa": "ژل دندان",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "آلانتوئین، آلوئه‌ورا، بید کانادایی",
+        "catalogPack": {
+          "value": 80,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:irox-kids-dental-banana": {
@@ -25767,7 +26503,13 @@
         ],
         "referenceLead": "https://iroxcare.com/product-category/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA-%D9%85%D8%A7%D8%AF%D8%B1-%D9%88-%DA%A9%D9%88%D8%AF%DA%A9/?orderby=price",
         "comparisonGroupFa": "بهداشت دندان",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "catalogPack": {
+          "value": 80,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true
       }
     },
     "family:cerelac-wheat-date-pieces": {
@@ -25800,7 +26542,18 @@
           "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/when-what-and-how-to-introduce-solid-foods.html",
           "scope": "general_only",
           "noteFa": "آمادگی کودک و تناسب بافت غذا بررسی شود. مواد نام‌برده در عنوان، فهرست کامل آلرژن‌ها نیستند."
-        }
+        },
+        "catalogPack": {
+          "value": 400,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        },
+        "requiresPackCheck": true,
+        "nameIngredientTermsFa": [
+          "گندم",
+          "خرما"
+        ],
+        "nameTermsOnly": true
       }
     },
     "family:lactulose-kimazi-120": {
@@ -27010,12 +27763,20 @@
         "sourceKey": "family:nan-ar-iran-370",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://www.nestle.ir/fa/brands/nan-ar",
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
-        "variantAsNamed": "AR"
+        "variantAsNamed": "AR",
+        "reportedCompositionFa": "فرمول غلیظ‌شده حاوی نشاسته، لاکتوز و پروتئین آب پنیر",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 370,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "family:dayonix-irofix-forte-drops-30": {
@@ -31421,6 +32182,28 @@
           "value": 12,
           "unit": "month"
         }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:cinere-baby-moisturizer-75",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://cinere.ir/wp-content/uploads/2022/04/CINERE-BABY-MOISTURIZING-CREAM.png",
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "کرم",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://cinere.ir/product/baby-moisturizing-cream/",
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "آلانتوئین، عصاره کاپاریس اسپینوزا، روغن آووکادو",
+        "catalogPack": {
+          "value": 75,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "pack:cerita-kids-fortifying-200": {
@@ -31458,6 +32241,28 @@
           "event": "opening",
           "value": 24,
           "unit": "month"
+        }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:cerita-kids-fortifying-200",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/07/Cerita-Fortifying-Shampoo-For-Kids-200-ml-english-description-شامپو-تقویت-کننده-مو-کودکان-سریتا-200-میلی-لیتر-توضیحات-انگلیسی.webp",
+        "comparisonGroupFa": "شوینده و شامپو کودک",
+        "formFa": "شامپو",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://darooshafa.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%85%D9%88%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-200-%D9%85%DB%8C%D9%84-%D8%B3%D8%B1%DB%8C%D8%AA/",
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "رزماری، روغن اسطوخودوس، پانتنول، گزنه و نعناع فلفلی",
+        "catalogPack": {
+          "value": 200,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -33940,7 +34745,29 @@
         }
       },
       "authorizationHolderReported": "داروسازی پارس حیان",
-      "formReportedFa": "کرم"
+      "formReportedFa": "کرم",
+      "productIdentityReview": {
+        "sourceKey": "pack:ardene-baby-moisturizing-75",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623221561202681021.webp",
+        "comparisonGroupFa": "مراقبت از پوست کودک",
+        "formFa": "کرم",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://myrivan.com/product/1090554/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86",
+        "compositionScope": "needs_label",
+        "requiresPackCheck": true,
+        "variantIngredientLeadFa": "روغن بادام شیرین، روغن کالاندولا، گلیسرین",
+        "catalogPack": {
+          "value": 75,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
+      }
     },
     "pack:firooz-baby-body-lavender-300": {
       "group": "baby_cleanser",
@@ -33977,6 +34804,28 @@
           "event": "opening",
           "value": 12,
           "unit": "month"
+        }
+      },
+      "productIdentityReview": {
+        "sourceKey": "pack:firooz-baby-body-lavender-300",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Firooz-Baby-Body-Shampoo-With-Lavender.jpg",
+        "comparisonGroupFa": "شوینده و شامپو کودک",
+        "formFa": "شامپو بدن",
+        "sourceFields": [
+          "classNameFa",
+          "dosageFormFa",
+          "name"
+        ],
+        "externalReference": "https://ebneyamin.ir/Store/firooz-baby-body-shampoo-with-lavender/",
+        "compositionScope": "partial_external_listing",
+        "requiresPackCheck": true,
+        "reportedCompositionFa": "عصاره اسطوخودوس",
+        "catalogPack": {
+          "value": 300,
+          "unit": "mL",
+          "sourceField": "reportedPackFa"
         }
       }
     },
@@ -34583,11 +35432,19 @@
         "sourceKey": "pack:firooz-glycerin-soap-100",
         "sourceFields": [
           "name",
-          "dosageFormFa"
+          "dosageFormFa",
+          "genericOrActiveFa"
         ],
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/07/16511215422202592721.webp",
         "comparisonGroupFa": "شوینده پوست",
-        "approvalGranted": false
+        "approvalGranted": false,
+        "reportedCompositionFa": "گلیسیرین",
+        "compositionScope": "catalog_partial",
+        "catalogPack": {
+          "value": 100,
+          "unit": "g",
+          "sourceField": "reportedPackFa"
+        }
       }
     },
     "pack:wee-care-honey-argan-200": {
