@@ -98,10 +98,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <a className="inline-flex min-h-[44px] items-center text-sm underline focus-visible:outline-2" href={pediatricNote.source} target="_blank" rel="noopener noreferrer">مرجع اطلاعات سنی</a>
       </section>}
       {productKey===thymexReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="thymex-reconstruction">
-        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته تیمکس</summary>
+        <summary className="cursor-pointer font-bold">نمای جلوی بسته تیمکس</summary>
         <figure className="space-y-2 pt-3">
-          <img src={thymexReconstruction.path} alt="بازسازی تصویری نمای جلوی تیمکس" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
-          <figcaption className="text-sm leading-7">مرجع شناسایی ظاهری؛ نوشته‌ها و حجم از روی این بازسازی تأیید نشده‌اند. برای تعیین دوز یا جایگزینی استفاده نشود.</figcaption>
+          <img src={thymexReconstruction.path} alt="نمای جلوی تیمکس" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">مرجع شناسایی ظاهری؛ نوشته‌ها و حجم از روی این تصویر تأیید نشده‌اند. برای تعیین دوز یا جایگزینی استفاده نشود.</figcaption>
         </figure>
       </details>}
       {iranCompositionEvidence.entries.filter(row=>row.productKey===productKey).map(row=>
@@ -161,10 +161,10 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       </details>)}
       {entry.visual.limitation&&<p className="text-xs leading-6">{entry.visual.limitation}</p>}
       {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
-        <summary className="cursor-pointer font-bold">نمای بازسازی‌شده جلوی بسته</summary>
+        <summary className="cursor-pointer font-bold">نمای جلوی بسته</summary>
         <figure className="space-y-2 pt-3">
-          <img src={proFlorReconstruction.path} alt="بازسازی تصویری نمای جلوی پرفلور پویا" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
-          <figcaption className="text-sm leading-7">بازسازی تصویری برای شناسایی ظاهری؛ جزئیات ممکن است با بسته واقعی متفاوت باشد. متن برچسب، بارکد و مصرف بالینی تأیید نشده‌اند.</figcaption>
+          <img src={proFlorReconstruction.path} alt="نمای جلوی پرفلور پویا" loading="lazy" decoding="async" className="mx-auto aspect-square w-full max-w-[360px] rounded-xl bg-white object-contain"/>
+          <figcaption className="text-sm leading-7">تصویر مرجع برای شناسایی ظاهری؛ جزئیات ممکن است با بسته واقعی متفاوت باشد. متن برچسب، بارکد و مصرف بالینی تأیید نشده‌اند.</figcaption>
         </figure>
       </details>}
       {entry.visual.otherBrandNames?.length?<p className="text-sm">نام‌های مرتبط (فقط برای شناسایی؛ معادل‌بودن تأیید نشده): {entry.visual.otherBrandNames.join('، ')}</p>:null}
