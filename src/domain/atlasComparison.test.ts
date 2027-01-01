@@ -57,3 +57,13 @@ test('comparison titles only replace the unknown pack suffix for one matching re
   assert.equal(comparisonName({...product,key:'family:nystatin-other'}, [review]), name);
   assert.equal(comparisonName({...product,reportedIdentity:{pack:'15 میلی‌لیتر'}}, [review]), name);
 });
+
+test('equally sized Kimazi and Jaber packs keep original labels without a false volume difference', () => {
+  const values = ['12 میلی‌لیتر', '12 mL', '۱۲ میلی لیتر'];
+  const row = summarizeAtlasComparison(values.map(pack=>({pack}))).find(f=>f.key==='pack');
+  assert.equal(row?.differs, false);
+  assert.deepEqual(row?.values, values);
+  for (const pack of ['15 mL','12 mg','2 × 12 mL']) {
+    assert.equal(compareAtlasIdentities({pack:values[0]}, {pack}).find(f=>f.key==='pack')?.status, 'different_text');
+  }
+});
