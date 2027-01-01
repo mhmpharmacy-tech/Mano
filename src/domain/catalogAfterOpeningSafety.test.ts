@@ -1789,7 +1789,13 @@ test('36 approved notes distinguish exact, archival and secondary scopes', () =>
       for(const part of parts) assert.match(part,/فقط در صورت تطابق با برچسب آرشیوی/);
     }
     const html=renderToStaticMarkup(createElement(AtlasReferenceProfileSections,{productKey:key}));
-    for(const part of parts) assert.ok(html.includes(part),key);
+    if (key === 'pack:baby-first-detangling-150' || key === 'base:razak-zinc-sulfate-5') {
+      // Retain the historical secondary source in data; render the approved edition instead.
+      assert.ok(row.packageStorageFa && html.includes(row.packageStorageFa),key);
+      assert.ok(!html.includes(parts[0]),key);
+      if (key === 'pack:baby-first-detangling-150') assert.match(row.packageStorageFa,/آووکادو و B5.*۶ ماه/);
+      else assert.match(row.packageStorageFa,/۵ میلی‌گرم در ۵ میلی‌لیتر.*زیر ۳۰ درجه/);
+    } else for(const part of parts) assert.ok(html.includes(part),key);
   }
 });
 
