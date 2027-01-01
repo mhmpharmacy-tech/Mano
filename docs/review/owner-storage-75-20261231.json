@@ -90,43 +90,97 @@
       "key": "family:tylofen-exir",
       "product": "تایلوفن، استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب تایلوفن اکسیر بدون شکر، ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:tylofen-exir",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:minophen-minoo",
       "product": "مینوفن، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر • 60 میلی‌لیتر",
       "storageFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب مینوفن مینو ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:minophen-minoo",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:volotil-kharazmi",
       "product": "ولوتیل، استامینوفن محلول خوراکی ۱۲۰ mg/5mL، ۶۰ میلی‌لیتر • 60 میلی‌لیتر",
       "storageFa": "طبق برچسب ولوتیل خوارزمی ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب ولوتیل خوارزمی ۶۰ میلی‌لیتری، در دمای زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:volotil-kharazmi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:acetaminophen-shafa",
@@ -167,8 +221,8 @@
       "key": "family:acetaminophen-soha",
       "product": "استامینوفن سها — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، محافظت از یخ‌زدگی و دور از دسترس کودکان. قبل از مصرف تکان دهید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/3c753620-11e0-49b2-bc8e-741c15368b49.jpg",
@@ -177,14 +231,32 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، محافظت از یخ‌زدگی و دور از دسترس کودکان. قبل از مصرف تکان دهید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-soha",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:acetaminophen-emad",
       "product": "استامینوفن عماد — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان، محافظت از یخ‌زدگی. در بطری پس از مصرف محکم بسته شود.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "صاحب برند عماد درمان پارس است. رکورد تغییر محل ساخت، نیک سامان دارو را تولیدکننده معرفی می‌کند.",
       "sources": [
         "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg",
@@ -192,14 +264,32 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان، محافظت از یخ‌زدگی. در بطری پس از مصرف محکم بسته شود.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": "صاحب برند عماد درمان پارس است. رکورد تغییر محل ساخت، نیک سامان دارو را تولیدکننده معرفی می‌کند."
+      },
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-emad",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
       "product": "استامینوفن خوارزمی — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید. پس از انقضا مصرف نکنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://kharazmipharm.com/folder/pdf//leaflet_velotyl_120_suspansion.pdf",
@@ -207,21 +297,57 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "در دمای زیر ۳۰ درجهٔ سانتی‌گراد و دور از نور و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید. پس از انقضا مصرف نکنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-kharazmi-susp",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:sasfen-pharmachemi",
       "product": "ساسفن — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "طبق برچسب ساسفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق برچسب ساسفن پرتقالی فارماشیمی ۱۲۰ میلی‌لیتری، زیر ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:sasfen-pharmachemi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -265,29 +391,65 @@
       "key": "family:acetaminophen-hakim",
       "product": "استامینوفن حکیم — استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "سوسپانسیون استامینوفن حکیم را زیر ۳۰ درجه سانتی‌گراد در ظرف دربسته، دور از نور، رطوبت و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید و پس از هر مصرف در بطری را محکم ببندید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://hakimpharm.com/wp-content/uploads/2023/07/Acetaminophen.pdf"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "سوسپانسیون استامینوفن حکیم را زیر ۳۰ درجه سانتی‌گراد در ظرف دربسته، دور از نور، رطوبت و دسترس کودکان نگه دارید. از یخ‌زدگی محافظت کنید و پس از هر مصرف در بطری را محکم ببندید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-hakim",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:adwikid-alhavi",
       "product": "ادوی کید — ایبوپروفن سوسپانسیون خوراکی 100 mg/5 mL، 120 میلی‌لیتر • 120 میلی‌لیتر",
       "storageFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق جعبه ادوی‌کید الحاوی ۱۲۰ میلی‌لیتری، در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و با محافظت از یخ‌زدگی نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "family:adwikid-alhavi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "family:ibukim-hakim",
@@ -579,7 +741,7 @@
     {
       "key": "family:cefixime-tehranchemie",
       "product": "سفیکسیم — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 50 میلی‌لیتر • 50 میلی‌لیتر",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب بستهٔ ۵۰ میلی‌لیتر را جداگانه ثبت کرده است. تصویر قبلی ۱۰۰ میلی‌لیتر بود. برای حجم ۵۰ میلی‌لیتر متن نگهداری پودر و سوسپانسیون پس از تهیه لازم است.",
@@ -600,16 +762,16 @@
       },
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       },
-      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "storageVerificationStatus": "owner_package_attested",
       "inUseVerificationStatus": "owner_package_attested"
     },
     {
@@ -629,7 +791,7 @@
     {
       "key": "family:cefixigen-behestan",
       "product": "سفکسی ژن — سفیکسیم پودر تهیه سوسپانسیون خوراکی 100 mg/5 mL، 100 میلی‌لیتر • 100 میلی‌لیتر",
-      "storageFa": null,
+      "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
       "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
       "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "دارویاب ژنیان فارمد را سازنده معرفی می‌کند. شناسهٔ مانو به بهستان اشاره دارد. برای رفع ابهام، نام صاحب پروانه و سازنده را همراه با پنل نگهداری روی بستهٔ ۱۰۰ میلی‌لیتری بررسی کنید.",
@@ -649,16 +811,16 @@
       },
       "ownerPackageAttestation": {
         "key": "family:cefixigen-behestan",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       },
-      "storageVerificationStatus": "unopened_storage_not_confirmed",
+      "storageVerificationStatus": "owner_package_attested",
       "inUseVerificationStatus": "owner_package_attested"
     },
     {
@@ -1074,9 +1236,9 @@
     {
       "key": "pack:artiman-zingaman-120",
       "product": "زینگامان آرتیمان • ۱۲۰ میلی‌لیتر",
-      "storageFa": "در جعبه زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "storageFa": "در جعبه زیر ۳۰ درجه، دور از نور، رطوبت و دسترس کودکان.",
+      "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "متن دقیق از پنل فارسی خوانده شد. نمای جلوی جعبه به‌تنهایی کافی نبود.",
       "sources": [
         "https://statics.darukade.com/Images/Products/1249128449202282011.jpg",
@@ -1085,14 +1247,32 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "در جعبه زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": "متن دقیق از پنل فارسی خوانده شد. نمای جلوی جعبه به‌تنهایی کافی نبود."
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:artiman-zingaman-120",
+        "storageFa": "در جعبه زیر ۳۰ درجه، دور از نور، رطوبت و دسترس کودکان.",
+        "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
       "product": "گرایپ میکسچر مینو • ۱۲۰ میلی‌لیتر",
       "storageFa": "در دمای زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup.jpg",
@@ -1100,7 +1280,25 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "در دمای زیر ۲۵ درجهٔ سانتی‌گراد نگهداری شود.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:minoo-gripe-mixture-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:darou-afshan-pedia-ad-plus-k",
@@ -1123,7 +1321,7 @@
       "product": "شربت زینک گلوکونات هلثی‌مین • ۱۲۰ میلی‌لیتر",
       "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
       "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
-      "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "روی جعبه و بطری ۱۲۰ میلی‌لیتری دیده می‌شود. عکس پشت بطری یا کنارهٔ جعبه با متن نگهداری لازم است.",
       "sources": [
         "https://asamdaroo.com/wp-content/uploads/2024/06/Healthimin-Zinc-Gluconate-Syrup.jpg",
@@ -1147,9 +1345,9 @@
       "releaseApproved": false,
       "existingEvidence": null,
       "previousStorageReview": {
-        "storageFa": null,
-        "inUseFa": null,
-        "statusFa": "نیازمند سند",
+        "storageFa": "زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "statusFa": "تأیید کاربر از روی بسته؛ بررسی مستقل نشده",
         "noteFa": "روی جعبه و بطری ۱۲۰ میلی‌لیتری دیده می‌شود. عکس پشت بطری یا کنارهٔ جعبه با متن نگهداری لازم است."
       },
       "ownerPackageAttestation": {
@@ -1158,7 +1356,7 @@
         "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
         "trigger": "after_opening",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
         "unopenedStorageConfirmed": true
@@ -1170,22 +1368,40 @@
       "key": "pack:pelaroka-kids-120",
       "product": "شربت پلاروکا کیدز فاران شیمی • ۱۲۰ میلی‌لیتر",
       "storageFa": "شربت پلاروکا کیدز فاران شیمی ۱۲۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://statics.darukade.com/Images/Products/14525128737202421031.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "شربت پلاروکا کیدز فاران شیمی ۱۲۰ میلی‌لیتری را در دمای کمتر از ۳۰ درجه سانتی‌گراد و دور از نور، رطوبت و دسترس کودکان نگهداری کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:pelaroka-kids-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:prodentine-kids-icecream-70",
       "product": "خمیردندان ژلی کودک پرودنتین مدل بستنی • ۷۰ گرم",
-      "storageFa": null,
-      "inUseFa": null,
-      "statusFa": "نیازمند سند",
+      "storageFa": "دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال.",
+      "inUseFa": "نماد ظرف باز 12M: دوازده ماه پس از بازشدن.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": "تصویر تیوب بستنی با طرح Brave یافت شد. برای بررسی دما و علامت مدت مصرف پس از بازشدن، پشت همین تیوب ۷۰ گرمی لازم است.",
       "sources": [
         "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
@@ -1202,14 +1418,46 @@
         }
       ],
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": null,
+        "inUseFa": null,
+        "statusFa": "نیازمند سند",
+        "noteFa": "تصویر تیوب بستنی با طرح Brave یافت شد. برای بررسی دما و علامت مدت مصرف پس از بازشدن، پشت همین تیوب ۷۰ گرمی لازم است."
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:prodentine-kids-icecream-70",
+        "storageFa": "دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال.",
+        "inUseFa": "نماد ظرف باز 12M: دوازده ماه پس از بازشدن.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": true,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true,
+        "photoEvidence": {
+          "key": "pack:prodentine-kids-icecream-70",
+          "storageFa": "۱۵ تا ۳۰ درجهٔ سانتی‌گراد؛ دور از نور آفتاب و دسترس اطفال.",
+          "inUseFa": "۱۲ ماه پس از بازشدن، طبق نماد 12M روی تیوب.",
+          "sourceType": "retailer_hosted_package_photo",
+          "sourceFa": "بازخوانی عکس پشت تیوب در صفحهٔ بیزما؛ عکس مستقلأ بررسی شد.",
+          "sourceUrl": "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp",
+          "sha256": "770b795c39f9935e3781f5e51c1ee16a0aa548c0386878daf5214da9d4960c59",
+          "reviewOnly": true,
+          "releaseApproved": false,
+          "reference": "docs/review/prodentine-package-photo-review.json"
+        },
+        "releaseApproved": false,
+        "reviewOnly": true
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:vivakids-lacinfant-baby-15",
       "product": "لاکت اینفنت بیبی ویواکیدز • ۱۵ میلی‌لیتر",
       "storageFa": "در محل تاریک و خشک، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://darunet.com/wp-content/uploads/2024/05/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2-2.jpg",
@@ -1217,28 +1465,64 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "در محل تاریک و خشک، در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد و دور از دسترس کودکان نگهداری شود.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:vivakids-lacinfant-baby-15",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:vitabiotics-immunace-liquid-200",
       "product": "ایمیونس مایع ویتابیوتیکس • ۲۰۰ میلی‌لیتر",
       "storageFa": "شربت ایمیونس ویتابیوتیکس ۲۰۰ میلی‌لیتری را داخل جعبه، در دمای زیر ۲۵ درجه سانتی‌گراد، در جای خشک و خنک و دور از نور و دسترس کودکان نگهداری کنید.",
-      "inUseFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا ۳ ماه پس از بازشدن در بطری مصرف کنید.",
-      "statusFa": "دارای مهلت",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://vitaaria.com/vita-biotics/wp-content/uploads/2021/11/Immunace-Liquid-Back-New.webp"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "شربت ایمیونس ویتابیوتیکس ۲۰۰ میلی‌لیتری را داخل جعبه، در دمای زیر ۲۵ درجه سانتی‌گراد، در جای خشک و خنک و دور از نور و دسترس کودکان نگهداری کنید.",
+        "inUseFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا ۳ ماه پس از بازشدن در بطری مصرف کنید.",
+        "statusFa": "دارای مهلت",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:vitabiotics-immunace-liquid-200",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:baby-and-dad-royal-sleep-30",
       "product": "رویال اسلیپ بیبی اند دد • ۳۰ میلی‌لیتر",
       "storageFa": "داخل جعبه، دور از نور، زیر ۲۵ درجه، محافظت از یخ‌زدگی.",
-      "inUseFa": "یک ماه پس از بازشدن.",
-      "statusFa": "دارای مهلت",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://statics.darukade.com/Images/Products/13494931272202521611.jpg",
@@ -1246,63 +1530,153 @@
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "داخل جعبه، دور از نور، زیر ۲۵ درجه، محافظت از یخ‌زدگی.",
+        "inUseFa": "یک ماه پس از بازشدن.",
+        "statusFa": "دارای مهلت",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:baby-and-dad-royal-sleep-30",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:vitane-irovit-lipo-forte-30",
       "product": "آیروویت لیپو فورت ویتان • ۳۰ میلی‌لیتر",
       "storageFa": "پس از هر بار استفاده درِ بطری را کاملاً ببندید. در جعبه، در جای خشک و خنک زیر ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/cff972241d39c28ffa8a5e202283d359443202f6/docs/review/care-packshot-originals/20261221-residual-nine/vitane-irovit-lipo-forte-30.webp"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "پس از هر بار استفاده درِ بطری را کاملاً ببندید. در جعبه، در جای خشک و خنک زیر ۳۰ درجه سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید. از یخ‌زدگی محافظت کنید.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:vitane-irovit-lipo-forte-30",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:alltone-allbone-liquid-200",
       "product": "آل‌بون مایع آلتون • ۲۰۰ میلی‌لیتر",
       "storageFa": "طبق پنل کناری جعبه آل‌بون آلتون ۲۰۰ میلی‌لیتری، در دمای بالاتر از ۲۵ درجه سانتی‌گراد نگهداری نشود.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/359e73485398bce887604db121dcd9ed3d23025d/docs/review/care-packshot-originals/20261221-residual-nine/alltone-allbone-liquid-200.jpg"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق پنل کناری جعبه آل‌بون آلتون ۲۰۰ میلی‌لیتری، در دمای بالاتر از ۲۵ درجه سانتی‌گراد نگهداری نشود.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:alltone-allbone-liquid-200",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:simorgh-attentalin-120",
       "product": "اتنتالین سیمرغ دارو عطار • ۱۲۰ میلی‌لیتر",
       "storageFa": "شربت اتنتالین را در جای خشک، زیر ۳۰ درجه سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان نگهداری کنید.",
-      "inUseFa": "پس از باز کردن بطری، حداکثر تا ۳۰ روز مصرف کنید و پس از آن باقی‌مانده را مصرف نکنید.",
-      "statusFa": "دارای مهلت",
+      "inUseFa": "پس از بازشدن، ۳۰ روز زیر ۳۰ درجهٔ سانتی‌گراد.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://simorghdarou.com/product/attentalin/"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "شربت اتنتالین را در جای خشک، زیر ۳۰ درجه سانتی‌گراد، دور از نور مستقیم خورشید و دسترس کودکان نگهداری کنید.",
+        "inUseFa": "پس از باز کردن بطری، حداکثر تا ۳۰ روز مصرف کنید و پس از آن باقی‌مانده را مصرف نکنید.",
+        "statusFa": "دارای مهلت",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:simorgh-attentalin-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، ۳۰ روز زیر ۳۰ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:colda-maris-pro-20",
       "product": "اسپری بینی کلداماریس پرو • ۲۰ میلی‌لیتر",
       "storageFa": "طبق نمادهای روی بسته کلداماریس پرو دارای برچسب اصالت ایران و بروشور سازنده، در دمای ۵ تا ۳۰ درجه سانتی‌گراد و محافظت‌شده از نور نگهداری شود؛ دور از دسترس کودکان.",
-      "inUseFa": null,
-      "statusFa": "مهلت نامشخص",
+      "inUseFa": "پس از بازشدن، شش ماه؛ دمای این مدت هنوز از روی بسته تأیید نشده است.",
+      "statusFa": "گزارش کاربر از روی بسته؛ بررسی مستقل نشده",
       "noteFa": null,
       "sources": [
         "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original"
       ],
       "reviewOnly": true,
       "releaseApproved": false,
-      "existingEvidence": null
+      "existingEvidence": null,
+      "previousStorageReview": {
+        "storageFa": "طبق نمادهای روی بسته کلداماریس پرو دارای برچسب اصالت ایران و بروشور سازنده، در دمای ۵ تا ۳۰ درجه سانتی‌گراد و محافظت‌شده از نور نگهداری شود؛ دور از دسترس کودکان.",
+        "inUseFa": null,
+        "statusFa": "مهلت نامشخص",
+        "noteFa": null
+      },
+      "ownerPackageAttestation": {
+        "key": "pack:colda-maris-pro-20",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، شش ماه؛ دمای این مدت هنوز از روی بسته تأیید نشده است.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      },
+      "inUseVerificationStatus": "owner_package_attested"
     },
     {
       "key": "pack:colda-maris-plus-20",
@@ -2027,7 +2401,11 @@
   },
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
-    "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "count": 30,
+    "scope": "User-reported package readings; no independent image verification except explicitly identified Prodentine package photo.",
+    "linkedCount": 29,
+    "unlinkedKeys": [
+      "family:eurhovital-ad-drops"
+    ]
   }
 }

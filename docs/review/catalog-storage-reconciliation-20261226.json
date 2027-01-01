@@ -127,7 +127,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:tylofen-exir",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:minophen-minoo",
@@ -148,7 +159,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:minophen-minoo",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:volotil-kharazmi",
@@ -169,7 +191,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:volotil-kharazmi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:acetaminophen-shafa",
@@ -223,7 +256,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-soha",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:acetaminophen-emad",
@@ -244,7 +288,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-emad",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:acetaminophen-kharazmi-susp",
@@ -266,7 +321,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-kharazmi-susp",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:sasfen-pharmachemi",
@@ -287,7 +353,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:sasfen-pharmachemi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:novafen-children-alhavi",
@@ -340,7 +417,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:acetaminophen-hakim",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، سه هفته در یخچال.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:adwikid-alhavi",
@@ -362,7 +450,18 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "family:adwikid-alhavi",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "family:ibukim-hakim",
@@ -809,14 +908,14 @@
       "releaseApproved": false,
       "ownerPackageAttestation": {
         "key": "family:cefixime-tehranchemie",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       }
     },
     {
@@ -868,14 +967,14 @@
       "releaseApproved": false,
       "ownerPackageAttestation": {
         "key": "family:cefixigen-behestan",
-        "storageFa": null,
+        "storageFa": "پودر خشک: زیر ۲۵ درجهٔ سانتی‌گراد، دور از نور و رطوبت.",
         "inUseFa": "پس از افزودن آب، ۷ روز در یخچال.",
         "trigger": "after_reconstitution",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
-        "unopenedStorageConfirmed": false
+        "unopenedStorageConfirmed": true
       }
     },
     {
@@ -1492,7 +1591,18 @@
       "candidateSources": [
         "https://shafacenter.com/product/syrup-zyngaman/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:artiman-zingaman-120",
+        "storageFa": "در جعبه زیر ۳۰ درجه، دور از نور، رطوبت و دسترس کودکان.",
+        "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true
+      }
     },
     {
       "key": "pack:minoo-gripe-mixture-120",
@@ -1515,7 +1625,18 @@
         "https://sabads.com/product/minoo-pharmaceutical-company-gripe-mixture-syrup/",
         "https://darumika.com/product/گرایپ-میکسچر-gripe-mixture/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:minoo-gripe-mixture-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:darou-afshan-pedia-ad-plus-k",
@@ -1568,7 +1689,7 @@
         "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
         "trigger": "after_opening",
         "sourceType": "owner_package_attestation",
-        "sourceFa": "تأیید کاربر از روی بسته یا بروشور در همین گفتگو",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
         "independentlyVerified": false,
         "confirmedOn": "2027-01-01",
         "unopenedStorageConfirmed": true
@@ -1595,7 +1716,18 @@
         "https://mosbatesabz.com/product/pharan-shimi-pelaroka-kids-syrup/",
         "https://asamdaroo.com/product/pharan-shimi-pelaroka-kids-syrup-120-ml/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:pelaroka-kids-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:prodentine-kids-icecream-70",
@@ -1616,7 +1748,32 @@
       "status": "exact_package_source_required",
       "candidateEvidenceFa": null,
       "candidateSources": [],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:prodentine-kids-icecream-70",
+        "storageFa": "دمای ۱۵ تا ۳۰ درجهٔ سانتی‌گراد، دور از نور آفتاب و دسترس اطفال.",
+        "inUseFa": "نماد ظرف باز 12M: دوازده ماه پس از بازشدن.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": true,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": true,
+        "photoEvidence": {
+          "key": "pack:prodentine-kids-icecream-70",
+          "storageFa": "۱۵ تا ۳۰ درجهٔ سانتی‌گراد؛ دور از نور آفتاب و دسترس اطفال.",
+          "inUseFa": "۱۲ ماه پس از بازشدن، طبق نماد 12M روی تیوب.",
+          "sourceType": "retailer_hosted_package_photo",
+          "sourceFa": "بازخوانی عکس پشت تیوب در صفحهٔ بیزما؛ عکس مستقلأ بررسی شد.",
+          "sourceUrl": "https://bizma.ir/wp-content/uploads/2026/01/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87%E2%80%8C%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-Brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85.webp",
+          "sha256": "770b795c39f9935e3781f5e51c1ee16a0aa548c0386878daf5214da9d4960c59",
+          "reviewOnly": true,
+          "releaseApproved": false,
+          "reference": "docs/review/prodentine-package-photo-review.json"
+        },
+        "releaseApproved": false,
+        "reviewOnly": true
+      }
     },
     {
       "key": "pack:vivakids-lacinfant-baby-15",
@@ -1638,7 +1795,18 @@
       "candidateSources": [
         "https://darunet.com/product/قطره-لاکت-اینفنت-ویواکیدز/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:vivakids-lacinfant-baby-15",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:vitabiotics-immunace-liquid-200",
@@ -1662,7 +1830,18 @@
         "https://digionlinepharmacy.com/product/immunace-syrup/",
         "https://nariix.com/خرید/مکمل-دارویی/pid_15373215/شربت-ایمیونس-ویتابیوتیکس-200-میلی-لیتر/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:vitabiotics-immunace-liquid-200",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:baby-and-dad-royal-sleep-30",
@@ -1684,7 +1863,18 @@
       "candidateSources": [
         "https://limoeepharmacy.com/product/ملاتونین-رویال-اسلیپ/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:baby-and-dad-royal-sleep-30",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:vitane-irovit-lipo-forte-30",
@@ -1706,7 +1896,18 @@
       "candidateSources": [
         "https://darunet.com/product/قطره-آیروویت-ویتان/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:vitane-irovit-lipo-forte-30",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، یک ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:alltone-allbone-liquid-200",
@@ -1732,7 +1933,18 @@
         "https://daroubank.com/product/%D8%A2%D9%84%D8%A8%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86/",
         "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D9%85%D9%86%DB%8C%D8%B2%DB%8C%D9%85-%D8%B1%D9%88%DB%8C-%D8%A2%D9%84%D8%A8%D9%88%D9%86-%D8%A2%D9%84%D8%AA%D9%88%D9%86-150-%D9%85%DB%8C%D9%84/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:alltone-allbone-liquid-200",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، دو ماه زیر ۲۵ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:simorgh-attentalin-120",
@@ -1755,7 +1967,18 @@
         "https://digionlinepharmacy.com/product/attentalin/",
         "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%AA%D9%86%D8%AA%D8%A7%D9%84%DB%8C%D9%86-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA/"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:simorgh-attentalin-120",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، ۳۰ روز زیر ۳۰ درجهٔ سانتی‌گراد.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:colda-maris-pro-20",
@@ -1781,7 +2004,18 @@
         "https://darunet.com/product/colda-maris-prophylactic/",
         "https://tachra.com/fa/%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-%D9%BE%D8%B1%D9%88"
       ],
-      "releaseApproved": false
+      "releaseApproved": false,
+      "ownerPackageAttestation": {
+        "key": "pack:colda-maris-pro-20",
+        "storageFa": null,
+        "inUseFa": "پس از بازشدن، شش ماه؛ دمای این مدت هنوز از روی بسته تأیید نشده است.",
+        "trigger": "after_opening",
+        "sourceType": "owner_package_attestation",
+        "sourceFa": "تأیید کاربر از روی بسته در همین گفتگو",
+        "independentlyVerified": false,
+        "confirmedOn": "2027-01-01",
+        "unopenedStorageConfirmed": false
+      }
     },
     {
       "key": "pack:colda-maris-plus-20",
@@ -2746,7 +2980,11 @@
   },
   "ownerPackageAttestationReview": {
     "confirmedOn": "2027-01-01",
-    "count": 9,
-    "scope": "Owner confirmed reading the package/leaflet. Not independent label verification or clinical/publication approval. Unopened storage for four powders was not confirmed."
+    "count": 30,
+    "scope": "User-reported package readings; no independent image verification except explicitly identified Prodentine package photo.",
+    "linkedCount": 29,
+    "unlinkedKeys": [
+      "family:eurhovital-ad-drops"
+    ]
   }
 }
