@@ -82,7 +82,7 @@ const ProductChoice = memo(function ProductChoice({ product, selected, disabled,
     <span className="mt-2 block text-xs font-bold leading-6"><ProductName product={product}/></span>
     {product.reportedIdentity?.strength && <span className="block break-words text-xs" dir="auto">{product.reportedIdentity.strength}</span>}
     {identification && <span className="mt-1 block text-xs font-bold text-[var(--mano-gold-ink)] dark:text-[var(--mano-gold)]">{identification.warning}</span>}
-    {entry?.representative && <span className="block text-xs font-bold">{entry.familyIdentityReference ? "نماینده از بستهٔ مرجع: " + publicPackshotCopy(entry.visual.sourceName ?? '') : "تصویر نماینده"}</span>}
+    {entry?.representative && <span className="block text-xs font-bold">{entry.familyIdentityReference ? "نماینده از بستهٔ مرجع: " + publicPackshotCopy(comparisonName({key: entry.visual.sourceProductKey ?? '', name: entry.visual.sourceName ?? ''}, packReviews.entries)) : "تصویر نماینده"}</span>}
     {selected && <span className="mt-1 flex items-center gap-1 text-xs font-bold text-[var(--mano-primary)]"><Check aria-hidden="true" className="h-4 w-4"/>انتخاب شده</span>}
   </button>;
 });
@@ -105,7 +105,7 @@ function SelectedPackage({ product }: { product: Product }) {
       if (!recoverPackshotImage(event.currentTarget, entry.visual.path, entry.visual.sha256)) setFailed(true);
     }} alt={'مرجع ظاهر بسته: ' + publicPackshotCopy(entry.visual.name)} loading="lazy" className="h-32 w-full rounded-lg bg-white object-contain"/>}
     {failed && <p className="text-xs">تصویر در دسترس نیست</p>}
-    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + publicPackshotCopy(entry.visual.sourceName ?? '') + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'متن برچسب تأیید نشده است.'}</p>
+    <p className="mt-1 text-xs leading-6">{entry.familyIdentityReference ? 'نماینده از بستهٔ مرجع: ' + publicPackshotCopy(comparisonName({key: entry.visual.sourceProductKey ?? '', name: entry.visual.sourceName ?? ''}, packReviews.entries)) + '؛ عکس دقیق این محصول نیست.' : entry.visual.identityConflictReferenceOnly ? 'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده' : entry.representative ? 'تصویر نماینده؛ ممکن است با محصول انتخابی متفاوت باشد.' : 'متن برچسب تأیید نشده است.'}</p>
   </div>;
 }
 
