@@ -683,7 +683,7 @@ test('original 75 reconciled storage records remain held except explicitly scope
   const review = JSON.parse(readFileSync(new URL('../../docs/review/catalog-storage-reconciliation-20261226.json', import.meta.url), 'utf8')) as { records: Array<{ key: string; releaseApproved: boolean }> };
   assert.deepEqual(review.records.map(row => row.key).sort(), reconciled.map(row => row.key).sort());
   assert.ok(review.records.every(row => row.releaseApproved === false));
-  for (const row of reconciled.filter(row => row.key !== 'pack:flutizox-jaber-mdi-125-120' && !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
+  for (const row of reconciled.filter(row => !["family:minophen-minoo","family:acetaminophen-soha"].includes(row.key) && row.key !== 'pack:flutizox-jaber-mdi-125-120' && !['family:ketof-behestan','pack:prodentine-kids-icecream-70','family:azithromycin-farabi','family:coamoxiclav-jaber','family:clavonate-arad','family:tidiflu-toliddaru-120'].includes(row.key) && row.key !== 'family:ibukim-hakim' && row.key !== 'pack:alltone-allbone-liquid-200' && row.key !== 'base:alhavi-adokid' && !general359.has(row.key) && row.key !== 'family:clavicillin-kowsar' && !syrupKeys.includes(row.key) && !(row.key in supplementNotes) && !(row.key in batchTwoNotes) && !(row.key in batchThreeNotes) && !(row.key in batchFourStorage) && !(row.key in approved38) && !(row.key in approved48) && !(row.key in approved23) && !(row.key in approved15))) {
     const profile = getCatalogReferenceProfile(row.key);
     assert.ok(profile, row.key);
     assert.equal(profile.storageExact, false, row.key);
@@ -2301,11 +2301,11 @@ test('127 review: only the 76 shared notes appear in the atlas, never the 75 pha
   }
   assert.equal(shared.audience,'shared');
   assert.equal(staff.audience,'pharmacist');
-  assert.equal(Object.keys(shared.entries).length,76);
-  assert.equal(Object.keys(staff.entries).length,75);
+  assert.equal(Object.keys(shared.entries).length,75);
+  assert.equal(Object.keys(staff.entries).length,74);
   assert.equal(staff.entries["family:coral-calcium-d-citrate-180"].scope,"foreign");
   assert.ok(!Object.hasOwn(shared.entries,"family:coral-calcium-d-citrate-180"));
-  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,144);
+  assert.equal(new Set([...Object.keys(shared.entries),...Object.keys(staff.entries)]).size,142);
   const readings=Object.entries(staff.entries).filter(([,n])=>n.scope==='pharmacist_label_reading');
   assert.deepEqual(readings.map(([k])=>k).sort(),["base:aptamil-2","base:aptamil-3","base:bebelac-2","base:bebelac-ar","base:bebelac-comfort","base:bebelac-lf","base:biomil-2","base:biomil-plus-1","base:biomil-soy","base:supramil-2","family:alfamino-400-recall-review","family:aptamil-ha2-400","family:bebelac-ha-400","family:bebelac-premature-400","family:biomil-lf-400","family:biomil-plus-3-400","family:pre-aptamil-400","family:truvital-1-400","family:truvital-2-400","family:truvital-ar","pack:nutricia-nutrinidrink-vanilla-400"]);
   assert.match(staff.entries['family:alfamino-400-recall-review'].text,/مجوز مصرف یا عرضه نیست/);
@@ -2520,4 +2520,17 @@ test('Jaber Flutizox 125 storage is scoped to the 120-puff pack, not a discard i
   assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[0-9۰-۹]|هفته|ماه|روز/);
   const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
   assert.match(html, /زیر ۳۰ درجه.*رطوبت زیاد.*یخ‌زدگی.*تحت فشار.*آتش/);
+});
+
+test('Minoo solution and Soha suspension keep separate verified storage directions', () => {
+  for (const [productKey, expected] of [["family:minophen-minoo","زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. بعد از هر مصرف در شیشه را محکم ببندید."],["family:acetaminophen-soha","زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری کنید و از یخ‌زدگی محافظت کنید. قبل از مصرف خوب تکان دهید."]] as const) {
+    const row = getCatalogReferenceProfile(productKey);
+    assert.ok(row?.storageExact);
+    assert.equal(row.storageFa, expected);
+    assert.ok(!row.missingFields.includes('storageExact'));
+    assert.doesNotMatch(row.afterOpeningNoteFa ?? '', /[۰-۹0-9]|هفته|ماه|روز/);
+    const html = renderToStaticMarkup(createElement(AtlasReferenceProfileSections, { productKey }));
+    assert.ok(html.includes(expected));
+    assert.doesNotMatch(html, /shared-storage-guidance/);
+  }
 });
