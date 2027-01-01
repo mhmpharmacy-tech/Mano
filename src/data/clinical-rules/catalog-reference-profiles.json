@@ -20,7 +20,7 @@
     "withManufacturerOrHolder": 631,
     "withPack": 725,
     "withActiveOrComposition": 579,
-    "withExactStorage": 441,
+    "withExactStorage": 442,
     "withIngredientClinicalReview": 326,
     "withInternationalDossier": 83,
     "withCompositionEvidence": 174,
@@ -13163,18 +13163,19 @@
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
       "interactionsFa": "داروهای آرام بخش، سایر آنتی هیستامین ها و داروهای خوراکی ضد دیابت نیازمند بررسی هستند. در SmPC ایرلند مصرف همزمان داروهای خوراکی ضددیابت به علت خطر ترومبوسیتوپنی منع شده است؛ این محدودیت و سایر تداخلات با برچسب ایران تطبیق داده شوند. در SmPC ایرلند احتمال تقویت اثر ضدانعقادها نیز ذکر شده است؛ مصرف همزمان نیازمند بررسی اختصاصی است.",
       "warningsFa": "خواب آلودگی و افزایش وزن ممکن است رخ دهد. سابقه تشنج نیازمند بررسی اختصاصی است. حساسیت به ماده موثره یا اجزای فرآورده منع مصرف است. درمان کنترل کننده آسم نباید خودسرانه قطع شود. در SmPC ایرلند محلول خوراکی Zaditen 1 mg/5 mL برای علائم آلرژی، رژیم از دو سالگی ارائه شده است؛ این حد سنی با برخی منابع قدیمی متفاوت است. در صرع و مصرف همزمان داروهای خوراکی ضددیابت منع مصرف ذکر شده است؛ برای اختلال کلیوی یا کبدی داده کافی وجود ندارد. محلول مرجع ایرلند حاوی مالتیتول است و در عدم تحمل ارثی فروکتوز نباید مصرف شود؛ وجود مالتیتول، اتانول و سایر مواد جانبی در شربت ایرانی باید جداگانه بررسی شود. تداخلات و عوارض بر اساس ماده مؤثره و وضعیت بالینی کودک متفاوت است؛ با داروساز بررسی شود.",
-      "storageFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
-      "storageExact": false,
+      "storageFa": "زیر ۳۰ درجهٔ سانتی‌گراد، دور از نور و دسترس کودکان نگهداری و از یخ‌زدگی محافظت کنید.",
+      "storageExact": true,
       "recallNoticeFa": null,
       "g6pdRiskFa": null,
       "identityConflictFa": null,
       "missingFields": [
-        "storageExact",
         "irc"
       ],
       "completenessScore": 95,
       "completenessTier": "high",
       "sources": [
+        "https://zibalife.ir/drug-search/app/img/02a1b4cc-79e2-4291-b075-5d20ea7825c7.jpg",
+        "https://kharazmipharm.com/product/peritifen/",
         "https://pillix.ir/medicine/med-gpmq",
         "https://assets.hpra.ie/products/Human/28768/Licence_PA2206-004-001_29012021115246.pdf",
         "https://www.darooyab.ir",
@@ -13194,13 +13195,22 @@
       "excipientNoteFa": "وجود شکر/سوربیتول، لاکتوز، بنزوات، الکل یا رنگ خوراکی بسته به سازنده متفاوت است؛ پیش از مصرف در آلرژی یا دیابت، بروشور بررسی شود.",
       "timingNoteFa": "فقط با سرنگ یا قطره‌چکان مدرج اندازه‌گیری شود (نه قاشق خانگی) و برای پیشگیری از اشتباه دوز، زمان‌بندی مصرف مکتوب نگه داشته شود.",
       "redFlagsFa": "کهیر، تورم لب/چشم، خس‌خس یا تنگی نفس، بی‌حالی شدید، تشنج، تب بالا/پایدار، استفراغ مکرر یا احتمال مصرف بیش‌ازحد/اشتباه دارویی.",
-      "afterOpeningNoteFa": "شرایط نگهداری این عرضه، از جمله بعد از بازکردن، از بروشور همین بسته تأیید نشده است.",
+      "afterOpeningNoteFa": "در برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۶۰ میلی‌لیتر (mL)",
       "reportedStrengthDisplayFa": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "genericOrActiveDisplayFa": "کتوتیفن",
-      "storageReconciliation20261226": "exact_package_source_required"
+      "storageReconciliation20261226": "exact_package_source_required",
+      "storageLabelReview20270101": {
+        "scope": "exact_package_storage_only",
+        "sources": [
+          "https://zibalife.ir/drug-search/app/img/02a1b4cc-79e2-4291-b075-5d20ea7825c7.jpg",
+          "https://kharazmipharm.com/product/peritifen/"
+        ],
+        "approvedOn": "2027-01-01",
+        "afterOpening": null
+      }
     },
     {
       "key": "family:ketotifen-abidi",
