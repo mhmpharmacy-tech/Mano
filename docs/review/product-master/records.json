@@ -203,7 +203,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشور-مولتی-سانستول-1.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "شرکت روژین فارمد"
+      "authorizationHolderReported": "شرکت روژین فارمد",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "base:sanostol-plus-zinc",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "base:vivakids-multivitamin-liquid": {
       "group": "supplement",
@@ -728,7 +738,17 @@
         "referenceLead": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "کیمیا کالای رازی"
+      "authorizationHolderReported": "کیمیا کالای رازی",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "base:kimiakala-lipiferr-forte",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "base:abidi-ferro-fort-children": {
       "group": "supplement",
@@ -874,7 +894,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/06/فروسیس-لیپوزومال-لیکوئید-ویواکیدز-2.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "پوراطب گستر ایرانیان (تحت لیسانس Vitapharmed سوئیس)"
+      "authorizationHolderReported": "پوراطب گستر ایرانیان (تحت لیسانس Vitapharmed سوئیس)",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "base:eurhovital-zinc-plus": {
       "group": "supplement",
@@ -1072,7 +1102,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-زینک-سولفات-البرز-دارو-120-میلی-لیتر-2.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "البرز دارو"
+      "authorizationHolderReported": "البرز دارو",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "base:alborzdarou-zinc-sulfate",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "base:razak-zinc-sulfate-5": {
       "group": "supplement",
@@ -1499,7 +1539,17 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "base:kharazmi-adsol",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "base:dayonix-kidssi-ad": {
       "group": "supplement",
@@ -3978,7 +4028,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Pars-Gita-Darou-Pelargin-Kids-Syrup.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "پارس گیتا دارو"
+      "authorizationHolderReported": "پارس گیتا دارو",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:pelargin-kids",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:pediabest-cough": {
       "group": "cough",
@@ -4295,7 +4355,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Artiman-Zingavish-Syrup-120-ml.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "سلامت گستر آرتیمان"
+      "authorizationHolderReported": "سلامت گستر آرتیمان",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "family:zingavish-artiman",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:tussiyan-kids-goldaru": {
       "group": "cough",
@@ -4414,7 +4484,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/avali-18.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "پارس گیتا دارو"
+      "authorizationHolderReported": "پارس گیتا دارو",
+      "formReportedFa": "قطره",
+      "inUseReview": {
+        "sourceKey": "family:pelargin-drops",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:asmavit-vitabiotics": {
       "group": "cough",
@@ -4966,7 +5046,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:sasfen-pharmachemi": {
       "group": "medicine",
@@ -8001,7 +8091,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2024/10/Nutri-Best-Argi-Best-Syrup-150.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آریا فارمد پیشگامان سلامت (برند نوتری‌بست)"
+      "authorizationHolderReported": "آریا فارمد پیشگامان سلامت (برند نوتری‌بست)",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "family:argibest-nutribest",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:pediabest-arginine": {
       "group": "appetite_growth",
@@ -8165,7 +8265,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "ویتان فارما (Vitane Pharma)"
+      "authorizationHolderReported": "ویتان فارما (Vitane Pharma)",
+      "formReportedFa": "قطره",
+      "inUseReview": {
+        "sourceKey": "family:colicez-vitane",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:gripe-mixture-nurse-harveyse": {
       "group": "colic_support",
@@ -8708,7 +8818,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2020/06/Sunsafe-Sunblock-Cream-SPF30-For-Kids-50-gr-english-description-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D8%A7%D9%86%DA%AF%D9%84%DB%8C%D8%B3%DB%8C-%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-SPF30-%D8%B3%D8%A7%D9%86-%D8%B3%DB%8C%D9%81-50-%DA%AF%D8%B1%D9%85.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی پارس حیان"
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "formReportedFa": "کرم",
+      "inUseReview": {
+        "sourceKey": "family:sunsafe-kids-spf30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:similac-neosure-400": {
       "group": "special_formula",
@@ -10534,7 +10654,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "دارو درمان سپهر"
+      "authorizationHolderReported": "دارو درمان سپهر",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:vitane-multi-iron-zinc-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:fexofenadine-shayegan-120": {
       "group": "medicine",
@@ -10573,7 +10703,17 @@
         "referenceLead": "https://shayganpharma.com/wp-content/uploads/2025/08/Fexofenadine-Leaflet-QR-040515.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "دارو افشان شایگان"
+      "authorizationHolderReported": "دارو افشان شایگان",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:fexofenadine-kharazmi-120": {
       "group": "medicine",
@@ -10612,7 +10752,17 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/05/Leaflet_Fexofenadine_120ml_V01.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:fexofenadine-amin-120": {
       "group": "medicine",
@@ -10651,7 +10801,17 @@
         "referenceLead": "https://aminpharma.com/wp-content/uploads/2024/06/Fexofenadine.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:fexofenadine-amin-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:kidofast-alhavi-120": {
       "group": "medicine",
@@ -10871,7 +11031,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-fqtq",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "آسا دارو طوس"
+      "authorizationHolderReported": "آسا دارو طوس",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:loratadine-tehranchemie-60": {
       "group": "medicine",
@@ -10910,7 +11080,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-kjdm",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:loratadine-tehranchemie-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:loratadine-nixada-60": {
       "group": "medicine",
@@ -10949,7 +11129,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-36h8",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "نیک سامان دارو"
+      "authorizationHolderReported": "نیک سامان دارو",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:loratadine-nixada-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:domperidone-sinapishgam-120": {
       "group": "medicine",
@@ -11069,7 +11259,21 @@
         "referenceLead": "https://pillix.ir/medicine/med-j89d",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروئی امید بهبود"
+      "authorizationHolderReported": "داروئی امید بهبود",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن بطری تا سه ماه قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 3,
+          "unit": "month"
+        }
+      }
     },
     "family:domperidone-ofogh-200": {
       "group": "medicine",
@@ -11544,7 +11748,17 @@
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "محلول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:bromhexine-kharazmi-120": {
       "group": "medicine",
@@ -11624,7 +11838,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-b2k7",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "رامو فارمین"
+      "authorizationHolderReported": "رامو فارمین",
+      "formReportedFa": "محلول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:bromhexine-ramo-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:mucolin-toliddaru-60": {
       "group": "medicine",
@@ -11786,7 +12010,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-1z8e",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی اکسیر"
+      "authorizationHolderReported": "داروسازی اکسیر",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dextromethorphan-exir-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:dextromethorphan-amin-60": {
       "group": "medicine",
@@ -11825,7 +12059,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-jzyc",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dextromethorphan-amin-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:dex-debet-alhavi-60": {
       "group": "medicine",
@@ -11905,7 +12149,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-mytw",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dex-debet-alhavi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:guaiaphax-kharazmi-60": {
       "group": "medicine",
@@ -11985,7 +12239,17 @@
         "referenceLead": "https://pillix.ir/medicine/med-4xuz",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی امین"
+      "authorizationHolderReported": "داروسازی امین",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:guaifenesin-amin-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: پس از بازشدن در دمای مجاز و دور از دسترس کودک نگه دارید، از تماس سر قطره‌چکان با دهان پرهیز کنید و مهلت مصرف پس از بازشدن روی بروشور بررسی شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:guaifenesin-ramo-60": {
       "group": "medicine",
@@ -12024,7 +12288,17 @@
         "referenceLead": "https://ramopharmin.org/fa/products/cold-respiratory/guaifenesin-100-mg-5-ml-syrup/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "رامو فارمین"
+      "authorizationHolderReported": "رامو فارمین",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:guaifenesin-ramo-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:guaifenesin-shahrdaru-60": {
       "group": "medicine",
@@ -12189,6 +12463,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://pillix.ir/medicine/med-8keb",
         "approvalGranted": false
+      },
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:tidiflu-toliddaru-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت پس از بازکردن، برچسب همین بطری را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:salbutamol-jaber-mdi-200": {
@@ -12785,6 +13069,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/f497e1de-f300-4a37-a9c7-ecaaf629b6f3.jpg",
         "approvalGranted": false
+      },
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dextacold-c-amin-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:stadex-raha-200": {
@@ -12834,6 +13128,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://www.rahapharm.com/product/cetadex-syrup/",
         "approvalGranted": false
+      },
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:stadex-raha-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:fourcold-tidi-120": {
@@ -12889,6 +13193,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/739a6ffe-c61d-4ff7-b0b0-908977c11d66.jpg",
         "approvalGranted": false
+      },
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:fourcold-tidi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:loterix-kimazi-4-gran": {
@@ -13121,6 +13435,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2019/08/Airokast-brochure.pdf",
         "approvalGranted": false
+      },
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:airokast-abidi-5-chew",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:momenix-jaber-nasal-15": {
@@ -15538,6 +15862,16 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://pillix.ir/medicine/med-s1qd",
         "approvalGranted": false
+      },
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:mebendazole-mehr-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:mebendazole-rouz-100": {
@@ -15633,6 +15967,16 @@
         "original": "100 mg",
         "referenceLead": "https://www.mofidpharma.com/ProductDetail/10",
         "approvalGranted": false
+      },
+      "formReportedFa": "قرص جویدنی خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:mebendazole-nikan-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:albendazole-cipla-400": {
@@ -15757,7 +16101,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف درب بطری را محکم ببندید و بطری را برای محافظت از نور در جعبه اصلی قرار دهید؛ مهلت عددی پس از باز شدن در برچسب مشاهده نشده است."
       },
-      "authorizationHolderReported": "رازان فارمد ایرانیان"
+      "authorizationHolderReported": "رازان فارمد ایرانیان",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:cloviraz-razan-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف درب بطری را محکم ببندید و بطری را برای محافظت از نور در جعبه اصلی قرار دهید؛ مهلت عددی پس از باز شدن در برچسب مشاهده نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:zoviramin-amin-120": {
       "group": "medicine",
@@ -15925,6 +16279,16 @@
         "scope": "not_brand_specific",
         "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
         "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      },
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:mahbaflu-75",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:tamiflu-rojin-30": {
@@ -15998,6 +16362,16 @@
         "scope": "not_brand_specific",
         "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
         "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      },
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:flubaan-tehrandaru-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:mahbaflu-30": {
@@ -16043,6 +16417,16 @@
         "scope": "not_brand_specific",
         "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
         "summaryFa": "متاآنالیز ۵ کارآزمایی، ۱۵۹۸ کودک با آنفلوانزای تأییدشده. اختلاف مدت بیماری با اسلتامیویر نسبت به دارونما ‎−17.6 ساعت (95% CI −34.7 تا −0.62). افزایش خطر استفراغ گزارش شد."
+      },
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:mahbaflu-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:magnum-immumax-200": {
@@ -16068,6 +16452,16 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Magnum-Vitamins-Immumax-Syrup-200-ml-persian-description-توضیحات-فارسی-شربت-ایمیومکس-مگنوم-ویتامینز-200-میلی-لیتر.webp",
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
+      },
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:magnum-immumax-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:vitalogic-immune-wellchild-200": {
@@ -16105,7 +16499,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری را کاملاً ببندید."
       },
-      "authorizationHolderReported": "ویتالوجیک"
+      "authorizationHolderReported": "ویتالوجیک",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:vitalogic-immune-wellchild-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری را کاملاً ببندید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:vitabiotics-wellkid-liposomal-iron-200": {
       "group": "supplement",
@@ -16335,7 +16739,21 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/10/1157592942820246631.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "بهستان بهداشت"
+      "authorizationHolderReported": "بهستان بهداشت",
+      "formReportedFa": "محلول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:behestan-prospan-menthol-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "حداکثر تا شش ماه پس از اولین باز کردن بطری قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 6,
+          "unit": "month"
+        }
+      }
     },
     "family:truvital-1-400": {
       "group": "formula",
@@ -17367,7 +17785,17 @@
           ]
         }
       },
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:zist-bbcare-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:zist-wellgut-d3-15": {
       "group": "supplement",
@@ -17448,7 +17876,17 @@
         "referenceLead": "https://darunex.com/wp-content/uploads/2025/01/102582967920247821.jpeg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "formReportedFa": "ساشه خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:zist-wellgut-eczema-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:zist-wellgut-gum-gut-30": {
       "group": "supplement",
@@ -17473,7 +17911,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/قرص-جویدنی-ول-گات-گام-و-گات-زیست-تخمیر-30-عددی-2.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "formReportedFa": "قرص جویدنی",
+      "inUseReview": {
+        "sourceKey": "family:zist-wellgut-gum-gut-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:zist-wellgut-multi-kids-30": {
       "group": "supplement",
@@ -17498,7 +17946,17 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/02/1657282869720242321.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "formReportedFa": "قرص جویدنی",
+      "inUseReview": {
+        "sourceKey": "family:zist-wellgut-multi-kids-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:eurhovital-calcikid-200": {
       "group": "supplement",
@@ -17637,7 +18095,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "دارو درمان سپهر"
+      "authorizationHolderReported": "دارو درمان سپهر",
+      "formReportedFa": "محلول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:vitane-calcisure-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:vanda-bonizom-plus-150": {
       "group": "supplement",
@@ -17683,7 +18151,17 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/02/Vanda-Pharmed-Bonesom-Plus-Sospansion-1.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "وندا فارمد"
+      "authorizationHolderReported": "وندا فارمد",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:vanda-bonizom-plus-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:kharazmi-calcicare-200": {
       "group": "supplement",
@@ -17729,7 +18207,17 @@
         "referenceLead": "https://www.davacenter.com/wp-content/uploads/2021/05/Calcicare-Oral-suspension-200-mil.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:kharazmi-calcicare-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:arian-calcipower-300": {
       "group": "supplement",
@@ -17776,7 +18264,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "آرین سلامت سینا"
+      "authorizationHolderReported": "آرین سلامت سینا",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:arian-calcipower-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:apovital-omega3-150": {
       "group": "supplement",
@@ -17949,6 +18447,16 @@
         },
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/05/1aa-202598224230397.jpg",
         "approvalGranted": false
+      },
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dana-omega3-plus-kids-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:eurhovital-omega3-max-200": {
@@ -18090,7 +18598,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/08/Nova-Health-Liposomeg-Syrup.webp",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "جهان فارمد آریا"
+      "authorizationHolderReported": "جهان فارمد آریا",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:nova-liposomag-omega3-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:kasra-vitargin-200": {
       "group": "supplement",
@@ -18331,7 +18849,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "بعد از مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "ابیان فارمد"
+      "authorizationHolderReported": "ابیان فارمد",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:abian-liquo-up-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "بعد از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:vitamediq-tallfactor-240": {
       "group": "supplement",
@@ -18362,7 +18890,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/11/Vitamediq-Tallfactor-Syrap-2.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ویتامدیک"
+      "authorizationHolderReported": "ویتامدیک",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:vitamediq-tallfactor-240",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:buddy-baby-arginine-multi-200": {
       "group": "supplement",
@@ -18562,7 +19100,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از هر مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "روشا زیست پارسین"
+      "authorizationHolderReported": "روشا زیست پارسین",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:smartymax-arginine-lysine-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:meyer-kidicare-200": {
       "group": "supplement",
@@ -18871,7 +19419,17 @@
           ]
         }
       },
-      "authorizationHolderReported": "سایا طب مانا"
+      "authorizationHolderReported": "سایا طب مانا",
+      "formReportedFa": "شامپو سر و بدن",
+      "inUseReview": {
+        "sourceKey": "family:elvina-baby-hairbody-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:seagull-babyfirst-shampoo-250g": {
       "group": "baby_cleanser",
@@ -19245,7 +19803,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "در بطری را محکم ببندید. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید."
       },
-      "authorizationHolderReported": "مجتمع صنایع دینه ایران"
+      "authorizationHolderReported": "مجتمع صنایع دینه ایران",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:dineh-avipact-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "در بطری را محکم ببندید. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:cephalexin-dana-125": {
       "group": "medicine",
@@ -19923,6 +20491,16 @@
         "reportedAmount": "600 IU; table says per sachet despite gummy packaging",
         "limitations": "ابهام واحد جدول و حداقل سن، بررسی بسته و خطر خفگی لازم است",
         "approvalGranted": false
+      },
+      "formReportedFa": "پاستیل",
+      "inUseReview": {
+        "sourceKey": "family:bsk-dear-bear-d3-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای این بسته مهلت عددی پس از بازکردن در منبع سازنده ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "family:pediabest-colic-mint-30": {
@@ -20149,7 +20727,17 @@
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/02/Dr.Abidi-Neotadin-Leaflet.pdf",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی دکتر عبیدی"
+      "authorizationHolderReported": "داروسازی دکتر عبیدی",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:neotadine-abidi-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:cetirizine-abidi-60": {
       "group": "medicine",
@@ -20189,7 +20777,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است."
       },
-      "authorizationHolderReported": "داروسازی دکتر عبیدی"
+      "authorizationHolderReported": "داروسازی دکتر عبیدی",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:cetirizine-abidi-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی برچسب بررسی‌شده مهلت عددی پس از بازکردن ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:nystatin-kimazi": {
       "group": "medicine",
@@ -21277,7 +21875,17 @@
         "approvalGranted": false,
         "afterOpeningOrPreparationFa": "در بخش بررسی‌شدهٔ برچسب، مهلت عددی پس از بازکردن ذکر نشده است."
       },
-      "authorizationHolderReported": "فارماشیمی"
+      "authorizationHolderReported": "فارماشیمی",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "family:ibuprofen-pharmachemi-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "در بخش بررسی‌شدهٔ برچسب، مهلت عددی پس از بازکردن ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "family:acetaminophen-pharmachemi-rectal-125": {
       "group": "medicine",
@@ -21330,7 +21938,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "زیست‌تخمیر"
+      "authorizationHolderReported": "زیست‌تخمیر",
+      "formReportedFa": "ساشه خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:babyeast-zist-takhmir-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:bioformula-osteokid-chocolate-200": {
       "group": "appetite_growth",
@@ -21407,7 +22025,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری شود."
       },
-      "authorizationHolderReported": "یوروویتال"
+      "authorizationHolderReported": "یوروویتال",
+      "formReportedFa": "مکمل مایع خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:eurho-vital-minajuice-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن در یخچال نگهداری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:doobis-protein-child-chocolate-300": {
       "group": "special_nutrition",
@@ -21432,7 +22060,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "دوبیس"
+      "authorizationHolderReported": "دوبیس",
+      "formReportedFa": "پودر خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:doobis-protein-child-chocolate-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:eurho-vital-multiplus-kids-60": {
       "group": "supplement",
@@ -21473,7 +22111,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "یوروویتال"
+      "authorizationHolderReported": "یوروویتال",
+      "formReportedFa": "قرص جویدنی",
+      "inUseReview": {
+        "sourceKey": "pack:eurho-vital-multiplus-kids-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:fisher-kinder-multi-zinc-200": {
       "group": "supplement",
@@ -21644,7 +22292,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "یوروویتال"
+      "authorizationHolderReported": "یوروویتال",
+      "formReportedFa": "قرص جویدنی",
+      "inUseReview": {
+        "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:apovital-immu-aktiv-family-200": {
       "group": "supplement",
@@ -21670,7 +22328,21 @@
         },
         "afterOpeningOrPreparationFa": "پس از بازشدن در شیشه، حتماً داخل یخچال و ظرف سه ماه مصرف شود."
       },
-      "authorizationHolderReported": "آپوویتال"
+      "authorizationHolderReported": "آپوویتال",
+      "formReportedFa": "مکمل مایع خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:apovital-immu-aktiv-family-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن در شیشه، حتماً داخل یخچال و ظرف سه ماه مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 3,
+          "unit": "month"
+        }
+      }
     },
     "pack:eurho-vital-b12-folic-c-30": {
       "group": "supplement",
@@ -21712,7 +22384,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از بازشدن در یخچال نگهداری شود."
       },
-      "authorizationHolderReported": "یوروویتال"
+      "authorizationHolderReported": "یوروویتال",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:eurho-vital-b12-folic-c-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن در یخچال نگهداری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:vitabiotics-wellkid-multivitamin-liquid-150": {
       "group": "supplement",
@@ -21837,7 +22519,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "یوروویتال"
+      "authorizationHolderReported": "یوروویتال",
+      "formReportedFa": "کپسول",
+      "inUseReview": {
+        "sourceKey": "pack:eurho-vital-argizink-plus-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:ams-pedia-well-multi-30": {
       "group": "supplement",
@@ -22126,7 +22818,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "ویواکیدز"
+      "authorizationHolderReported": "ویواکیدز",
+      "formReportedFa": "ساشه خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vivakids-kidybiome-inulin-baby-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:drasanvi-sananitos-appetite-150": {
       "group": "appetite_growth",
@@ -22221,7 +22923,17 @@
         },
         "afterOpeningOrPreparationFa": "بلافاصله پس از مصرف در فرآورده محکم بسته شود."
       },
-      "authorizationHolderReported": "باریج اسانس"
+      "authorizationHolderReported": "باریج اسانس",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:barij-baby-colic-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "بلافاصله پس از مصرف در فرآورده محکم بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:karen-enterameal-pediatrics-vanilla-400": {
       "group": "special_nutrition",
@@ -22247,7 +22959,22 @@
         },
         "afterOpeningOrPreparationFa": "محتویات قوطی را پس از باز کردن حداکثر تا دو هفته مصرف کنید. قوطی بازشده را در یخچال نگذارید. محلول آماده بلافاصله مصرف شود."
       },
-      "authorizationHolderReported": "کارن"
+      "authorizationHolderReported": "کارن",
+      "formReportedFa": "پودر تغذیه تخصصی",
+      "inUseReview": {
+        "sourceKey": "pack:karen-enterameal-pediatrics-vanilla-400",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "محتویات قوطی را پس از باز کردن حداکثر تا دو هفته مصرف کنید. قوطی بازشده را در یخچال نگذارید. محلول آماده بلافاصله مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 2,
+          "unit": "week"
+        },
+        "preparedUse": "immediate"
+      }
     },
     "pack:arian-dr-kids-orange-300": {
       "group": "supplement",
@@ -22301,7 +23028,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "واندا فارمد"
+      "authorizationHolderReported": "واندا فارمد",
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vanda-hemosom-plus-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:pediamond-lactoferrin-orange-30": {
       "group": "supplement",
@@ -22326,7 +23063,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "پدیاموند"
+      "authorizationHolderReported": "پدیاموند",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:pediamond-lactoferrin-orange-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:abian-liqo-mune-250": {
       "group": "supplement",
@@ -22352,7 +23099,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "ابیان فارمد"
+      "authorizationHolderReported": "ابیان فارمد",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:abian-liqo-mune-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:abian-liqo-multi-strawberry-250": {
       "group": "supplement",
@@ -22378,7 +23135,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "ابیان فارمد"
+      "authorizationHolderReported": "ابیان فارمد",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:abian-liqo-multi-strawberry-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:abian-liqo-royal-jelly-250": {
       "group": "supplement",
@@ -22404,7 +23171,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "ابیان فارمد"
+      "authorizationHolderReported": "ابیان فارمد",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:abian-liqo-royal-jelly-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:natures-plenty-teens-multi-30": {
       "group": "supplement",
@@ -22429,7 +23206,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "نیچرز پلنتی"
+      "authorizationHolderReported": "نیچرز پلنتی",
+      "formReportedFa": "کپسول",
+      "inUseReview": {
+        "sourceKey": "pack:natures-plenty-teens-multi-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:artiman-zingaman-120": {
       "group": "appetite_growth",
@@ -22489,7 +23276,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "اسمارتیمکس"
+      "authorizationHolderReported": "اسمارتیمکس",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:smarty-max-attention-focus-150",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری کاملاً بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:alltone-and-infants-30": {
       "group": "supplement",
@@ -22678,6 +23475,16 @@
         ],
         "limitations": "تطبیق برچسب سازنده و عدم اشتباه با کلوی کیدز 40 mg/mL ضروری است",
         "approvalGranted": false
+      },
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:bsk-clever-kids-200-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "pack:meyer-colicaid-30": {
@@ -22783,7 +23590,17 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Minoo-Pharmaceutical-Company-Gripe-Mixture-Syrup.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "داروسازی مینو"
+      "authorizationHolderReported": "داروسازی مینو",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:minoo-gripe-mixture-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:ahura-nini-syrup-120": {
       "group": "colic_support",
@@ -22808,7 +23625,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "اهورا دارو"
+      "authorizationHolderReported": "اهورا دارو",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:ahura-nini-syrup-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:giah-essence-kolitic-30": {
       "group": "colic_support",
@@ -22861,7 +23688,21 @@
         },
         "afterOpeningOrPreparationFa": "در بطری را محکم ببندید. پس از باز کردن بطری حداکثر تا چهار هفته مصرف شود."
       },
-      "authorizationHolderReported": "دینه"
+      "authorizationHolderReported": "دینه",
+      "formReportedFa": "محلول خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:dineh-gripe-water-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "در بطری را محکم ببندید. پس از باز کردن بطری حداکثر تا چهار هفته مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 4,
+          "unit": "week"
+        }
+      }
     },
     "pack:barij-appetizer-elephant-120": {
       "group": "appetite_growth",
@@ -22889,7 +23730,17 @@
           ]
         }
       },
-      "authorizationHolderReported": "باریج اسانس"
+      "authorizationHolderReported": "باریج اسانس",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:barij-appetizer-elephant-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:dana-omega3-plus-acde-60": {
       "group": "supplement",
@@ -22914,7 +23765,17 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "دانا"
+      "authorizationHolderReported": "دانا",
+      "formReportedFa": "سافت‌ژل",
+      "inUseReview": {
+        "sourceKey": "pack:dana-omega3-plus-acde-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: دور از نور و گرما و با درپوش محکم نگهداری شود؛ قطره‌چکان پس از مصرف تمیز/خشک شود و تاریخ بازشدن روی بطری یادداشت گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:hihealth-app-fizz-kids-20": {
       "group": "appetite_growth",
@@ -22939,7 +23800,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "های‌هلث"
+      "authorizationHolderReported": "های‌هلث",
+      "formReportedFa": "قرص جوشان",
+      "inUseReview": {
+        "sourceKey": "pack:hihealth-app-fizz-kids-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:hihealth-app-fizz-20": {
       "group": "appetite_growth",
@@ -23156,7 +24027,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از هر بار استفاده در بطری کاملاً بسته شود."
       },
-      "authorizationHolderReported": "ویتان"
+      "authorizationHolderReported": "ویتان",
+      "formReportedFa": "مایع خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vitane-liquid-orange-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار استفاده در بطری کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:hihealth-orix-ors-orange-12": {
       "group": "oral_rehydration",
@@ -23393,7 +24274,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری محکم بسته شود."
       },
-      "authorizationHolderReported": "خوارزمی"
+      "authorizationHolderReported": "خوارزمی",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:kharazmi-l-arginine-peach-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری محکم بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:pediabest-multi-iron-zinc-30": {
       "group": "supplement",
@@ -23643,7 +24534,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "خوارزمی"
+      "authorizationHolderReported": "خوارزمی",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vitarol-kharazmi-d3-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری محکم بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:apovital-new-calciumsoft-200": {
       "group": "supplement",
@@ -23748,7 +24649,17 @@
         },
         "afterOpeningOrPreparationFa": "بعد از هر مصرف در بطری محکم بسته شود."
       },
-      "authorizationHolderReported": "خوارزمی"
+      "authorizationHolderReported": "خوارزمی",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:kharazmi-calcium-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "بعد از هر مصرف در بطری محکم بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:nora-calci-plus": {
       "group": "supplement",
@@ -23999,7 +24910,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از بازشدن درب، در یخچال نگهداری شود."
       },
-      "authorizationHolderReported": "ساپلکس"
+      "authorizationHolderReported": "ساپلکس",
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:supplex-calcium-300",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن درب، در یخچال نگهداری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:daymond-pediamond-dha-vitamin-d-30": {
       "group": "supplement",
@@ -24276,6 +25197,16 @@
         "storage": "below 25°C in a dry place",
         "limitations": "صفحه جهانی مصرف بزرگسال را گزارش می‌کند؛ برای کودک تعمیم داده نشود",
         "approvalGranted": false
+      },
+      "formReportedFa": "شربت",
+      "inUseReview": {
+        "sourceKey": "pack:vivatune-osticap-liquid-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن پلمپ شیشه، در یخچال نگهداری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "pack:alhavi-trid3-120-white-cap": {
@@ -25397,7 +26328,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از بازکردن بطری، در یخچال نگهداری شود."
       },
-      "authorizationHolderReported": "EuRho Vital"
+      "authorizationHolderReported": "EuRho Vital",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:eurhovital-ad3k2-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن بطری، در یخچال نگهداری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:holland-barrett-healthy-kids-vitamin-d3-30": {
       "group": "supplement",
@@ -25601,7 +26542,21 @@
         },
         "afterOpeningOrPreparationFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا سه ماه پس از بازکردن مصرف شود."
       },
-      "authorizationHolderReported": "ویتابیوتیکس تهران (تحت لیسانس Vitabiotics انگلستان؛ تولید قراردادی داخلی)"
+      "authorizationHolderReported": "ویتابیوتیکس تهران (تحت لیسانس Vitabiotics انگلستان؛ تولید قراردادی داخلی)",
+      "formReportedFa": "مایع خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vitabiotics-immunace-liquid-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از مصرف در بطری را کاملاً ببندید. حداکثر تا سه ماه پس از بازکردن مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 3,
+          "unit": "month"
+        }
+      }
     },
     "pack:baby-and-dad-royal-sleep-30": {
       "group": "supplement",
@@ -25660,7 +26615,17 @@
         },
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی این بخش از بسته مهلت عددی ذکر نشده است."
       },
-      "authorizationHolderReported": "تحت لیسانس Vitane آلمان"
+      "authorizationHolderReported": "تحت لیسانس Vitane آلمان",
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:vitane-irovit-lipo-forte-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری را محکم ببندید. روی این بخش از بسته مهلت عددی ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:alltone-allbone-liquid-200": {
       "group": "appetite_growth",
@@ -25868,6 +26833,20 @@
         "original": "250 میلی‌گرم در 5 میلی‌لیتر (اورسودوکسی‌کولیک اسید)",
         "referenceLead": "https://rahapharm.com/CAT/BILDEX250.pdf",
         "approvalGranted": false
+      },
+      "formReportedFa": "سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:bildex-raha-250",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "چهار ماه پس از اولین بازکردن بطری، باقی‌مانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 4,
+          "unit": "month"
+        }
       }
     },
     "pack:joyfast-ofogh-120": {
@@ -26372,6 +27351,16 @@
         "original": "125 میکروگرم در هر پاف (فلوتیکازون پروپیونات)",
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/inhaler/flutizox/flutizox125.jpg",
         "approvalGranted": false
+      },
+      "formReportedFa": "اسپری استنشاقی",
+      "inUseReview": {
+        "sourceKey": "pack:flutizox-jaber-mdi-125-120",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "در بروشور این بسته مهلت جداگانه‌ای پس از شروع مصرف ذکر نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "pack:salmex-sina-mdi-25-200": {
@@ -26622,7 +27611,17 @@
         "referenceLead": "https://asamdaroo.com/product/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "گسترش میلاد فارمد"
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:gmp-prodigest-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:ardene-healing-soothing-50": {
       "group": "skin_care",
@@ -26675,7 +27674,17 @@
         "referenceLead": "https://gmp-co.ir/%da%a9%d9%be%d8%b3%d9%88%d9%84-%d9%be%d8%b1%d9%88%d9%81%d9%84%d9%88%d8%b1/",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "گسترش میلاد فارمد"
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "formReportedFa": "کپسول خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:gmp-proflor-pouya-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:iramox-kosar-125": {
       "group": "medicine",
@@ -27374,7 +28383,17 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "سیمرغ داروی عطار"
+      "authorizationHolderReported": "سیمرغ داروی عطار",
+      "formReportedFa": "شربت خوراکی",
+      "inUseReview": {
+        "sourceKey": "pack:simorgh-calmerz-orange-syrup-200",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری بسته شود. برای مهلت مصرف پس از بازکردن، برچسب یا بروشور همین بسته را بررسی کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
+      }
     },
     "pack:arvand-premilatic-20-tablets-60": {
       "group": "medicine",
@@ -27413,6 +28432,16 @@
         "original": "۲۰ میلی‌گرم در هر قرص",
         "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/main/docs/review/source-originals/20261223-owner-shelf-fronts/arvand-premilatic-20-tablets-60-front.webp",
         "approvalGranted": false
+      },
+      "formReportedFa": "قرص خوراکی روکش‌دار",
+      "inUseReview": {
+        "sourceKey": "pack:arvand-premilatic-20-tablets-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مستند بروشوری: در بسته‌بندی اصلی، دور از رطوبت، نور مستقیم و دسترس کودک نگهداری شود و پیش از مصرف تاریخ انقضا و ظاهر فرآورده کنترل گردد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "requiresPackCheck": true
       }
     },
     "pack:colda-maris-throat-carragelose-20": {
