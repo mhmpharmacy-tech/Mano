@@ -1454,8 +1454,8 @@ class CatalogReferenceProfilesTest {
         }
         val displayNotes = notes.map(::atlasAfterOpeningDisplayNoteFa)
         assertEquals(711, notes.size)
-        assertEquals(329, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
-        assertEquals(382, notes.zip(displayNotes).count { (raw, display) -> raw == display })
+        assertEquals(328, displayNotes.count { it == ATLAS_AFTER_OPENING_UNVERIFIED_FA })
+        assertEquals(383, notes.zip(displayNotes).count { (raw, display) -> raw == display })
         assertEquals(
             6,
             notes.zip(displayNotes)
@@ -1465,6 +1465,10 @@ class CatalogReferenceProfilesTest {
                 .size,
         )
 
+        val kimazi = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json")).getValue("family:nystatin-kimazi")
+        val discard = atlasAfterOpeningDisplayNoteFa(kimazi.afterOpeningNoteFa).orEmpty()
+        assertTrue(discard.contains("۷ روز پس از تهیه"))
+        assertTrue(discard.contains("طول دورهٔ درمان نیست"))
         val exactFixture = "برچسب همین بسته: مدت پس از بازشدن برابر با مقدار درج‌شده روی جعبه است."
         assertEquals(exactFixture, atlasAfterOpeningDisplayNoteFa(exactFixture))
         assertNull(atlasAfterOpeningDisplayNoteFa(null))
