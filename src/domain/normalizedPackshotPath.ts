@@ -52,9 +52,9 @@ export function isReconstructedPackshot(path:string):boolean {
 }
 
 const guideKeys = new Set(['family:bebelac-ha-400', 'family:rhinop-spray-09', 'family:adwikid-alhavi']);
-export function packshotNotice(displayPath: string): string {
+export function packshotNotice(displayPath: string): string | null {
   const match = upgrades.entries.find(asset => asset.displayPath === displayPath);
   return match && guideKeys.has(match.key) && isReconstructedPackshot(displayPath)
-    ? 'تصویر راهنماست؛ متن برچسب قابل استناد نیست.'
+    ? null
     : 'بازسازی تصویری بسته؛ متن برچسب قابل استناد نیست.';
 }

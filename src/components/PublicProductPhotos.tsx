@@ -241,7 +241,7 @@ export function PublicProductPhotos({ category: fixedCategory, atlasMode = false
             {product.reportedIdentity?.strength&&<span data-testid="atlas-result-strength" className="min-w-0 max-w-full [overflow-wrap:anywhere] rounded-md bg-[var(--mano-primary-soft)] px-2 py-1 font-extrabold tabular-nums text-[var(--mano-primary)]" dir="auto">{product.reportedIdentity.strength}</span>}
             {product.reportedIdentity?.form&&<span className="break-words rounded-md border border-[var(--mano-border)] px-2 py-1">{product.reportedIdentity.form}</span>}
           </div>
-          {thumbnail && isReconstructedPackshot(normalizedPackshotPath(thumbnail)) && !photoStatus?.includes('بازسازی') && <p className="text-xs">{packshotNotice(normalizedPackshotPath(thumbnail))}</p>}{photoStatus && <p className="text-xs" data-testid="atlas-result-photo-status">{photoStatus}</p>}{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
+          {thumbnail && isReconstructedPackshot(normalizedPackshotPath(thumbnail)) && packshotNotice(normalizedPackshotPath(thumbnail)) && !photoStatus?.includes('بازسازی') && <p className="text-xs">{packshotNotice(normalizedPackshotPath(thumbnail))}</p>}{photoStatus && <p className="text-xs" data-testid="atlas-result-photo-status">{photoStatus}</p>}{thumbnail && identificationPath && thumbnail===identificationPath && <p className="rounded-lg border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-950 dark:bg-amber-950 dark:text-amber-100">{identification?.warning}</p>}<AtlasDetailLink productKey={product.key}/>
           </div>
           </div>
         </li>;
@@ -414,7 +414,7 @@ function PublicPackagePhoto({ photo, atlasMode, compact=false }: { photo: (typeo
       </a>}
     <figcaption className={(compact?"min-w-0":"mt-2")+" space-y-1 text-sm leading-6"}>
       <p className="break-words font-medium">{galleryTitle(photo)}</p><p className="text-xs text-[var(--mano-muted)]">{ATLAS_CATEGORIES[photo.category] ?? photo.category}</p><PackageIdentity photo={photo}/>
-      {(photo.visualKind === 'reference_reconstruction' || isReconstructedPackshot(displayPath)) && <p className="text-[var(--mano-muted)]">{packshotNotice(displayPath)}</p>}
+      {(photo.visualKind === 'reference_reconstruction' || isReconstructedPackshot(displayPath)) && packshotNotice(displayPath) && <p className="text-[var(--mano-muted)]">{packshotNotice(displayPath)}</p>}
       {photo.productKey === 'family:salbutamol-jaber-mdi-200' && <p className="text-[var(--mano-muted)]">اصالت تصویر و متن برچسب تأیید نشده است.</p>}
     </figcaption>
     {atlasMode&&<div className={compact?"col-span-full":""}><AtlasDetailLink productKey={photo.productKey}/></div>}

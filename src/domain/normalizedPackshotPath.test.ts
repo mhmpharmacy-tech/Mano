@@ -104,10 +104,15 @@ test('detail and zoom never upgrade an image with a different or empty supplied 
   }
 });
 
-test('guide captions remain scoped and never validate label text', () => {
-  for (const asset of upgrades.entries.filter(a => isReconstructedPackshot(a.displayPath))) {
-    const notice = packshotNotice(asset.displayPath);
-    assert.ok(notice.includes('متن برچسب قابل استناد نیست.'));
-    assert.equal(notice.includes('بازسازی'), asset.key.startsWith('family:tacril-'));
+test('only three approved guide images omit their captions; provenance stays intact', () => {
+  const hidden = upgrades.entries.filter(a => packshotNotice(a.displayPath) === null);
+  assert.deepEqual(hidden.map(a => a.key).sort(), ['family:adwikid-alhavi','family:bebelac-ha-400','family:rhinop-spray-09']);
+  for (const asset of hidden) {
+    assert.ok(isReconstructedPackshot(asset.displayPath));
+    assert.equal(asset.labelTextVerified, false);
+    assert.equal(asset.clinicalApprovalGranted, false);
+  }
+  for (const asset of upgrades.entries.filter(a => a.key.startsWith('family:tacril-'))) {
+    assert.match(packshotNotice(asset.displayPath) ?? '', /بازسازی تصویری/);
   }
 });
