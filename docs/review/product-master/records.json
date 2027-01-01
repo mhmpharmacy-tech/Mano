@@ -374,6 +374,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است.",
         "packAsRecorded": "200 mL",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شربت",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است.",
+        "approvalGranted": false
       }
     },
     "base:eurhovital-baby-juice": {
@@ -704,6 +712,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود.",
         "packAsRecorded": "30 mL",
         "restriction": "تأیید قبلی داروساز حفظ شود و مقدار از متن آرشیوی جایگزین نشود."
+      },
+      "formReview": {
+        "candidateFa": "قطره",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود.",
+        "approvalGranted": false
       }
     },
     "base:kimiakala-lipiferr-forte": {
@@ -1429,7 +1445,17 @@
         "reportedCompositionFa": "ویتامین A و ویتامین D3 (مقدار دقیق نیازمند تطبیق برچسب بسته)"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)"
+      "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-ad-drops",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "فقط در صورت تطابق با برچسب آرشیوی موزی ۳۰ میلی‌لیتری (انقضای نمونه ۲۰۲۲)؛ برچسب بستهٔ فعلی ملاک است. پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "requiresPackCheck": true
+      }
     },
     "base:hihealth-camvit-ad": {
       "group": "supplement",
@@ -1584,6 +1610,20 @@
         "formFa": "قطره خوراکی",
         "storageFa": "در محل خشک و خنک، دور از گرما و نور نگهداری شود.",
         "afterOpeningOrPreparationFa": "پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:dayonix-kidssi-ad",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن در یخچال نگهداری شود و حداکثر تا ۳۰ روز مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 30,
+          "unit": "day"
+        }
       }
     },
     "base:zisttakhmir-pedilact": {
@@ -2113,6 +2153,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود.",
         "packAsRecorded": "200 mL",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شربت",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود.",
+        "approvalGranted": false
       }
     },
     "base:sanostol-omega3": {
@@ -2140,6 +2188,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود.",
         "packAsRecorded": "155 mL",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شربت",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود.",
+        "approvalGranted": false
       }
     },
     "base:pediabest-omega3": {
@@ -2255,6 +2311,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند.",
         "packAsRecorded": "200 mL",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شربت",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند.",
+        "approvalGranted": false
       }
     },
     "base:eurhovital-osteo-juice": {
@@ -2449,6 +2513,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند.",
         "packAsRecorded": "300 mL",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شربت",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند.",
+        "approvalGranted": false
       }
     },
     "base:healthaid-argitall": {
@@ -2539,6 +2611,20 @@
         "storageFa": "در جای خشک و خنک و دور از گرما نگهداری شود.",
         "formFa": "شربت خوراکی",
         "approvalGranted": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kinder-l-arginine-plus",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن در یخچال در دمای ۲ تا ۸ درجهٔ سانتی‌گراد نگهداری شود و فقط تا یک ماه قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
       }
     },
     "base:pediabest-sleep": {
@@ -2924,6 +3010,14 @@
         "archivedConflictFa": "اگر روی بطری «سر و بدن» نوشته شده، کارت «شامپو سر و بدن بچه سوییت اسلیپ ایروکس» را بررسی کنید. مشخصات مدل فقط مو را به آن تعمیم ندهید. این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
         "packAsRecorded": null,
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شامپو",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "اگر روی بطری «سر و بدن» نوشته شده، کارت «شامپو سر و بدن بچه سوییت اسلیپ ایروکس» را بررسی کنید. مشخصات مدل فقط مو را به آن تعمیم ندهید. این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
+        "approvalGranted": false
       }
     },
     "base:irox-baby-body-lotion": {
@@ -3302,6 +3396,20 @@
         "formFa": "پودر شیر خشک",
         "storageFa": "در جای خشک و خنک نگهداری شود؛ پیش از تاریخ انقضای درج‌شده زیر قوطی مصرف شود.",
         "afterOpeningOrPreparationFa": "فقط پودر خشک: هر بار پس از مصرف در قوطی را محکم ببندید؛ پودر تا سه هفته پس از باز کردن قوطی قابل مصرف است."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-2",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "فقط پودر خشک: هر بار پس از مصرف در قوطی را محکم ببندید؛ پودر تا سه هفته پس از باز کردن قوطی قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 3,
+          "unit": "week"
+        }
       }
     },
     "base:nan-optipro-3": {
@@ -3326,6 +3434,20 @@
         "formFa": "پودر شیر خشک",
         "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید.",
         "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-3",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 3,
+          "unit": "week"
+        }
       }
     },
     "base:nan-ha-1": {
@@ -3358,7 +3480,21 @@
         "currentRecallStatus": "unverified"
       },
       "formReportedFa": "پودر شیر خشک",
-      "authorizationHolderReported": "نستله (Nestlé)"
+      "authorizationHolderReported": "نستله (Nestlé)",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-ha-1",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر قوطی ۴۰۰ گرمی تا سه هفته پس از بازکردن و پیش از انقضای چاپ‌شده؛ قوطی را خشک و خنک و محکم بسته نگه دارید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 3,
+          "unit": "week"
+        }
+      }
     },
     "base:bebelac-1": {
       "group": "formula",
@@ -3462,6 +3598,20 @@
         "formFa": "پودر شیر خشک",
         "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
         "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-3",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۴ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 4,
+          "unit": "week"
+        }
       }
     },
     "base:bebelac-ar": {
@@ -3607,6 +3757,16 @@
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
         }
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-plus-1",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "requiresPackCheck": true
       }
     },
     "base:biomil-2": {
@@ -3647,6 +3807,16 @@
           "scope": "general_powdered_infant_formula",
           "noteFa": "ابتدا آب را اندازه بگیرید. مقدار پودر را از روی دستور همان قوطی تعیین کنید."
         }
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-2",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "requiresPackCheck": true
       }
     },
     "base:biomil-soy": {
@@ -3682,6 +3852,16 @@
         "comparisonGroupFa": "فرمول با نام تخصصی",
         "approvalGranted": false,
         "variantAsNamed": "Soy"
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-soy",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. فقط نمونهٔ فاسکا بلژیک ۴۰۰ گرمی: محتویات قوطی پودر حداکثر ۳۰ روز پس از نخستین بازشدن استفاده شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "requiresPackCheck": true
       }
     },
     "base:supramil-1": {
@@ -3784,6 +3964,20 @@
         "formFa": "پودر شیر خشک",
         "storageFa": "فقط برای قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید.",
         "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:guigoz-1",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 3,
+          "unit": "week"
+        }
       }
     },
     "family:cerelac-wheat-milk": {
@@ -5764,7 +5958,17 @@
         "reportedCompositionFa": "کتوتیفن"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "بهستان دارو"
+      "authorizationHolderReported": "بهستان دارو",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketof-behestan",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مرجع خارجی؛ نه تأیید بستهٔ ایران. طبق برچسب بازار رومانی، بعد از بازکردن بطری تا ۴ هفته در بسته اصلی و دمای کمتر از ۲۵ درجه.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "requiresPackCheck": true
+      }
     },
     "family:amoxicillin-kowsar": {
       "group": "medicine",
@@ -5803,7 +6007,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی کوثر",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-kowsar",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از تهیه: در یخچال، دور از یخ‌زدگی؛ پس از ۷ روز دورریز.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:amoxicillin-farabi": {
       "group": "medicine",
@@ -5842,7 +6060,20 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "دارو سازی فارابی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-farabi",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از آماده‌سازی: ۱۴ روز در یخچال ۲ تا ۸ درجه یا ۷ روز در دمای اتاق ۲۰ تا ۲۵ درجه سانتی‌گراد.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "daysByStorage": {
+          "roomTemperature": 7,
+          "refrigerated": 14
+        }
+      }
     },
     "family:amoxicillin-loghman": {
       "group": "medicine",
@@ -5881,7 +6112,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروئی و بهداشتی لقمان",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-loghman",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 14,
+          "unit": "day"
+        }
+      }
     },
     "family:amorax-dana": {
       "group": "medicine",
@@ -5920,7 +6165,20 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی دانا",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amorax-dana",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "daysByStorage": {
+          "roomTemperature": 7,
+          "refrigerated": 14
+        }
+      }
     },
     "family:afamox-afachemi": {
       "group": "medicine",
@@ -5959,7 +6217,20 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "آفا شیمی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afamox-afachemi",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از تهیه: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ سپس دورریز.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "daysByStorage": {
+          "roomTemperature": 7,
+          "refrigerated": 14
+        }
+      }
     },
     "family:amoxil-jaber": {
       "group": "medicine",
@@ -5998,7 +6269,20 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی جابرابن حیان",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxil-jaber",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "daysByStorage": {
+          "roomTemperature": 7,
+          "refrigerated": 14
+        }
+      }
     },
     "family:cefixime-tehranchemie": {
       "group": "medicine",
@@ -6090,7 +6374,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "آفا شیمی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 14,
+          "unit": "day"
+        }
+      }
     },
     "family:loprax-exir": {
       "group": "medicine",
@@ -6228,7 +6526,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی کوثر",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت ۱۰ روزه از زمان آماده‌سازی محاسبه می‌شود، نه از نخستین بازکردن درپوش. مهلت مستقلی برای بازشدن پودر خشک در منبع مشخص نشده است؛ مدت درمان مطابق نسخهٔ پزشک است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 10,
+          "unit": "day"
+        }
+      }
     },
     "family:clavonate-arad": {
       "group": "medicine",
@@ -6276,7 +6588,17 @@
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "400 mg + 57 mg/5 mL"
       },
-      "authorizationHolderReported": "سلامت سازان آراد دارو"
+      "authorizationHolderReported": "سلامت سازان آراد دارو",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clavonate-arad",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "فقط برای بستهٔ ۱۰۰ میلی‌لیتری آتابای با همین برچسب: پس از آماده‌سازی در یخچال ۲ تا ۸ درجه نگهداری و از یخ‌زدگی محافظت شود. روی این بسته بازهٔ ۷ تا ۱۰ روز ذکر شده؛ زمان دقیق دورریز را با داروساز و بروشور همین چاپ تطبیق دهید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "requiresPackCheck": true
+      }
     },
     "family:coamoxiclav-jaber": {
       "group": "medicine",
@@ -6320,7 +6642,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی جابرابن حیان",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-jaber",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "سوسپانسیون آماده را در یخچال نگه دارید و از یخ‌زدگی محافظت کنید. پس از ۷ روز باقی‌مانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:zimexir-exir": {
       "group": "medicine",
@@ -6359,7 +6695,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی اکسیر",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zimexir-exir",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "سوسپانسیون آماده را در یخچال نگهداری و از یخ‌زدگی محافظت کنید. باقی‌مانده را ۱۰ روز پس از تهیه دور بریزید. این مهلت، طول درمان نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 10,
+          "unit": "day"
+        }
+      }
     },
     "family:azithromycin-toliddaru": {
       "group": "medicine",
@@ -6452,7 +6802,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "دارو سازی فارابی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از آماده‌سازی، سوسپانسیون تا ۷ روز در دمای اتاق قابل استفاده است. از یخ‌زدگی محافظت شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:ondansetron-exir": {
       "group": "medicine",
@@ -6631,7 +6995,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی امین",
-      "formReportedFa": "سوسپانسیون قطره خوراکی"
+      "formReportedFa": "سوسپانسیون قطره خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:simethicone-amin",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن درب ظرف و قراردادن قطره‌چکان بر روی آن، تا یک ماه قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:dimetin-toliddaru": {
       "group": "medicine",
@@ -6710,7 +7088,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای شهردارو",
-      "formReportedFa": "سوسپانسیون قطره خوراکی"
+      "formReportedFa": "سوسپانسیون قطره خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن در فلزی و گذاشتن قطره‌چکان بر بطری، تا یک ماه قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:dicolic-kharazmi": {
       "group": "medicine",
@@ -7355,7 +7747,21 @@
         },
         "approvalGranted": false
       },
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nystat-jaber",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از آماده‌سازی، سوسپانسیون تا ۷ روز در یخچال قابل نگهداری است؛ از یخ‌زدگی محافظت کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:nystatin-emad": {
       "group": "medicine",
@@ -7394,7 +7800,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی عماد درمان پارس",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nystatin-emad",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "سوسپانسیون آماده‌شده در یخچال تا ۷ روز پایدار است؛ از یخ‌زدگی محافظت شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:saline-ani-spray-065": {
       "group": "medicine",
@@ -7803,7 +8223,17 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی امین",
-      "formReportedFa": "قطره بینی"
+      "formReportedFa": "قطره بینی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-amin-drop",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "طبق پنل انگلیسی باقیمانده ۳۰ روز بعد از بازشدن دور ریخته شود (پنل فارسی یک ماه).",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "requiresPackCheck": true
+      }
     },
     "family:rinosaltin-sina": {
       "group": "medicine",
@@ -8299,6 +8729,20 @@
         "formFa": "محلول خوراکی",
         "storageFa": "داخل جعبه در محل خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
         "afterOpeningOrPreparationFa": "پس از هر بار مصرف در بطری را محکم ببندید و حداکثر تا ۴ هفته پس از اولین بازکردن مصرف کنید."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:gripe-mixture-nurse-harveyse",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار مصرف در بطری را محکم ببندید و حداکثر تا ۴ هفته پس از اولین بازکردن مصرف کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 4,
+          "unit": "week"
+        }
       }
     },
     "family:dentikid-barij": {
@@ -8855,6 +9299,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
         "packAsRecorded": "370 گرم",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شیر خشک",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
+        "approvalGranted": false
       }
     },
     "family:similac-total-comfort-1-400": {
@@ -8882,6 +9334,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
         "packAsRecorded": "360 گرم",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شیر خشک",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+        "approvalGranted": false
       }
     },
     "family:similac-total-comfort-2-400": {
@@ -8909,6 +9369,14 @@
         "archivedConflictFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
         "packAsRecorded": "360 گرم",
         "restriction": "بازبینی نسخه و بسته پیش از مقایسه"
+      },
+      "formReview": {
+        "candidateFa": "شیر خشک",
+        "sourceField": "name",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "status": "identity_conflict",
+        "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
+        "approvalGranted": false
       }
     },
     "family:pediasure-fsmp-400": {
@@ -8933,6 +9401,20 @@
         "formFa": "پودر مکمل غذایی",
         "storageFa": "فقط برای مدل وانیلی قوطی ۴۰۰ گرمی: پس از بازکردن، درِ قوطی را محکم ببندید و پودر را در جای خشک و خنک نگه دارید. در یخچال نگذارید.",
         "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediasure-fsmp-400",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳ هفته پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 3,
+          "unit": "week"
+        }
       }
     },
     "family:guigoz-2-400": {
@@ -9259,6 +9741,20 @@
         "storageFa": "طبق سازنده زیر ۲۵ درجه، دور از نور و رطوبت.",
         "formFa": "قطره خوراکی",
         "approvalGranted": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:liposofer-multi",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "طبق سازنده، همین مدل مولتی ۳۰ میلی‌لیتری تا سه ماه پس از بازکردن، در دمای زیر ۲۵ درجه.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 3,
+          "unit": "month"
+        }
       }
     },
     "family:firooz-soap-aloe": {
@@ -9403,7 +9899,20 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی دانا",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amorax-dana-125",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در دمای اتاق یا ۱۴ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "daysByStorage": {
+          "roomTemperature": 7,
+          "refrigerated": 14
+        }
+      }
     },
     "family:amoxicillin-tehranchemie-125": {
       "group": "medicine",
@@ -9500,7 +10009,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی تهران شیمی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:amoxicillin-loghman-125": {
       "group": "medicine",
@@ -9539,7 +10062,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروئی و بهداشتی لقمان",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از تهیه در یخچال نگهداری و از یخ‌زدگی محافظت شود. باقیمانده پس از ۱۴ روز از زمان تهیه دور ریخته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 14,
+          "unit": "day"
+        }
+      }
     },
     "family:coamoxiclav-shafa-125": {
       "group": "medicine",
@@ -9641,7 +10178,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "آفا شیمی",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "مهلت نگهداری از زمان تهیهٔ سوسپانسیون: ۷ روز در یخچال؛ از یخ‌زدگی محافظت کنید و پس از مهلت مربوط، باقی‌مانده را دور بریزید. این مهلت، طول درمان نیست؛ دورهٔ درمان را طبق نسخه دنبال کنید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 7,
+          "unit": "day"
+        }
+      }
     },
     "family:faramox-bd-200": {
       "group": "medicine",
@@ -9858,7 +10409,21 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "دارو سلامت فارمد"
+      "authorizationHolderReported": "دارو سلامت فارمد",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hihealth-felip-30",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از باز شدن درب، طی مدت یک ماه مصرف شود. پس از آماده‌سازی در دمای ۲ تا ۸ درجه سانتی‌گراد نگهداری و از یخ‌زدگی جلوگیری شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:shayegan-quatrekids-zinc-30": {
       "group": "supplement",
@@ -10321,6 +10886,20 @@
         "formFa": "قطره خوراکی",
         "storageFa": "داخل جعبه، در جای خشک و خنک، دور از نور و دسترس کودکان نگهداری شود.",
         "afterOpeningOrPreparationFa": "پس از باز شدن بطری حداکثر تا ۳ ماه مصرف شود؛ درب ظرف کاملاً بسته شود."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-ultra-d3-30",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از باز شدن بطری حداکثر تا ۳ ماه مصرف شود؛ درب ظرف کاملاً بسته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 3,
+          "unit": "month"
+        }
       }
     },
     "family:bsk-kid3-15": {
@@ -11360,7 +11939,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "کارخانجات دارو پخش",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازکردن در ظرف و قراردادن قطره‌چکان بر روی آن تا ۱۵ روز قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 15,
+          "unit": "day"
+        }
+      }
     },
     "family:metoclopramide-amin-15": {
       "group": "medicine",
@@ -11399,7 +11992,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی امین",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-amin-15",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "از زمان بازکردن ظرف و قرار دادن قطره‌چکان، یک ماه قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:metoclopramide-behsa-15": {
       "group": "medicine",
@@ -11438,7 +12045,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی بهسا",
-      "formReportedFa": "قطره خوراکی"
+      "formReportedFa": "قطره خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "از زمان بازکردن شیشه و نصب قطره‌چکان، ۳۰ روز قابل مصرف است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 30,
+          "unit": "day"
+        }
+      }
     },
     "family:metoclopramide-hakim-15": {
       "group": "medicine",
@@ -12705,6 +13326,16 @@
         "referenceLead": "https://pillix.ir/medicine/med-3fk8",
         "status": "indexed_listing_only",
         "approvalGranted": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "طبق بروشور سوئدی، ویال‌های بازنشدهٔ داخل پاکت را ظرف سه ماه از بازکردن فویل مصرف کنید. برچسب همین بسته ملاک است. این مهلت برای ویال بازشده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "foil_opening",
+        "requiresPackCheck": true
       }
     },
     "family:pulmicort-cobel-neb-025": {
@@ -12748,6 +13379,16 @@
         "manufacturer": "Astrazeneca Ab",
         "manufacturingCountry": "سوئد",
         "packCount": "20 آمپول در 1 جعبه"
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-025",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "طبق بروشور سوئدی، ویال‌های بازنشدهٔ داخل پاکت را ظرف سه ماه از بازکردن فویل مصرف کنید. برچسب همین بسته ملاک است. این مهلت برای ویال بازشده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "foil_opening",
+        "requiresPackCheck": true
       }
     },
     "family:budecort-koushan-neb-05": {
@@ -13531,7 +14172,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
-      "formReportedFa": "اسپری سوسپانسیون بینی"
+      "formReportedFa": "اسپری سوسپانسیون بینی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mometomax-nasal-20",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار استفاده درپوش را محکم ببندید؛ دارو تا دو ماه پس از اولین مصرف قابل استفاده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 2,
+          "unit": "month"
+        }
+      }
     },
     "family:megacort-nasal-15": {
       "group": "medicine",
@@ -13616,7 +14271,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی رها اصفهان",
-      "formReportedFa": "اسپری سوسپانسیون بینی"
+      "formReportedFa": "اسپری سوسپانسیون بینی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "بعد از هر بار مصرف درپوش را محکم ببندید. یک ماه پس از بازشدن درپوش ظرف، باقی‌ماندهٔ دارو را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:restanex-sina-nasal-20": {
       "group": "medicine",
@@ -13808,6 +14477,20 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://pillix.ir/medicine/med-buxr",
         "approvalGranted": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "طبق خوانش بروشور همین مدل توسط داروساز: تا یک ماه پس از اولین مصرف.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
       }
     },
     "family:seroflo-koushan-mdi-25-125": {
@@ -13895,7 +14578,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:clobiotic-sina-10": {
       "group": "medicine",
@@ -13937,7 +14634,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-10",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از باز شدن زیر ۳۰ درجهٔ سانتی‌گراد نگهداری کنید. پس از هر بار استفاده در بطری را ببندید و ۲۱ روز پس از اولین بازکردن، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:ciplex-sina-5": {
       "group": "medicine",
@@ -13979,7 +14690,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "یک ماه پس از باز شدن درپوش ظرف، باقیمانده دارو دور ریخته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:ciplex-sina-10": {
       "group": "medicine",
@@ -14021,7 +14746,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-10",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
       "group": "medicine",
@@ -14107,7 +14846,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر بار استفاده در بطری را ببندید. یک ماه پس از اولین بازکردن بطری، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:ketozifen-behvazan-5": {
       "group": "medicine",
@@ -14138,7 +14891,21 @@
         ]
       },
       "formReportedFa": "محلول قطره چشمی",
-      "authorizationHolderReported": "داروسازی بهوزان"
+      "authorizationHolderReported": "داروسازی بهوزان",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "تاریخ اولین بازکردن بطری را یادداشت کنید. قطرهٔ چشمی باقی‌مانده را ۲۸ روز (۴ هفته) پس از اولین بازکردن بطری دور بریزید. اگر تاریخ انقضا زودتر است، همان تاریخ ملاک است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 28,
+          "unit": "day"
+        }
+      }
     },
     "family:ketson-toliddaru-5": {
       "group": "medicine",
@@ -14169,7 +14936,21 @@
         ]
       },
       "formReportedFa": "محلول قطره چشمی",
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "تاریخ اولین بازکردن بطری را یادداشت کنید. قطرهٔ چشمی باقی‌مانده را ۲۸ روز (۴ هفته) پس از اولین بازکردن بطری دور بریزید. اگر تاریخ انقضا زودتر است، همان تاریخ ملاک است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 28,
+          "unit": "day"
+        }
+      }
     },
     "family:olantin-sina-5": {
       "group": "medicine",
@@ -14211,7 +14992,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:olantin-sina-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "یک ماه پس از باز شدن درپوش ظرف، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:sinatears-sina-10": {
       "group": "medicine",
@@ -14250,7 +15045,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "لابراتوارهای سینا دارو",
-      "formReportedFa": "محلول قطره چشمی"
+      "formReportedFa": "محلول قطره چشمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sinatears-sina-10",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "یک ماه بعد از باز شدن درپوش، باقی‌مانده دور ریخته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
+      }
     },
     "family:phenolglycerin-kimiagar-10": {
       "group": "medicine",
@@ -14294,6 +15103,20 @@
         ],
         "basis": "formula_only_not_per_bottle",
         "volumeConversionAllowed": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:phenolglycerin-kimiagar-10",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از هر مصرف درب ظرف محکم بسته شود؛ حداکثر ۲۰ روز پس از باز شدن درب بطری قابل استفاده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 20,
+          "unit": "day"
+        }
       }
     },
     "family:phenolglycerin-hannan-10": {
@@ -14388,6 +15211,20 @@
         "sourceField": "reportedStrengthFa",
         "referenceLead": "https://pillix.ir/medicine/med-joij",
         "approvalGranted": false
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mixacort-sina-5",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از بازشدن در دمای کمتر از ۳۰ درجه نگهداری و پس از یک ماه باقیمانده دور ریخته شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
       }
     },
     "family:otisept-sina-10": {
@@ -14432,6 +15269,20 @@
             "reported": "2%"
           }
         ]
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:otisept-sina-10",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "یک ماه پس از بازکردن، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
       }
     },
     "family:ciprosonate-sina-otic": {
@@ -14483,6 +15334,20 @@
             "reported": "0.1%"
           }
         ]
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciprosonate-sina-otic",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "فقط قطرهٔ گوشی ۱۰ میلی‌لیتری: یک ماه پس از بازکردن، باقیمانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 1,
+          "unit": "month"
+        }
       }
     },
     "family:hydrocortisone-irandarou-cream-15": {
@@ -15719,7 +16584,21 @@
         ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-15",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پیمودرم ۱٪، تیوب ۱۵ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:pimoderm-tehranchemie-cream-30": {
       "group": "medicine",
@@ -15757,7 +16636,21 @@
         ]
       },
       "formReportedFa": "کرم موضعی",
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-30",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پیمودرم ۱٪، تیوب ۳۰ گرمی: مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:tacril-tehranchemie-003-30": {
       "group": "medicine",
@@ -15790,7 +16683,21 @@
         ]
       },
       "formReportedFa": "پماد موضعی",
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tacril-tehranchemie-003-30",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "تاکریل ۰٫۰۳٪؛ مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:tacril-tehranchemie-01-30": {
       "group": "medicine",
@@ -15823,7 +16730,21 @@
         ]
       },
       "formReportedFa": "پماد موضعی",
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tacril-tehranchemie-01-30",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "تاکریل ۰٫۱٪؛ مهلت مصرف پس از اولین بازکردن تیوب ۲۱ روز است. این مهلت، طول دورهٔ درمان نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "opening",
+        "reportedPeriod": {
+          "event": "opening",
+          "value": 21,
+          "unit": "day"
+        }
+      }
     },
     "family:mebendazole-mehr-100": {
       "group": "medicine",
@@ -16150,7 +17071,21 @@
         "approvalGranted": false
       },
       "authorizationHolderReported": "داروسازی امین",
-      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی"
+      "formReportedFa": "پودر تهیه سوسپانسیون خوراکی",
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پس از تهیه: ۳۰ روز؛ سپس دورریز. دمای مستقل محلول تصریح نشده است.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "preparation",
+        "reportedPeriod": {
+          "event": "preparation",
+          "value": 30,
+          "unit": "day"
+        }
+      }
     },
     "family:asflu-dorna-75": {
       "group": "medicine",
@@ -16653,6 +17588,20 @@
         "formFa": "پودر شیر کودکان در حال رشد",
         "storageFa": "جای خشک و خنک، خارج یخچال.",
         "afterOpeningOrPreparationFa": "درِ قوطی را محکم ببندید. پودر تا چهار هفته پس از بازکردن قابل استفاده است. شیر آماده را بلافاصله مصرف کنید و باقی‌مانده را دور بریزید."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-kid-350",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "درِ قوطی را محکم ببندید. پودر تا چهار هفته پس از بازکردن قابل استفاده است. شیر آماده را بلافاصله مصرف کنید و باقی‌مانده را دور بریزید.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 4,
+          "unit": "week"
+        }
       }
     },
     "family:behestan-prospan-cherry-100": {
@@ -17052,6 +18001,20 @@
         "formFa": "پودر فرمول تخصصی",
         "storageFa": "پس از بازکردن قوطی، پودر را در جای خشک و خنک نگه دارید. درِ قوطی را بعد از هر بار مصرف محکم ببندید. در یخچال نگذارید.",
         "afterOpeningOrPreparationFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-ar-400",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر این قوطی ۴۰۰ گرمی را حداکثر تا ۳۰ روز پس از اولین بازکردن و پیش از تاریخ انقضا مصرف کنید. این مهلت برای شیر آماده نیست.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 30,
+          "unit": "day"
+        }
       }
     },
     "family:bebjunior-400": {
@@ -17208,6 +18171,20 @@
         "formFa": "پودر",
         "storageFa": "در جای خنک و خشک نگهداری شود. تاریخ انقضا زیر قوطی است.",
         "afterOpeningOrPreparationFa": "فقط پودر خشک: تا چهار هفته پس از باز کردن قوطی مصرف شود."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-1-400",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "فقط پودر خشک: تا چهار هفته پس از باز کردن قوطی مصرف شود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 4,
+          "unit": "week"
+        }
       }
     },
     "family:sma-pro-2-400": {
@@ -17232,6 +18209,20 @@
         "formFa": "پودر",
         "storageFa": "قوطی در جای خشک و خنک نگهداری شود. تاریخ انقضا زیر قوطی است.",
         "afterOpeningOrPreparationFa": "پودر خشک را تا ۴ هفته پس از بازکردن قوطی مصرف کنید. هر بار فقط یک شیشه آماده کنید؛ بلافاصله مصرف شود و باقی‌ماندهٔ شیر در شیشه نگهداری نشود."
+      },
+      "inUseReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-2-400",
+        "sourceField": "afterOpeningNoteFa",
+        "noteFa": "پودر خشک را تا ۴ هفته پس از بازکردن قوطی مصرف کنید. هر بار فقط یک شیشه آماده کنید؛ بلافاصله مصرف شود و باقی‌ماندهٔ شیر در شیشه نگهداری نشود.",
+        "status": "catalog_transcription_only",
+        "approvalGranted": false,
+        "event": "dry_powder_opening",
+        "reportedPeriod": {
+          "event": "dry_powder_opening",
+          "value": 4,
+          "unit": "week"
+        }
       }
     },
     "family:supramil-3-400": {
@@ -23956,7 +24947,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "بهستان"
+      "authorizationHolderReported": "بهستان",
+      "formReportedFa": "شربت خوراکی"
     },
     "pack:behestan-zinc-gluconate-orange-120": {
       "group": "supplement",
@@ -24242,7 +25234,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "گسترش میلاد فارمد"
+      "authorizationHolderReported": "گسترش میلاد فارمد",
+      "formReportedFa": "کپسول"
     },
     "pack:kharazmi-l-arginine-peach-200": {
       "group": "appetite_growth",
@@ -24383,7 +25376,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "Bio Sleep"
+      "authorizationHolderReported": "Bio Sleep",
+      "formReportedFa": "شربت"
     },
     "pack:vita-khosh-arginine-200": {
       "group": "appetite_growth",
@@ -24509,7 +25503,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "Natures Only"
+      "authorizationHolderReported": "Natures Only",
+      "formReportedFa": "قرص جویدنی"
     },
     "pack:vitarol-kharazmi-d3-30": {
       "group": "supplement",
@@ -24617,7 +25612,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "ویواکیدز"
+      "authorizationHolderReported": "ویواکیدز",
+      "formReportedFa": "مایع خوراکی"
     },
     "pack:kharazmi-calcium-200": {
       "group": "supplement",
@@ -24751,7 +25747,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "سوپرابیون"
+      "authorizationHolderReported": "سوپرابیون",
+      "formReportedFa": "شربت"
     },
     "pack:simosed-sleep-120": {
       "group": "supplement",
@@ -24956,7 +25953,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "دیموند"
+      "authorizationHolderReported": "دیموند",
+      "formReportedFa": "قطره خوراکی"
     },
     "pack:bioformula-vitamin-d3-babies-15": {
       "group": "supplement",
@@ -25135,7 +26133,8 @@
           "lt": 30
         }
       },
-      "authorizationHolderReported": "حکیم"
+      "authorizationHolderReported": "حکیم",
+      "formReportedFa": "شربت"
     },
     "pack:vivatune-osticap-liquid-200": {
       "group": "supplement",
@@ -25782,7 +26781,8 @@
         "referenceLead": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "فاران شیمی"
+      "authorizationHolderReported": "فاران شیمی",
+      "formReportedFa": "شربت"
     },
     "pack:eurhovital-kids-fizz-cola-20": {
       "group": "supplement",
@@ -25807,7 +26807,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)"
+      "authorizationHolderReported": "حکیمان طب کار (تحت لیسانس Euro OTC Pharma آلمان)",
+      "formReportedFa": "قرص جوشان"
     },
     "pack:fteco-pediatric-spacer": {
       "group": "care_device",
@@ -26425,7 +27426,8 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2-2.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس"
+      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس",
+      "formReportedFa": "قطره خوراکی"
     },
     "pack:vitabiotics-immunace-liquid-200": {
       "group": "supplement",
@@ -26752,7 +27754,8 @@
           ]
         }
       },
-      "authorizationHolderReported": "نورم لایف"
+      "authorizationHolderReported": "نورم لایف",
+      "formReportedFa": "روغن خوراکی"
     },
     "pack:simorgh-mct-oil-120": {
       "group": "special_nutrition",
@@ -26886,7 +27889,8 @@
         "original": "30 میلی‌گرم در 5 میلی‌لیتر (فکسوفنادین)",
         "referenceLead": "https://ofoghdarou.com/medical/allergy/joyfast/",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون خوراکی"
     },
     "pack:children-advalgin-abidi-120": {
       "group": "medicine",
@@ -26925,7 +27929,8 @@
         "original": "100 میلی‌گرم در 5 میلی‌لیتر (ایبوپروفن)",
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2021/01/Advalgin_Suspension_Leaflet.pdf",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "سوسپانسیون خوراکی"
     },
     "pack:colda-maris-pro-20": {
       "group": "medicine",
@@ -27022,7 +28027,8 @@
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/10/Saponine-Sapo-Zinc-Shampoo.jpg",
         "approvalGranted": false
       },
-      "authorizationHolderReported": "ساپونین ایران"
+      "authorizationHolderReported": "ساپونین ایران",
+      "formReportedFa": "شامپو"
     },
     "pack:facedoux-keratosome-urea-5-75": {
       "group": "skin_care",
@@ -27400,7 +28406,8 @@
         "original": "25 میکروگرم در هر پاف (سالمترول)",
         "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/salmex-sina-mdi-25-200-scene.webp",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "اسپری استنشاقی"
     },
     "pack:pepsomid-omid-50": {
       "group": "medicine",
@@ -27548,7 +28555,8 @@
           ]
         }
       },
-      "authorizationHolderReported": "داروسازی پارس حیان"
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "formReportedFa": "کرم"
     },
     "pack:firooz-baby-body-lavender-300": {
       "group": "baby_cleanser",
@@ -27649,7 +28657,8 @@
           ]
         }
       },
-      "authorizationHolderReported": "داروسازی پارس حیان"
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "formReportedFa": "کرم"
     },
     "pack:gmp-proflor-pouya-10": {
       "group": "supplement",
@@ -27981,7 +28990,8 @@
         "original": "۲٫۵ میلی‌گرم در ۵ میلی‌لیتر",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Lorextadin_120ml_V02.pdf",
         "approvalGranted": false
-      }
+      },
+      "formReportedFa": "شربت خوراکی"
     },
     "pack:firooz-glycerin-soap-100": {
       "group": "baby_cleanser",
@@ -28161,7 +29171,8 @@
           ]
         }
       },
-      "authorizationHolderReported": "گروه بهداشتی فیروز"
+      "authorizationHolderReported": "گروه بهداشتی فیروز",
+      "formReportedFa": "روغن بدن"
     },
     "pack:firooz-oil-lavender-200": {
       "group": "skin_care",
@@ -28264,7 +29275,8 @@
             "reported": "4%"
           }
         ]
-      }
+      },
+      "formReportedFa": "لوسیون"
     },
     "pack:nixetrin-1-shampoo-60": {
       "group": "medicine",
@@ -28352,7 +29364,8 @@
           "lt": 25
         }
       },
-      "authorizationHolderReported": "ویتالند"
+      "authorizationHolderReported": "ویتالند",
+      "formReportedFa": "شربت خوراکی"
     },
     "pack:simorgh-calmerz-orange-syrup-200": {
       "group": "supplement",
