@@ -864,7 +864,9 @@ async function verifyHomeTileContrast(browser, errors) {
         };
         return nodes.flatMap(node => {
           const bg = luminance(getComputedStyle(node).backgroundColor);
-          return [...node.querySelectorAll("strong, small")].map(text => {
+          const label = node.querySelector(":scope > span.min-w-0");
+          if (!label) throw new Error("Missing card text");
+          return [...label.querySelectorAll("strong, small")].map(text => {
             const fg = luminance(getComputedStyle(text).color);
             return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
           });
