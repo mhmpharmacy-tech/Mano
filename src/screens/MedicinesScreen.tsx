@@ -1,4 +1,4 @@
-import { FamilyMedicationCatalog, MEDICINE_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
+import { CatalogToolsDisclosure, FamilyMedicationCatalog, MEDICINE_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
 import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useMemo, useState } from 'react';
@@ -521,11 +521,11 @@ export const MedicinesScreen: React.FC = () => {
       titleFa="داروهای کودک" descriptionFa="محصول را از روی نام و غلظت پیدا کنید و مشخصات آن را ببینید."
       onBackHome={() => navigate({ name: 'home' })}/>
     <FamilyMedicationCatalog groups={MEDICINE_CATALOG_GROUPS}/>
-    <DisclosureSection titleFa="تنظیمات ایمنی فاویسم" subtitleFa="برای خانواده‌هایی که کودک مبتلا به کمبود G6PD دارد" tone="sage">
+    <CatalogToolsDisclosure title="تنظیمات ایمنی فاویسم" description="برای خانواده‌هایی که کودک مبتلا به کمبود G6PD دارد">
       <G6pdActiveShieldCard embedded/>
-    </DisclosureSection>
-    <DisclosureSection titleFa="راهنماها و ابزارهای دارویی" subtitleFa="تداخل، نگهداری سوسپانسیون و کمد دارویی" tone="sage">
+    </CatalogToolsDisclosure>
+    <CatalogToolsDisclosure title="راهنماها و ابزارهای دارویی" description="تداخل، نگهداری سوسپانسیون و کمد دارویی">
       <MedicineGuides/>
-    </DisclosureSection>
+    </CatalogToolsDisclosure>
   </main>;
 };

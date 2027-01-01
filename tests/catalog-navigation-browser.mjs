@@ -39,7 +39,7 @@ export async function verifyScopedCatalogNavigation(browser, origin) {
     const familyCatalog = page.getByTestId('family-medication-catalog');
     await familyCatalog.waitFor();
     assert.ok(await familyCatalog.getByRole('searchbox').isVisible());
-    assert.equal(await page.getByTestId('g6pd-active-shield-card').isVisible(), false);
+    assert.equal(await page.getByTestId('g6pd-active-shield-card').count(), 0);
     await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();
     assert.ok(await page.getByTestId('g6pd-active-shield-card').isVisible());
     await page.getByRole('button', { name: /تنظیمات ایمنی فاویسم/ }).click();

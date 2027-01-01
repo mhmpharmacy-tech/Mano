@@ -1,4 +1,4 @@
-import { FamilyMedicationCatalog, SUPPLEMENT_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
+import { CatalogToolsDisclosure, FamilyMedicationCatalog, SUPPLEMENT_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -931,8 +931,8 @@ export const SupplementsHygieneScreen: React.FC<{
       titleFa="مکمل‌های کودک" descriptionFa="ترکیبات، شکل و غلظت مکمل را با بسته خود تطبیق دهید."
       onBackHome={() => navigate({ name: 'home' })}/>
     <FamilyMedicationCatalog groups={SUPPLEMENT_CATALOG_GROUPS}/>
-    <DisclosureSection titleFa="راهنماها و سایر محصولات کودک" subtitleFa="راهنمای مکمل، شیرخشک، غذا و بهداشت" tone="sage">
+    <CatalogToolsDisclosure title="راهنماها و سایر محصولات کودک" description="راهنمای مکمل، شیرخشک، غذا و بهداشت">
       <SupplementGuides {...props}/>
-    </DisclosureSection>
+    </CatalogToolsDisclosure>
   </main>;
 };

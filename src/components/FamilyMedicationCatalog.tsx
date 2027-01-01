@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { ArrowLeftRight, ImageOff, Search, X } from 'lucide-react';
 import { atlasProductPhotoState, searchPublicAtlasProducts, type AtlasProduct } from '../domain/publicAtlasProduct.ts';
 import { ATLAS_CATEGORIES } from '../domain/atlasBrowseTaxonomy.ts';
@@ -139,4 +139,18 @@ export function FamilyMedicationCatalog({ groups }: { groups: readonly string[] 
       </div>
     </div>}
   </section>;
+}
+
+export function CatalogToolsDisclosure({ title, description, children }: {
+  title: string; description: string; children: ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  return <details className="rounded-2xl border border-[var(--mano-border)] bg-[var(--mano-surface)] p-3"
+    onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary className="min-h-[48px] cursor-pointer py-2">
+      <span className="font-bold">{title}</span>
+      <span className="block text-xs text-[var(--mano-muted)]">{description}</span>
+    </summary>
+    {open && <div className="space-y-4 pt-3">{children}</div>}
+  </details>;
 }
