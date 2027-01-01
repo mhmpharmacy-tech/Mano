@@ -1,3 +1,5 @@
+import { getCatalogReferenceProfile } from '../domain/catalogReferenceProfiles.ts';
+import { FamilyProductFacts } from './FamilyProductFacts.tsx';
 import { atlasPackageRevisionsFor } from '../domain/atlasPackageRevisions.ts';
 import ownerSidePanel from '../data/catalog-review/folimax-owner-side-panel.json';
 import fefolLabel from '../data/catalog-review/fefol-kids-immunity-label-reference.json';
@@ -38,6 +40,7 @@ function DifferentPackageDisclosure({children,adultPack=false}:{children:ReactNo
 export function AtlasProductDetail({productKey}:{productKey:string}) {
   const {navigate}=useMano();
   const product=findActiveAtlasProduct(productKey);
+  const safetyProfile=getCatalogReferenceProfile(productKey);
   const manufacturerReference=manufacturerReferences.entries.find(row=>row.productKey===productKey);
   const compositionEvidence=iranCompositionEvidence.entries.find(row=>row.productKey===productKey);
   const reported=atlasReportedFacts(product?.reportedIdentity,compositionEvidence,product);
@@ -82,6 +85,12 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         </dl>}
         <p className="text-xs leading-6 text-[var(--mano-ink)]">از روی بستهٔ خودتان تطبیق دهید؛ این اطلاعات تأیید برچسب یا توصیهٔ مصرف نیست.</p>
       </header>
+      {(safetyProfile?.recallNoticeFa || safetyProfile?.identityConflictFa || safetyProfile?.redFlagsFa) && <aside
+        aria-label="هشدارهای مهم محصول" className="space-y-2 rounded-xl border border-[var(--mano-gold-border)] bg-[var(--mano-gold-soft)] p-3 text-[var(--mano-gold-ink)]">
+        <h2 className="font-bold">هشدارهای مهم محصول</h2>
+        {[safetyProfile.recallNoticeFa, safetyProfile.identityConflictFa, safetyProfile.redFlagsFa].filter(Boolean).map((notice, i) =>
+          <p key={i} className="text-sm leading-7">{notice}</p>)}
+      </aside>}
       {manufacturerReference&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="atlas-manufacturer-reference">
         <summary className="min-h-[44px] cursor-pointer py-2 font-bold">اطلاعات مرجع خارجی سازنده</summary>
         <div className="space-y-2">
@@ -144,6 +153,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       <div className="grid min-w-0 items-start gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]" data-testid="atlas-detail-identity-layout">
       <div id="atlas-package" tabIndex={-1} className="min-w-0 space-y-3 scroll-mt-20">
       {!regionalPack&&!adultPack&&photo.kind==='different-strength'?<p data-testid="atlas-detail-strength-photo-hold" className="rounded-xl border border-[var(--mano-border)] p-3 text-sm font-semibold leading-7">{ATLAS_DIFFERENT_STRENGTH_PHOTO_NOTICE}</p>:entry?<>
+      <details className="rounded-xl border border-[var(--mano-border)] p-2"><summary className="min-h-[44px] cursor-pointer py-2 text-sm font-bold">وضعیت و منشأ تصویر</summary>
       <p data-testid="atlas-detail-photo-status" className="rounded-xl border border-[var(--mano-border)] bg-[var(--mano-surface-soft)] p-3 text-sm font-semibold leading-7">{productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال، فقط برای شناسایی دستگاه.':entry.visual.imageOrigin==='manufacturer_pack_render'?'طرح دیجیتال بسته سازنده برای برند مرجع؛ بسته دقیق محصول تأیید نشده است.':entry.familyIdentityReference?'تصویر نماینده از بستهٔ مرجع متفاوت؛ عکس دقیق این محصول نیست. معادل‌بودن بالینی تأیید نشده است.':entry.visual.identityConflictReferenceOnly?'مرجع ظاهر بسته؛ فرمول و غلظت تأیید نشده است.':entry.representative?'تصویر نماینده خانواده؛ عکس دقیق این فرآورده نیست.':'اصالت بسته و متن برچسب را مستقل بررسی کنید.'}{(entry.representative || entry.familyIdentityReference || entry.visual.regionalPhotographicReference) && entry.visual.sourceName && <span className="mt-1 block text-xs" dir="auto">{publicPackshotCopy(entry.visual.sourceName)}</span>}</p>
       {entry.visual.ownerVisualApproved === false && <p className="text-sm font-bold text-[var(--mano-muted)]" data-testid="atlas-review-only-visual">مرجع نیازمند بازبینی تصویری؛ برای انتخاب بسته یا تعیین دوز استفاده نکنید.</p>}
       {!failed && isLowResolutionPackshot(normalizedPackshotPath(entry.visual.path,entry.visual.sha256)) && (
@@ -153,6 +163,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
       )}
       {entry.visual.imageOrigin==='manufacturer_pack_render'&&<p className="text-sm font-bold">طرح دیجیتال بسته سازنده؛ متن برچسب قابل استناد نیست.</p>}
       {(entry.visual.visualKind==='reference_reconstruction'||entry.visual.imageOrigin==='reference_artwork'||isReconstructedPackshot(normalizedPackshotPath(entry.visual.path,entry.visual.sha256)))&&packshotNotice(normalizedPackshotPath(entry.visual.path,entry.visual.sha256))&&<p className="text-sm font-bold">{packshotNotice(normalizedPackshotPath(entry.visual.path,entry.visual.sha256))}</p>}
+      </details>
       {failed?<p role="status" className="mx-auto flex aspect-square w-full max-w-[360px] items-center justify-center rounded-xl border border-[var(--mano-border)] p-3 text-center">تصویر در دسترس نیست</p>:<a href={packshotZoomPath(entry.visual.path,entry.visual.sha256)} target="_blank" rel="noopener noreferrer" aria-label="بزرگ‌نمایی تصویر بسته در پنجره جدید" className="mx-auto block aspect-square w-full max-w-[360px] overflow-hidden rounded-xl bg-white p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"><img src={normalizedPackshotPath(entry.visual.path,entry.visual.sha256)} decoding="async" alt={productKey==='pack:fteco-pediatric-spacer'?'نمای دمیار اطفال و ماسک':('مرجع ظاهری '+publicPackshotCopy(entry.visual.sourceName??entry.visual.name))} className="block h-full w-full object-contain" onError={event=>{if(!recoverPackshotImage(event.currentTarget,entry.visual.path,entry.visual.sha256))setFailed(true);}}/></a>}
       {atlasPackageRevisionsFor(productKey).map(revision=><details key={revision.sha256} className="rounded-xl border border-[var(--mano-border)] p-3">
         <summary className="cursor-pointer font-bold">نمای دیگر بسته‌بندی</summary>
@@ -161,7 +172,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
           <figcaption className="text-sm leading-7">{revision.caption} · فقط برای شناسایی ظاهری؛ متن برچسب تأیید نشده است.</figcaption>
         </figure>
       </details>)}
-      {entry.visual.limitation&&<p className="text-xs leading-6">{publicPackshotCopy(entry.visual.limitation)}</p>}
+      {entry.visual.limitation&&<details className="text-xs"><summary className="cursor-pointer">جزئیات تصویر</summary><p>{publicPackshotCopy(entry.visual.limitation)}</p></details>}
       {productKey===proFlorReconstruction.productKey&&<details className="rounded-xl border border-[var(--mano-border)] p-3" data-testid="proflor-reconstruction">
         <summary className="cursor-pointer font-bold">نمای جلوی بسته</summary>
         <figure className="space-y-2 pt-3">
@@ -215,7 +226,11 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
         <a className="inline-flex min-h-[44px] items-center underline" href={fefolLabel.sourcePage} target="_blank" rel="noopener noreferrer">صفحه سازنده</a>
       </section>}
       {packageReference&&<AtlasIntakePackageFacts productKey={productKey} />}
-      <AtlasReferenceProfileSections productKey={productKey} />
+      <FamilyProductFacts productKey={productKey}/>
+      <details className="rounded-xl border border-[var(--mano-border)] p-3">
+        <summary className="min-h-[44px] cursor-pointer py-2 font-bold">شناسنامه تفصیلی و منابع</summary>
+        <AtlasReferenceProfileSections productKey={productKey} />
+      </details>
       {packageReference&&<section data-testid="atlas-package-identification-source" className="space-y-2 rounded-xl border border-[var(--mano-border)] p-3">
         <h2 className="font-bold">منبع و حدود این صفحه</h2>
         <p className="text-sm leading-7">{packageReference.market==='foreign'?'بسته‌بندی خارجی؛ تطبیق با بسته بازار ایران تأیید نشده است. ':''}این صفحه فقط برای شناسایی بسته است. سن مصرف، دوز، کاربرد درمانی و جایگزینی بررسی نشده‌اند.</p>
@@ -256,6 +271,7 @@ export function AtlasProductDetail({productKey}:{productKey:string}) {
     </>}
   </section>;
 }
+
 
 
 

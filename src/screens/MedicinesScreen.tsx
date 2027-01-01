@@ -1,3 +1,4 @@
+import { FamilyMedicationCatalog, MEDICINE_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
 import { CompactToolGroup } from '../components/CompactToolGroup.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useMemo, useState } from 'react';
@@ -118,7 +119,7 @@ function DosageFormIcon({
   }
 }
 
-export const MedicinesScreen: React.FC = () => {
+const MedicineGuides: React.FC = () => {
   const { checkedMedSafetyIds, toggleMedSafetyItem, navigate } = useMano();
   const [query, setQuery] = useState('');
   const [clinicalCategoryFilter, setClinicalCategoryFilter] = useState<MedicationClinicalCategoryId>('all');
@@ -176,7 +177,7 @@ export const MedicinesScreen: React.FC = () => {
   );
 
   return (
-    <div className="mano-sheet" data-testid="medicines-screen">
+    <div className="mano-sheet" data-testid="medicine-guides-screen">
       <ManoPageHeader
         variant="sheet"
         accentTone="emerald"
@@ -454,8 +455,7 @@ export const MedicinesScreen: React.FC = () => {
 
       <ScopedPackageGallery title="تصاویر بسته‌بندی داروها و مکمل‌ها" categories={['medicine','supplement','cough','colic_support','oral_rehydration','diaper_care']} />
 
-      {/* Active G6PD / Favism Shield — permanent safety shield band */}
-      <G6pdActiveShieldCard embedded />
+
 
       <CompactToolGroup title="ابزارهای ایمنی دارو" tools={[
         { id: 'suspensions', label: 'نگهداری و دورریزی سوسپانسیون', content: <PediatricSuspensionReferenceCard embedded /> },
@@ -510,4 +510,22 @@ export const MedicinesScreen: React.FC = () => {
       ]} />
     </div>
   );
+};
+
+
+/** The family catalog is the primary task. Optional education and safety settings remain available. */
+export const MedicinesScreen: React.FC = () => {
+  const { navigate } = useMano();
+  return <main className="mano-flow-page space-y-4" dir="rtl" data-testid="medicines-screen">
+    <ManoPageHeader variant="sheet" density="compact" accentTone="emerald"
+      titleFa="داروهای کودک" descriptionFa="محصول را از روی نام و غلظت پیدا کنید و مشخصات آن را ببینید."
+      onBackHome={() => navigate({ name: 'home' })}/>
+    <FamilyMedicationCatalog groups={MEDICINE_CATALOG_GROUPS}/>
+    <DisclosureSection titleFa="تنظیمات ایمنی فاویسم" subtitleFa="برای خانواده‌هایی که کودک مبتلا به کمبود G6PD دارد" tone="sage">
+      <G6pdActiveShieldCard embedded/>
+    </DisclosureSection>
+    <DisclosureSection titleFa="راهنماها و ابزارهای دارویی" subtitleFa="تداخل، نگهداری سوسپانسیون و کمد دارویی" tone="sage">
+      <MedicineGuides/>
+    </DisclosureSection>
+  </main>;
 };

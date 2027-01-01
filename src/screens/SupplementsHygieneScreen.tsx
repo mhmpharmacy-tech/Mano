@@ -1,3 +1,4 @@
+import { FamilyMedicationCatalog, SUPPLEMENT_CATALOG_GROUPS } from '../components/FamilyMedicationCatalog.tsx';
 import { ScopedPackageGallery } from '../components/ScopedPackageGallery.tsx';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -173,7 +174,7 @@ function AgeFilterIcon({ id }: { id: AgeFilter }) {
   }
 }
 
-export const SupplementsHygieneScreen: React.FC<{
+const SupplementGuides: React.FC<{
   initialTab?: CareGuideTab;
   initialGuideId?: string;
   initialVariantId?: string;
@@ -913,4 +914,25 @@ export const SupplementsHygieneScreen: React.FC<{
       ) : null}
     </div>
   );
+};
+
+
+export const SupplementsHygieneScreen: React.FC<{
+  initialTab?: CareGuideTab;
+  initialGuideId?: string;
+  initialVariantId?: string;
+}> = props => {
+  const { navigate } = useMano();
+  if (props.initialGuideId || (props.initialTab && props.initialTab !== 'supplements')) {
+    return <SupplementGuides {...props}/>;
+  }
+  return <main className="mano-flow-page space-y-4" dir="rtl" data-testid="supplements-hygiene-screen">
+    <ManoPageHeader variant="sheet" density="compact" accentTone="emerald"
+      titleFa="مکمل‌های کودک" descriptionFa="ترکیبات، شکل و غلظت مکمل را با بسته خود تطبیق دهید."
+      onBackHome={() => navigate({ name: 'home' })}/>
+    <FamilyMedicationCatalog groups={SUPPLEMENT_CATALOG_GROUPS}/>
+    <DisclosureSection titleFa="راهنماها و سایر محصولات کودک" subtitleFa="راهنمای مکمل، شیرخشک، غذا و بهداشت" tone="sage">
+      <SupplementGuides {...props}/>
+    </DisclosureSection>
+  </main>;
 };

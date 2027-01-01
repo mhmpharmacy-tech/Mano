@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { familyGuidanceRows } from '../components/FamilyProductFacts.tsx';
+import { toggleAtlasSelection } from './atlasComparison.ts';
+
+test('unknown products have no inferred family guidance', () => {
+  assert.deepEqual(familyGuidanceRows('missing:family-product'), []);
+});
+
+test('held storage guidance remains restricted in family comparison', () => {
+  const rows = familyGuidanceRows('base:vitabiotics-osteocare');
+  assert.ok(rows.length > 0);
+  assert.match(rows.find(row => row.label === 'نگهداری')?.value ?? '', /تأیید نشده/);
+  assert.match(rows.find(row => row.label === 'پس از بازکردن یا آماده‌سازی')?.value ?? '', /تأیید نشده/);
+});
+
+test('family comparison rejects unrelated groups and identification-only records', () => {
+  const first: { key: string; group: string; packageIdentificationOnly?: boolean } = { key: 'one', group: 'medicine' };
+  assert.deepEqual(toggleAtlasSelection([first], { key: 'two', group: 'supplement' }, 'medicine'), [first]);
+  assert.deepEqual(toggleAtlasSelection([first], { key: 'three', group: 'medicine', packageIdentificationOnly: true }), [first]);
+});
