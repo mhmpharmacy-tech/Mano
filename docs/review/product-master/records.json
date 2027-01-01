@@ -5613,7 +5613,16 @@
       ],
       "strengthReported": "۴۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/کید3/",
+        "reportedFacts": {
+          "reported": "400 IU / mL",
+          "pack": "15 mL"
+        },
+        "approvalGranted": false
+      }
     },
     "family:bsk-kid3-fort-15": {
       "group": "supplement",
@@ -5632,7 +5641,20 @@
       "strengthReported": "12000 IU/mL",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
-      "restriction": "owner confirmed 15 mL only; never infer per-drop dose"
+      "restriction": "owner confirmed 15 mL only; never infer per-drop dose",
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/کید3-فورت/",
+        "reportedFacts": {
+          "reported": [
+            "1200 IU / mL",
+            "400 IU / drop"
+          ],
+          "conflict": "با مقدار 12000 IU/mL در رکورد و برچسب واقعی تطبیق نشده؛ تبدیل قطره به mL ممنوع",
+          "hold": true
+        },
+        "approvalGranted": false
+      }
     },
     "family:vitane-d-trol-30": {
       "group": "supplement",
@@ -10644,7 +10666,16 @@
       ],
       "strengthReported": "۱۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/قطره-لیپوزوفر-فورت/",
+        "reportedFacts": {
+          "reported": "14 mg / mL liposomal iron",
+          "pack": "30 mL"
+        },
+        "approvalGranted": false
+      }
     },
     "family:vivakids-multivitamin-drops-30": {
       "group": "supplement",
