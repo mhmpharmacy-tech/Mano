@@ -844,7 +844,27 @@
       ],
       "strengthReported": "A ۱۵۰۰ واحد بین‌المللی (IU) + D ۴۰۰ واحد بین‌المللی (IU) / میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "foreign_manufacturer_page_pack_match_pending",
+        "source": "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "vitamin A",
+            "1500 IU",
+            "1 mL"
+          ],
+          [
+            "vitamin D",
+            "400 IU",
+            "1 mL"
+          ]
+        ],
+        "storage": "below 25°C in a dry place",
+        "limitations": "صفحه جهانی؛ سن و بسته ایران نیازمند تطبیق",
+        "approvalGranted": false
+      }
     },
     "base:pediabest-ad-drops": {
       "group": "supplement",
@@ -12833,7 +12853,57 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "foreign_manufacturer_page_pack_match_pending",
+        "source": "https://vitapharmed.ch/en-gb/products/osticap-liquid",
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "vitamin D3",
+            "400 IU",
+            "10 mL"
+          ],
+          [
+            "vitamin K",
+            "45 mcg",
+            "10 mL"
+          ],
+          [
+            "calcium",
+            "300 mg",
+            "10 mL"
+          ],
+          [
+            "magnesium",
+            "150 mg",
+            "10 mL"
+          ],
+          [
+            "zinc",
+            "15 mg",
+            "10 mL"
+          ],
+          [
+            "manganese",
+            "0.5 mg",
+            "10 mL"
+          ],
+          [
+            "selenium",
+            "55 mcg",
+            "10 mL"
+          ],
+          [
+            "copper",
+            "1 mg",
+            "10 mL"
+          ]
+        ],
+        "storage": "below 25°C in a dry place",
+        "limitations": "صفحه جهانی مصرف بزرگسال را گزارش می‌کند؛ برای کودک تعمیم داده نشود",
+        "approvalGranted": false
+      }
     },
     "pack:alhavi-trid3-120-white-cap": {
       "group": "supplement",
