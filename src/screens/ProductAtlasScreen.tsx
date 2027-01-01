@@ -21,6 +21,10 @@ export function ProductAtlasScreen({productKey}:{productKey?:string} = {}) {
       : listRef.current?.querySelector<HTMLElement>(step==='search' ? 'input[type="search"]' : '[data-testid="atlas-quick-categories"]');
     if (!target) return;
     setActiveStep(step);
+    if (step==='categories') {
+      const disclosure = target.closest('details');
+      if (disclosure) disclosure.open = true;
+    }
     if (step==='compare') {
       const disclosure=target.querySelector('details');
       if (disclosure) disclosure.open=true;

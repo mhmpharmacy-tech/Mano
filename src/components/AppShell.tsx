@@ -689,6 +689,16 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 </span>
               </button>
 
+              <button
+                type="button"
+                onClick={() => { setHubOpen(false); navigate({ name: 'product-atlas' }); }}
+                data-testid="hub-product-atlas"
+                className="flex min-h-[48px] w-full items-center gap-3 rounded-[16px] border border-[var(--mano-primary-border)] bg-[var(--mano-primary-soft)] px-4 py-2.5 text-start text-sm font-bold text-[var(--mano-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--mano-primary)]"
+              >
+                <ManoFeatureGlyph iconKey="Pill" className="h-5 w-5 shrink-0" />
+                <span>اطلس و مقایسه محصولات</span>
+              </button>
+
               <div role="group" aria-label="دسته‌بندی ابزارها" className="mano-reference-filter-row">
                 {[{ id: 'all', titleFa: 'همه ابزارها' }, ...FEATURE_GROUPS].map(group => (
                   <button type="button" key={group.id} aria-pressed={hubGroup === group.id}

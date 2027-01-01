@@ -840,6 +840,45 @@ async function verifyShortScreenCareDialogs(browser, errors) {
   console.log("Short-screen care dialog browser checks passed: heading focus, both keyboard traps, inert background, scrolling, explicit emergency acknowledgement and preserved measurements.");
 }
 
+async function verifyHomeTileContrast(browser, errors) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: "fa-IR" });
+  try {
+    const page = await context.newPage();
+    page.on("pageerror", error => errors.push(error.message));
+    await page.goto(`${origin}/?autostart=1#/home`, { waitUntil: "networkidle" });
+    const tiles = page.getByTestId("reference-care-tiles");
+    await tiles.waitFor();
+    for (const mode of ["light", "dark"]) {
+      if (mode === "dark") {
+        await page.getByTestId("open-hub-drawer-btn").click();
+        await page.getByTestId("theme-toggle-btn").click();
+        await page.getByRole("button", { name: "بستن منو", exact: true }).click();
+        assert.equal(await page.evaluate(() => document.documentElement.classList.contains("dark")), true);
+      }
+      const ratios = await tiles.locator("button").evaluateAll(nodes => {
+        const luminance = value => {
+          const parts = value.match(/[0-9.]+/g);
+          if (!parts || parts.length < 3) throw new Error("Unrecognised computed colour: " + value);
+          const channels = parts.slice(0, 3).map(v => Number(v) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+          return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+        };
+        return nodes.flatMap(node => {
+          const bg = luminance(getComputedStyle(node).backgroundColor);
+          const label = node.querySelector(":scope > span.min-w-0");
+          if (!label) throw new Error("Missing card text");
+          return [...label.querySelectorAll("strong, small")].map(text => {
+            const fg = luminance(getComputedStyle(text).color);
+            return (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
+          });
+        });
+      });
+      assert.equal(ratios.length, 8);
+      assert.ok(ratios.every(ratio => ratio >= 4.5), mode + " home card text must meet 4.5:1 contrast");
+      await assertNoPageOverflow(page, mode + " home cards");
+    }
+  } finally { await context.close(); }
+}
+
 async function verifyAtlasComparePicker(browser, errors) {
   const context = await browser.newContext({ viewport: { width: 360, height: 800 }, locale: "fa-IR" });
   try {
@@ -912,6 +951,9 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
     await page.setViewportSize({ width, height: 820 });
     await page.evaluate(() => window.scrollTo(0, 0));
     const navTop = (await page.getByRole("navigation", { name: "ناوبری موبایل" }).boundingBox()).y;
+    const searchBox = await page.getByTestId("home-search-btn").boundingBox();
+    const symptomsBox = await page.getByTestId("home-cta-symptoms").boundingBox();
+    assert.ok(searchBox && symptomsBox && searchBox.y < symptomsBox.y, "Home search appears before the care shortcuts on mobile");
     for (const id of ["home-cta-symptoms", "home-cta-fever-guide"]) {
       const rect = await page.getByTestId(id).boundingBox();
       assert.ok(rect && rect.y >= 0 && rect.y + rect.height <= navTop, `${id} must be reachable in the first ${width}px viewport`);
@@ -1042,6 +1084,11 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible());
   assert.equal(await page.getByTestId("mobile-nav-family").count(), 0);
   assert.equal(await page.getByTestId("pharmacist-portal-external-link").getAttribute("href"), "/pharmacist/", "The server-authenticated staff entry must remain reachable");
+  await page.getByTestId("pharmacist-quick-atlas").click();
+  await page.getByTestId("product-atlas-screen").waitFor();
+  assert.ok(await page.getByTestId("mobile-nav-pharmacist").isVisible(), "Opening atlas preserves the pharmacist workspace");
+  await page.goBack();
+  await page.getByTestId("pharmacist-portal-screen").waitFor();
   const familyReturn = page.getByTestId("pharmacist-portal-screen").getByRole("button", { name: "بازگشت به فضای خانواده", exact: true });
   assert.equal(await familyReturn.count(), 1);
   await familyReturn.click();
@@ -1201,6 +1248,10 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.keyboard.press("Escape");
   await toolsDialog.waitFor({ state: "detached" });
   assert.equal(await toolbarTools.evaluate(el => el === document.activeElement), true);
+  await toolbarTools.click();
+  await page.getByTestId("hub-product-atlas").click();
+  await page.getByTestId("product-atlas-screen").waitFor();
+  assert.equal(await page.locator("#mano-tools-dialog").count(), 0, "Opening the atlas closes the tools dialog");
   await openRoute(page, "my-child", "my-child-screen");
   const profileTimeline = page.getByTestId("profile-fever-timeline-section");
   await profileTimeline.getByTestId("fever-dose-timeline-card").screenshot({ path: "web-artifacts/reference-timeline-412.png" });
@@ -1437,6 +1488,8 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const status = section.getByTestId("atlas-search-status");
     const subcategory = section.getByTestId("atlas-subcategory-filters").getByRole("combobox");
     const shelves = section.getByTestId("atlas-quick-categories");
+    assert.equal(await shelves.locator(".atlas-shelf-button").count(), 5);
+    assert.equal(await shelves.locator('.atlas-shelf-button [aria-hidden="true"] svg').count(), 5, "Each shelf has a decorative icon and an accessible text label");
     await shelves.getByRole("button", { name: "دارو و مکمل", exact: true }).click();
     const medicine = shelves.getByRole("button", { name: /^داروها/ });
     await medicine.click();
@@ -1444,7 +1497,9 @@ async function verifyRetiredAtlasSearch(browser, errors) {
     const categoryDisclosure = section.getByTestId("atlas-category-disclosure");
     await categoryDisclosure.locator("summary").click();
     assert.equal(await categoryDisclosure.evaluate(node => node.open), false);
-    await categoryDisclosure.locator("summary").click();
+    await page.getByRole("navigation", { name: "مسیر دسترسی به محصولات" }).getByRole("button", { name: /دسته‌بندی تصویری/ }).click();
+    assert.equal(await categoryDisclosure.evaluate(node => node.open), true, "Category shortcut must reopen the collapsed filter");
+    assert.equal(await shelves.locator("button").first().evaluate(node => node === document.activeElement), true, "Category shortcut must move focus to a visible button");
     assert.equal(await medicine.getAttribute("aria-pressed"), "true", "Collapsing the category filter must preserve the selected category");
     const browseResults = section.locator("#atlas-browse-results");
     await section.getByRole("link", { name: "رفتن به نتایج", exact: true }).click();
@@ -2251,6 +2306,7 @@ try {
   await verifyCarePlanTrust(browser, errors);
   await verifyRetiredAtlasSearch(browser, errors);
   await verifyKeyboardAndTaskNavigation(browser, errors);
+  await verifyHomeTileContrast(browser, errors);
   await verifyAtlasComparePicker(browser, errors);
   await verifyShortScreenCareDialogs(browser, errors);
   await verifyRemainingFormDialogs(browser, errors);
