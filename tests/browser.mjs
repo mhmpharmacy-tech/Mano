@@ -365,6 +365,7 @@ async function verifyRemainingFormDialogs(browser, errors) {
   assert.equal(await treatmentTrigger.evaluate(element => element === document.activeElement), true);
 
   await openRoute(page, "supplements-hygiene", "supplements-hygiene-screen");
+  await page.getByRole("button", { name: /راهنماها و سایر محصولات کودک/ }).click();
   const categoryTrigger = page.locator('[data-testid^="supplement-guide-"]').first();
   const categoryId = (await categoryTrigger.getAttribute("data-testid")).replace("supplement-guide-", "");
   await categoryTrigger.click();
@@ -484,6 +485,7 @@ async function verifyDailyChecklistRollover(browser, errors) {
     localStorage.setItem("mano_kid_v2_store", JSON.stringify(snapshot));
   });
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /راهنماها و سایر محصولات کودک/ }).click();
   const trigger = page.getByTestId("supplements-open-checklist-btn");
   await trigger.click();
   const checklist = page.locator("#mano-hygiene-checklist-dialog");
@@ -503,6 +505,7 @@ async function verifyDailyChecklistRollover(browser, errors) {
   await page.waitForFunction(() => JSON.parse(localStorage.getItem("mano_kid_v2_store") || "null")?.checkedHygieneIds.some(value => value.endsWith("|chk_iron")));
   await page.keyboard.press("Escape");
   await page.reload({ waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /راهنماها و سایر محصولات کودک/ }).click();
   await trigger.click();
   assert.equal(await first.isChecked(), false);
   assert.equal(await second.isChecked(), true, "The new day's record must persist independently of yesterday's completion");
@@ -1005,6 +1008,7 @@ async function verifyKeyboardAndTaskNavigation(browser, errors) {
   await page.getByTestId("nutrition-family-guide").click();
   await nutrition.waitFor();
   await page.goto(`${origin}/?autostart=1#/medicines`, { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /راهنماها و ابزارهای دارویی/ }).click();
   // The GI filter previously exposed an empty ORS frame and a clipped drop image.
   await page.getByTestId("med-cat-filter-hydration_gi").click();
   const guideArt = page.locator('[data-testid^="med-guide-art-"]');
