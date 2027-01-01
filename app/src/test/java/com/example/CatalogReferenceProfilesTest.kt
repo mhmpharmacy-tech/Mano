@@ -1,6 +1,8 @@
 package com.example
 
 import android.app.Application
+import com.example.ui.components.AtlasCompareItem
+import com.example.ui.components.familyComparisonStorage
 import com.example.ui.components.ATLAS_AFTER_OPENING_UNVERIFIED_FA
 import com.example.ui.components.ATLAS_FORMULA_PREPARATION_UNVERIFIED_FA
 import com.example.ui.components.AtlasInfoDomain
@@ -21,6 +23,22 @@ import java.io.File
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
+    @Test
+    fun compareStorageUsesTheFamilyPolicyAndExactEdition() {
+        val records = parseCatalogReferenceProfiles(readText("src/data/clinical-rules/catalog-reference-profiles.json"))
+        fun item(key: String) = AtlasCompareItem(key, key, "formula", null, records.getValue(key), "", "", "", "", "")
+        val pair = listOf(item("base:biomil-plus-1"), item("base:biomil-2"))
+        pair.forEach {
+            assertEquals("برای شرایط اختصاصی نگهداری با داروساز مشورت کنید.", it.familyComparisonStorage())
+        }
+        val reviewed = item("base:razak-zinc-sulfate-5")
+        assertTrue(reviewed.familyComparisonStorage().contains("زیر ۳۰ درجه"))
+        assertEquals("نامشخص", reviewed.copy(key = "base:razak-zinc-sulfate-10").familyComparisonStorage())
+        val other = item("base:razak-zinc-sulfate-10")
+        assertEquals(other.profile!!.storageFa, other.familyComparisonStorage())
+        assertEquals("نامشخص", other.copy(profile = null).familyComparisonStorage())
+    }
+
     @Test
     fun matchingStorageEditionOnly() {
         val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")

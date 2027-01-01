@@ -519,7 +519,7 @@ fun AtlasProfileCardColorBlocks(
         )
         AtlasCompactColorStrip(
             title = if (profile.storageExact) "نگهداری (ثبت‌شده)" else "نگهداری (عمومی)",
-            value = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else (profile.packageStorageFa ?: profile.storageFa),
+            value = atlasFamilyStorageFa(profile),
             icon = Icons.Rounded.Thermostat,
             family = storageFam,
         )
@@ -827,7 +827,7 @@ fun AtlasProfileDetailSections(
             family = storageFam,
         ) {
             Text(
-                text = if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید." else (profile.packageStorageFa ?: profile.storageFa),
+                text = atlasFamilyStorageFa(profile),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
@@ -1307,3 +1307,7 @@ internal fun isPharmacistOnlyStorage(key: String): Boolean = key in setOf(
 internal fun hideReferenceStorageFromFamily(profile: CatalogReferenceProfile): Boolean =
     isPharmacistOnlyStorage(profile.key) ||
         profile.foreignLabelOnly
+
+internal fun atlasFamilyStorageFa(profile: CatalogReferenceProfile): String =
+    if (hideReferenceStorageFromFamily(profile)) "برای شرایط اختصاصی نگهداری با داروساز مشورت کنید."
+    else profile.packageStorageFa ?: profile.storageFa
