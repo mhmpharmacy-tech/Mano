@@ -1,0 +1,1022 @@
+{
+  "schemaVersion": 1,
+  "title": "Darooyab pediatric product discovery — preliminary, inactive",
+  "observedDate": "2026-12-18",
+  "purpose": "Record a query-based discovery slice for later identity and package reconciliation against the active MANO catalog. This is not a national market census, active catalog, clinical approval, image approval, or stock confirmation.",
+  "method": {
+    "source": "Darooyab public drug database search",
+    "queries": [
+      {
+        "query": "اطفال",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+        "rowsObserved": 22,
+        "productSpecificRows": 11,
+        "genericOrIngredientRows": 11
+      },
+      {
+        "query": "نوزاد",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D9%86%D9%88%D8%B2%D8%A7%D8%AF",
+        "rowsObserved": 5,
+        "productSpecificRows": 4,
+        "genericOrIngredientRows": 1
+      },
+      {
+        "query": "کودک",
+        "url": "https://www.darooyab.ir/Search?SearchText=%DA%A9%D9%88%D8%AF%DA%A9",
+        "rowsObserved": 0
+      },
+      {
+        "query": "شربت اطفال",
+        "url": "https://www.darooyab.ir/Search?SearchText=%D8%B4%D8%B1%D8%A8%D8%AA%20%D8%A7%D8%B7%D9%81%D8%A7%D9%84",
+        "rowsObserved": 0
+      }
+    ],
+    "totals": {
+      "uniqueProductSpecificCandidates": 15,
+      "genericOrIngredientSearchHits": 12,
+      "duplicateSearchRowsObserved": 0,
+      "detailPageFamilyExpansionCandidates": 2,
+      "reviewQueueProductCandidates": 24,
+      "commercialNameTableNewReviewQueueRows": 7,
+      "recordedProductCandidateRows": 24,
+      "keywordSearchReviewQueueProductCandidates": 15,
+      "maternalProductsExcluded": 1,
+      "maternalCandidateExcludedIds": [
+        "darooyab-galactomide-formula"
+      ]
+    },
+    "detailPagesInspected": [
+      "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
+      "https://www.darooyab.ir/B-835033187811/Lactomil-2-From-6-th-Month-Onwards",
+      "https://www.darooyab.ir/B-6794401664017/Lactomil-Gold-Infant-Formula-1",
+      "https://www.darooyab.ir/B-9760024166707/Lactomil-Growing-up-Baby-Milk-Formula-From-1st-Years-Onwards"
+    ],
+    "detailPageFamilyExpansion": [
+      {
+        "product": "Lactomil Gold 1",
+        "darooyabId": "6794401664017",
+        "scope": "infant formula",
+        "manufacturerReported": "شیر خشک نوزاد پگاه"
+      },
+      {
+        "product": "Lactomil growing-up",
+        "darooyabId": "9760024166707",
+        "scope": "children older than one year",
+        "manufacturerReported": "شیر خشک نوزاد پگاه"
+      },
+      {
+        "product": "Lactomil for pregnant and lactating mothers",
+        "darooyabId": "834569781167",
+        "scope": "excluded from pediatric product count"
+      }
+    ],
+    "supplementalCommercialNameScan": {
+      "source": "Darooyab commercial names table under Milk Powder",
+      "url": "https://www.darooyab.ir/G-4810/Milk-Powder",
+      "observedDate": "2026-12-18",
+      "expansionAction": "Expanded the commercial-name table using its visible show-more control.",
+      "tableRows": 105,
+      "maternalRowsExcluded": 2,
+      "childOrPediatricNutritionRows": 103,
+      "manufacturerCountryLabelCounts": {
+        "iranLabelRows": 38,
+        "nonIranOrUnclassifiedLabelRows": 67,
+        "note": "Counts use the manufacturer's displayed country label only; origin and current authorization were not independently verified. The two maternal rows are both included in these raw table-label counts.",
+        "childRowsIranLabel": 36,
+        "childRowsNonIranOrUnclassified": 67
+      },
+      "pharmacyAvailabilityField": {
+        "rowsWithNonemptyValue": 0,
+        "rowsObserved": 105,
+        "note": "The availability cells were blank on this page snapshot; this is not evidence that the products are nationally unavailable."
+      },
+      "packAndIdentityLimit": "The table provides product names, manufacturer/importer labels and product links, but does not provide complete package sizes, concentrations, current authorization state or reliable stock evidence for every row. Rows may include duplicate aliases or stale/historical listings and must be reconciled before they are counted as distinct current Iranian SKUs.",
+      "comparisonWithMano": {
+        "activeApplicationBehaviorChanged": false,
+        "formulaEvidenceBatchRows": 52,
+        "formulaEvidenceBreakdown": {
+          "formula": 29,
+          "special_formula": 21,
+          "special_nutrition": 2
+        },
+        "reviewPhotoRegistryRows": {
+          "formula": 28,
+          "special_formula": 15,
+          "special_nutrition": 1,
+          "food": 25,
+          "combinedFormulaAndFood": 69
+        },
+        "coverageConclusion": "Aggregate evidence and image-registry counts are not an exact-pack crosswalk. Do not compute a market coverage percentage or declare all missing formula images from these aggregate counts. Product-by-product identifier, family-alias and exact pack/strength matching remains pending. Corrected product-level examples: Novafen Children has family-representative coverage through Tylophen but no exact Novafen packshot verified; Tussian Kids source and normalized display binaries both exist in main; the display derivative is 1600×1600 lossless WebP at 82% occupancy, but V16 and central runtime gates conflict, so production display is not confirmed. Novafen has a family representative group mapping to Tylophen, but the currently registered Tylophen image source is Pillix and is excluded from image evidence under owner instruction; no exact Novafen packshot is verified. A direct check of main's 97-row base evidence ledger found 22 infant_formula records: 3 have source image references marked front_match_candidate and 19 are not_matched; none of those 3 is an approved/displayable local image. Family expansion records are outside this base-ledger count, so a total MANO formula-image coverage percentage remains uncomputed. Among the 13 product-specific formula/growing-up candidates in this ledger, none has an exact commercial-name match in the 22 infant_formula rows of main's base evidence ledger. This is not a finding of absence from MANO's family expansion; that separate set still needs enumeration and crosswalk. A current family-intake crosswalk (revision 2026-12-17.1, 453 records) covers 55 formula, special-formula, special-nutrition and child-food rows: 48 exact product photo registry entries, 6 family representative visuals, and one item (Alfamino) with neither. Registry coverage is not equivalent to independent image SOP, label, rights or clinical verification. The 13 market candidates have no exact identity match or image entry across the checked base and family ledgers. The two Tanilac Organic stages are not represented by Majan Kid 350 g, which is a different growing-up milk product. A row recorded by Darooyab as 'Galactomide milk powder' was excluded from pediatric counts after pharmacy product listings identified it as a 300 g maternal lactation supplement (Galactomade), not infant formula. A second, product-by-product image source pass recorded retailer/manufacturer image leads for Culic 120 mL, Infatrini 125 mL, Bebevit 1-3 and additional formula variants. These are leads only: no image binaries were acquired. PayaDaroo's Lactomil 1 source was visually inspected and rejected for repeated diagonal watermark. The official Nutricia Infatrini image is 125 mL but German-market; Iranian listings describe Turkish-language packaging, so it remains a non-match for Iran-specific display. ",
+        "baseRegistryCrosswalk": {
+          "source": "src/data/clinical-rules/iran-product-evidence.json on main",
+          "mainObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8",
+          "categoryId": "infant_formula",
+          "evidenceRecords": 22,
+          "photoStatusCounts": {
+            "front_match_candidate": 3,
+            "not_matched": 19
+          },
+          "productsWithPhotoReference": [
+            "aptamil-pepti-1",
+            "bebelac-3",
+            "supramil-2"
+          ],
+          "matchedDisplayableImageCount": 0,
+          "note": "These three are source image references with front_match_candidate status, not acquired, normalized, rights-cleared, owner-approved, or production-displayable assets. This is the 97-row base evidence ledger only; family expansion records are not included, so it is not MANO total formula coverage.",
+          "sourceObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8"
+        },
+        "candidateCrosswalk": {
+          "scope": "13 product-specific formula/growing-up candidates compared by reported commercial identity against both main's 97-row base evidence ledger and 453-row family-care intake (revision 2026-12-17.1).",
+          "marketCandidatesReviewed": 12,
+          "exactNameMatchesInBaseLedger": 0,
+          "noExactNameMatchInBaseLedger": 12,
+          "matchedDisplayableImageCount": 0,
+          "productIds": [
+            "darooyab-lactomil-1",
+            "darooyab-lactomil-2",
+            "darooyab-lactomil-ar",
+            "darooyab-lactomil-gold-1",
+            "darooyab-lactomil-growing-up",
+            "darooyab-kendamil-medi-ar-1",
+            "darooyab-kendamil-medi-ar-2",
+            "darooyab-bebevit-1",
+            "darooyab-bebevit-2",
+            "darooyab-bebevit-3",
+            "darooyab-majan-tanilac-organic-1",
+            "darooyab-majan-tanilac-organic-2"
+          ],
+          "limitation": "Exact-name/key scan found no matches in the checked base and family evidence ledgers for the 12 pediatric formula/growing-up candidates. Galactomide is excluded because independent pharmacy listings classify it as a 300 g lactation-support supplement for mothers, not infant formula. This does not prove absence from every app alias, historical archive or unindexed PR. Candidate status remains inactive; exact pack, authorization, duplicate alias, current availability, image acquisition and SOP review remain unresolved.",
+          "comparedAgainst": "main base evidence ledger and main family-care intake, exact product identity / commercial name",
+          "exactProductMatchesAcrossBothLedgers": 1,
+          "similarBrandButDifferentProduct": [
+            {
+              "marketCandidate": "darooyab-majan-tanilac-organic-1 / -2",
+              "manoRecord": "family:majan-kid-350",
+              "reason": "Majan Kid is 350 g growing-up milk; not the stage 1/2 Tanilac Organic formula."
+            }
+          ],
+          "marketCandidateImageCoverage": "No exact published-product photo or representative-visual key found for any of the 12 pediatric candidate identities.",
+          "note": "Main's base evidence and family-care intake were both checked. Zero matches applies to the 12 pediatric identities enumerated, not every possible application alias, archive, or unindexed pull request. Galactomide was excluded as maternal."
+        },
+        "familyRegistryCrosswalk": {
+          "source": "src/data/clinical-rules/family-care-intake.json and src/data/catalog-review/{published-product-photos,family-representative-visuals}.json on main",
+          "mainObservedHead": "e737d455fdf675b512ae3de3f1aca1bd54eab5b8",
+          "familyRegistryRevision": "2026-12-17.1",
+          "familyRegistryRows": 453,
+          "includedCategories": [
+            "formula",
+            "special_formula",
+            "special_nutrition",
+            "food"
+          ],
+          "includedRows": 55,
+          "exactProductPhotoRegistryEntries": 48,
+          "exactPhotoBreakdownByCategory": {
+            "formula": {
+              "rows": 8,
+              "registeredPhoto": 8
+            },
+            "special_formula": {
+              "rows": 20,
+              "registeredPhoto": 14
+            },
+            "special_nutrition": {
+              "rows": 2,
+              "registeredPhoto": 1
+            },
+            "food": {
+              "rows": 25,
+              "registeredPhoto": 25
+            }
+          },
+          "familyRepresentativeVisualEntries": 6,
+          "familyRepresentativeKeys": [
+            "family:similac-neosure-400",
+            "family:similac-total-comfort-1-400",
+            "family:similac-total-comfort-2-400",
+            "family:aptamil-fms",
+            "family:truvital-ar",
+            "family:bebelac-ha-400"
+          ],
+          "noExactPhotoOrRepresentative": [
+            "family:alfamino-400-recall-review"
+          ],
+          "governanceNote": "A published-product-photos registry entry or a family-representative visual is package-visual coverage only; it does not grant clinical approval. It also does not by itself prove conformance with the requested MANO image SOP unless bytes were independently checked."
+        },
+        "allCandidateReconciliation": {
+          "candidatesReviewed": 25,
+          "linkedToExistingManoProductRecords": 2,
+          "exactProductIdentityMatchesInCurrentBaseOrFamilyRegistry": 2,
+          "noExactProductIdentityMatchInCurrentBaseOrFamilyRegistry": 23,
+          "linkedCandidateIds": [
+            "darooyab-novafen-children-alhavi",
+            "darooyab-tussian-children-goldaru"
+          ],
+          "existingMatches": {
+            "darooyab-novafen-children-alhavi": {
+              "productKey": "family:novafen-children-alhavi",
+              "currentFamilyRegistryIdentity": "استامینوفن سوسپانسیون خوراکی ۱۲۰ mg/5mL، ۱۲۰ میلی‌لیتر",
+              "imageGroupRepresentative": "family:tylofen-exir",
+              "imageSourceDisposition": "Do not use as image evidence: published photo registry identifies Pillix as sourcePage, and owner instruction excludes Pillix as an image source.",
+              "exactNovafenPackshotFound": false,
+              "usableApprovedImageForThisTask": false
+            },
+            "darooyab-tussian-children-goldaru": {
+              "productKey": "family:tussiyan-kids-goldaru",
+              "currentFamilyRegistryIdentity": "شربت توسیان اطفال ۶۰ میلی‌لیتر",
+              "exactSourceBinaryPath": "public/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+              "exactDisplayBinaryPath": "public/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+              "binaryFilesFoundInMain": true,
+              "sourceBinaryBytes": 20962,
+              "sourceWebpChunk": "VP8 (lossy)",
+              "displayBinaryBytes": 514582,
+              "displayWebpChunk": "VP8L (lossless)",
+              "displayDimensions": "1600x1600",
+              "displayProductOccupancy": 0.82,
+              "displayRegistryAllowed": true,
+              "publishedV16RuntimeImported": false,
+              "publishedV16ProductionDisplayAllowed": false,
+              "publishedV16PhotoApproved": false,
+              "publishedV16LabelVerified": false,
+              "centralRuntimeRegistryState": "older canonical product path has null path/hash and runtime_binary_missing_from_main_2026-12-11 quarantine",
+              "currentState": "A standardized display derivative exists in main; active production eligibility remains unresolved because governance/runtime registries conflict."
+            }
+          },
+          "noNewProductRowsAdded": "All 25 previously recorded market candidates were checked; the 23 unmatched records have insufficient identity/photo/authorization evidence for safe active-catalog addition in this pass."
+        }
+      },
+      "productSpecificReviewQueueRows": 7,
+      "productSpecificReviewQueueCandidates": [
+        {
+          "id": "darooyab-kendamil-medi-ar-1",
+          "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۱",
+          "darooyabIdentifier": "204799455543698",
+          "darooyabCommercialNameRow": 66,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-kendamil-medi-ar-2",
+          "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۲",
+          "darooyabIdentifier": "2047994339090443",
+          "darooyabCommercialNameRow": 67,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-bebevit-1",
+          "nameFa": "شیر خشک ببویت ۱",
+          "darooyabIdentifier": "95510126800119",
+          "darooyabCommercialNameRow": 102,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-bebevit-2",
+          "nameFa": "شیر خشک ببویت ۲",
+          "darooyabIdentifier": "64010126800147",
+          "darooyabCommercialNameRow": 100,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-bebevit-3",
+          "nameFa": "شیر خشک ببویت ۳",
+          "darooyabIdentifier": "84116426876019",
+          "darooyabCommercialNameRow": 101,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-majan-tanilac-organic-1",
+          "nameFa": "شیر خشک ماجان تانی‌لاک ارگانیک ۱",
+          "darooyabIdentifier": "2188022685430",
+          "darooyabCommercialNameRow": 50,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        },
+        {
+          "id": "darooyab-majan-tanilac-organic-2",
+          "nameFa": "شیر خشک ماجان تانی‌لاک ارگانیک ۲",
+          "darooyabIdentifier": "432290541643427",
+          "darooyabCommercialNameRow": 86,
+          "matchStatus": "not_found_in_checked_main_ledgers"
+        }
+      ],
+      "exactPackStatus": "not yet reconciled; name-level code-search absence is not definitive absence from MANO's user-facing catalog",
+      "excludedMaternalProduct": {
+        "id": "darooyab-galactomide-formula",
+        "nameFa": "پودر شیرافزای گالاکتومید",
+        "darooyabIdentifier": "8700113410499",
+        "darooyabUrl": "https://www.darooyab.ir/B-8700113410499/Galactomade-Milk-Powder",
+        "classification": "maternal_lactation_supplement; excluded from child formula and pediatric SKU count",
+        "evidence": "Pharmacy listings identify Galactomade as a 300 g lactation support powder for mothers, with galga, malt extract and calcium carbonate.",
+        "imageAcquired": false
+      },
+      "imageLeadPass": {
+        "date": "2026-12-18",
+        "sourceScope": "direct package image source leads from online pharmacies, retailer galleries, and manufacturer sites; no Pillix sources",
+        "candidatesWithImageSourceUrl": 7,
+        "binariesAcquired": 3,
+        "sopCompliantImagesProduced": 2,
+        "notableFindings": [
+          {
+            "id": "darooyab-lactomil-1",
+            "finding": "PayaDaroo image visibly contains repeated diagonal watermark; rejected."
+          },
+          {
+            "id": "darooyab-culic-pediatric-syrup-120",
+            "finding": "Darumika listing shows 120 mL Culic image; retailer lead only; SOP not checked."
+          },
+          {
+            "id": "darooyab-bebevit-1",
+            "finding": "PTTAVM listing shows Bebevit 1 400 g and two gallery image URLs; image bytes and Iranian-market label match not checked."
+          },
+          {
+            "id": "darooyab-infatrini-125",
+            "finding": "Manufacturer official image is 125 mL but market label differs from Turkish-language variant described for Iran; do not treat as Iranian packshot."
+          },
+          {
+            "id": "darooyab-children-cold-shahrdarou-tablet",
+            "finding": "Daroosazi brand entry has no product image; no exact packaging image found."
+          },
+          {
+            "id": "darooyab-acetaminophen-pharmachemi-supp-125",
+            "finding": "Daroosazi brand entry has no product image; no exact packaging image found."
+          },
+          {
+            "id": "darooyab-children-cold-dp-chewable",
+            "finding": "Daroosazi brand entry has no product image; no exact packaging image found."
+          },
+          {
+            "id": "image-url-field-cleanup",
+            "finding": "Product-page URLs are stored separately as imageSourcePage; the sourceImageUrl field contains direct image endpoints. The guessed/non-image Bebevit 2 and 3 URLs were removed. Seven direct image leads remain in the ledger; three original image binaries were acquired this pass."
+          },
+          {
+            "id": "darooyab-culic-pediatric-syrup-120",
+            "finding": "Downloaded 800x800 direct Darumika package image; created and visually checked a 1600x1600 lossless WebP candidate on pure white with measured 82.1% occupancy. Kept in docs/review only; not active or production-approved."
+          },
+          {
+            "id": "darooyab-bebevit-1",
+            "finding": "Downloaded 1512x1512 Iyi Kapsul front packshot. Its product page shows barcode 8683125160235. Created and visually checked a 1600x1600 lossless WebP candidate with measured 82% occupancy. Exact Iranian import-label version remains unconfirmed. A secondary 190x266 DermoEvim image was also acquired."
+          }
+        ],
+        "sourcePageLeadCount": 8,
+        "normalizedReviewCandidates": 2,
+        "productionApprovedImages": 0
+      }
+    },
+    "marketCountCaution": "The 103 child/pediatric-nutrition rows are a raw Darooyab table count, not a deduplicated market SKU census; blank pharmacy-availability fields and incomplete package data require independent verification."
+  },
+  "products": [
+    {
+      "id": "darooyab-novafen-children-alhavi",
+      "nameFa": "سوسپانسیون نوافن اطفال",
+      "identityReported": "استامینوفن 120 mg/5 mL؛ 120 mL",
+      "manufacturerReported": "داروسازی الحاوی",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228068911/CHILDRENS-NOVAFEN-120MG-5ML-SUSP",
+      "query": "اطفال",
+      "manoMatch": "family:novafen-children-alhavi",
+      "matchStatus": "matched_existing",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "representative_group_mapping_exists_but_current_image_source_excluded",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "imageCoverage": {
+        "displayFamilyRepresentative": "family:tylofen-exir",
+        "groupEvidence": "medicine-text-guide-scope maps Novafen to the Tylophen representative group by active/form/strength",
+        "registeredRepresentativeAsset": "family:tylofen-exir",
+        "registeredAssetSource": "Pillix (excluded as an image source by owner instruction)",
+        "exactNovafenPackshot": false,
+        "acceptableImageForThisTask": false,
+        "note": "The representative mapping exists, but do not count or use the currently registered image as acceptable until an independent non-Pillix image source is acquired and reviewed."
+      }
+    },
+    {
+      "id": "darooyab-children-cold-shahrdarou-tablet",
+      "nameFa": "قرص سرماخوردگی اطفال شهردارو",
+      "identityReported": "قرص؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروسازی شهر دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228065736/CHILDREN-COLD-SHAHRDAROU-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-acetaminophen-pharmachemi-supp-125",
+      "nameFa": "شیاف استامینوفن فارماشیمی اطفال",
+      "identityReported": "استامینوفن 125 mg؛ شیاف",
+      "manufacturerReported": "داروسازی فارماشیمی",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228174469/ACETAMINOPHEN-PHARMACHEMI-125MG-PED-SUPP",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-alaway-children-eye-drop",
+      "nameFa": "قطره چشمی آلاوی اطفال",
+      "identityReported": "کتوتیفن 0.25 mg/mL؛ 5 mL",
+      "manufacturerReported": "بهستان دارو (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228216954/ALAWAY-for-Children-Drop-0-25-mg-ml,Ophthalmic,-5-ml",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-tussian-children-goldaru",
+      "nameFa": "شربت توسیان اطفال",
+      "identityReported": "شربت؛ ۶۰ میلی‌لیتر (از رکورد خانوادهٔ MANO؛ غلظت/ترکیب دقیق در این تطبیق نامشخص)",
+      "manufacturerReported": "داروسازی گل دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-1228142598/Children-tussian-Syrup",
+      "query": "اطفال",
+      "manoMatch": "family:tussian-kids-goldaru",
+      "matchStatus": "matched_existing",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://api.sabads.com/api/v1/media/01M7831W8K0DANP1FP5NJBWVGK/variants/product_main/bb9d9ce95b2277095021adc532a77b90",
+      "imageStatus": "normalized_binary_exists_but_production_gate_conflict",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "imageCoverage": {
+        "productFamily": "family:tussiyan-kids-goldaru",
+        "exactPack": "60 mL",
+        "sourceBinaryPath": "public/assets/images/published-products/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+        "displayBinaryPath": "public/assets/images/normalized-display/30ccdd924b7273b74c39bfc1ce3147bd455ed758b469c05cecc985a401db88bf.webp",
+        "binaryVerifiedByRepositoryFileRead": true,
+        "displayDimensions": "1600x1600",
+        "displayEncoding": "lossless WebP (VP8L)",
+        "displayOccupancy": 0.82,
+        "displayRegistryAllows": true,
+        "photoApproved": false,
+        "labelVerified": false,
+        "clinicalApproved": false,
+        "v16RuntimeImported": false,
+        "v16ProductionDisplayAllowed": false,
+        "centralRegistryQuarantine": "canonical product paths remain null with runtime_binary_missing_from_main_2026-12-11",
+        "productionDisplayConfirmed": false,
+        "note": "The binary is present under the published-products and normalized-display asset trees, correcting the earlier claim that no image binary exists. Conflicting release/runtime gates prevent declaring it active for production."
+      }
+    },
+    {
+      "id": "darooyab-griphene-child-tablet",
+      "nameFa": "قرص گریفن اطفال",
+      "identityReported": "قرص؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروسازی تهران دارو",
+      "darooyabUrl": "https://www.darooyab.ir/B-6777961475408677/GRIPHEN-CHLID-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-omegavyte-d3-kids-softgel",
+      "nameFa": "سافت‌ژل امگاویت D3 اطفال",
+      "identityReported": "امگا-۳/ویتامین D3؛ قدرت/تعداد در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "دارو درمان سپهر (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-9502705116799030/Omegavyte-D3-For-Kids-Softgel",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-children-cold-dp-chewable",
+      "nameFa": "قرص جویدنی سرماخوردگی اطفال DP",
+      "identityReported": "قرص جویدنی؛ ترکیب/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "داروپخش - کارخانه",
+      "darooyabUrl": "https://www.darooyab.ir/B-8839769499008200/Children-Cold-DP-CHEW-TAB",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-culic-pediatric-syrup-120",
+      "nameFa": "شربت کالیک اطفال",
+      "identityReported": "120 mL؛ ترکیبات/قدرت نیازمند مشاهدهٔ صفحهٔ محصول",
+      "manufacturerReported": "داروسازی نوتک فار",
+      "darooyabUrl": "https://www.darooyab.ir/B-9965571331951872/Culic-Pediatric-120ml-Syrup",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://darumika.com/wp-content/uploads/2024/01/11-99.webp",
+      "imageStatus": "acquired_normalized_candidate_technical_sop_passed",
+      "photoAcquired": true,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "photoEvidence": "Downloaded from the Darumika listing's direct 800x800 product image. Packaging visibly identifies Culic Pediatric; source product page identifies the 120 mL pediatric syrup. The 1600x1600 lossless WebP review candidate is stored at normalizedImagePath.",
+      "sourceImagePath": "docs/review/assets/culic-pediatric-120ml/source.webp",
+      "normalizedImagePath": "docs/review/assets/culic-pediatric-120ml/normalized-candidate.webp",
+      "imageQuality": "800x800 source; package retained; 1600x1600 lossless WebP, white canvas, measured 82.1% product occupancy"
+    },
+    {
+      "id": "darooyab-bilthoven-ipv",
+      "nameFa": "واکسن غیرفعال فلج اطفال بیلتوون",
+      "identityReported": "واکسن IPV؛ بسته/قدرت در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "روژین دارو (واردکننده)",
+      "darooyabUrl": "https://www.darooyab.ir/B-2034178273945558/INACTIVATED-POLIOMYELITIS-VACCINE-Bilthoven",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-infatrini-125",
+      "nameFa": "سوسپانسیون اینفاترینی نوتریشیا برای اطفال",
+      "identityReported": "125 mL؛ نوع محصول/ترکیب باید از صفحه و برچسب تأیید شود",
+      "manufacturerReported": "پودر شیر مشهد (واردکننده، طبق دارویاب)",
+      "darooyabUrl": "https://www.darooyab.ir/B-3949090817787656/Nutricia-Infatrini-For-Infants-125-ml-Suspention",
+      "query": "اطفال",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://smartmedia.digital4danone.com/is/image/danonecs/590574_Infatrini_Plastikflasche?qlt=85&wid=1024&ts=1725889753049&fmt=png-alpha&dpr=off",
+      "imageStatus": "manufacturer_125ml_photo_lead_package_variant_not_confirmed_for_iran",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "photoEvidence": "Nutricia Germany manufacturer page confirms Infatrini 125 mL and shows product image; Iran retailer listings describe Turkish-language package, while manufacturer image is German-market variant. Do not use for Iranian-market display until variant is checked."
+    },
+    {
+      "id": "darooyab-lactomil-2",
+      "nameFa": "شیرخشک لاکتومیل ۲",
+      "identityReported": "مرحلهٔ ۲؛ از ۶ ماهگی به بعد",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-835033187811/Lactomil-2-From-6-th-Month-Onwards",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://payadaroo.com/wp-content/uploads/2023/03/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-2-%D8%A7%D8%B2-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-%D8%AA%D8%A7-1-%D8%B3%D8%A7%D9%84-Lactomil-2-Milk-Powder-From-6-month-to-1-year-1-600x600.jpg",
+      "imageStatus": "retailer_image_lead_rejected_or_hold_watermark_family_page_inspected",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "PayaDaroo page shows exact 400 g Pegah stage 2 product; page uses repeated retailer watermark treatment. Do not use until source image itself is independently checked and found watermark-free."
+    },
+    {
+      "id": "darooyab-lactomil-ar",
+      "nameFa": "شیرخشک لاکتومیل آنتی‌رفلاکس",
+      "identityReported": "فرمول ضدرفلاکس؛ مرحله/وزن بسته در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-6068701113140/Lactomil-Anti-Reguration-Infant-Formula",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_blocked_from_direct_image_inspection",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Search indexing reports exact Iranian Pegah anti-reflux Lactomil 400 g package and the page has an image enlargement feature. Live browser inspection returned 403; image bytes not examined.",
+      "imageSourcePage": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-400-%DA%AF%D8%B1/"
+    },
+    {
+      "id": "darooyab-lactomil-1",
+      "nameFa": "شیرخشک لاکتومیل ۱",
+      "identityReported": "از بدو تولد؛ مرحلهٔ ۱",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-812778721379256/Lactomil-1-From-Birth-Onwards",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://payadaroo.com/wp-content/uploads/2023/03/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-1-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF-%D8%AA%D8%A7-6-%D9%85%D8%A7%D9%87%DA%AF%DB%8C-lactomil-1-Milk-Powder-From-Birth-Onwards-1.jpg",
+      "imageStatus": "retailer_image_lead_rejected_repeated_watermark",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Product identity and 400 g Pegah match, but direct browser inspection showed repeated diagonal PayaDaroo watermark. Rejected for MANO SOP; no image bytes acquired."
+    },
+    {
+      "id": "darooyab-bioformula-ad-drop",
+      "nameFa": "قطره ویتامین A و D3 بایوفورمولا برای نوزادان",
+      "identityReported": "قطره خوراکی؛ قدرت/حجم در نتیجهٔ جست‌وجو مشخص نیست",
+      "manufacturerReported": "افق تدبیر سلامت",
+      "darooyabUrl": "https://www.darooyab.ir/B-3738139616287914/Vitamin-A-and-D3-For-Babies-And-Infants-Bio-Formula-Drop",
+      "query": "نوزاد",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "not_matched_or_verified",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed"
+    },
+    {
+      "id": "darooyab-lactomil-gold-1",
+      "nameFa": "شیر خشک لاکتومیل گلد ۱",
+      "identityReported": "شیرخشک مرحله ۱؛ قدرت/وزن بسته در صفحهٔ دارویاب مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-6794401664017/Lactomil-Gold-Infant-Formula-1",
+      "darooyabAvailabilityUrl": "https://www.darooyab.ir/availability/IRC/6794401664017",
+      "darooyabIdentifier": "6794401664017",
+      "query": "detail-page family expansion",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "darooyabPartnerPharmacyAvailability": "no partner pharmacy reported stock at observation",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_blocked_from_direct_image_inspection",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Search indexing reports exact Iranian Pegah Lactomil Gold 1 400 g. Direct browser returned 403; image bytes not examined.",
+      "imageSourcePage": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-%DA%AF%D9%84%D8%AF-1-400-%DA%AF%D8%B1%D9%85%DB%8C/"
+    },
+    {
+      "id": "darooyab-lactomil-growing-up",
+      "nameFa": "شیر خشک کودکان بالای یک سال لاکتومیل",
+      "identityReported": "Growing-up formula; صفحه گروه سنی بالای یک سال را ذکر می‌کند؛ قدرت/وزن بسته مشخص نیست",
+      "manufacturerReported": "شیر خشک نوزاد پگاه",
+      "darooyabUrl": "https://www.darooyab.ir/B-9760024166707/Lactomil-Growing-up-Baby-Milk-Formula-From-1st-Years-Onwards",
+      "darooyabAvailabilityUrl": "https://www.darooyab.ir/availability/IRC/9760024166707",
+      "darooyabIdentifier": "9760024166707",
+      "query": "detail-page family expansion",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_ledgers",
+      "sourceType": "Darooyab database record",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://payadaroo.com/wp-content/uploads/2023/03/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%85%DB%8C%D9%84-3-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%A7%D9%84%D8%A7%DB%8C-1-%D8%B3%D8%A7%D9%84-Lactomil-3-Milk-Powder-Milk-Powder-1-600x600.jpg",
+      "imageStatus": "retailer_image_lead_rejected_or_hold_watermark_family_page_inspected",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "PayaDaroo page shows exact 400 g Pegah stage 3 product for children above 1 year; repeated retailer watermark treatment makes it a non-usable lead pending clean source."
+    },
+    {
+      "id": "darooyab-kendamil-medi-ar-1",
+      "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۱",
+      "identityReported": "فرمول ضدرفلاکس مرحله ۱؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "Kendal Nutricare [بریتانیا]",
+      "importerReported": "کندال نوتری کر",
+      "darooyabUrl": "https://www.darooyab.ir/B-204799455543698/Kendamil-Medi-Anti-Reflux-1-Milk-Powder",
+      "darooyabIdentifier": "204799455543698",
+      "darooyabCommercialNameRow": 66,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_page_search_hit_image_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 1 but image asset not extracted or checked.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-1-kendamil/"
+    },
+    {
+      "id": "darooyab-kendamil-medi-ar-2",
+      "nameFa": "شیر خشک کندامیل مدی‌پلاس آنتی‌رفلاکس ۲",
+      "identityReported": "فرمول ضدرفلاکس مرحله ۲؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "Kendal Nutricare [بریتانیا]",
+      "importerReported": "کندال نوتری کر",
+      "darooyabUrl": "https://www.darooyab.ir/B-2047994339090443/Kendamil-Medi-Anti-Reflux-2-Milk-Powder",
+      "darooyabIdentifier": "2047994339090443",
+      "darooyabCommercialNameRow": 67,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_page_search_hit_image_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Darumaro search listing identifies Kendamil Medi+ Anti-Reflux 2 but image asset not extracted or checked.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%DA%A9%D9%86%D8%AF%D8%A7%D9%85%DB%8C%D9%84-%D9%85%D8%AF%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%86%D8%AA%DB%8C-%D8%B1%D9%81%D9%84%D8%A7%DA%A9%D8%B3-2-kendamil/"
+    },
+    {
+      "id": "darooyab-bebevit-1",
+      "nameFa": "شیر خشک ببویت ۱",
+      "identityReported": "مرحله ۱؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "Santasya İlaç Kozmetik [ترکیه]",
+      "importerReported": "شرکتهای فوریتی-تک نسخه‌ای",
+      "darooyabUrl": "https://www.darooyab.ir/B-95510126800119/Bebevit-1-Milk-Powder",
+      "darooyabIdentifier": "95510126800119",
+      "darooyabCommercialNameRow": 102,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": "https://www.iyikapsul.com.tr/idea/on/85/myassets/products/221/bebevit-1.jpg?revision=1763372278",
+      "imageStatus": "acquired_normalized_candidate_barcode_matched_iran_import_label_unconfirmed",
+      "photoAcquired": true,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Iyi Kapsul product page shows Bebevit 1 400 g and barcode 8683125160235, matching the package identity; an alternate 190x266 image from DermoEvim was also acquired. Exact Iranian import-label version has not been independently checked.",
+      "alternateImageUrls": [
+        "https://cdn-s3.pttavm.com/pimages/592/101/953/ff688c2a-e2cf-4ef8-8088-10b3b0aea4de.webp",
+        "https://cdn.myikas.com/images/20e5b491-2eb1-4cb0-bf6a-4be385b5e3fe/dd610500-70f8-4250-bae5-288a5000378f/image_900.webp"
+      ],
+      "imageSourcePage": "https://www.iyikapsul.com.tr/urun/bebevit-bebek-devam-sutu-0-6-ay-no-1",
+      "sourceImagePath": "docs/review/assets/bebevit-1-400g/source-highres.jpg",
+      "normalizedImagePath": "docs/review/assets/bebevit-1-400g/normalized-candidate.webp",
+      "imageQuality": "1512x1512 source; 1600x1600 lossless WebP, white canvas, measured 82% product occupancy"
+    },
+    {
+      "id": "darooyab-bebevit-2",
+      "nameFa": "شیر خشک ببویت ۲",
+      "identityReported": "مرحله ۲؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "Santasya İlaç Kozmetik [ترکیه]",
+      "importerReported": "شرکتهای فوریتی-تک نسخه‌ای",
+      "darooyabUrl": "https://www.darooyab.ir/B-64010126800147/Bebevit-2-Milk-Powder",
+      "darooyabIdentifier": "64010126800147",
+      "darooyabCommercialNameRow": 100,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_lead_only_exact_image_url_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Retailer listing identifies Bebevit 2 400 g and barcode 8683125160242; the earlier guessed image-file URL was removed. Exact image URL and package bytes have not been verified.",
+      "imageSourcePage": "https://eczanemarkt.com/ [retailer listing; exact URL not verified]"
+    },
+    {
+      "id": "darooyab-bebevit-3",
+      "nameFa": "شیر خشک ببویت ۳",
+      "identityReported": "مرحله ۳؛ قدرت/وزن/ترکیب دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "Santasya İlaç Kozmetik [ترکیه]",
+      "importerReported": "شرکتهای فوریتی-تک نسخه‌ای",
+      "darooyabUrl": "https://www.darooyab.ir/B-84116426876019/Bebevit-3-Milk-Powder",
+      "darooyabIdentifier": "84116426876019",
+      "darooyabCommercialNameRow": 101,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_product_page_lead_only_exact_image_url_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Turkish retailer listing identifies Bebevit 3 400 g, stage 12–18 months; homepage URL was removed from the image URL field. Exact product page and image bytes remain unverified.",
+      "imageSourcePage": "https://www.iyikapsul.com.tr/ [Bebevit 3 listing; exact product page URL not captured]"
+    },
+    {
+      "id": "darooyab-majan-tanilac-organic-1",
+      "nameFa": "شیر خشک ماجان تانی‌لاک ارگانیک ۱",
+      "identityReported": "مرحله ۱؛ وزن/ترکیب/ثبت دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "صنایع غذایی سولیکو [ایران]",
+      "importerReported": null,
+      "darooyabUrl": "https://www.darooyab.ir/B-2188022685430/Majan-TaniLac-Organic-1-Milk-Powder",
+      "darooyabIdentifier": "2188022685430",
+      "darooyabCommercialNameRow": 50,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_page_search_hit_image_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 1 but product image not extracted.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-1-majan-tanilac-organic-1-milk-powder/"
+    },
+    {
+      "id": "darooyab-majan-tanilac-organic-2",
+      "nameFa": "شیر خشک ماجان تانی‌لاک ارگانیک ۲",
+      "identityReported": "مرحله ۲؛ وزن/ترکیب/ثبت دقیق نیازمند تطبیق بسته",
+      "manufacturerReported": "صنایع غذایی سولیکو [ایران]",
+      "importerReported": null,
+      "darooyabUrl": "https://www.darooyab.ir/B-432290541643427/Majan-TaniLac-Organic-2-Milk-Powder",
+      "darooyabIdentifier": "432290541643427",
+      "darooyabCommercialNameRow": 86,
+      "query": "supplemental Darooyab Milk Powder commercial-name scan",
+      "manoMatch": null,
+      "matchStatus": "not_found_in_checked_main_ledgers",
+      "sourceType": "Darooyab commercial name table",
+      "marketAvailability": "unknown",
+      "sourceImageUrl": null,
+      "imageStatus": "retailer_page_search_hit_image_not_extracted",
+      "photoAcquired": false,
+      "rightsReviewed": false,
+      "clinicalReview": "not_performed",
+      "authorizationStatus": "not_verified",
+      "baseLedgerMatch": "no_exact_name_match_in_main_97_row_evidence_ledger",
+      "baseLedgerCrosswalkNote": "Family expansion and user-facing catalog have not yet been exhaustively checked; do not treat as confirmed absent from all MANO data.",
+      "fullLedgerMatch": "no_exact_product_identity_match_in_checked_main_base_or_family_ledgers",
+      "fullLedgerImageStatus": "no_exact_photo_or_family_representative_entry_found",
+      "fullLedgerNote": "Pillix was not used as an image source. Product remains inactive pending exact package, authorization and independent visual-source review.",
+      "photoEvidence": "Darumaro search listing identifies Iranian Solico Majan TaniLac Organic 2 but product image not extracted.",
+      "imageSourcePage": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%D8%AA%D8%A7%D9%86%DB%8C%D9%84%D8%A7%DA%A9-%D8%A7%D8%B1%DA%AF%D8%A7%D9%86%DB%8C%DA%A9-2-majan-tanilac-organic-2-milk-powder/"
+    }
+  ],
+  "genericOrIngredientHits": [
+    {
+      "nameFa": "واکسن خوراکی فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-4595/Poliovirus-Oral-Vaccine-OPV",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "ترکیب گیاهی برای التهاب لثه اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-1995/Herbal-Comination-For-child-Gingival-Inflammation",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن دیفتری، کزاز، سیاه‌سرفه، هپاتیت B، فلج اطفال و Hib",
+      "darooyabUrl": "https://www.darooyab.ir/G-3450/Diphtheria,-Tetanus,-Pertussis,-Hepatitis-B,-Poliomyelitis,-and-Haemophilus-lnfluenzae",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3451/Diphtheria,-Tetanus,-Pertussis,-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP، فلج اطفال و Hib",
+      "darooyabUrl": "https://www.darooyab.ir/G-3452/Diphtheria,-Tetanus,-Pertussis,-Poliomyelitis,-and-Haemophilus-lnfluenzae-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن DTP، فلج اطفال و هپاتیت B",
+      "darooyabUrl": "https://www.darooyab.ir/G-3453/Diphtheria,-Tetanus,-Pertussis,-Poliomyelitis,-and-Hepatitis-B-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن دیفتری، کزاز و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3454/Diphtheria,-Tetanus,-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن کزاز و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3526/Tetanus-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن Hib و فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3463/Haemophilus-Influenzae-and-Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "واکسن فلج اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-3499/Poliomyelitis-Vaccines",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "گروه ژنریک شربت سرماخوردگی اطفال",
+      "darooyabUrl": "https://www.darooyab.ir/G-4541/Pediatric-Gripe",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    },
+    {
+      "nameFa": "شیر خشک نوزاد میلک ال ۱۱۰",
+      "darooyabUrl": "https://www.darooyab.ir/G-4820/MILK-AL-110-INFANT-POWDER",
+      "classification": "generic_or_ingredient_group; exclude from product SKU count"
+    }
+  ],
+  "reconciliation": {
+    "currentManoCatalogBaseline": 537,
+    "existingMatches": 2,
+    "matchedIds": [
+      "family:novafen-children-alhavi",
+      "family:tussian-kids-goldaru"
+    ],
+    "possibleFamilyOverlap": {
+      "queryHit": "شیر خشک نوزاد میلک ال ۱۱۰",
+      "manoKey": "base:nan-al110",
+      "status": "formulation-level only; brand/authorization holder/package not confirmed; do not merge"
+    },
+    "unlinkedCandidates": 14,
+    "unlinkedStatus": "14 pediatric candidates have no exact product match in checked base/family ledgers (2 existing matches; 1 maternal Galactomide record excluded from the child count). Review queue only; not a claim of national market availability or absence from every product surface.",
+    "exclusions": "Do not add product rows based on generic vaccine/ingredient groups. Do not equate any source page or search result with a verified packshot or market stock. Galactomide milk powder (Darooyab ID 8700113410499) excluded after independent pharmacy listings identified it as a maternal lactation supplement, not a pediatric formula.",
+    "detailPageFindings": {
+      "lactomilFamily": "Darooyab detailed pages link stage 1, stage 2, anti-reflux, Gold 1, growing-up for children older than one year, and a maternal product; the maternal product is excluded from pediatric scope.",
+      "marketStatus": "Product pages show a pharmacy-reported pack price, but this batch did not verify stock except Gold 1 where partner pharmacies reported no stock; no nationwide availability inference.",
+      "photoStatus": "The inspected Gold 1 detail page showed no product package photo.",
+      "galactomide": "Excluded from pediatric tally: pharmacy listings classify this 300 g Galactomade powder as lactation support for mothers, not infant formula."
+    }
+  },
+  "limitations": [
+    "Keyword search is not exhaustive; query coverage does not equal total pediatric market inventory.",
+    "Darooyab records are discovery evidence only; page-level identity, IRC, current authorization and package details require verification.",
+    "Direct image files for Culic and Bebevit 1 were acquired and technically normalized as review candidates; none is production-approved.",
+    "The 537 count is MANO active catalog size, not the Iranian market total.",
+    "The two Lactomil candidates were discovered through linked brand-family detail pages after the initial keyword query; the mother-and-lactation product was excluded.",
+    "Galactomide was removed from pediatric candidates after cross-source verification as a maternal lactation supplement.",
+    "Image-source leads for Culic, Infatrini, Bebevit and formula variants have not been acquired, visually processed, or normalized; source lead is not SOP-compliant image delivery."
+  ]
+}

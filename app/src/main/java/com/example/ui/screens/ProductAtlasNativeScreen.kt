@@ -228,7 +228,8 @@ private fun loadAtlasData(read: (String) -> String): AtlasData {
     val excluded = (0 until exclusions.length()).map { exclusions.getString(it) }.toSet()
     val compositionByKey = runCatching { parseCompositionEvidence(read("iranian-composition-evidence.json")) }
         .getOrDefault(emptyMap())
-    val profilesByKey = runCatching { parseCatalogReferenceProfiles(read("catalog-reference-profiles.json"), runCatching { read("supplement-counseling-display.json") }.getOrDefault("{}")) }
+    val profilesByKey = runCatching { parseCatalogReferenceProfiles(read("catalog-reference-profiles.json"), runCatching { read("supplement-counseling-display.json") }.getOrDefault("{}"),
+        runCatching { read("catalog-owner-confirmed-packs.json") }.getOrDefault("{}")) }
         .getOrDefault(emptyMap())
 
     fun extraTermsFor(profile: CatalogReferenceProfile?): String {

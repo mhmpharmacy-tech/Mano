@@ -1,0 +1,337 @@
+{
+  "checkedOn": "2026-12-25",
+  "scope": "review_only_by_exact_package_or_variant",
+  "observedMain": "9d8fe8b4fb969c1d90e0c98c5ebbe8f0ca51a73a",
+  "clinicalApprovalGranted": false,
+  "familyPublicationApproved": false,
+  "entries": [
+    {
+      "key": "pack:ipranasal-21mcg-25ml",
+      "track": "respiratory",
+      "labelFactsFa": [
+        "اسپری بینی ایپراتروپیوم بروماید؛ 21 میکروگرم در هر پاف اندازه‌گیری‌شده؛ حجم 25 میلی‌لیتر. مقدار هر پاف، دوز مصرف کودک نیست."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "WebMD",
+          "url": "https://www.webmd.com/drugs/ipratropium-nasal-atrovent",
+          "state": "read_public",
+          "scope": "واحد دارویی و عوارض کلاس در فرآوردهٔ خارجی، نه برچسب ایران."
+        },
+        {
+          "role": "Medscape",
+          "url": "https://reference.medscape.com/drug/atrovent-nasal-spray-ipratropium-999639",
+          "state": "not_verified_access",
+          "scope": "متن قابل استناد مستقیم دریافت نشد."
+        },
+        {
+          "role": "UpToDate",
+          "url": "https://www.uptodate.com/contents/uncomplicated-acute-sinusitis-and-rhinosinusitis-in-adults-treatment/print",
+          "state": "read_public_excerpt",
+          "scope": "بحث بزرگسالان دربارهٔ آبریزش؛ نه شواهد سن/دوز کودک این بسته."
+        },
+        {
+          "role": "UpToDate drug monograph",
+          "url": "https://www.uptodate.com/contents/ipratropium-nasal-drug-information",
+          "state": "not_verified_access",
+          "scope": "متن تک‌نگاشت در دسترس نبود."
+        },
+        {
+          "role": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13a45df5-a8e3-41d6-91f4-773255b5a04b",
+          "state": "read_foreign_label",
+          "scope": "مرجع مستقل خارجی: خشکی بینی/خون‌دماغ و پرهیز از تماس چشمی در بازبینی داروساز؛ سن، مدت و پرایم پمپ منتقل نشود."
+        },
+        {
+          "role": "manufacturer",
+          "url": "https://edtpharma.com/",
+          "state": "not_verified_access",
+          "scope": "بروشور همین بسته در دسترس نبود."
+        }
+      ],
+      "holdsFa": [
+        "بروشور دقیق ایرانی: سن و موارد مصرف، دوز و مدت، آماده‌سازی پمپ، نگهداری و مهلت پس از بازشدن.",
+        "منع مصرف، تداخل و احتیاط برچسب ایران جداگانه تأیید شود؛ فرم استنشاقی و اسپری بینی قابل جایگزینی نیستند."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "pack:ipranasal-42mcg-15ml",
+      "track": "respiratory",
+      "labelFactsFa": [
+        "اسپری بینی ایپراتروپیوم بروماید؛ 42 میکروگرم در هر پاف اندازه‌گیری‌شده؛ حجم 15 میلی‌لیتر. مقدار هر پاف، دوز مصرف کودک نیست."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "WebMD",
+          "url": "https://www.webmd.com/drugs/ipratropium-nasal-atrovent",
+          "state": "read_public",
+          "scope": "واحد دارویی و عوارض کلاس در فرآوردهٔ خارجی، نه برچسب ایران."
+        },
+        {
+          "role": "Medscape",
+          "url": "https://reference.medscape.com/drug/atrovent-nasal-spray-ipratropium-999639",
+          "state": "not_verified_access",
+          "scope": "متن قابل استناد مستقیم دریافت نشد."
+        },
+        {
+          "role": "UpToDate",
+          "url": "https://www.uptodate.com/contents/uncomplicated-acute-sinusitis-and-rhinosinusitis-in-adults-treatment/print",
+          "state": "read_public_excerpt",
+          "scope": "بحث بزرگسالان دربارهٔ آبریزش؛ نه شواهد سن/دوز کودک این بسته."
+        },
+        {
+          "role": "UpToDate drug monograph",
+          "url": "https://www.uptodate.com/contents/ipratropium-nasal-drug-information",
+          "state": "not_verified_access",
+          "scope": "متن تک‌نگاشت در دسترس نبود."
+        },
+        {
+          "role": "DailyMed",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3bda47b0-0326-49de-83f5-03b9ec6461f1",
+          "state": "read_foreign_label",
+          "scope": "مرجع مستقل خارجی: خشکی بینی/خون‌دماغ و پرهیز از تماس چشمی در بازبینی داروساز؛ سن، مدت و پرایم پمپ منتقل نشود."
+        },
+        {
+          "role": "manufacturer",
+          "url": "https://edtpharma.com/",
+          "state": "not_verified_access",
+          "scope": "بروشور همین بسته در دسترس نبود."
+        }
+      ],
+      "holdsFa": [
+        "بروشور دقیق ایرانی: سن و موارد مصرف، دوز و مدت، آماده‌سازی پمپ، نگهداری و مهلت پس از بازشدن.",
+        "منع مصرف، تداخل و احتیاط برچسب ایران جداگانه تأیید شود؛ فرم استنشاقی و اسپری بینی قابل جایگزینی نیستند."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "pack:phitokid-baby-shampoo-200ml",
+      "track": "skin",
+      "labelFactsFa": [
+        "شامپو موی کودک، ۲۰۰ میلی‌لیتر."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://mosbatesabz.com/product/phitokid-shampoo-for-babies/",
+          "state": "read_secondary",
+          "scope": "نگهداری ادعایی ۲۰ تا ۳۵؛ نقل از فروشنده، نه بستهٔ تأییدشده."
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://ebneyamin.ir/Store/شامپو-کودک-فیتوکید-200-میلی-لیتر/",
+          "state": "read_secondary",
+          "scope": "دمای ۲۰ تا ۳۰ به نقل از منبع دیگر؛ تطبیق هویت فقط."
+        }
+      ],
+      "holdsFa": [
+        "دمای متعارض، ترکیبات کامل INCI، سن حداقل، مهلت بازشدن و ادعای بدون حساسیت تأیید نشده."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "pack:phitokid-creamy-cleanser-200ml",
+      "track": "skin",
+      "labelFactsFa": [
+        "شویندهٔ کرمی آبکشی‌شوندهٔ کودک، ۲۰۰ میلی‌لیتر؛ pH ۵٫۵ روی جلو جعبه."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://mosbatesabz.com/product/phitokid-baby-skin-creamy-cleanser/",
+          "state": "read_secondary",
+          "scope": "فقط قرینه هویت؛ ترکیبات و نگهداری از این منبع قطعی نیست."
+        }
+      ],
+      "holdsFa": [
+        "پنل پشت برای INCI، نگهداری، مهلت، محدودیت سنی و هشدار تماس چشمی لازم است."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "pack:phitokid-baby-nappy-cream-50ml",
+      "track": "skin",
+      "labelFactsFa": [
+        "کرم محافظ ناحیهٔ پوشک، ۵۰ میلی‌لیتر."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://mosbatesabz.com/product/phitokid-baby-nappy-cream/",
+          "state": "read_secondary",
+          "scope": "قرینهٔ هویت؛ درصد زینک یا کاربرد درمانی از منبع فروشگاهی ثبت قطعی نشود."
+        }
+      ],
+      "holdsFa": [
+        "پنل ترکیبات و مقدار مادهٔ شاخص، هشدار و نگهداری، حداقل سن و مهلت پس از بازکردن."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "variant:hyg_irox_atopix",
+      "track": "skin",
+      "labelFactsFa": [
+        "سایت سازنده هویت کرم آتوپیکس اوسرین و اورهٔ ۳٪، ۷۵ گرم را تأیید می‌کند."
+      ],
+      "sources": [
+        {
+          "role": "Iranian_manufacturer",
+          "url": "https://iroxcare.com/product/کرم-آتوپیکس-اوسرین-3-درصد-اوره-ایروکس/",
+          "state": "verified_product_page",
+          "scope": "شناسهٔ سازنده 0504009؛ درصد اوره و وزن؛ سایت سازنده نه نسخهٔ درمانی."
+        }
+      ],
+      "holdsFa": [
+        "پنل پشت همان بسته برای نگهداری و مهلت بازشدن؛ عبارت‌های درمانی تبلیغاتی یا سن عددی از معرفی برند استنباط نشود."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": "pack:sandrous-vitamin-d3-pineapple-200ml",
+      "track": "supplement",
+      "labelFactsFa": [
+        "شربت D3 آناناسی؛ حجم ۲۰۰ میلی‌لیتر از عکس همان نمای جعبه در بازار، نه از عکس کاربر."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://mosbatesabz.com/product/sandrous-vitamin-d3-syrup/",
+          "state": "read_secondary",
+          "scope": "تطبیق تصویر بسته و حجم؛ جدول فروشگاهی سند غلظت نیست."
+        }
+      ],
+      "holdsFa": [
+        "مقدار D3 و مبنای اندازه‌گیری، سن و دوز، نگهداری و مهلت پس از بازکردن از پنل دقیق."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false
+    },
+    {
+      "key": null,
+      "track": "gi",
+      "labelFactsFa": [
+        "اموزکت ۱۰ میلی‌گرم اکتوورکو؛ گرانول رهش‌تأخیری برای سوسپانسیون خوراکی؛ ۲۸ ساشه."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://daroosanj.com/drug/esomeprazole-granule/emozact-granule",
+          "state": "read_secondary",
+          "scope": "تأیید هویت بازار، نه برچسب."
+        },
+        {
+          "role": "Iranian_manufacturer_leaflet",
+          "url": "https://www.actoverco.com/wp-content/uploads/2022/02/leaflet-Emozact.pdf",
+          "state": "wrong_formulation",
+          "scope": "فقط کپسول انتریک ۲۰/۴۰؛ برای ساشه قابل انتقال نیست."
+        },
+        {
+          "role": "WebMD",
+          "url": "https://www.webmd.com/drugs/esomeprazole-nexium",
+          "state": "read_public",
+          "scope": "مرجع عمومی/فرآورده خارجی."
+        },
+        {
+          "role": "UpToDate_Lexidrug_patient_education",
+          "url": "https://www.mskcc.org/cancer-care/patient-education/medications/pediatric/esomeprazole",
+          "state": "read_public",
+          "scope": "آموزش عمومی؛ نه تک‌نگاشت کامل و نه بروشور ایرانی."
+        }
+      ],
+      "holdsFa": [
+        "شکل ساشهٔ هم‌نام را به کپسول وصل نکنید؛ سن، حجم آب، پایداری و دوز محلی تا بروشور ساشه و بازبینی داروساز مسدودند."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false,
+      "candidateId": "emozact-actoverco-10mg-28-sachets"
+    },
+    {
+      "key": null,
+      "track": "gi",
+      "labelFactsFa": [
+        "پیدرولاکس پلاس پرتقالی؛ محلول خوراکی ۲۰۰ میلی‌لیتر؛ پلی‌اتیلن‌گلیکول همراه الکترولیت."
+      ],
+      "sources": [
+        {
+          "role": "owner_carton",
+          "state": "observed",
+          "scope": "Iranian package front only",
+          "facts": []
+        },
+        {
+          "role": "Iranian_manufacturer",
+          "url": "https://sepidaj.com/گزارش-تصویری-از-غرفه-سپیداج-در-چهارمین/",
+          "state": "brand_only",
+          "scope": "نام فرآورده، بدون جدول و بروشور."
+        },
+        {
+          "role": "market_identity_lead",
+          "url": "https://asamdaroo.com/product/71477/",
+          "state": "read_secondary",
+          "scope": "تطبیق حجم/فرم؛ رقیق‌سازی و مهلت فروشگاه به برچسب منتقل نشود."
+        },
+        {
+          "role": "WebMD",
+          "url": "https://www.webmd.com/drugs/polyethylene-glycol-golytely",
+          "state": "wrong_formulation",
+          "scope": "پودر خارجی؛ نه محلول ایرانی ۲۰۰ میلی‌لیتر."
+        }
+      ],
+      "holdsFa": [
+        "نوع دقیق PEG و مقادیر الکترولیت، سن، موارد مصرف، رقیق‌سازی و پایداری تا بروشور همین بطری؛ از پودر پیدرولاکس جدا بماند."
+      ],
+      "clinicalApproved": false,
+      "publicReleaseApproved": false,
+      "candidateId": "pidrolax-plus-sepidaj-orange-200ml"
+    }
+  ]
+}

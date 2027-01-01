@@ -1,0 +1,28 @@
+{
+  "scope": "visual_source_review_only",
+  "workflowRun": 53041104568,
+  "clinicalApprovalGranted": false,
+  "productionChanges": false,
+  "records": [
+    {
+      "key": "family:tacril-tehranchemie-003-30",
+      "source": "https://digionlinepharmacy.com/wp-content/uploads/2024/03/TACRIL-0.03-TOPICAL-OINT.jpg",
+      "sha256": "e67b13da221a86bd6f48f11c414ecfa31fb368f9d7a800e6da5b6e2f999d6ffc",
+      "size": [
+        800,
+        800
+      ],
+      "decision": "reject_embedded_repeating_watermark"
+    },
+    {
+      "key": "family:tacril-tehranchemie-01-30",
+      "source": "https://digionlinepharmacy.com/wp-content/uploads/2024/03/TACRIL-0.1-TOPICAL-OINT.jpg",
+      "sha256": "3dda9b45e4c9a41375c17f50f1cc80cc178d6a5896168601bb4d7eb898d0f65e",
+      "size": [
+        800,
+        800
+      ],
+      "decision": "reject_embedded_repeating_watermark"
+    }
+  ]
+}

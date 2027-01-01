@@ -22,6 +22,26 @@ import java.io.File
 @Config(sdk = [34], application = Application::class)
 class CatalogReferenceProfilesTest {
     @Test
+    fun ownerPackOverlayOnlyChangesConfirmedSizes() {
+        val raw = readText("src/data/clinical-rules/catalog-reference-profiles.json")
+        val packs = readText("src/data/clinical-rules/catalog-owner-confirmed-packs.json")
+        val baseline = parseCatalogReferenceProfiles(raw)
+        val updated = parseCatalogReferenceProfiles(raw, packsRaw = packs)
+        val expected = mapOf("family:truvital-ar" to "400 گرم", "base:aptamil-pepti-2" to "400 گرم",
+            "family:nystatin-kimazi" to "12 میلی‌لیتر")
+        assertTrue(baseline.keys.containsAll(expected.keys))
+        assertEquals(baseline.keys, updated.keys)
+        for ((key, before) in baseline) {
+            val size = expected[key]
+            val after = if (size == null) before else before.copy(reportedPackFa = size,
+                reportedPackDisplayFa = size, missingFields = before.missingFields - "pack")
+            assertEquals(key, after, updated[key])
+        }
+        val invalid = JSONObject(packs).put("clinicalApprovalGranted", true).toString()
+        assertEquals(baseline, parseCatalogReferenceProfiles(raw, packsRaw = invalid))
+    }
+
+    @Test
     fun referenceSearchNormalizesBothInputs() {
         assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("كي‌د ۱۲۰"))
         assertEquals("کید120", com.example.ui.screens.normalizeStorageQuery("کید ١٢٠"))
