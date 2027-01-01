@@ -9642,7 +9642,60 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/شربت-ویتارژین/",
+        "reportedComposition": [
+          [
+            "ال آرژینین",
+            "500 mg",
+            "5 mL"
+          ],
+          [
+            "لایزین",
+            "100 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین A",
+            "600 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین D3",
+            "600 IU",
+            "5 mL"
+          ],
+          [
+            "زینک گلوکونات",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B1",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B3",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "2 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B12",
+            "1.2 mcg",
+            "5 mL"
+          ]
+        ],
+        "note": "سن گزارش‌شده ۳ تا ۷ و بالای ۷ سال؛ زیر ۳ سال طبق دستور. مصرف بعد از غذا. مقدار روی نمک یا عنصر نیازمند تطبیق است.",
+        "approvalGranted": false
+      }
     },
     "family:apovital-calcium-saft-150": {
       "group": "supplement",
@@ -10415,7 +10468,30 @@
       ],
       "strengthReported": "سایمتیکون ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/کولیف/",
+        "reportedComposition": [
+          [
+            "سایمتیکون",
+            "40 mg",
+            "1 mL"
+          ],
+          [
+            "روغن شوید",
+            "0.005 mL",
+            "1 mL"
+          ],
+          [
+            "روغن رازیانه",
+            "0.0007 mL",
+            "1 mL"
+          ]
+        ],
+        "note": "مصرف گزارش‌شده ۱۵ دقیقه پیش از غذا؛ جدول سنی سازنده ثبت شد، نیازمند بررسی مستقل ایمنی و اثربخشی کولیک.",
+        "approvalGranted": false
+      }
     },
     "family:bsk-klevikids-30": {
       "group": "supplement",
@@ -10433,7 +10509,35 @@
       ],
       "strengthReported": "DHA ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": []
+      "evidenceIds": [],
+      "sourceReview": {
+        "status": "manufacturer_page_review_only",
+        "source": "https://bsk.ir/products/کلوی-کیدز/",
+        "reportedComposition": [
+          [
+            "DHA",
+            "40 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین A",
+            "1500 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین D3",
+            "600 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین E",
+            "10 IU",
+            "1 mL"
+          ]
+        ],
+        "note": "حداقل سن از صفحه احراز نشد؛ دریافت تجمعی ویتامین‌های محلول در چربی بررسی شود.",
+        "approvalGranted": false
+      }
     },
     "family:bsk-dear-bear-multi-60": {
       "group": "supplement",
