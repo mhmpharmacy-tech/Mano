@@ -48924,7 +48924,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین D3",
+          "1000 IU",
+          "1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -48977,6 +48983,33 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://darunet.com/product/kharazmi-vitarol/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "1000 IU",
+            "1 mL"
+          ]
+        ],
+        "reportedManufacturer": "داروسازی خوارزمی",
+        "reportedStorage": {
+          "unopened": "below 30°C; dry; protected from light"
+        },
+        "limitsFa": "سن و دوز کودک و ماندگاری بعد از باز شدن تأیید نشده‌اند."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:vitarol-kharazmi-d3-30",
+        "source": "https://darunet.com/product/kharazmi-vitarol/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:apovital-new-calciumsoft-200": {
@@ -48986,7 +49019,28 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلسیم",
+          "375 mg",
+          "7.5 mL"
+        ],
+        [
+          "منیزیم",
+          "75 mg",
+          "7.5 mL"
+        ],
+        [
+          "روی",
+          "6.8 mg",
+          "7.5 mL"
+        ],
+        [
+          "ویتامین D",
+          "15 mcg",
+          "7.5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -49019,6 +49073,53 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://digionlinepharmacy.com/product/new-calciumsaft/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "کلسیم",
+            "375 mg",
+            "7.5 mL"
+          ],
+          [
+            "منیزیم",
+            "75 mg",
+            "7.5 mL"
+          ],
+          [
+            "روی",
+            "6.8 mg",
+            "7.5 mL"
+          ],
+          [
+            "ویتامین D",
+            "15 mcg",
+            "7.5 mL"
+          ]
+        ],
+        "reportedManufacturer": "سامر طب درمان",
+        "reportedLicenseCountry": "Germany per retailer",
+        "reportedStorage": {
+          "unopened": "below 25°C; dry",
+          "afterOpening": "refrigerate; 1 month per retailer"
+        },
+        "additionalSources": [
+          "https://hivaj.com/product/apovital-new-calcium-soft-syrup/"
+        ],
+        "limitsFa": "مقادیر جدول مستقل از دستور مصرف‌اند. دستور مصرف سنی منابع متعارض است؛ دوز فعال نشده."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:apovital-new-calciumsoft-200",
+        "source": "https://digionlinepharmacy.com/product/new-calciumsaft/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:vivakids-calcijoy-200": {
@@ -49324,6 +49425,25 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_qualitative_composition_only",
+        "source": "https://darunet.com/product/suprabion-calcitra-syrup/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [],
+        "reportedIngredients": [
+          "calcium citrate",
+          "vitamin D3",
+          "magnesium",
+          "zinc",
+          "copper",
+          "manganese"
+        ],
+        "reportedAge": "retailer describes age bands 1–4 and 5–12 years",
+        "limitsFa": "جدول کمی شربت در دسترس نبود؛ داده قرص به شربت منتقل نشده است."
       }
     },
     "pack:simosed-sleep-120": {
@@ -49439,6 +49559,24 @@
           "verify_form_change"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://ebneyamin.ir/Store/قرص-جوشان-نوتری-فیز-کلسیم-فورت-با-پر/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "20 orange effervescent tablets (retailer)",
+        "reportedComposition": [
+          [
+            "کلسیم به صورت لاکتات",
+            "500 mg",
+            "1 tablet"
+          ]
+        ],
+        "reportedAge": "adult audience per retailer",
+        "reportedAdministration": "dissolve in a glass of water per retailer",
+        "limitsFa": "تعداد و طعم و مبنای نمک/عنصری نیازمند تطبیق بسته؛ برای کودک تعمیم نشود."
       }
     },
     "pack:calciren-kharazmi-200": {
@@ -49597,6 +49735,20 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_partial_product_information_only",
+        "source": "https://darunet.com/product/شربت-کلسیم-ساپلکس/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "300 mL",
+        "reportedComposition": [],
+        "reportedAge": "3–12 years per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C; cool and dry"
+        },
+        "limitsFa": "غلظت و محتویات کمی و ماندگاری پس از بازشدن تأیید نشده‌اند."
       }
     },
     "pack:daymond-pediamond-dha-vitamin-d-30": {
@@ -49676,7 +49828,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین D3",
+          "400 IU",
+          "3 drops"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -49716,6 +49874,34 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://asamdaroo.com/product/bioformula-nutrition-usa-vitamin-d3-drops-15-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "400 IU",
+            "3 drops"
+          ]
+        ],
+        "reportedManufacturer": "افق تولید دارو پارس",
+        "reportedLicenseCountry": "USA per retailer",
+        "additionalSources": [
+          "https://darunet.com/product/قطره-ویتامین-د3-بایو-فرمولا/"
+        ],
+        "limitsFa": "مبنای سه قطره است؛ تبدیل به میلی‌لیتر بدون کالیبراسیون مجاز نیست. سن حداقل تأیید نشده."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:bioformula-vitamin-d3-babies-15",
+        "source": "https://asamdaroo.com/product/bioformula-nutrition-usa-vitamin-d3-drops-15-ml/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:darou-afshan-pedia-ad-plus-k": {
@@ -51744,6 +51930,33 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://darunet.com/product/قطره-ویتامین-آ-د-بایو-فرمولا-15-میلی-لیتر/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "افق تولید دارو پارس",
+        "reportedLicenseCountry": "USA per retailer",
+        "additionalSources": [
+          "https://mosbatesabz.com/product/bio-formula-a-and-d3-vitamins-drops/"
+        ],
+        "reportedServing": "retailer directions mention 3 drops",
+        "limitsFa": "مبنای جدول روزانه را تا رؤیت بروشور قطعی به قطره یا mL تبدیل نکنید."
       }
     },
     "pack:bioformula-lipokid-15": {
@@ -51788,6 +52001,22 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://ebneyamin.ir/Store/قطره-خوراکی-آهن-لیپوزومال-14-میلی-گرم-با/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [
+          [
+            "آهن لیپوزومال",
+            "14 mg",
+            "1 mL"
+          ]
+        ],
+        "limitsFa": "عنصری بودن مقدار آهن صریحاً تأیید نشده؛ در دوزینگ و مقایسه عنصری استفاده نشود."
       }
     },
     "pack:ams-pediawell-d800-30": {
@@ -51797,7 +52026,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین D3",
+          "800 IU",
+          "1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -51837,6 +52072,36 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://asamdaroo.com/product/قطره-پدیاول-ویتامین-د-800-واحد-30-میلی-گرمی/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "800 IU",
+            "1 mL"
+          ]
+        ],
+        "reportedManufacturer": "پاک سلامت تأمین",
+        "reportedLicenseCountry": "USA per retailer",
+        "additionalSources": [
+          "https://www.paksalamat.com/fa/product/19",
+          "https://mosbatesabz.com/product/ams-pedia-well-d-800-iu-oral-drop/"
+        ],
+        "reportedAge": "manufacturer page mentions birth to 12 months; not a clinical recommendation",
+        "limitsFa": "قدرت محصول از دوز پیشگیری شیرخوار جدا است؛ دوز و مجوز سن فعال نشده‌اند."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:ams-pediawell-d800-30",
+        "source": "https://asamdaroo.com/product/قطره-پدیاول-ویتامین-د-800-واحد-30-میلی-گرمی/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:hihealth-camvit-fort-30": {
@@ -51908,6 +52173,25 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://darunet.com/product/hi-health-camvit-fort-vitamin-d3-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "1000 IU",
+            "reported daily serving"
+          ]
+        ],
+        "additionalSources": [
+          "https://mer30daru.com/product/527029/hi-health-camvit-fort-drop/"
+        ],
+        "limitsFa": "مبنای مستقل جدول و غلظت باید از بسته تأیید شود؛ مقدار مصرف روزانه به غلظت تبدیل نشده است."
       }
     },
     "pack:optimum-vitamin-d3-30": {
@@ -51992,6 +52276,32 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_conflicting_pack_size_review_only",
+        "source": "https://digionlinepharmacy.com/product/ultra-vitamin-d/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL; alternate retailer prose mentions 15 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "1000 IU",
+            "1 mL"
+          ]
+        ],
+        "reportedManufacturer": "امین",
+        "reportedLicenseCountry": "UK per retailer",
+        "reportedStorage": {
+          "unopened": "below 25°C; dry; protected from light",
+          "afterOpening": "3 months per retailer; not verified against pack"
+        },
+        "additionalSources": [
+          "https://darumika.com/product/قطره-اولترا-ویتامین-دی-ultra-vitamin-d/",
+          "https://mosbatesabz.com/product/vitabiotics-ultra-vitamin-d3-drops-30-ml/"
+        ],
+        "limitsFa": "تعارض حجم بسته و ماندگاری نیازمند تطبیق برچسب ایرانی است."
       }
     },
     "pack:eurhovital-ad3k2-30": {
@@ -52001,7 +52311,23 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین A",
+          "450 mcg",
+          "1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "10 mcg",
+          "1 mL"
+        ],
+        [
+          "ویتامین K2",
+          "12 mcg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -52059,6 +52385,50 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://digionlinepharmacy.com/product/a-and-d3-and-k2-kids-drop/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "450 mcg",
+            "1 mL"
+          ],
+          [
+            "ویتامین D3",
+            "10 mcg",
+            "1 mL"
+          ],
+          [
+            "ویتامین K2",
+            "12 mcg",
+            "1 mL"
+          ]
+        ],
+        "reportedManufacturer": "حکیمان طب کار",
+        "reportedLicenseCountry": "Germany per retailer",
+        "reportedAge": "6 months and older per manufacturer page",
+        "reportedAdministration": "after food per manufacturer page",
+        "reportedStorage": {
+          "afterOpening": "refrigeration per retailer; duration unspecified"
+        },
+        "additionalSources": [
+          "https://hakimanteb.com/products/استخوانسازی-در-کودکان/",
+          "https://hivaj.com/product/eurho-vital-a-and-d3-and-k2-kids-drop/"
+        ],
+        "limitsFa": "رونویسی مقدار برچسب؛ دوز مجاز کودک یا ماندگاری اختصاصی تأیید نشده."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:eurhovital-ad3k2-30",
+        "source": "https://digionlinepharmacy.com/product/a-and-d3-and-k2-kids-drop/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:holland-barrett-healthy-kids-vitamin-d3-30": {
@@ -52150,6 +52520,27 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://asamdaroo.com/product/shaygan-pedia-d3-oral-drops-30-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "1000 IU",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "هگمتان داروی غرب",
+        "reportedBrand": "شایگان",
+        "reportedStorage": {
+          "unopened": "below 30°C; dry; dark"
+        },
+        "limitsFa": "مقدار گزارش‌شده روزانه است؛ مبنای مستقل غلظت و حداقل سن تأیید نشده است."
       }
     },
     "pack:vivakids-lacinfant-baby-15": {
