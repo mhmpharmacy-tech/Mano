@@ -7540,7 +7540,13 @@
       "manufacturerReported": "الحاوی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "آهن",
+          "7 mg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -7575,7 +7581,15 @@
         "requiresPackCheck": true
       },
       "formReportedFa": "قطره",
-      "authorizationHolderReported": "کیان سلامت پایدار"
+      "authorizationHolderReported": "کیان سلامت پایدار",
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "family:pediabest-iron",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
+      }
     },
     "family:zingavish-artiman": {
       "group": "cough",
@@ -31501,7 +31515,13 @@
       "manufacturerReported": "فرا دارو فن‌آور مهر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتوباسیلوس روتری",
+          "800 million CFU",
+          "هر ساشه"
+        ]
+      ],
       "strengthReported": "۸۰۰ میلیون واحد کلنی‌ساز (CFU) / ساشه (گزارش سازنده، نه دوز)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -31536,7 +31556,15 @@
         "requiresPackCheck": true
       },
       "formReportedFa": "ساشه خوراکی",
-      "authorizationHolderReported": "فرا دارو فن‌آور مهر"
+      "authorizationHolderReported": "فرا دارو فن‌آور مهر",
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "family:farabiotic-reuteflor-sachet-10",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۸۰۰ میلیون واحد کلنی‌ساز (CFU) / ساشه (گزارش سازنده، نه دوز)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
+      }
     },
     "family:arta-baby-synbiotic-30": {
       "group": "supplement",
@@ -36446,7 +36474,13 @@
       "manufacturerReported": "پارس گیتا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فولیک اسید",
+          "400 mcg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": "۴۰۰ میکروگرم (mcg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -36481,7 +36515,15 @@
         "requiresPackCheck": true
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "آلتون"
+      "authorizationHolderReported": "آلتون",
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "family:alltone-folimax-30",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۴۰۰ میکروگرم (mcg) / ۱ میلی‌لیتر (mL)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
+      }
     },
     "family:dayonix-irofix-drops-30": {
       "group": "supplement",
@@ -44441,7 +44483,13 @@
       "manufacturerReported": "سیگمافارم (اتریش)",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "یوتاکاراژینان",
+          "1.2 mg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -44495,6 +44543,14 @@
         "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/42392d8006749f29a3d14188d34ea41cb318719a/docs/review/care-packshot-originals/20261221-owner-shelf-sources/colda-maris-pro-20.original",
         "reportedCompositionFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
         "compositionScope": "reported_only"
+      },
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "pack:colda-maris-pro-20",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
       }
     },
     "pack:sivand-calendula-vitamin-e-baby-soap": {
@@ -45031,7 +45087,18 @@
       "manufacturerReported": "سیگمافارم (اتریش)",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "یوتاکاراژینان",
+          "1.2 mg",
+          "هر 1 mL"
+        ],
+        [
+          "کاپاکاراژینان",
+          "0.4 mg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) یوتاکاراژینان + ۰٫۴ میلی‌گرم کاپاکاراژینان در ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -45079,6 +45146,14 @@
         "referenceLead": "https://tachra.com/en/coldamaris-flu-plus",
         "reportedCompositionFa": "محلول بینی حاوی کاراژینان (از جلبک قرمز؛ تطبیق تیپ دقیق روی جعبه)",
         "compositionScope": "reported_only"
+      },
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "pack:colda-maris-plus-20",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۱٫۲ میلی‌گرم (mg) یوتاکاراژینان + ۰٫۴ میلی‌گرم کاپاکاراژینان در ۱ میلی‌لیتر (mL)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
       }
     },
     "pack:flutizox-jaber-mdi-125-120": {
@@ -47020,7 +47095,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "یوتاکاراژینان",
+          "1.2 mg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -47075,6 +47156,14 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%AF%D9%87%D8%A7%D9%86%DB%8C-%D8%AA%D8%B1%D9%88%D8%AA-%DA%A9%D9%84%D8%AF%D8%A7%D9%85%D8%A7%D8%B1%DB%8C%D8%B3-20-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-3.jpg",
         "reportedCompositionFa": "کاراژلوز",
         "compositionScope": "reported_only"
+      },
+      "amountReview": {
+        "status": "catalog_strength_transcription_only",
+        "sourceKey": "pack:colda-maris-throat-carragelose-20",
+        "sourceField": "strengthReported",
+        "reportedOriginal": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
+        "approvalGranted": false,
+        "noteFa": "رونویسی مقدار گزارش‌شده در کاتالوگ؛ تأیید مستقل برچسب یا دوز مصرف نیست."
       }
     }
   }
