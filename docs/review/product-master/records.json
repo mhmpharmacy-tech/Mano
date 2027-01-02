@@ -96,6 +96,94 @@
           "no_dose"
         ],
         "contextFa": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:multi-sanostol",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 240,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین C",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین E",
+            "numerator": 14,
+            "denominator": 5,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین D3",
+            "numerator": 160,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B1",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B2",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "نیاسین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B5",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B6",
+            "numerator": 2,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "فولیک اسید",
+            "numerator": 30,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:sanostol-plus-iron": {
@@ -281,6 +369,101 @@
           "no_dose"
         ],
         "contextFa": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:sanostol-plus-zinc",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 200,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین C",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین E",
+            "numerator": 3,
+            "denominator": 10,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین D3",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B1",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B2",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "نیاسین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B5",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B6",
+            "numerator": 2,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "فولیک اسید",
+            "numerator": 30,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 10,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 11,
+            "ingredient": "روی",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:vivakids-multivitamin-liquid": {
@@ -784,6 +967,24 @@
           "verify_meal_timing"
         ],
         "contextFa": "با ابزار مدرج همان بسته اندازه‌گیری شود. زمان نسبت به غذا طبق برچسب بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:eurhovital-baby-juice",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:alhavi-vitokid": {
@@ -920,6 +1121,87 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:alhavi-vitokid",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین E",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین C",
+            "numerator": 35,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B1",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B2",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B6",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B12",
+            "numerator": 3,
+            "denominator": 2,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "اسید فولیک",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "نیکوتینامید",
+            "numerator": 8,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:meyer-mim-drops": {
@@ -1244,6 +1526,80 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "multivitamin"
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:meyer-mim-syrup",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین B1",
+            "numerator": 9,
+            "denominator": 20,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین B2",
+            "numerator": 1,
+            "denominator": 4,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 20,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "آهن",
+            "numerator": 9,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "روی",
+            "numerator": 3,
+            "denominator": 4,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ید",
+            "numerator": 15,
+            "denominator": 2,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "مس",
+            "numerator": 9,
+            "denominator": 200,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "سلنیوم",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -1477,6 +1833,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:bsk-liposofer",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 7,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:pharmanutra-sideral-gocce": {
@@ -1737,6 +2111,31 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:kimiakala-lipiferr-forte",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن نانو لیپوزومال (المنتال)",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "اسید فولیک",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:abidi-ferro-fort-children": {
@@ -1824,6 +2223,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:abidi-ferro-fort-children",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:intrapharm-fefol-kids": {
@@ -1968,6 +2385,24 @@
         "approvalGranted": false,
         "scope": "medical_supervision",
         "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:freshmorning-lipoferrous",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک پیروفسفات)",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:vivakids-ferosis-liposomal": {
@@ -2070,6 +2505,38 @@
         "approvalGranted": false,
         "scope": "medical_supervision",
         "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک پیروفسفات میکرونایزد، عنصری)",
+            "numerator": 3,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "اسید فولیک (ویتامین B9)",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 20,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -2366,6 +2833,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:alhavi-neo-zinc",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به‌فرم زینک گلوکونات ۳۴.۸ mg)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:alborzdarou-zinc-sulfate": {
@@ -2454,6 +2939,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:alborzdarou-zinc-sulfate",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به‌فرم زینک سولفات هپتاهیدرات)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:razak-zinc-sulfate-5": {
@@ -2537,6 +3040,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:razak-zinc-sulfate-5",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به‌فرم زینک سولفات)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:razak-zinc-sulfate-10": {
@@ -2608,6 +3129,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:razak-zinc-sulfate-10",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به‌فرم زینک سولفات)",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:abyan-liqo-zinc": {
@@ -2694,6 +3233,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:abyan-liqo-zinc",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به‌فرم زینک گلوکونات)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:hihealth-zinc-sulfate-drops": {
@@ -2765,6 +3322,24 @@
         "approvalGranted": false,
         "scope": "intake_limit_not_age",
         "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:hihealth-zinc-sulfate-drops",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک (به‌فرم زینک سولفات)",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:alhavi-adokid": {
@@ -2837,6 +3412,31 @@
         "approvalGranted": false,
         "scope": "general_supplement_guidance",
         "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:alhavi-adokid",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:eurhovital-ad-drops": {
@@ -2928,6 +3528,31 @@
         "approvalGranted": false,
         "scope": "general_supplement_guidance",
         "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:eurhovital-ad-drops",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:vivakids-ad-drops": {
@@ -3020,6 +3645,31 @@
           "label"
         ],
         "contextFa": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:vivakids-ad-drops",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:pediabest-ad-drops": {
@@ -3139,6 +3789,31 @@
           "afterOpening": "refrigerate; use within 30 days"
         },
         "limitsFa": "جدول مربوط به کاتالوگ ۲۰۲۱ است؛ صفحه فعلی برند اطلاعات سن و نگهداری دارد. نسبت‌دادن به بسته جاری ایران نیازمند بررسی است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:pediabest-ad-drops",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:hihealth-camvit-ad": {
@@ -3235,6 +3910,31 @@
         "approvalGranted": false,
         "scope": "general_supplement_guidance",
         "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:hihealth-camvit-ad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:hegmatan-ad-drops": {
@@ -3506,6 +4206,31 @@
           "label"
         ],
         "contextFa": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:dayonix-kidssi-ad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:zisttakhmir-pedilact": {
@@ -5207,6 +5932,38 @@
         "approvalGranted": false,
         "scope": "conflicting_age_sources",
         "contextFa": "صفحه برند گروه سنی ۴ تا ۶ سال را ذکر می‌کند؛ یک داروخانه ایرانی «بالای ۳ سال» نوشته است. برای حد سن به بسته همان بازار مراجعه شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:pediabest-omega3",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کل امگا ۳",
+            "numerator": 140,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "EPA",
+            "numerator": 72,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "DHA",
+            "numerator": 48,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:eternivit-omega3": {
@@ -5298,6 +6055,38 @@
         "approvalGranted": false,
         "scope": "brand_age_group_only",
         "contextFa": "اولین گروه سنی صفحه برند ۴ تا ۶ سال است. محدوده سنی بسته ایران پیش از هر توصیه باید تطبیق داده شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:eternivit-omega3",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کل امگا ۳",
+            "numerator": 140,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "EPA",
+            "numerator": 72,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "DHA",
+            "numerator": 48,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:vitabiotics-osteocare": {
@@ -6263,6 +7052,31 @@
         ],
         "approvalGranted": false,
         "noteFa": "مقدار گزارش‌شده در دو منبع؛ نه دوز کودک. تطبیق برچسب لازم است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:kharazmi-meldox",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ملاتونین",
+            "numerator": 23,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین B6 (پیریدوکسین هیدروکلراید)",
+            "numerator": 24,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:amivital-melatonin-25": {
@@ -6375,6 +7189,24 @@
         "reportedStorage": {
           "unopened": "below 30°C; protect from light and freezing"
         }
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:amivital-melatonin-25",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ملاتونین",
+            "numerator": 5,
+            "denominator": 2,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:vitaviva-melatonight": {
@@ -6466,6 +7298,24 @@
         "approvalGranted": false,
         "scope": "sleep_guidance",
         "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "base:vitaviva-melatonight",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ملاتونین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "base:irox-nappy-cream-10": {
@@ -18729,6 +19579,94 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "برچسب جاری ایران، سن، واحد وعده و شرایط نگهداری پس از بازکردن تأیید شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:pediabest-multivitamin",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 200,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 120,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین E",
+            "numerator": 9,
+            "denominator": 5,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین C",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B1",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B2",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "نیاسین (B3)",
+            "numerator": 8,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "پانتوتنیک اسید (B5)",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "اسید فولیک (B9)",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "ویتامین B12",
+            "numerator": 9,
+            "denominator": 10,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:colicez-vitane": {
@@ -21541,6 +22479,87 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:liposofer-multi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک پیروفسفات)",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین E",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B1",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B2",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B3",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B6",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B12",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "اسید فولیک",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:firooz-soap-aloe": {
@@ -22605,6 +23624,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vivakids-ferosis-drops-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک دی‌فسفات)",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:kimazi-lipiferr-drops-30": {
@@ -22701,6 +23738,38 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:kimazi-lipiferr-drops-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن نانولیپوزومال",
+            "numerator": 7,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "فولیک اسید (ویتامین B9)",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:hihealth-felip-fort-30": {
@@ -22787,6 +23856,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:hihealth-felip-fort-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک پیروفسفات)",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:hihealth-felip-30": {
@@ -22864,6 +23951,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:hihealth-felip-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال (فریک پیروفسفات)",
+            "numerator": 7,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:shayegan-quatrekids-zinc-30": {
@@ -22923,6 +24028,38 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:shayegan-quatrekids-zinc-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک (روی)",
+            "numerator": 5,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین C",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "۵-متیل‌فولات",
+            "numerator": 150,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:simorgh-ferrosomal-30": {
@@ -23073,6 +24210,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitabiotics-wellbaby-iron-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 15,
+            "denominator": 2,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:pediabest-multivitamin-drops-30": {
@@ -23415,6 +24570,45 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bsk-adzofer-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "زینک گلوکونات",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:apovital-multivitamin-tropfen-30": {
@@ -23753,6 +24947,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:eadeh-sunactin-forte-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن المنتال میکروانکپسوله (فریک پیروفسفات)",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitane-kids-plus-drops-30": {
@@ -23830,6 +25042,38 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitane-kids-plus-drops-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین C",
+            "numerator": 35,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:pediabest-d3-30": {
@@ -23902,6 +25146,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:pediabest-d3-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 1000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitabiotics-ultra-d3-30": {
@@ -23990,6 +25252,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitabiotics-ultra-d3-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 1000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:bsk-kid3-15": {
@@ -24070,6 +25350,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bsk-kid3-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:bsk-kid3-fort-15": {
@@ -24236,6 +25534,24 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitane-d-trol-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitane-immusense-30": {
@@ -24540,6 +25856,87 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:pediabest-zinc-plus-multi-150",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک (روی)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین A",
+            "numerator": 200,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین D3",
+            "numerator": 120,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین E",
+            "numerator": 9,
+            "denominator": 5,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین C",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B1",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B2",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "نیاسین (B3)",
+            "numerator": 8,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "ویتامین B12",
+            "numerator": 9,
+            "denominator": 10,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitane-multi-iron-zinc-30": {
@@ -24749,6 +26146,80 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitane-multi-iron-zinc-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 200,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B1",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B2",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B3",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "فروس گلوکونات",
+            "numerator": 857,
+            "denominator": 50,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "زینک گلوکونات",
+            "numerator": 697,
+            "denominator": 100,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:fexofenadine-shayegan-120": {
@@ -37069,6 +38540,108 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:magnum-immumax-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین C",
+            "numerator": 12,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 20,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B1",
+            "numerator": 3,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B3",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B5",
+            "numerator": 3,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "آهن",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "منگنز",
+            "numerator": 1,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "مس",
+            "numerator": 60,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "سلنیوم",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "منیزیم",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 11,
+            "ingredient": "ید",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 12,
+            "ingredient": "کروم",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitalogic-immune-wellchild-200": {
@@ -37243,6 +38816,38 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "اسید فولیک (B9)",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B12",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:majan-wheat-135": {
@@ -41360,6 +42965,31 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:eurhovital-calcikid-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کلسیم",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین K2",
+            "numerator": 5,
+            "denominator": 2,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:alltone-albone-150": {
@@ -41887,6 +43517,59 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:apovital-omega3-150",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "امگا ۳ کل",
+            "numerator": 240,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "EPA",
+            "numerator": 90,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "DHA",
+            "numerator": 118,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین A",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین D",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین E",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:bioformula-megakid-200": {
@@ -41979,6 +43662,38 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bioformula-megakid-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "امگا ۳ کل",
+            "numerator": 240,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "EPA",
+            "numerator": 90,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "DHA",
+            "numerator": 118,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:dana-omega3-plus-kids-100": {
@@ -42178,6 +43893,59 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:eurhovital-omega3-max-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "امگا ۳ کل",
+            "numerator": 288,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "EPA",
+            "numerator": 124,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "DHA",
+            "numerator": 109,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین A",
+            "numerator": 833,
+            "denominator": 10,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین D",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین E",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitabiotics-ultra-omega-d-250": {
@@ -42239,6 +44007,31 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:vitabiotics-ultra-omega-d-250",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "EPA",
+            "numerator": 736,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "DHA",
+            "numerator": 92,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:nova-liposomag-omega3-120": {
@@ -42475,6 +44268,80 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:kasra-vitargin-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ال آرژینین",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "لایزین",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین A",
+            "numerator": 120,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین D3",
+            "numerator": 120,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "زینک گلوکونات",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B1",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B3",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B6",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B12",
+            "numerator": 6,
+            "denominator": 25,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:apovital-calcium-saft-150": {
@@ -42644,6 +44511,24 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:abian-liquo-up-250",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ال-آرژینین",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitamediq-tallfactor-240": {
@@ -42829,6 +44714,80 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:buddy-baby-arginine-multi-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ال-آرژینین هیدروکلراید",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلسیم",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "فسفر",
+            "numerator": 124,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "زینک",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ید",
+            "numerator": 14,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین A",
+            "numerator": 68,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین D3",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B2",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین K2",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:eurhovital-argi-plus-200": {
@@ -43009,6 +44968,59 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:smartymax-arginine-lysine-150",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ال-آرژینین",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ال-لیزین",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین D",
+            "numerator": 120,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B1",
+            "numerator": 7,
+            "denominator": 50,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B2",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B6",
+            "numerator": 4,
+            "denominator": 25,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:meyer-kidicare-200": {
@@ -45783,6 +47795,45 @@
           "clinical_context"
         ],
         "contextFa": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bsk-klevikids-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "DHA",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین D3",
+            "numerator": 600,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین E",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:bsk-dear-bear-multi-60": {
@@ -46750,6 +48801,24 @@
         "approvalGranted": false,
         "scope": "medical_supervision",
         "contextFa": "سن و اندیکاسیون مطابق بسته ایران؛ نیاز نوزاد نارس یا درمان کم‌خونی باید فردی تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bsk-liposofer-forte-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 14,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vivakids-multivitamin-drops-30": {
@@ -47065,6 +49134,31 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "سن درج‌شده در بسته ایران باید تطبیق شود؛ مقدار درمان کم‌خونی از توصیه پیشگیری جداست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dayonix-irofix-drops-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن لیپوزومال",
+            "numerator": 7,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:peliom-behshad": {
@@ -48137,6 +50231,38 @@
         "approvalGranted": false,
         "scope": "retail_only",
         "contextFa": "سن نسخه شربت از قطره منتقل نشود؛ فروشگاه گروه‌های ۳ تا ۶ و ۶ تا ۱۲ سال را گزارش می‌کند، برچسب لازم است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dayonix-irofix-syrup-150",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن میکروکپسوله",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین B6",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "family:vitane-vitaglobin-tonic-200": {
@@ -50092,6 +52218,24 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:magnum-zincomax-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک (روی)",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:eurho-vital-argizink-plus-30": {
@@ -51207,6 +53351,129 @@
         "source": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "رونویسی متن ثبت‌شده کاتالوگ از بروشور https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf ؛ بروشور در این نوبت مستقیماً بازیابی نشد؛ جرم نمک زینک گلوکونات معادل روی المنتال نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین C",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "زینک گلوکونات (جرم نمک)",
+            "numerator": 26,
+            "denominator": 25,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین B1",
+            "numerator": 11,
+            "denominator": 400,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B2",
+            "numerator": 7,
+            "denominator": 200,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B3",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B5",
+            "numerator": 3,
+            "denominator": 20,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین B6",
+            "numerator": 7,
+            "denominator": 200,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "فولیک اسید",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B12",
+            "numerator": 1,
+            "denominator": 16,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "بیوتین",
+            "numerator": 5,
+            "denominator": 4,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "آسرولا",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 11,
+            "ingredient": "فروکتوالیگوساکارید",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 12,
+            "ingredient": "لاکتوفرین",
+            "numerator": 5,
+            "denominator": 4,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 13,
+            "ingredient": "ریشی",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 14,
+            "ingredient": "گون",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 15,
+            "ingredient": "چغندر",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:barij-baby-colic-120": {
@@ -51806,6 +54073,24 @@
         "population": "children with or without anemia; lactoferrin plus iron vs iron alone",
         "effect": "serum ferritin MD +3.52 mcg/L (95% CI 0.66–6.38); hemoglobin no significant difference",
         "limitsFa": "شواهد ترکیب آهن و لاکتوفرین است، نه این قطره به تنهایی؛ حکم درمان یا تقویت ایمنی صادر نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:pediamond-lactoferrin-orange-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتوفرین",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:abian-liqo-mune-250": {
@@ -53046,6 +55331,31 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:alltone-and-infants-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:vana-bd-vitamin-e-30": {
@@ -53094,6 +55404,24 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:vana-bd-vitamin-e-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین E",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:gummy-galaxy-multi-60": {
@@ -55572,6 +57900,24 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "multivitamin"
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:pediabest-multi-iron-zinc-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آهن المنتال به فرم لیپوزومال",
+            "numerator": 11,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:biofant-baby-15": {
@@ -56221,6 +58567,24 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:vitarol-kharazmi-d3-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 1000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:apovital-new-calciumsoft-200": {
@@ -56363,6 +58727,45 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:apovital-new-calciumsoft-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کلسیم",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "منیزیم",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "روی",
+            "numerator": 68,
+            "denominator": 75,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین D",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:vivakids-calcijoy-200": {
@@ -56437,6 +58840,45 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:vivakids-calcijoy-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کلسیم",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "منیزیم",
+            "numerator": 15,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "زینک (روی)",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین D3",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:kharazmi-calcium-200": {
@@ -56506,6 +58948,24 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:kharazmi-calcium-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کلسیم المنتال (گلوبیونات / لاکتوبیونات)",
+            "numerator": 22,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:nora-calci-plus": {
@@ -56857,6 +59317,122 @@
         ],
         "limitsFa": "مبنای جدول پنج میلی‌لیتر است. وجود عسل و ژل رویال برای بررسی ثبت شد.",
         "reportedLicenseCountry": "Germany per retailer"
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "Vitamin D3 (600 IU)",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "Vitamin B2",
+            "numerator": 7,
+            "denominator": 50,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "Vitamin C",
+            "numerator": 12,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "Vitamin E (15 IU)",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "Zinc",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "Niacin",
+            "numerator": 8,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "Vitamin A (1500 IU)",
+            "numerator": 90,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "Pantothenic acid",
+            "numerator": 3,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "Vitamin B6",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "Vitamin B1",
+            "numerator": 3,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "Vitamin B12",
+            "numerator": 1,
+            "denominator": 4,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 11,
+            "ingredient": "Vitamin K1",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 12,
+            "ingredient": "Folic acid",
+            "numerator": 60,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          },
+          {
+            "rowIndex": 13,
+            "ingredient": "Royal Jelly",
+            "numerator": 30,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 14,
+            "ingredient": "Honey",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:suprabion-calcitra-200": {
@@ -57339,6 +59915,31 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:vitokid-alhavi-multivitamin-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 400,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:supplex-calcium-300": {
@@ -57518,6 +60119,31 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "امگا ۳ گیاهی (DHA)",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 100,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:bioformula-vitamin-d3-babies-15": {
@@ -57720,6 +60346,38 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:darou-afshan-pedia-ad-plus-k",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 1500,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 600,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین K2",
+            "numerator": 2,
+            "denominator": 1,
+            "unit": "mcg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:osteo-healthimin-200": {
@@ -58100,6 +60758,94 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:hakim-multikim-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین A",
+            "numerator": 240,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "ویتامین D3",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "IU/mL"
+          },
+          {
+            "rowIndex": 2,
+            "ingredient": "ویتامین E",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 3,
+            "ingredient": "ویتامین B1",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 4,
+            "ingredient": "ویتامین B2",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 5,
+            "ingredient": "ویتامین B6",
+            "numerator": 1,
+            "denominator": 10,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 6,
+            "ingredient": "ویتامین C",
+            "numerator": 10,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 7,
+            "ingredient": "ویتامین B3",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 8,
+            "ingredient": "ویتامین B5",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 9,
+            "ingredient": "کلسیم گلوکونات",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 10,
+            "ingredient": "کلسیم فسفولاکتات",
+            "numerator": 5,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:vivatune-osticap-liquid-200": {
@@ -58306,6 +61052,24 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:alhavi-trid3-120-white-cap",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ویتامین D3",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:arti-cold-kids-artiman-60": {
@@ -59522,6 +62286,24 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "pack:healthimin-zinc-gluconate-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "زینک المنتال (به فرم گلوکونات)",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
       }
     },
     "pack:pelaroka-kids-120": {
@@ -60270,6 +63052,18 @@
         ],
         "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری.",
         "sourceRevision": "e23fba5dd37d7da4783ae6ed7b3dcfb54b8287f5"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:misswake-labubu-mouthwash-pink",
+        "source": "https://luxirana.com/product/pink-baby-girl-mouthwash-by-labubu/",
+        "sourceTitle": "دهانشویه کودک دخترانه صورتی لبوبو میسویک حجم 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:prodentine-kids-icecream-70": {
@@ -60342,6 +63136,18 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود. پیش از مصرف، دست‌ها را بشویید. روش استفاده و آبکشی را از روی برچسب همین محصول بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:prodentine-kids-icecream-70",
+        "source": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+        "sourceTitle": "قیمت خمیر دندان ژله ای کودک پرودنتین مدل بستنی طرح Brave وزن 70 گرم مشخصات",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۷۰ گرم",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:frice-kids-gel": {
@@ -60433,6 +63239,18 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:frice-kids-gel",
+        "source": "https://www.bonellashop.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%81%D8%B1%DB%8C%D8%B3-%D9%85%D8%AF%D9%84-%DA%A9%D9%88%D9%84%D8%A7-%D9%88%D8%B2%D9%86-70%DA%AF%D8%B1%D9%85",
+        "sourceTitle": "خمیر دندان ژله ای کودک فریس مدل کولا وزن 70گرم",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "70 گرم",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:bioprosyn-liposomal-iron-30": {
@@ -62251,6 +65069,21 @@
           "verify_preparation"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:norm-life-mct-oil-250",
+        "source": "https://www.khanoumi.com/products/norm-life-mct-oil-250-ml-78884",
+        "sourceTitle": "روغن ام سی تی اویل نورم لایف حجم 250 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_unit_conflict",
+        "catalogPack": "۲۵۰ میلی‌لیتر",
+        "limitsFa": "واحد جرم و حجم در فهرست یا منابع متفاوت است. تبدیل انجام نشد.",
+        "additionalSources": [
+          "https://mosbatesabz.com/product/norm-life-mct-oil/"
+        ]
       }
     },
     "pack:simorgh-mct-oil-120": {
@@ -62323,6 +65156,45 @@
           "verify_preparation"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:simorgh-mct-oil-120",
+        "source": "https://asamdaroo.com/product/simorgh-darou-attar-mct-oil-120-ml/",
+        "sourceTitle": "روغن ام سی تی اویل سیمرغ دارو عطار 120 میلی لیتر - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "conflicting_table_basis",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "limitsFa": "عنوان جدول ۱۰۰ میلی‌لیتر و سرستون وعده روزانه است. مبنا تأیید نشده.",
+        "reportedComposition": [
+          [
+            "انرژی",
+            "917.1 kcal",
+            "unresolved basis"
+          ],
+          [
+            "چربی کل",
+            "98.76 g",
+            "unresolved basis"
+          ],
+          [
+            "چربی اشباع",
+            "98.76 g",
+            "unresolved basis"
+          ],
+          [
+            "کربوهیدرات",
+            "0 g",
+            "unresolved basis"
+          ],
+          [
+            "پروتئین",
+            "0 g",
+            "unresolved basis"
+          ]
+        ]
       }
     },
     "pack:bildex-raha-250": {
@@ -62690,6 +65562,18 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:sivand-calendula-vitamin-e-baby-soap",
+        "source": "https://darutabriz.com/product/542/%D8%B5%D8%A7%D8%A8%D9%88%D9%86%20%DA%A9%D9%88%D8%AF%DA%A9%20%DA%A9%D8%A7%D9%84%D8%A7%D9%86%D8%AF%D9%88%D9%84%D8%A7%20%D9%88%20%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%20E%20%D8%B3%DB%8C%D9%88%D9%86%D8%AF",
+        "sourceTitle": "صابون کودک کالاندولا و ویتامین E سیوند",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "یک قالب",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:saponine-sapo-zinc-200": {
@@ -62751,6 +65635,18 @@
         "excludeFromComparison": true,
         "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست.",
         "sourceRevision": "5aafb12e81600b342ce0cfcbf3eb2799888b7682"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:saponine-sapo-zinc-200",
+        "source": "https://daroozhi.com/product/saponine-sapo-zinc-shampoo/",
+        "sourceTitle": "شامپو ساپو زینک ساپونین 200 میلی لیتر زینک زینک پیریتیون کنترل شوره سر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:facedoux-keratosome-urea-5-75": {
@@ -63149,6 +66045,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:eviderm-evikids-head-body-200",
+        "source": "https://mosbatesabz.com/product/eviderm-evikids-head-and-body-baby-shampoo/",
+        "sourceTitle": "قیمت و خرید شامپو سر و بدن کودک اویکیدز اویدرم 200 میلی لیتر - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:facedoux-hydrasome-face-wash-200": {
@@ -63204,6 +66112,18 @@
         "excludeFromComparison": true,
         "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست.",
         "sourceRevision": "5aafb12e81600b342ce0cfcbf3eb2799888b7682"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:facedoux-hydrasome-face-wash-200",
+        "source": "https://www.digikala.com/product/dkp-2070971/%DA%98%D9%84-%D8%B4%D8%B3%D8%AA%D9%88%D8%B4%D9%88%DB%8C-%D8%B5%D9%88%D8%B1%D8%AA-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3-%D9%85%D8%AF%D9%84-hydrasome-%D8%AD%D8%AC%D9%85-%DB%B2%DB%B0%DB%B0-%D9%85%DB%8C%D9%84%DB%8C%D9%84%DB%8C%D8%AA%D8%B1",
+        "sourceTitle": "ژل شست‌وشوی صورت فیس دوکس مدل hydrasome حجم ۲۰۰ میلی‌لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:facedoux-pigmasome-face-wash-200": {
@@ -63258,6 +66178,18 @@
         "excludeFromComparison": true,
         "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست.",
         "sourceRevision": "5aafb12e81600b342ce0cfcbf3eb2799888b7682"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:facedoux-pigmasome-face-wash-200",
+        "source": "https://www.davacenter.com/product/facedoux-pigmasome-wash-gel-200ml/",
+        "sourceTitle": "ژل شوینده ملایم پوست صورت لک دار پیگمازوم فیس دوکس 200 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:facedoux-hydrasome-micellar-water": {
@@ -63305,6 +66237,19 @@
         "excludeFromComparison": true,
         "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست.",
         "sourceRevision": "5aafb12e81600b342ce0cfcbf3eb2799888b7682"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:facedoux-hydrasome-micellar-water",
+        "source": "https://ebneyamin.ir/Store/face-doux-hydrasome-micellar-cleansing-water-200-ml/",
+        "sourceTitle": "محلول پاک کننده آرایش هیدرازوم مناسب پوست خشک فیس دوکس | 200 میلی‌ لیتری - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "حجم نیازمند بررسی",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند.",
+        "reportedPack": "200 mL"
       }
     },
     "pack:facedoux-hydrasome-hand-75": {
@@ -63350,6 +66295,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:facedoux-hydrasome-hand-75",
+        "source": "https://www.davacenter.com/product/facedoux-hydrasome-cream-75ml/",
+        "sourceTitle": "کرم مرطوب کننده دست هیدرازوم فیس دوکس 75 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۷۵ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:colda-maris-plus-20": {
@@ -63895,6 +66852,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:ardene-baby-moisturizing-75",
+        "source": "https://ebneyamin.ir/Store/ardene-baby-moisturizing-cream-75-g/",
+        "sourceTitle": "خرید کرم مرطوب کننده بچه پوست های حساس آردن 75 میل ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_unit_conflict",
+        "catalogPack": "۷۵ گرم",
+        "limitsFa": "واحد جرم و حجم در فهرست یا منابع متفاوت است. تبدیل انجام نشد."
       }
     },
     "pack:firooz-baby-body-lavender-300": {
@@ -63970,6 +66939,18 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-baby-body-lavender-300",
+        "source": "https://asamdaroo.com/product/firooz-baby-body-shampoo-with-lavender/",
+        "sourceTitle": "شامپو بدن کودک فیروز حاوی عصاره اسطوخودوس 300 میلی لیتر - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۳۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:gmp-prodigest-30": {
@@ -64141,6 +67122,25 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:ardene-healing-soothing-50",
+        "source": "https://www.ramin24.com/products/85879",
+        "sourceTitle": "کرم التیام بخش آردن 50 میلی‌لیتر | زینک اکساید 15% و روغن کبد ماهی - داروخانه رامین 24",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_unit_conflict",
+        "catalogPack": "۵۰ میلی‌لیتر",
+        "limitsFa": "واحد جرم و حجم در فهرست یا منابع متفاوت است. تبدیل انجام نشد.",
+        "reportedComposition": [
+          [
+            "زینک اکساید",
+            "15%",
+            "finished cream"
+          ]
+        ]
       }
     },
     "pack:gmp-proflor-pouya-10": {
@@ -64833,6 +67833,18 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-glycerin-soap-100",
+        "source": "https://ebneyamin.ir/Store/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D8%B4%D9%81%D8%A7%D9%81-%D8%AD%D8%A7%D9%88%DB%8C-%DA%AF%D9%84%D8%B3%DB%8C%D8%B1%DB%8C%D9%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-100%DA%AF%D8%B1/",
+        "sourceTitle": "خرید صابون بچه شفاف حاوی گلسیرینه فیروز 100 گرمی - ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۰۰ گرم",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:wee-care-honey-argan-200": {
@@ -64886,6 +67898,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:wee-care-honey-argan-200",
+        "source": "https://www.digikala.com/product/dkp-11872156/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%88%DB%8C-%DA%A9%D8%B1-%D9%85%D8%AF%D9%84-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%B9%D8%B3%D9%84-%D9%88-%D8%B1%D9%88%D8%BA%D9%86-%D8%A2%D8%B1%DA%AF%D8%A7%D9%86-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1",
+        "sourceTitle": "لوسیون بدن کودک وی کر مدل عصاره عسل و روغن آرگان 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:babyland-vitamin-e-200": {
@@ -64940,6 +67964,18 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-vitamin-e-200",
+        "source": "https://snappshop.ir/product/snp-2096835822",
+        "sourceTitle": "خرید و قیمت شامپو بچه بیبی لند (Baby Land) مدل Vitamine E حجم 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:babyland-wheat-germ-200": {
@@ -64994,6 +68030,18 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-wheat-germ-200",
+        "source": "https://roshapharmacy.com/product/61174",
+        "sourceTitle": "شامپو بچه حاوی جوانه گندم بیبی لند(200میلی‌لیتر)",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:firooz-oil-vitamin-e-200": {
@@ -65039,6 +68087,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-oil-vitamin-e-200",
+        "source": "https://darukade.com/products/cosmetic-kids-skin-humidifier-817/oil-vitamin-moisturizing-baby-oil-7518",
+        "sourceTitle": "روغن بچه حاوی ویتامین ای فیروز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:firooz-oil-aloe-200": {
@@ -65101,6 +68161,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-oil-aloe-200",
+        "source": "https://tachadkala.ir/product/3145/%D8%B1%D9%88%D8%BA%D9%86-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-200%D9%85%DB%8C%D9%84-%D9%81%DB%8C%D8%B1%D9%88%D8%B2",
+        "sourceTitle": "روغن بدن کودک عصاره آلوئه ورا 200میل فیروز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_unit_conflict",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "واحد جرم و حجم در فهرست یا منابع متفاوت است. تبدیل انجام نشد.",
+        "additionalSources": [
+          "https://tachadkala.ir/product/2178/%D8%B1%D9%88%D8%BA%D9%86-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%81%DB%8C%D8%B1%D9%88%D8%B2%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-200%DA%AF%D8%B1%D9%85"
+        ]
       }
     },
     "pack:firooz-oil-lavender-200": {
@@ -65153,6 +68228,18 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-oil-lavender-200",
+        "source": "https://rx1.ir/product/%D8%B1%D9%88%D8%BA%D9%86-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D8%AD%D8%A7%D9%88%DB%8C-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%D8%A7%D8%B3%D8%B7%D9%88%D8%AE%D9%88%D8%AF/",
+        "sourceTitle": "روغن بدن کودک فیروز حاوی عصاره اسطوخودوس حجم ۲۰۰ میلی‌لیتر - داروخانه آنلاین نسخه اول",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:baby-first-detangling-150": {
@@ -65231,6 +68318,18 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:baby-first-detangling-150",
+        "source": "https://bijangallery.ir/Product/prd-40470246/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%DA%AF%D8%B1%D9%87-%D8%A8%D8%A7%D8%B2-%DA%A9%D9%86-%D9%85%D9%88-%DA%A9%D9%88%D8%AF%DA%A9",
+        "sourceTitle": "اسپری نرم کننده و گره باز کن مو کودک بیبی فرست",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۵۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:dilice-4-lotion-60": {
@@ -65436,6 +68535,18 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:laminin-baby-cleanser-200",
+        "source": "https://basalam.com/lamiastore/product/22076674",
+        "sourceTitle": "کرم ژل پاک کننده صورت و بدن کودک لامینین حجم 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
       }
     },
     "pack:vitaland-vitamin-c-syrup-200": {
