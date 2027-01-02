@@ -843,6 +843,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bsk-liposofer",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "base:pharmanutra-sideral-gocce": {
@@ -1036,6 +1051,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kimiakala-lipiferr-forte",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "base:abidi-ferro-fort-children": {
@@ -1106,6 +1136,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:abidi-ferro-fort-children",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "base:intrapharm-fefol-kids": {
@@ -3919,6 +3964,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D3",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2025/09/Osteo-Wellchild-syrup-Vitalogic2.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vitalogic-osteo-wellchild",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "base:osteo-quinone-syrup": {
@@ -4464,6 +4525,20 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "reportedCompositionFa": "زینک اکساید ۱۰٪، پترولاتوم، گلیسیرین، شی باتر، متیل ایزوتیازولینون، DMDM هیدانتوئین",
         "referenceLead": "https://iroxcare.com/product/کرم-محافظ-پای-بچه-ایروکس-صورتی/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:irox-nappy-cream-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "base:irox-nappy-cream-20": {
@@ -4500,6 +4575,20 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "reportedCompositionFa": "فرآورده مراقبت پوست/ضدآفتاب کودک (ترکیبات مؤثره و فیلترها از روی بسته‌بندی کنترل شود)",
         "referenceLead": "https://iroxcare.com/product/کرم-پیش-محافظ-پای-کودک/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:irox-nappy-cream-20",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "base:firooz-nappy-cream-calendula": {
@@ -4532,6 +4621,20 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:firooz-nappy-cream-calendula",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:mustela-vitamin-barrier-123": {
@@ -4564,6 +4667,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:mustela-vitamin-barrier-123",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:sudocrem-125g": {
@@ -4598,6 +4715,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%AA%D8%B1%D9%85%DB%8C%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%88%D8%AF%D9%88%DA%A9%D8%B1%D9%85-sudocrem-%D8%AD%D8%AC%D9%85-125-%DA%AF%D8%B1%D9%85/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:sudocrem-125g",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:irox-sweet-sleep-hair-body": {
@@ -4644,6 +4775,21 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "blocked_form_mismatch",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:irox-sweet-sleep-hair-body",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "excludeFromComparison": true,
+        "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست."
       }
     },
     "base:irox-sweet-sleep-shampoo": {
@@ -4732,6 +4878,20 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:irox-baby-body-lotion",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:firooz-baby-lotion": {
@@ -4766,6 +4926,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://digionlinepharmacy.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%DA%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:firooz-baby-lotion",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:firooz-baby-moisturizing-cream": {
@@ -4817,6 +4991,20 @@
         "comparisonGroupFa": "مراقبت از پوست کودک",
         "reportedCompositionFa": "ویتامین E، د-پانتنول",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/08/Firooz-Moisturizing-Cream-g.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:firooz-baby-moisturizing-cream",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "base:seagull-kids-sunscreen-spf30": {
@@ -4850,6 +5038,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:seagull-kids-sunscreen-spf30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:seagull-kids-sunscreen-spray-spf50": {
@@ -4883,6 +5085,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:seagull-kids-sunscreen-spray-spf50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "base:aptamil-1": {
@@ -4946,6 +5162,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:aptamil-2": {
@@ -5007,6 +5239,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-2",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:aptamil-3": {
@@ -5257,6 +5505,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:nan-optipro-2": {
@@ -5516,6 +5780,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:bebelac-2": {
@@ -5579,6 +5859,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-2",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:bebelac-3": {
@@ -5727,6 +6023,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-ar",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:bebelac-lf": {
@@ -5797,6 +6109,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-lf",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:bebelac-comfort": {
@@ -5849,6 +6177,22 @@
           "reference": "https://salamdaro.ir/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA/",
           "status": "partial_external_listing"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-comfort",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:biomil-plus-1": {
@@ -5933,6 +6277,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-plus-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:biomil-2": {
@@ -6019,6 +6379,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-2",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:biomil-soy": {
@@ -6081,6 +6457,22 @@
         "approvalGranted": false,
         "event": "dry_powder_opening",
         "requiresPackCheck": true
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-soy",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:supramil-1": {
@@ -6145,6 +6537,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:supramil-2": {
@@ -6215,6 +6623,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-2",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "base:guigoz-1": {
@@ -6279,6 +6703,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:guigoz-1",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:cerelac-wheat-milk": {
@@ -14466,6 +14906,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:eczacin-atopy-control-50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "family:matilda-atopic-200": {
@@ -14500,6 +14954,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://darooshafa.com/product/%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%DB%8C%D9%84-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:matilda-atopic-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "family:matilda-cradle-cap-50": {
@@ -14534,6 +15002,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://darooshafa.com/product/%DA%A9%D8%B1%D9%85-%D8%B1%D9%81%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%88-%DA%86%D8%B1%D8%A8%DB%8C-%DA%A9%D9%81-%D8%B3%D8%B1-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:matilda-cradle-cap-50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "family:matilda-atopic-cleanser": {
@@ -15233,6 +15715,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guigoz-2-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:guigoz-3-400": {
@@ -15638,6 +16136,21 @@
           "value": 3,
           "unit": "month"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:liposofer-multi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:firooz-soap-aloe": {
@@ -16565,6 +17078,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vivakids-ferosis-drops-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:kimazi-lipiferr-drops-30": {
@@ -16646,6 +17174,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kimazi-lipiferr-drops-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:hihealth-felip-fort-30": {
@@ -16717,6 +17260,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hihealth-felip-fort-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:hihealth-felip-30": {
@@ -16944,6 +17502,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-wellbaby-iron-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:pediabest-multivitamin-drops-30": {
@@ -16991,6 +17564,22 @@
         "reportedCompositionFa": "A، D، C، E و ویتامین‌های گروه B",
         "completeFormulaVerified": false,
         "compositionSourceField": "compositionItems"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-multivitamin-drops-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitane-vitaglobin-drops-30": {
@@ -17197,6 +17786,22 @@
         "reportedCompositionFa": "A، D3، E، K، C و ویتامین‌های گروه B",
         "completeFormulaVerified": false,
         "compositionSourceField": "compositionItems"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apovital-multivitamin-tropfen-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:eadeh-sunactin-forte-30": {
@@ -17265,6 +17870,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:eadeh-sunactin-forte-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitane-kids-plus-drops-30": {
@@ -17383,6 +18003,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-d3-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitabiotics-ultra-d3-30": {
@@ -17454,6 +18089,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-ultra-d3-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:bsk-kid3-15": {
@@ -17517,6 +18167,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-kid3-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:bsk-kid3-fort-15": {
@@ -17651,6 +18316,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-d-trol-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitane-immusense-30": {
@@ -17760,6 +18440,22 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "reportedCompositionFa": "مولتی‌ویتامین + روی",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/ZitoKid-Alhavi-3.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:alhavi-zitokid-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:pediabest-zinc-plus-multi-150": {
@@ -17847,6 +18543,22 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "reportedCompositionFa": "روی + مولتی‌ویتامین",
         "referenceLead": "https://www.davacenter.com/product/pedia-best-zinc-plus-multi-150-ml/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-zinc-plus-multi-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitane-multi-iron-zinc-30": {
@@ -17895,6 +18607,22 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "reportedCompositionFa": "مولتی‌ویتامین + آهن + روی",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitane-Oral-Drops.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-multi-iron-zinc-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:fexofenadine-shayegan-120": {
@@ -28471,6 +29199,22 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "reportedCompositionFa": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Magnum-Vitamins-Immumax-Syrup-200-ml-persian-description-توضیحات-فارسی-شربت-ایمیومکس-مگنوم-ویتامینز-200-میلی-لیتر.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:magnum-immumax-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitalogic-immune-wellchild-200": {
@@ -28531,6 +29275,22 @@
         "comparisonGroupFa": "مولتی‌ویتامین و مینرال",
         "reportedCompositionFa": "مولتی‌ویتامین و مواد معدنی، بتاکاروتن، کولین و ال‌کارنیتین",
         "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/شربت-ایمیون-ول-چایلد-3.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitalogic-immune-wellchild-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitabiotics-wellkid-liposomal-iron-200": {
@@ -28614,6 +29374,21 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:majan-wheat-135": {
@@ -28958,6 +29733,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-1-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:truvital-2-400": {
@@ -29047,6 +29838,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-2-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:truvital-3-400": {
@@ -29328,6 +30135,22 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-2-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "powder_not_sterile",
+          "verify_water_temperature",
+          "verify_can_ratio",
+          "high_risk_infant_review"
+        ],
+        "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:biomil-lf-400": {
@@ -30465,6 +31288,21 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "Lactobacillus rhamnosus (سلول فعال لیوفیلیزه)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:farabiotic-ramnoflor-drops-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:farabiotic-ramnoflor-sachet-10": {
@@ -30513,6 +31351,21 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "Lacticaseibacillus rhamnosus (LGG)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:farabiotic-ramnoflor-sachet-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:farabiotic-atoflor-drops-5": {
@@ -30561,6 +31414,21 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "Lactobacillus rhamnosus + Bifidobacterium lactis",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:farabiotic-atoflor-drops-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:farabiotic-sabular-sachet-10": {
@@ -30609,6 +31477,21 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "Saccharomyces boulardii (مخمر لیوفیلیزه)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:farabiotic-sabular-sachet-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:farabiotic-reuteflor-sachet-10": {
@@ -30764,6 +31647,21 @@
         "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
         "scope": "not_an_indication",
         "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-bbcare-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:zist-wellgut-d3-15": {
@@ -30905,6 +31803,21 @@
         "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
         "scope": "not_an_indication",
         "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-eczema-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:zist-wellgut-gum-gut-30": {
@@ -30968,6 +31881,21 @@
         "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
         "scope": "not_an_indication",
         "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-gum-gut-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:zist-wellgut-multi-kids-30": {
@@ -31031,6 +31959,21 @@
         "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
         "scope": "not_an_indication",
         "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-multi-kids-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "supplement_overlap",
+          "no_dose"
+        ],
+        "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:eurhovital-calcikid-200": {
@@ -31093,6 +32036,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + ویتامین D3 + ویتامین K2",
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-کلسی-کید-جویس-یوروویتال-200-میلی-لیتر-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:eurhovital-calcikid-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:alltone-albone-150": {
@@ -31150,6 +32109,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D3",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/08/4950411.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:alltone-albone-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitane-calcisure-200": {
@@ -31219,6 +32194,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D3",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/Vitane-Calcisure-Oral-Liquid-200-ml-1.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-calcisure-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vanda-bonizom-plus-150": {
@@ -31288,6 +32279,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D3",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/02/Vanda-Pharmed-Bonesom-Plus-Sospansion-1.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vanda-bonizom-plus-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:kharazmi-calcicare-200": {
@@ -31357,6 +32364,22 @@
         "comparisonGroupFa": "مکمل کلسیم و استخوان",
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D3",
         "referenceLead": "https://www.davacenter.com/wp-content/uploads/2021/05/Calcicare-Oral-suspension-200-mil.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kharazmi-calcicare-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:arian-calcipower-300": {
@@ -31433,6 +32456,22 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "کلسیم (کربنات)، منیزیم (دریایی)، زینک (روی)، ویتامین D3",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:arian-calcipower-300",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:apovital-omega3-150": {
@@ -31515,6 +32554,22 @@
         "comparisonGroupFa": "مکمل امگا ۳",
         "reportedCompositionFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/شربت-امگا-3-آپوویتال-150-میلی-لیتر-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apovital-omega3-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:bioformula-megakid-200": {
@@ -31582,6 +32637,22 @@
         "comparisonGroupFa": "مکمل امگا ۳",
         "reportedCompositionFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/10/14946362.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bioformula-megakid-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:dana-omega3-plus-kids-100": {
@@ -31655,6 +32726,22 @@
         "comparisonGroupFa": "مکمل امگا ۳",
         "reportedCompositionFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/05/1aa-202598224230397.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dana-omega3-plus-kids-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:eurhovital-omega3-max-200": {
@@ -31740,6 +32827,22 @@
         "comparisonGroupFa": "مکمل امگا ۳",
         "reportedCompositionFa": "امگا ۳ (EPA و DHA) + ویتامین‌های A، D و E",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Eurho-Vital-Omega-3-Max-200.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:eurhovital-omega3-max-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:vitabiotics-ultra-omega-d-250": {
@@ -31832,6 +32935,22 @@
         "comparisonGroupFa": "مکمل امگا ۳",
         "reportedCompositionFa": "امگا ۳ لیپوزومال؛ EPA و DHA",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/08/Nova-Health-Liposomeg-Syrup.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nova-liposomag-omega3-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:kasra-vitargin-200": {
@@ -32466,6 +33585,22 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/414کم-54.jpg",
         "reportedCompositionFa": "مولتی‌ویتامین + آهن + روی + منیزیم؛ مقادیر نیازمند تطبیق",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:meyer-kidicare-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age",
+          "verify_composition",
+          "verify_unit",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
       }
     },
     "family:supplex-multivitamin-mineral-300": {
@@ -32684,6 +33819,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seagull-babyfirst-moisture-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "family:seagull-babyfirst-urea-6-100": {
@@ -32732,6 +33881,20 @@
         "referenceLead": "https://www.davacenter.com/product/seagull-baby-eczema-cream-100ml/",
         "reportedCompositionFa": "اوره، سرامید، گلیسیرین؛ ترکیب کامل نیازمند برچسب",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seagull-babyfirst-urea-6-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "family:seagull-babyfirst-moisture-lotion-200": {
@@ -32764,6 +33927,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seagull-babyfirst-moisture-lotion-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "family:lovesea-kids-hairbody-pink-300": {
@@ -37525,6 +38702,20 @@
           "reference": "https://daroozhi.com/product/avival-mirabel-roll-on/",
           "status": "partial_external_listing"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:avival-mirabel-roll-on-40",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:neo-peques-probiotic-eight-vials": {
@@ -40959,6 +42150,20 @@
         "approvalGranted": false,
         "formFa": "کرم",
         "storageFa": "در دمای اتاق، دور از نور خورشید و دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:irox-baby-moisturizer-50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:irox-creamy-baby-body-wash": {
@@ -41075,6 +42280,20 @@
           "unit": "mL",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:cinere-baby-moisturizer-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:cerita-kids-fortifying-200": {
@@ -41429,7 +42648,21 @@
         "compositionReference": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/"
       },
       "formReportedFa": "لوسیون",
-      "authorizationHolderReported": "برند نی‌نی‌لاو"
+      "authorizationHolderReported": "برند نی‌نی‌لاو",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:nini-love-kids-body-lotion-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:nini-love-hair-body-foam-150": {
       "group": "baby_cleanser",
@@ -41505,7 +42738,21 @@
         "compositionReference": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-120-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
       },
       "formReportedFa": "پودر",
-      "authorizationHolderReported": "گروه بهداشتی فیروز"
+      "authorizationHolderReported": "گروه بهداشتی فیروز",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:firooz-baby-powder-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:firooz-baby-powder-200": {
       "group": "skin_care",
@@ -41536,7 +42783,21 @@
         "compositionReference": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-200-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/"
       },
       "formReportedFa": "پودر",
-      "authorizationHolderReported": "گروه بهداشتی فیروز"
+      "authorizationHolderReported": "گروه بهداشتی فیروز",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:firooz-baby-powder-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:hydroderm-cradle-cap-30": {
       "group": "skin_care",
@@ -41567,7 +42828,21 @@
         "compositionReference": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D8%A8%D8%B1%D8%B7%D8%B1%D9%81-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%87%D8%A7%DB%8C-%DA%86%D8%B1%D8%A8-%D8%B3%D8%B1-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-cradl/"
       },
       "formReportedFa": "کرم",
-      "authorizationHolderReported": "داروسازی پارس حیان"
+      "authorizationHolderReported": "داروسازی پارس حیان",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:hydroderm-cradle-cap-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:healthimin-zinc-gluconate-120": {
       "group": "supplement",
@@ -41926,10 +43201,9 @@
         "sourceField": "administrationFa",
         "scope": "general_review_not_pack_instructions",
         "reviewTags": [
-          "verify_form",
-          "age",
-          "fluoride",
-          "swallowing"
+          "mouthwash",
+          "verify_bottle_label",
+          "no_toothpaste_transfer"
         ],
         "excludeFromComparison": true,
         "blockedFields": [
@@ -41937,7 +43211,8 @@
           "warningsFa",
           "timingNoteFa"
         ],
-        "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری."
+        "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری.",
+        "sourceRevision": "e23fba5dd37d7da4783ae6ed7b3dcfb54b8287f5"
       }
     },
     "pack:misswake-labubu-mouthwash-pink": {
@@ -41987,10 +43262,9 @@
         "sourceField": "administrationFa",
         "scope": "general_review_not_pack_instructions",
         "reviewTags": [
-          "verify_form",
-          "age",
-          "fluoride",
-          "swallowing"
+          "mouthwash",
+          "verify_bottle_label",
+          "no_toothpaste_transfer"
         ],
         "excludeFromComparison": true,
         "blockedFields": [
@@ -41998,7 +43272,8 @@
           "warningsFa",
           "timingNoteFa"
         ],
-        "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری."
+        "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری.",
+        "sourceRevision": "e23fba5dd37d7da4783ae6ed7b3dcfb54b8287f5"
       }
     },
     "pack:prodentine-kids-icecream-70": {
@@ -43312,6 +44587,21 @@
         "reportedCompositionFa": "زینک پیریتیون",
         "completeFormulaVerified": false,
         "compositionReference": "https://sehat724.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%A7%D9%BE%D9%88-%D8%B2%DB%8C%D9%86%DA%A9-%D8%B3%D8%A7%D9%BE%D9%88%D9%86%DB%8C%D9%86/"
+      },
+      "administrationReview": {
+        "status": "blocked_form_mismatch",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:saponine-sapo-zinc-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "excludeFromComparison": true,
+        "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست."
       }
     },
     "pack:facedoux-keratosome-urea-5-75": {
@@ -43353,6 +44643,20 @@
         "ingredientFa": "اوره",
         "basis": "unspecified_do_not_convert",
         "sourceField": "name"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-keratosome-urea-5-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "pack:facedoux-keratosome-urea-10-75": {
@@ -43394,6 +44698,20 @@
         "ingredientFa": "اوره",
         "basis": "unspecified_do_not_convert",
         "sourceField": "name"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-keratosome-urea-10-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "pack:facedoux-keratosome-urea-15-75": {
@@ -43446,6 +44764,20 @@
         "ingredientFa": "اوره",
         "basis": "unspecified_do_not_convert",
         "sourceField": "name"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-keratosome-urea-15-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
       }
     },
     "pack:eviderm-evikids-head-body-200": {
@@ -43531,7 +44863,22 @@
         }
       },
       "formReportedFa": "ژل شستشو",
-      "authorizationHolderReported": "البرز تجارت یگانه"
+      "authorizationHolderReported": "البرز تجارت یگانه",
+      "administrationReview": {
+        "status": "blocked_form_mismatch",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-hydrasome-face-wash-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "excludeFromComparison": true,
+        "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست."
+      }
     },
     "pack:facedoux-pigmasome-face-wash-200": {
       "group": "skin_care",
@@ -43569,7 +44916,22 @@
         }
       },
       "formReportedFa": "ژل شستشو",
-      "authorizationHolderReported": "البرز تجارت یگانه"
+      "authorizationHolderReported": "البرز تجارت یگانه",
+      "administrationReview": {
+        "status": "blocked_form_mismatch",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-pigmasome-face-wash-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "excludeFromComparison": true,
+        "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست."
+      }
     },
     "pack:facedoux-hydrasome-micellar-water": {
       "group": "skin_care",
@@ -43600,7 +44962,22 @@
         "compositionReference": "https://darooshafa.com/product/%D9%85%DB%8C%D8%B3%D9%84%D8%A7%D8%B1-%D9%88%D8%A7%D8%AA%D8%B1-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AE%D8%B4%DA%A9-%D9%81%DB%8C%D8%B3-%D8%AF%D9%88%DA%A9%D8%B3/"
       },
       "formReportedFa": "میسلار واتر",
-      "authorizationHolderReported": "البرز تجارت یگانه"
+      "authorizationHolderReported": "البرز تجارت یگانه",
+      "administrationReview": {
+        "status": "blocked_form_mismatch",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-hydrasome-micellar-water",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "excludeFromComparison": true,
+        "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست."
+      }
     },
     "pack:facedoux-hydrasome-hand-75": {
       "group": "skin_care",
@@ -43631,7 +45008,21 @@
         "compositionReference": "https://www.davacenter.com/product/facedoux-hydrasome-cream-75ml/"
       },
       "formReportedFa": "کرم دست",
-      "authorizationHolderReported": "البرز تجارت یگانه"
+      "authorizationHolderReported": "البرز تجارت یگانه",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:facedoux-hydrasome-hand-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:colda-maris-plus-20": {
       "group": "medicine",
@@ -44075,6 +45466,20 @@
           "ingredientReview": "partial_no_dose"
         },
         "reportedCompositionFa": "روغن بادام شیرین و ویتامین E"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:ardene-baby-moisturizing-75",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:firooz-baby-body-lavender-300": {
@@ -44252,6 +45657,20 @@
         "reportedCompositionFa": "زینک اکساید",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.ramin24.com/products/85879"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:ardene-healing-soothing-50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:gmp-proflor-pouya-10": {
@@ -44876,7 +46295,21 @@
         }
       },
       "formReportedFa": "لوسیون",
-      "authorizationHolderReported": "رزآرای آسیا"
+      "authorizationHolderReported": "رزآرای آسیا",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:wee-care-honey-argan-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:babyland-vitamin-e-200": {
       "group": "baby_cleanser",
@@ -45015,7 +46448,21 @@
         "compositionReference": "https://salamdaro.ir/product/firooz-vitamin-e-body-oil-spray-for-kids/"
       },
       "formReportedFa": "روغن بدن",
-      "authorizationHolderReported": "گروه بهداشتی فیروز"
+      "authorizationHolderReported": "گروه بهداشتی فیروز",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:firooz-oil-vitamin-e-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:firooz-oil-aloe-200": {
       "group": "skin_care",
@@ -45063,6 +46510,20 @@
         "reportedCompositionFa": "عصاره آلوئه‌ورا",
         "completeFormulaVerified": false,
         "compositionReference": "https://kafegheymat.com/product/kfg-633221/%D8%B1%D9%88%D8%BA%D9%86-%D8%A8%D8%AF%D9%86-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D8%A2%D9%84%D9%88%D8%A6%D9%87-%D9%88%D8%B1%D8%A7-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:firooz-oil-aloe-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
       }
     },
     "pack:firooz-oil-lavender-200": {
@@ -45101,7 +46562,21 @@
         }
       },
       "formReportedFa": "روغن بدن",
-      "authorizationHolderReported": "گروه بهداشتی فیروز"
+      "authorizationHolderReported": "گروه بهداشتی فیروز",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:firooz-oil-lavender-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "external_only",
+          "verify_surface_and_rinse"
+        ],
+        "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      }
     },
     "pack:baby-first-detangling-150": {
       "group": "baby_cleanser",
