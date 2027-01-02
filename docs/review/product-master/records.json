@@ -15538,7 +15538,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:simethicone-amin",
@@ -15630,7 +15632,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dimetin-toliddaru",
@@ -15709,7 +15713,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dimetimax-shahrdaru",
@@ -15801,7 +15807,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dicolic-kharazmi",
@@ -15869,7 +15877,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dicolic-gut-kharazmi",
@@ -15948,7 +15958,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:salinal-sehat",
@@ -25645,7 +25657,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gastroenteritis-31181017-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:domperidone-sinapishgam-120",
@@ -25710,7 +25724,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gastroenteritis-31181017-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:domperidone-nona-100",
@@ -25775,7 +25791,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gastroenteritis-31181017-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:motilomid-omid-100",
@@ -25865,7 +25883,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gastroenteritis-31181017-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:domperidone-ofogh-200",
@@ -47329,7 +47349,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "withdrawal-22241513-review-only"
+      ],
       "formReportedFa": "گرانول انتریک کوتد خوراکی",
       "authorizationHolderReported": "کیمیاکالای رازی",
       "storageReview": {
@@ -47406,7 +47428,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "withdrawal-22241513-review-only"
+      ],
       "formReportedFa": "گرانول انتریک کوتد خوراکی",
       "authorizationHolderReported": "داروسازی کیمیا کالای رازی",
       "storageReview": {
