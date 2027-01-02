@@ -37773,7 +37773,9 @@
       ],
       "strengthReported": "۲۰۰ میکروگرم (mcg) + ۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-41224524-review-only"
+      ],
       "formReportedFa": "محلول استنشاقی نبولایزر",
       "productIdentityReview": {
         "sourceKey": "family:combiprasal-pars-neb-2p5",
@@ -38546,7 +38548,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wheeze-25212745-review-only"
+      ],
       "formReportedFa": "گرانول خوراکی",
       "authorizationHolderReported": "کیمیاکالای رازی",
       "storageReview": {
@@ -38636,7 +38640,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wheeze-25212745-review-only"
+      ],
       "formReportedFa": "گرانول خوراکی",
       "authorizationHolderReported": "اکتوورکو",
       "amountReview": {
@@ -39710,7 +39716,9 @@
       ],
       "strengthReported": "۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-27579634-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:flixotide-armad-mdi-125",
@@ -39794,7 +39802,9 @@
       ],
       "strengthReported": "۲۵ میکروگرم (mcg) + ۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-27579634-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:catosin-plus-sina-mdi-25-125",
@@ -39893,7 +39903,9 @@
       ],
       "strengthReported": "۲۵ میکروگرم (mcg) + ۱۲۵ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-27579634-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:seroflo-koushan-mdi-25-125",
@@ -74599,7 +74611,9 @@
       ],
       "strengthReported": "۱۲۵ میکروگرم (mcg) در هر پاف (فلوتیکازون پروپیونات)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-27579634-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:flutizox-jaber-mdi-125-120",
@@ -76539,7 +76553,9 @@
       ],
       "strengthReported": "دایمتیکون ۴٪",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "lice-32918266-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:dilice-4-lotion-60",
@@ -76622,7 +76638,9 @@
       ],
       "strengthReported": "پرمترین ۱٪",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "lice-32918266-review-only"
+      ],
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "نیکسترین",
       "percentReview": {

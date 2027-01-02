@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27579634/",
+  "study": "VESTRI randomized trial",
+  "population": "6208 children aged 4–11 with persistent asthma",
+  "comparison": "Inhaled fluticasone propionate plus salmeterol vs fluticasone propionate alone",
+  "outcome": "Time to first severe exacerbation requiring systemic glucocorticoids",
+  "effect": {
+    "measure": "HR",
+    "estimate": 0.86,
+    "ci95": [
+      0.73,
+      1.01
+    ]
+  },
+  "safety": "Serious asthma-related events: 27 vs 21, all hospitalizations; HR 1.28 (95% CI 0.73–2.27).",
+  "limitsFa": "نتیجه عدم‌کمتری ایمنی به معنی برتری اثربخشی نیست. این مقایسه شامل سالمترول تنها یا اسپری بینی نیست.",
+  "certainty": null,
+  "limits": "Abstract-level pharmacist review only; not pack, strength or device validation, brand scores, dose or age approval.",
+  "linkedProfileKeys": [
+    "family:flixotide-armad-mdi-125",
+    "pack:flutizox-jaber-mdi-125-120",
+    "family:catosin-plus-sina-mdi-25-125",
+    "family:seroflo-koushan-mdi-25-125"
+  ]
+}

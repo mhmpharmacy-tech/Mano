@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25212745/",
+  "study": "WAIT randomized placebo-controlled trial",
+  "population": "Children aged 10 months–5 years with recurrent wheeze; 1308 with primary outcome data",
+  "comparison": "Intermittent montelukast vs placebo",
+  "outcome": "Unscheduled visits for wheeze during 12 months",
+  "effect": {
+    "measure": "IRR",
+    "estimate": 0.88,
+    "ci95": [
+      0.77,
+      1.01
+    ],
+    "p": 0.06
+  },
+  "safety": "US boxed warning for serious neuropsychiatric events, including suicidal thoughts or actions. Separate from efficacy; not Iranian labeling.",
+  "safetySource": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+  "limitsFa": "تفاوت پیامد اصلی معنادار نبود؛ به درمان نگهدارنده یا مجوز مصرف برای سن خاص تعمیم داده نشود.",
+  "certainty": null,
+  "limits": "Abstract-level pharmacist review only; not pack, strength or device validation, brand scores, dose or age approval.",
+  "linkedProfileKeys": [
+    "family:loterix-kimazi-4-gran",
+    "family:actolukast-4-gran"
+  ]
+}
