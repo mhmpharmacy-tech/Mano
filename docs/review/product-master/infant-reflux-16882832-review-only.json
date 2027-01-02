@@ -1,0 +1,31 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16882832/",
+  "study": "Historical systematic review of 12 studies including 5 blinded randomized trials",
+  "population": "Infants with GERD",
+  "comparison": "Metoclopramide, heterogeneous studies",
+  "outcome": "Infant reflux symptoms",
+  "effect": {
+    "estimate": null,
+    "interpretation": "Insufficient evidence for treatment; not an endorsement."
+  },
+  "preventionSeparate": {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/34693501/",
+    "population": "466 predominantly late preterm infants after discharge",
+    "comparison": "Metoclopramide vs placebo prophylaxis, median duration about 3 weeks",
+    "outcome": "No clinically significant symptom difference; prevention is not treatment."
+  },
+  "safetySource": "https://www.ema.europa.eu/en/medicines/human/referrals/metoclopramide-containing-medicines",
+  "safety": "EU restriction: no use under one year or for reflux; oral liquids above 1 mg/mL targeted for withdrawal due to overdose risk. All linked records report 4 mg/mL. No inference of Iranian regulatory status.",
+  "limitsFa": "فقط بررسی ایمنی داروساز؛ نه مجوز مصرف، تبدیل قطره به حجم یا ادعای جمع‌آوری محصول در ایران.",
+  "certainty": null,
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:metoclopramide-daroupakhsh-15",
+    "family:metoclopramide-amin-15",
+    "family:metoclopramide-behsa-15",
+    "family:metoclopramide-hakim-15",
+    "family:plamid-gut-kharazmi-15",
+    "family:plazilin-zahravi-15"
+  ]
+}

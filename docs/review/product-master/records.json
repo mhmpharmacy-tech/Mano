@@ -7249,7 +7249,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nevi-10865273-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -16854,7 +16856,9 @@
       ],
       "strengthReported": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "thrush-9076817-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:nystat-jaber",
@@ -16944,7 +16948,9 @@
       ],
       "strengthReported": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "thrush-9076817-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:nystatin-emad",
@@ -20245,7 +20251,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nevi-10865273-review-only"
+      ],
       "formReportedFa": "کرم",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -20321,7 +20329,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nevi-10865273-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:sunsafe-kids-spf30",
@@ -25941,7 +25951,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metoclopramide-daroupakhsh-15",
@@ -26030,7 +26042,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metoclopramide-amin-15",
@@ -26121,7 +26135,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metoclopramide-behsa-15",
@@ -26212,7 +26228,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metoclopramide-hakim-15",
@@ -26284,7 +26302,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:plamid-gut-kharazmi-15",
@@ -26360,7 +26380,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-reflux-16882832-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:plazilin-zahravi-15",
@@ -35956,7 +35978,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gingivostomatitis-9224082-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cloviraz-razan-120",
@@ -36054,7 +36078,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gingivostomatitis-9224082-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zoviramin-amin-120",
@@ -46515,7 +46541,9 @@
       ],
       "strengthReported": "۱۰۰۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "thrush-9076817-review-only"
+      ],
       "preparation": {
         "methodFa": "بطری را تکان دهید تا ذرات پودر از هم جدا شوند. آب جوشیدهٔ سردشده را در دو مرحله تا خط نشانهٔ بطری اضافه کنید و هر بار خوب تکان دهید. ۱۲ میلی‌لیتر حجم نهایی سوسپانسیون است، نه مقدار آب افزودنی. تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود.",
         "finalVolumeMl": 12,
