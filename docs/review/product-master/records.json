@@ -11396,6 +11396,25 @@
           "shake_by_form"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:tylofen-exir",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:minophen-minoo": {
@@ -11480,6 +11499,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:minophen-minoo",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:volotil-kharazmi": {
@@ -11570,6 +11608,25 @@
           "shake_by_form"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:volotil-kharazmi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:acetaminophen-shafa": {
@@ -11633,6 +11690,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:acetaminophen-shafa",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:pediabest-iron": {
@@ -13148,6 +13224,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:acetaminophen-soha",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:acetaminophen-emad": {
@@ -13232,6 +13327,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:acetaminophen-emad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:acetaminophen-kharazmi-susp": {
@@ -13316,6 +13430,25 @@
           "shake_by_form"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:sasfen-pharmachemi": {
@@ -13406,6 +13539,25 @@
           "shake_by_form"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:sasfen-pharmachemi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:novafen-children-alhavi": {
@@ -13475,6 +13627,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:novafen-children-alhavi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:acetaminophen-hakim": {
@@ -13538,6 +13709,25 @@
           "check_form_before_shaking"
         ],
         "contextFa": "غلظت واقعی و وسیله مدرج مناسب بسته بررسی شود؛ دستور تکان دادن مختص سوسپانسیون و برچسب آن است. جدول حجمی AAP برای 160 mg/5 mL است؛ انتقال مستقیم حجم آن به غلظت‌های ایران ممنوع است. مرجع تکمیلی: HealthyChildren، Acetaminophen Dosing Tables، 2026. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:acetaminophen-hakim",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "استامینوفن",
+            "numerator": 24,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:adwikid-alhavi": {
@@ -13626,6 +13816,25 @@
           "food"
         ],
         "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:adwikid-alhavi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ایبوپروفن",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ibukim-hakim": {
@@ -13687,6 +13896,25 @@
           "food"
         ],
         "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ibukim-hakim",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ایبوپروفن",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ibuprofen-kharazmi": {
@@ -13748,6 +13976,25 @@
           "food"
         ],
         "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ایبوپروفن",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ibuprofen-daroupakhsh": {
@@ -13830,6 +14077,25 @@
           "food"
         ],
         "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ایبوپروفن",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:cetirizine-amin": {
@@ -13930,6 +14196,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:cetirizine-amin",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ستیریزین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:cetirizine-daroupakhsh": {
@@ -14010,6 +14295,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ستیریزین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:cetirizine-nixada": {
@@ -14110,6 +14414,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:cetirizine-nixada",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "ستیریزین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ketotifen-alborz": {
@@ -14200,6 +14523,25 @@
           "no_tablet_transfer"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ketotifen-alborz",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amiten-amin": {
@@ -14290,6 +14632,25 @@
           "no_tablet_transfer"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amiten-amin",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ketotifen-kharazmi-60": {
@@ -14371,6 +14732,25 @@
           "syrup_strength"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ketotifen-kharazmi-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ketotifen-abidi": {
@@ -14461,6 +14841,25 @@
           "no_tablet_transfer"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ketotifen-abidi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:zadikid-alhavi": {
@@ -14554,6 +14953,25 @@
           "no_tablet_transfer"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:zadikid-alhavi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ketof-behestan": {
@@ -14632,6 +15050,25 @@
           "syrup_strength"
         ],
         "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ketof-behestan",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "کتوتیفن",
+            "numerator": 1,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxicillin-kowsar": {
@@ -14728,6 +15165,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxicillin-kowsar",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxicillin-farabi": {
@@ -14823,6 +15279,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxicillin-farabi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxicillin-loghman": {
@@ -14919,6 +15394,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxicillin-loghman",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amorax-dana": {
@@ -15014,6 +15508,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amorax-dana",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:afamox-afachemi": {
@@ -15109,6 +15622,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:afamox-afachemi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxil-jaber": {
@@ -15204,6 +15736,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxil-jaber",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 50,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:cefixime-tehranchemie": {
@@ -15293,6 +15844,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:cefixime-tehranchemie",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سفیکسیم",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:afaxim-afachemi": {
@@ -15396,6 +15966,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سفیکسیم",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:loprax-exir": {
@@ -15488,6 +16077,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:loprax-exir",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سفیکسیم",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:cefixigen-behestan": {
@@ -15576,6 +16184,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:cefixigen-behestan",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سفیکسیم",
+            "numerator": 20,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:clavicillin-kowsar": {
@@ -15677,6 +16304,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 57,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:clavonate-arad": {
@@ -15765,6 +16418,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:clavonate-arad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 57,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:coamoxiclav-jaber": {
@@ -15866,6 +16545,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:coamoxiclav-jaber",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 80,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 57,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:zimexir-exir": {
@@ -15968,6 +16673,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:zimexir-exir",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آزیترومایسین",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:azithromycin-toliddaru": {
@@ -16059,6 +16783,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:azithromycin-toliddaru",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آزیترومایسین",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:azithromycin-farabi": {
@@ -16162,6 +16905,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آزیترومایسین",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ondansetron-exir": {
@@ -16254,6 +17016,25 @@
           "indication"
         ],
         "contextFa": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ondansetron-exir",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "اندانسترون",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ondansetron-asa": {
@@ -16345,6 +17126,25 @@
           "indication"
         ],
         "contextFa": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ondansetron-asa",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "اندانسترون",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:ondansetron-daroupakhsh": {
@@ -16414,6 +17214,25 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "اندانسترون",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:simethicone-amin": {
@@ -16508,6 +17327,25 @@
           "device"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:simethicone-amin",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dimetin-toliddaru": {
@@ -16589,6 +17427,25 @@
           "no_volume_transfer"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dimetin-toliddaru",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dimetimax-shahrdaru": {
@@ -16683,6 +17540,25 @@
           "device"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dicolic-kharazmi": {
@@ -16753,6 +17629,25 @@
           "measurement_and_label"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود. نام سازنده و غلظت روی بطری را با نسخه تطبیق دهید. از قطره‌چکان فرآوردهٔ دیگر استفاده نکنید."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dicolic-kharazmi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dicolic-gut-kharazmi": {
@@ -16834,6 +17729,25 @@
           "device"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:salinal-sehat": {
@@ -16905,6 +17819,25 @@
           "no_volume_transfer"
         ],
         "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:salinal-sehat",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سایمتیکون",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-exir": {
@@ -16975,6 +17908,25 @@
           "concentration"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-exir",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-shahrdaru": {
@@ -17044,6 +17996,25 @@
           "concentration"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-shahrdaru",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-yarateb": {
@@ -17114,6 +18085,25 @@
           "concentration"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-yarateb",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-razak": {
@@ -17205,6 +18195,25 @@
           "verify_prescription"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-razak",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-asa": {
@@ -17297,6 +18306,25 @@
           "verify_prescription"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-asa",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-alborz": {
@@ -17376,6 +18404,25 @@
           "verify_prescription"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-alborz",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:lactulose-ramo": {
@@ -17468,6 +18515,25 @@
           "verify_prescription"
         ],
         "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:lactulose-ramo",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لاکتولوز",
+            "numerator": 2,
+            "denominator": 3,
+            "unit": "g/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metronidazole-emad": {
@@ -17537,6 +18603,25 @@
           "verify_course"
         ],
         "contextFa": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metronidazole-emad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "مترونیدازول",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metronidazole-pakdaru": {
@@ -17606,6 +18691,25 @@
           "verify_course"
         ],
         "contextFa": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metronidazole-pakdaru",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "مترونیدازول",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metromax-tehranchemie": {
@@ -17675,6 +18779,25 @@
           "verify_course"
         ],
         "contextFa": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metromax-tehranchemie",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "مترونیدازول",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metronidazole-alhavi": {
@@ -17744,6 +18867,25 @@
           "verify_course"
         ],
         "contextFa": "قبل مصرف تکان داده شود و با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دوره تجویز بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metronidazole-alhavi",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "مترونیدازول",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:nystat-jaber": {
@@ -17836,6 +18978,25 @@
           "specific_reconstitution"
         ],
         "contextFa": "اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای تهیه از پودر، ابتدا بطری را چند بار تکان دهید تا ذرات پودر از هم باز شوند. آب جوشیدهٔ سردشده را در دو مرحله تا خط نشانه اضافه کنید و هر بار بطری را خوب تکان دهید. ۱۲ میلی‌لیتر حجم نهایی است، نه مقدار آب افزودنی. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید. پیش از هر بار مصرف بطری را خوب تکان دهید. تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:nystat-jaber",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "نیستاتین",
+            "numerator": 100000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:nystatin-emad": {
@@ -17929,6 +19090,25 @@
           "verify_reconstitution_and_storage"
         ],
         "contextFa": "بازسازی و پایداری پس از بازسازی فقط طبق برچسب بسته؛ پس از آماده سازی طبق دستور تکان داده شود، تماس با مخاط حفظ شود و طبق تجویز پس از غذا مصرف شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:nystatin-emad",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "نیستاتین",
+            "numerator": 100000,
+            "denominator": 1,
+            "unit": "IU/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:saline-ani-spray-065": {
@@ -19238,6 +20418,25 @@
         "approvalGranted": false,
         "scope": "foreign_safety",
         "contextFa": "برچسب آمریکا مصرف در نوزادان و نوزادان نارس را منع می‌کند و ایمنی و اثربخشی زیر ۲ سال تعیین نشده است؛ حداقل سن و اندیکاسیون نسخه ایران باید مستقل تأیید شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:rasip-raha",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سیپروهپتادین هیدروکلراید",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:kidssi-appetite": {
@@ -22984,6 +24183,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amorax-dana-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxicillin-tehranchemie-125": {
@@ -23065,6 +24283,25 @@
           "verify_reconstitution_and_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است. پیش از افزودن آب، سازنده، قدرت و حجم نهایی را با داروساز تطبیق دهید. حجم نهایی بطری مقدار آب لازم نیست. به سوسپانسیون آماده دوباره آب اضافه نکنید. تاریخ تهیه و زمان دورریختن را روی بطری بنویسید."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:coamoxiclav-tehranchemie-125": {
@@ -23167,6 +24404,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 25,
+            "denominator": 4,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:amoxicillin-loghman-125": {
@@ -23264,6 +24527,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:coamoxiclav-shafa-125": {
@@ -23352,6 +24634,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 25,
+            "denominator": 4,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:coamoxiclav-afachemi-125": {
@@ -23454,6 +24762,32 @@
           "no_automatic_substitution"
         ],
         "contextFa": "نسبت آموکسی‌سیلین به کلاوولانات و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ غلظت‌های مختلف قابل جایگزینی خودکار نیستند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 25,
+            "denominator": 1,
+            "unit": "mg/mL"
+          },
+          {
+            "rowIndex": 1,
+            "ingredient": "کلاوولانات",
+            "numerator": 25,
+            "denominator": 4,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:faramox-bd-200": {
@@ -23540,6 +24874,25 @@
           "verify_storage"
         ],
         "contextFa": "دستور بازسازی، غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ تعیین دوز در شیرخوار کم‌سن و اختلال کلیوی نیازمند بررسی مستقل است."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:faramox-bd-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "آموکسی‌سیلین",
+            "numerator": 40,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -26322,6 +27675,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -26424,6 +27796,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:fexofenadine-amin-120": {
@@ -26526,6 +27917,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:fexofenadine-amin-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:kidofast-alhavi-120": {
@@ -26603,6 +28013,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:kidofast-alhavi-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:allerband-darudarman-120": {
@@ -26706,6 +28135,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:allerband-darudarman-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:allegrax-omid-100": {
@@ -26808,6 +28256,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:allegrax-omid-100",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "فکسوفنادین هیدروکلراید",
+            "numerator": 6,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dezokid-alhavi-120": {
@@ -26888,6 +28355,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dezokid-alhavi-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دس لوراتادین",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:desloratadine-asa-60": {
@@ -26990,6 +28476,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دس لوراتادین",
+            "numerator": 1,
+            "denominator": 2,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -27080,6 +28585,25 @@
           "measurement_and_label"
         ],
         "contextFa": "غلظت و وسیله مدرج مطابق بسته واقعی بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:loratadine-tehranchemie-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لوراتادین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:loratadine-nixada-60": {
@@ -27170,6 +28694,25 @@
           "measurement_and_label"
         ],
         "contextFa": "غلظت و وسیله مدرج مطابق بسته واقعی بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:loratadine-nixada-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "لوراتادین",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:domperidone-sinapishgam-120": {
@@ -27237,6 +28780,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دومپریدون",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:domperidone-nona-100": {
@@ -27304,6 +28866,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:domperidone-nona-100",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دومپریدون",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:motilomid-omid-100": {
@@ -27396,6 +28977,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دومپریدون",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:domperidone-ofogh-200": {
@@ -27484,6 +29084,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:domperidone-ofogh-200",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دومپریدون",
+            "numerator": 1,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "سوسپانسیون خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -27575,6 +29194,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metoclopramide-amin-15": {
@@ -27668,6 +29306,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metoclopramide-amin-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metoclopramide-behsa-15": {
@@ -27761,6 +29418,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:metoclopramide-hakim-15": {
@@ -27835,6 +29511,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:plamid-gut-kharazmi-15": {
@@ -27913,6 +29608,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:plazilin-zahravi-15": {
@@ -27987,6 +29701,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:plazilin-zahravi-15",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "متوکلوپرامید هیدروکلراید",
+            "numerator": 4,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "قطره خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:salbutamol-kharazmi-120": {
@@ -28064,6 +29797,25 @@
         "approvalGranted": false,
         "scope": "indication_dependent_not_pack_age",
         "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سالبوتامول (به صورت سولفات)",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:salbudic-caspian-120": {
@@ -28153,6 +29905,25 @@
         "approvalGranted": false,
         "scope": "indication_dependent_not_pack_age",
         "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:salbudic-caspian-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سالبوتامول (به صورت سولفات)",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:salbutamol-emad-120": {
@@ -28230,6 +30001,25 @@
         "approvalGranted": false,
         "scope": "indication_dependent_not_pack_age",
         "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:salbutamol-emad-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "سالبوتامول (به صورت سولفات)",
+            "numerator": 2,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:bromhexine-kharazmi-60": {
@@ -28327,6 +30117,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "برم هگزین هیدروکلراید",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:bromhexine-kharazmi-120": {
@@ -28402,6 +30211,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bromhexine-kharazmi-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "برم هگزین هیدروکلراید",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:bromhexine-ramo-60": {
@@ -28499,6 +30327,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bromhexine-ramo-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "برم هگزین هیدروکلراید",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:mucolin-toliddaru-60": {
@@ -28574,6 +30421,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:mucolin-toliddaru-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "برم هگزین هیدروکلراید",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:bromosil-daroupakhsh-60": {
@@ -28649,6 +30515,25 @@
         "approvalGranted": false,
         "scope": "foreign_indication_or_safety_only",
         "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:bromosil-daroupakhsh-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "برم هگزین هیدروکلراید",
+            "numerator": 4,
+            "denominator": 5,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "محلول خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dextromethorphan-exir-60": {
@@ -28717,6 +30602,25 @@
           "duplicate_ingredient"
         ],
         "contextFa": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dextromethorphan-exir-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دکسترومتورفان هیدروبروماید",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dextromethorphan-exir-120": {
@@ -28809,6 +30713,25 @@
           "concentration"
         ],
         "contextFa": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dextromethorphan-exir-120",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دکسترومتورفان هیدروبروماید",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dextromethorphan-amin-60": {
@@ -28901,6 +30824,25 @@
           "concentration"
         ],
         "contextFa": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود."
+      },
+      "unitBasisReview": {
+        "sourceKey": "family:dextromethorphan-amin-60",
+        "sourceField": "amountsByServing",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "status": "arithmetic_only",
+        "rows": [
+          {
+            "rowIndex": 0,
+            "ingredient": "دکسترومتورفان هیدروبروماید",
+            "numerator": 3,
+            "denominator": 1,
+            "unit": "mg/mL"
+          }
+        ],
+        "formFa": "شربت خوراکی",
+        "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
       }
     },
     "family:dex-debet-alhavi-60": {
