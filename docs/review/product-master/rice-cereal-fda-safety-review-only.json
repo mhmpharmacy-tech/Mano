@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.fda.gov/food/chemical-metals-natural-toxins-pesticides-guidance-documents-regulations/supporting-document-action-level-inorganic-arsenic-rice-cereals-infants",
+  "outcomeFa": "در بحث مواجهه با آرسنیک غیرآلی، تنوع غلات در غذای کودک مطرح است و غله برنجی نباید تنها غله رژیم باشد.",
+  "limitsFa": "این مرجع عمومی آمریکا نتیجه آزمایش آلودگی یا تطابق قانونی بسته ایرانی نیست و برای مقایسه برندها کاربرد ندارد.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:cerelac-rice-milk",
+    "family:tru-vital-rice-milk"
+  ]
+}

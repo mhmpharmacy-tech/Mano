@@ -8517,7 +8517,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-1",
@@ -8616,6 +8618,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:aptamil-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:aptamil-2": {
@@ -8639,7 +8661,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-2",
@@ -8750,6 +8774,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:aptamil-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:aptamil-3": {
@@ -8857,6 +8901,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:aptamil-3",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "base:aptamil-pepti-1": {
@@ -8870,7 +8924,9 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "hydrolysate-eczema-26956579-review-only"
+        "hydrolysate-eczema-26956579-review-only",
+        "powder-safety-cdc-review-only",
+        "cma-dracma-38706757-review-only"
       ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نوتریشیا (Nutricia / Danone)",
@@ -8934,6 +8990,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:aptamil-pepti-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:aptamil-pepti-2": {
@@ -8947,7 +9023,9 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "hydrolysate-eczema-26956579-review-only"
+        "hydrolysate-eczema-26956579-review-only",
+        "powder-safety-cdc-review-only",
+        "cma-dracma-38706757-review-only"
       ],
       "storageReview": {
         "sourceKey": "base:aptamil-pepti-2",
@@ -9035,6 +9113,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:aptamil-pepti-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:nan-optipro-1": {
@@ -9047,7 +9145,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:nan-optipro-1",
@@ -9151,6 +9251,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:nan-optipro-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:nan-optipro-2": {
@@ -9163,7 +9283,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نستله (Nestlé)",
       "storageReview": {
@@ -9259,6 +9381,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:nan-optipro-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:nan-optipro-3": {
@@ -9370,6 +9512,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:nan-optipro-3",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "base:nan-ha-1": {
@@ -9382,7 +9534,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "productIdentityReview": {
         "status": "historical_recall_review",
         "sourceKey": "base:nan-ha-1",
@@ -9467,6 +9621,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:nan-ha-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:bebelac-1": {
@@ -9485,7 +9659,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-1",
@@ -9592,6 +9768,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:bebelac-2": {
@@ -9604,7 +9800,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-2",
@@ -9702,6 +9900,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:bebelac-3": {
@@ -9813,6 +10031,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-3",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "base:bebelac-ar": {
@@ -9826,7 +10054,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "regurgitation-CD003211-review-only"
+        "regurgitation-CD003211-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -9916,6 +10145,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-ar",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:bebelac-lf": {
@@ -9929,7 +10178,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "acute-diarrhoea-CD005433-review-only"
+        "acute-diarrhoea-CD005433-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -10022,6 +10272,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-lf",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:bebelac-comfort": {
@@ -10035,7 +10305,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "comfort-colic-38766683-review-only"
+        "comfort-colic-38766683-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -10108,6 +10379,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:bebelac-comfort",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:biomil-plus-1": {
@@ -10120,7 +10411,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-plus-1",
@@ -10237,6 +10530,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:biomil-plus-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:biomil-2": {
@@ -10255,7 +10568,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-2",
@@ -10387,6 +10702,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:biomil-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:biomil-soy": {
@@ -10399,7 +10734,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only",
+        "cma-dracma-38706757-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:biomil-soy",
@@ -10481,6 +10819,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:biomil-soy",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:supramil-1": {
@@ -10493,7 +10851,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:supramil-1",
@@ -10592,6 +10952,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:supramil-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:supramil-2": {
@@ -10604,7 +10984,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:supramil-2",
@@ -10708,6 +11090,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:supramil-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "base:guigoz-1": {
@@ -10720,7 +11122,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نستله ایران (Nestlé سوئیس)",
       "storageReview": {
@@ -10817,6 +11221,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "base:guigoz-1",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:cerelac-wheat-milk": {
@@ -10909,6 +11333,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-wheat-apple-milk": {
@@ -11003,6 +11444,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-apple-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-rice-milk": {
@@ -11015,7 +11473,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rice-cereal-fda-safety-review-only"
+      ],
       "formReportedFa": "پودر فرنی کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -11084,6 +11544,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-rice-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-wheat-date-milk": {
@@ -11182,6 +11659,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-date-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:tru-vital-rice-milk": {
@@ -11194,7 +11688,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rice-cereal-fda-safety-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -11274,6 +11770,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:tru-vital-rice-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:trulac-wheat-milk": {
@@ -11376,6 +11889,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:trulac-wheat-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:pelargin-kids": {
@@ -13226,6 +13756,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-fruit-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-wheat-honey-milk": {
@@ -13323,6 +13870,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-honey-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-wheat-banana-milk": {
@@ -13411,6 +13975,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-banana-milk",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-multigrain-fruit": {
@@ -13504,6 +14085,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-multigrain-fruit",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-almond-puree": {
@@ -13606,6 +14204,23 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-almond-puree",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "cereal_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "requiredLabelFields": [
+          "powder_mass",
+          "liquid_type",
+          "liquid_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "compareOnlyOn": "same_preparation_basis_and_liquid"
       }
     },
     "family:cerelac-nutribiscuit": {
@@ -13691,6 +14306,15 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-nutribiscuit",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "biscuit",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "family:acetaminophen-soha": {
@@ -26469,7 +27093,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "preterm-after-discharge-27958643-review-only"
+        "preterm-after-discharge-27958643-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
@@ -26549,6 +27174,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:similac-neosure-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:similac-total-comfort-1-400": {
@@ -26562,7 +27207,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "comfort-colic-38766683-review-only"
+        "comfort-colic-38766683-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
@@ -26645,6 +27291,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:similac-total-comfort-1-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:similac-total-comfort-2-400": {
@@ -26658,7 +27324,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "comfort-colic-38766683-review-only"
+        "comfort-colic-38766683-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
@@ -26734,6 +27401,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:similac-total-comfort-2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:pediasure-fsmp-400": {
@@ -26841,6 +27528,15 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:pediasure-fsmp-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "nutrition_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "family:guigoz-2-400": {
@@ -26853,7 +27549,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:guigoz-2-400",
@@ -26948,6 +27646,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:guigoz-2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:guigoz-3-400": {
@@ -27055,6 +27773,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:guigoz-3-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:biomil-plus-3-400": {
@@ -27186,6 +27914,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:biomil-plus-3-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:majan-rice-135": {
@@ -27265,6 +28003,17 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-rice-135",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "ready_to_eat",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "reconstitutionApplicable": false,
+        "compareOnlyOn": "per_100g_as_sold"
       }
     },
     "family:majan-grains-date": {
@@ -27357,6 +28106,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-grains-date",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "verify_serving_form",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "blockPreparationInference": true
       }
     },
     "family:zadiron-30": {
@@ -27961,6 +28720,17 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-wheat-honey-135",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "ready_to_eat",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "reconstitutionApplicable": false,
+        "compareOnlyOn": "per_100g_as_sold"
       }
     },
     "family:amorax-dana-125": {
@@ -47638,6 +48408,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-wheat-135",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "verify_serving_form",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "blockPreparationInference": true
       }
     },
     "family:majan-almond-135": {
@@ -47712,6 +48492,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-almond-135",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "verify_serving_form",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "blockPreparationInference": true
       }
     },
     "family:majan-kid-350": {
@@ -47806,6 +48596,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:majan-kid-350",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:behestan-prospan-cherry-100": {
@@ -47982,7 +48782,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-1-400",
@@ -48072,6 +48874,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:truvital-1-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:truvital-2-400": {
@@ -48084,7 +48906,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-2-400",
@@ -48202,6 +49026,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:truvital-2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:truvital-3-400": {
@@ -48283,6 +49127,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:truvital-3-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -48296,7 +49150,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "hydrolysate-eczema-26956579-review-only"
+        "hydrolysate-eczema-26956579-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "formReportedFa": "پودر فرمول تخصصی",
       "storageReview": {
@@ -48363,6 +49218,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptamil-pepti-junior-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:aptamil-ha2-400": {
@@ -48375,7 +49250,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:aptamil-ha2-400",
@@ -48447,6 +49324,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptamil-ha2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:aptamil-pdf-400": {
@@ -48460,7 +49357,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "preterm-after-discharge-27958643-review-only"
+        "preterm-after-discharge-27958643-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -48559,6 +49457,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptamil-pdf-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:biomil-plus-2-400": {
@@ -48571,7 +49489,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-plus-2-400",
@@ -48674,6 +49594,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:biomil-plus-2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:biomil-lf-400": {
@@ -48687,7 +49627,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "acute-diarrhoea-CD005433-review-only"
+        "acute-diarrhoea-CD005433-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -48771,6 +49712,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:biomil-lf-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:biomil-ar-400": {
@@ -48784,7 +49745,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "regurgitation-CD003211-review-only"
+        "regurgitation-CD003211-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "formReportedFa": "پودر فرمول تخصصی",
       "authorizationHolderReported": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
@@ -48878,6 +49840,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:biomil-ar-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:bebjunior-400": {
@@ -48970,6 +49952,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:bebjunior-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:pre-nan-400": {
@@ -48983,7 +49975,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "preterm-inpatient-31314903-review-only"
+        "preterm-inpatient-31314903-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -49069,6 +50062,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:pre-nan-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:pre-aptamil-400": {
@@ -49082,7 +50095,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "preterm-inpatient-31314903-review-only"
+        "preterm-inpatient-31314903-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -49171,6 +50185,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:pre-aptamil-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:bebelac-premature-400": {
@@ -49184,7 +50218,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "preterm-inpatient-31314903-review-only"
+        "preterm-inpatient-31314903-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -49273,6 +50308,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:bebelac-premature-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:sma-pro-1-400": {
@@ -49285,7 +50340,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "formReportedFa": "پودر",
       "authorizationHolderReported": "Nestlé Nutrition (سوئیس)",
       "storageReview": {
@@ -49398,6 +50455,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:sma-pro-1-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:sma-pro-2-400": {
@@ -49410,7 +50487,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "formReportedFa": "پودر",
       "authorizationHolderReported": "Nestlé Nutrition (سوئیس)",
       "storageReview": {
@@ -49511,6 +50590,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:sma-pro-2-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:supramil-3-400": {
@@ -49611,6 +50710,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:supramil-3-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:aptakid-pronutra-3plus-400": {
@@ -49696,6 +50805,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptakid-pronutra-3plus-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:aptamil-fms": {
@@ -49769,6 +50888,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptamil-fms",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "identity_hold",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "identity_check_required",
+        "blockPreparationInference": true
       }
     },
     "family:nan-ha-2": {
@@ -49781,7 +50910,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:nan-ha-2",
@@ -49883,6 +51014,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:nan-ha-2",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:truvital-ar": {
@@ -49896,7 +51047,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "regurgitation-CD003211-review-only"
+        "regurgitation-CD003211-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
@@ -49997,6 +51149,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:truvital-ar",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:alfamino-400-recall-review": {
@@ -50009,7 +51181,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only",
+        "cma-dracma-38706757-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:alfamino-400-recall-review",
@@ -50083,6 +51258,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:alfamino-400-recall-review",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "recall_check_required",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:bebelac-ha-400": {
@@ -50095,7 +51290,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:bebelac-ha-400",
@@ -50160,6 +51357,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:bebelac-ha-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:aptamil-ha1-400": {
@@ -50172,7 +51389,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "powder-safety-cdc-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:aptamil-ha1-400",
@@ -50260,6 +51479,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:aptamil-ha1-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": true,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:biomil-plus-junior-400": {
@@ -50349,6 +51588,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:biomil-plus-junior-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "growing_milk",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "excludeFromInfantFormulaComparison": true
       }
     },
     "family:kidowit-junior-vitap-500": {
@@ -50428,6 +51677,15 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:kidowit-junior-vitap-500",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "nutrition_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "family:farabiotic-ramnoflor-drops-5": {
@@ -57371,6 +58629,16 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:cerelac-wheat-date-pieces",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "verify_serving_form",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "blockPreparationInference": true
       }
     },
     "family:lactulose-kimazi-120": {
@@ -58687,7 +59955,9 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "hydrolysate-eczema-26956579-review-only"
+        "hydrolysate-eczema-26956579-review-only",
+        "powder-safety-cdc-review-only",
+        "cma-dracma-38706757-review-only"
       ],
       "storageReview": {
         "sourceKey": "family:nan-althera",
@@ -58773,6 +60043,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:nan-althera",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:nan-comfort": {
@@ -58786,7 +60076,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "comfort-colic-38766683-review-only"
+        "comfort-colic-38766683-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "storageReview": {
         "sourceKey": "family:nan-comfort",
@@ -58866,6 +60157,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:nan-comfort",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:nan-expertpro-lf": {
@@ -58879,7 +60190,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "acute-diarrhoea-CD005433-review-only"
+        "acute-diarrhoea-CD005433-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "storageReview": {
         "sourceKey": "family:nan-expertpro-lf",
@@ -58965,6 +60277,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:nan-expertpro-lf",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:sam-health-colostrum-lysine-30": {
@@ -59582,7 +60914,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "regurgitation-CD003211-review-only"
+        "regurgitation-CD003211-review-only",
+        "powder-safety-cdc-review-only"
       ],
       "storageReview": {
         "sourceKey": "family:nan-ar-iran-370",
@@ -59655,6 +60988,26 @@
           "presenceConfirmed": false,
           "preparationVerified": false
         }
+      },
+      "preparationBasisReview": {
+        "sourceKey": "family:nan-ar-iran-370",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "formula_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "compareOnlyOn": "same_stage_and_indication_per_100mL_correctly_prepared",
+        "requiredLabelFields": [
+          "water_volume",
+          "scoop_mass",
+          "scoop_count",
+          "final_volume",
+          "temperature",
+          "prepared_use_window"
+        ],
+        "nonsterileTextInAdministration": false,
+        "allowCrossPackScoopConversion": false
       }
     },
     "family:dayonix-irofix-forte-drops-30": {
@@ -60413,6 +61766,15 @@
             "2 scoops"
           ]
         ]
+      },
+      "preparationBasisReview": {
+        "sourceKey": "pack:doobis-protein-child-chocolate-300",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "nutrition_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "pack:eurho-vital-multiplus-kids-60": {
@@ -60701,6 +62063,15 @@
         "catalogPack": "۴۰۰ گرم",
         "sourceTermsForReview": [],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "preparationBasisReview": {
+        "sourceKey": "pack:nutricia-nutrinidrink-vanilla-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "nutrition_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "pack:vitabiotics-wellbaby-multivitamin-liquid-150": {
@@ -63027,6 +64398,15 @@
         "catalogPack": "۴۰۰ گرم",
         "sourceTermsForReview": [],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "preparationBasisReview": {
+        "sourceKey": "pack:karen-enterameal-pediatrics-vanilla-400",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "nutrition_powder",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition"
       }
     },
     "pack:arian-dr-kids-orange-300": {
@@ -74659,6 +76039,17 @@
         "additionalSources": [
           "https://mosbatesabz.com/product/norm-life-mct-oil/"
         ]
+      },
+      "preparationBasisReview": {
+        "sourceKey": "pack:norm-life-mct-oil-250",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "oral_oil",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "reconstitutionApplicable": false,
+        "compareOnlyOn": "same_reported_oil_volume"
       }
     },
     "pack:simorgh-mct-oil-120": {
@@ -74770,6 +76161,17 @@
             "unresolved basis"
           ]
         ]
+      },
+      "preparationBasisReview": {
+        "sourceKey": "pack:simorgh-mct-oil-120",
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "comparisonAuthorized": false,
+        "type": "oral_oil",
+        "transferDryShelfLifeToPrepared": false,
+        "gate": "verify_exact_edition",
+        "reconstitutionApplicable": false,
+        "compareOnlyOn": "same_reported_oil_volume"
       }
     },
     "pack:bildex-raha-250": {

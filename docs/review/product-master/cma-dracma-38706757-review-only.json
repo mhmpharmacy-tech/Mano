@@ -1,0 +1,16 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38706757/",
+  "outcomeFa": "برای شیرخوار مبتلا به حساسیت به پروتئین شیر گاو که شیر مادر دریافت نمی‌کند، راهنمای WAO فرمول شیر گاو با هیدرولیز گسترده یا برنج هیدرولیزشده را در اولویت نخست و آمینواسیدی و سویا را به ترتیب در اولویت دوم و سوم پیشنهاد می‌کند.",
+  "limitsFa": "توصیه مشروط است، نه اجازه تعویض خودسرانه. عنوان HA معادل هیدرولیز گسترده نیست. مرحله و ترکیب دقیق باید بررسی شود. این مرجع مجوز مصرف یا رفع فراخوان آلفامینو نیست.",
+  "certainty": "very low",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:biomil-soy",
+    "family:alfamino-400-recall-review",
+    "base:aptamil-pepti-1",
+    "base:aptamil-pepti-2",
+    "family:nan-althera"
+  ]
+}
