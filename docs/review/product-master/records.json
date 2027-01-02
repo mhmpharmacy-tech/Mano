@@ -513,6 +513,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-kinder-multivitamin",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است.",
+        "preserveExistingIdentityReview": true
       }
     },
     "base:eurhovital-baby-juice": {
@@ -1191,6 +1201,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "گزارش‌های حکیمان طب دربارهٔ مقدار آهن یکسان نیست. پیش از تعیین مقدار مصرف، آهن عنصری در هر میلی‌لیتر را از برچسب همین بطری با داروساز بررسی کنید. دور از دسترس کودک نگه دارید؛ در صورت بلع اضافی منتظر علائم نمانید، استفراغ القا نکنید و بسته را برای ارزیابی همراه داشته باشید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-ferrokids",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران.",
+        "preserveExistingIdentityReview": true
       }
     },
     "base:kimiakala-lipiferr-forte": {
@@ -4209,6 +4229,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "روغن ماهی، مجموع امگا ۳ و اجزای EPA و DHA را در جدول همان بطری جدا بخوانید. مقادیر به نسخه ساده، آهن‌دار یا زینک‌دار سانستول منتقل نشوند."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:sanostol-omega3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "retail_only",
+        "contextFa": "داروخانه‌ها مصرف بالای ۳ سال را گزارش کرده‌اند. حد سن و شکل فرآورده از روی همان بطری بررسی شود.",
+        "preserveExistingIdentityReview": true
       }
     },
     "base:pediabest-omega3": {
@@ -4493,6 +4523,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "مقدار کلسیم عنصری را همراه با حجم مرجع عیناً از برچسب بخوانید؛ جرم نمک کلسیم، حجم هر وعده و دوز کودک سه داده جداگانه‌اند. دستور تکان دادن، ابزار اندازه‌گیری و مهلت پس از باز شدن را از بروشور همان فرآورده بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vitabiotics-osteocare",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "سن مصرف هر سه فرآورده باید در همه گروه‌های سنی با بروشور همان بسته ایران تطبیق داده شود. نیاز تغذیه‌ای و سقف دریافت روزانه شامل غذا و مکمل است؛ از این اعداد مقدار مصرف شربت برای کودک به دست نمی‌آید.",
+        "preserveExistingIdentityReview": true
       }
     },
     "base:eurhovital-osteo-juice": {
@@ -4654,6 +4694,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار کلسیم عنصری را همراه با حجم مرجع عیناً از برچسب بخوانید؛ جرم نمک کلسیم، حجم هر وعده و دوز کودک سه داده جداگانه‌اند. دستور تکان دادن، ابزار اندازه‌گیری و مهلت پس از باز شدن را از بروشور همان فرآورده بررسی کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-calcicare",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "سن مصرف هر سه فرآورده باید در همه گروه‌های سنی با بروشور همان بسته ایران تطبیق داده شود. نیاز تغذیه‌ای و سقف دریافت روزانه شامل غذا و مکمل است؛ از این اعداد مقدار مصرف شربت برای کودک به دست نمی‌آید."
       }
     },
     "base:vitalogic-osteo-wellchild": {
@@ -4838,6 +4887,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "مقدار کلسیم عنصری را همراه با حجم مرجع عیناً از برچسب بخوانید؛ جرم نمک کلسیم، حجم هر وعده و دوز کودک سه داده جداگانه‌اند. دستور تکان دادن، ابزار اندازه‌گیری و مهلت پس از باز شدن را از بروشور همان فرآورده بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:osteo-quinone-syrup",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "سن مصرف هر سه فرآورده باید در همه گروه‌های سنی با بروشور همان بسته ایران تطبیق داده شود. نیاز تغذیه‌ای و سقف دریافت روزانه شامل غذا و مکمل است؛ از این اعداد مقدار مصرف شربت برای کودک به دست نمی‌آید.",
+        "preserveExistingIdentityReview": true
       }
     },
     "base:healthaid-argitall": {
@@ -7981,6 +8040,15 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-wheat-apple-milk",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "food_age_lead_only",
+        "contextFa": "سازنده گندم و سیب را در راهنمای عمومی ۸–۱۰ ماه مطرح می‌کند؛ سن دقیق بسته ۴۰۰ g و نوع شیر/میوه و شکر احراز نشده؛ توصیه مقاله جای برچسب نیست."
       }
     },
     "family:cerelac-rice-milk": {
@@ -8351,6 +8419,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "گونه گیاه، نوع و نسبت استخراج، مقدار عصاره و وجود عسل از بسته واقعی بررسی شود؛ دوز یا جایگزینی با قطره ارائه نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pelargin-kids",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cough_safety",
+        "contextFa": "محدودیت سنی فرآورده سرفه بسیار حساس است؛ در کودکان زیر ۴ تا ۶ سال بدون نظر پزشک مصرف نشود"
       }
     },
     "family:pediabest-cough": {
@@ -8857,6 +8934,16 @@
           "iron_basis_and_device"
         ],
         "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-iron",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران.",
+        "preserveExistingIdentityReview": true
       }
     },
     "family:zingavish-artiman": {
@@ -9232,6 +9319,16 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:asmavit-vitabiotics",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد.",
+        "preserveExistingIdentityReview": true
       }
     },
     "family:bb-cold-goldaru": {
@@ -9272,6 +9369,15 @@
           "external_use"
         ],
         "contextFa": "وزن بسته، ترکیبات، غلظت اسانس‌ها، راه مصرف و سن مجاز باید از روی تیوب و بروشور همان بسته بررسی شود. پیش از استفاده دست‌ها را بشویید و محل مجاز استعمال را از روی تیوب بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bb-cold-goldaru",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "monograph_only",
+        "contextFa": "بازنگری اول تک‌نگار EMA برای اسانس اکالیپتوس مشمول آن، زیر ۲۴ ماه را به دلیل خطر اسپاسم حنجره منع می‌کند. سن ذکرشده در فروشگاه برای بسته ۲۸ گرمی، مجوز مصرف پماد ثبت‌شده با عنوان ۳۰ گرمی در مانو نیست. مصرف در شیرخوار از این پرونده قابل تأیید نیست."
       }
     },
     "family:ivoramy-kids-ahura": {
@@ -9654,6 +9760,15 @@
         "contextFa": "به‌دلیل وجود عسل، به کودک زیر ۱۲ ماه ندهید. سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید.",
         "safetyReference": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
         "basis": "existing indicationSummaryFa; general honey warning only, not a minimum approved age"
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-wheat-honey-milk",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "honey_exclusion_not_approval",
+        "contextFa": "۴۰۰ g و ۱۲+ ماه، گندم، شیر خشک، شکر و عسل در منابع گزارش شده. برای زیر ۱۲ ماه منع به علت عسل؛ این حد تأیید مصرف روتین بعد از یک سال نیست. مقدار قند افزوده و آهن نامعلوم."
       }
     },
     "family:cerelac-wheat-banana-milk": {
@@ -9782,6 +9897,15 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-multigrain-fruit",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "food_age_lead_only",
+        "contextFa": "۴۰۰ g، ۱۲+ ماه گزارش شده؛ فروشنده گندم، شیر خشک، شکر، ذرت، کرانچی سیب/موز/هویج و بیفیدوباکتریوم لاکتیس ذکر کرده. فرمول و بافت و شناسه سویه/CFU تأیید نشده؛ به همه نسخه‌های چندغله تعمیم نشود."
       }
     },
     "family:cerelac-almond-puree": {
@@ -9919,6 +10043,15 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها و ظرف را بشویید. بافت مناسب سن کودک و روش سرو را روی بسته بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-nutribiscuit",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "food_age_lead_only",
+        "contextFa": "نستله ایران بسته ۸۰ g و بالای یک سال را معرفی کرده است. با غذای کمکی پودری یا جایگزین وعده اصلی یکسان نیست؛ شکر، نمک، آلرژن‌ها و بافت ایمن بررسی شوند."
       }
     },
     "family:acetaminophen-soha": {
@@ -10774,6 +10907,15 @@
           "calibrated_device"
         ],
         "contextFa": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-amin",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:cetirizine-daroupakhsh": {
@@ -10843,6 +10985,15 @@
           "calibrated_device"
         ],
         "contextFa": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:cetirizine-nixada": {
@@ -10932,6 +11083,15 @@
           "calibrated_device"
         ],
         "contextFa": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-nixada",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:ketotifen-alborz": {
@@ -12074,6 +12234,15 @@
           "verify_reconstitution_and_storage"
         ],
         "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است. پیش از افزودن آب، سازنده، قدرت و حجم نهایی را با داروساز تطبیق دهید. حجم نهایی بطری مقدار آب لازم نیست. به سوسپانسیون آماده دوباره آب اضافه نکنید. تاریخ تهیه و زمان دورریختن را روی بطری بنویسید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cefixime-tehranchemie",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد."
       }
     },
     "family:afaxim-afachemi": {
@@ -12166,6 +12335,15 @@
           "storage"
         ],
         "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
       }
     },
     "family:loprax-exir": {
@@ -12247,6 +12425,15 @@
           "storage"
         ],
         "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loprax-exir",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
       }
     },
     "family:cefixigen-behestan": {
@@ -12324,6 +12511,15 @@
           "verify_reconstitution_and_storage"
         ],
         "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cefixigen-behestan",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
       }
     },
     "family:clavicillin-kowsar": {
@@ -12699,6 +12895,15 @@
           "verify_reconstitution_and_storage"
         ],
         "contextFa": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zimexir-exir",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
       }
     },
     "family:azithromycin-toliddaru": {
@@ -12779,6 +12984,15 @@
           "storage"
         ],
         "contextFa": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-toliddaru",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
       }
     },
     "family:azithromycin-farabi": {
@@ -12871,6 +13085,15 @@
           "storage"
         ],
         "contextFa": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
       }
     },
     "family:ondansetron-exir": {
@@ -15888,6 +16111,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "بدون تأیید بروشور و دستور فردی پزشک، هیچ دوز یا حجم مصرف محاسبه یا پیشنهاد نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:rasip-raha",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_safety",
+        "contextFa": "برچسب آمریکا مصرف در نوزادان و نوزادان نارس را منع می‌کند و ایمنی و اثربخشی زیر ۲ سال تعیین نشده است؛ حداقل سن و اندیکاسیون نسخه ایران باید مستقل تأیید شود."
       }
     },
     "family:kidssi-appetite": {
@@ -18682,6 +18914,15 @@
         "contextFa": "به کودک زیر ۱۲ ماه ندهید. این فرنی آمادهٔ مصرف است و به افزودن آب یا شیر نیاز ندارد. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید.",
         "safetyReference": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
         "basis": "General reference only; not Iranian pack approval or dose authorization"
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-wheat-honey-135",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "honey_exclusion_not_approval",
+        "contextFa": "۱۳۵ g و ۱۲+ ماه طبق فروشنده؛ گندم، شیر و عسل مورد انتظار. مصرف زیر یک سال مجاز نیست؛ شرایط نگهداری بسته باز و قند افزوده بررسی شود."
       }
     },
     "family:amorax-dana-125": {
@@ -21132,6 +21373,15 @@
           "water_vs_juice"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -21223,6 +21473,15 @@
           "water_vs_juice"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:fexofenadine-amin-120": {
@@ -21314,6 +21573,15 @@
           "water_vs_juice"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-amin-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:kidofast-alhavi-120": {
@@ -21380,6 +21648,15 @@
           "measurement_and_label"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kidofast-alhavi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:allerband-darudarman-120": {
@@ -21472,6 +21749,15 @@
           "water_vs_juice"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:allerband-darudarman-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:allegrax-omid-100": {
@@ -21563,6 +21849,15 @@
           "water_vs_juice"
         ],
         "contextFa": "قبل مصرف تکان داده شود؛ ابزار مدرج مناسب و غلظت واقعی بسته بررسی شود. با آب مصرف شود، نه آب‌میوه؛ دستور تکان دادن و ابزار مدرج برچسب واقعی حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:allegrax-omid-100",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:dezokid-alhavi-120": {
@@ -21632,6 +21927,15 @@
           "device"
         ],
         "contextFa": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dezokid-alhavi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
       }
     },
     "family:desloratadine-asa-60": {
@@ -21723,6 +22027,15 @@
           "device"
         ],
         "contextFa": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -21955,6 +22268,15 @@
           "authorization"
         ],
         "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
       }
     },
     "family:domperidone-nona-100": {
@@ -22011,6 +22333,15 @@
           "authorization"
         ],
         "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-nona-100",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
       }
     },
     "family:motilomid-omid-100": {
@@ -22092,6 +22423,15 @@
           "authorization"
         ],
         "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
       }
     },
     "family:domperidone-ofogh-200": {
@@ -22169,6 +22509,15 @@
           "authorization"
         ],
         "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-ofogh-200",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق MHRA بریتانیا (2019)، برای تهوع و استفراغ فقط در سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم مجاز است. شواهد ناکافی در کودکان کم‌سن‌تر؛ مجوز و برچسب ایران باید مستقل بررسی شوند. برای رفلاکس توصیه خودکار نشود."
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -22249,6 +22598,15 @@
           "drops_not_ml"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:metoclopramide-amin-15": {
@@ -22331,6 +22689,15 @@
           "concentration"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-amin-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:metoclopramide-behsa-15": {
@@ -22413,6 +22780,15 @@
           "concentration"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:metoclopramide-hakim-15": {
@@ -22476,6 +22852,15 @@
           "concentration"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:plamid-gut-kharazmi-15": {
@@ -22543,6 +22928,15 @@
           "drops_not_ml"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:plazilin-zahravi-15": {
@@ -22606,6 +23000,15 @@
           "concentration"
         ],
         "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:plazilin-zahravi-15",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "طبق EMA: مصرف زیر یک سال ممنوع؛ در سنین ۱ تا ۱۸ سال فقط خط دوم در موارد محدود. برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی، مسیر خوراکی در اطلاعات اروپایی ذکر شده است؛ درمان تهوع پس از عمل وابسته به مسیر مجاز فرآورده است. حداکثر مدت پنج روز. این مرجع مجوز مصرف قطره 4 mg/mL ایران نیست."
       }
     },
     "family:salbutamol-kharazmi-120": {
@@ -22674,6 +23077,15 @@
           "oral_syringe"
         ],
         "contextFa": "غلظت واقعی و واحد میلی‌گرم بر میلی‌لیتر بررسی شود؛ از سرنگ مدرج خوراکی استفاده شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
       }
     },
     "family:salbudic-caspian-120": {
@@ -22754,6 +23166,15 @@
           "oral_syringe"
         ],
         "contextFa": "غلظت واقعی و واحد میلی‌گرم بر میلی‌لیتر بررسی شود؛ از سرنگ مدرج خوراکی استفاده شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbudic-caspian-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
       }
     },
     "family:salbutamol-emad-120": {
@@ -22822,6 +23243,15 @@
           "oral_syringe"
         ],
         "contextFa": "غلظت واقعی و واحد میلی‌گرم بر میلی‌لیتر بررسی شود؛ از سرنگ مدرج خوراکی استفاده شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-emad-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
       }
     },
     "family:bromhexine-kharazmi-60": {
@@ -22910,6 +23340,15 @@
           "measurement_and_label"
         ],
         "contextFa": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:bromhexine-kharazmi-120": {
@@ -22976,6 +23415,15 @@
           "no_reference_volume_transfer"
         ],
         "contextFa": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:bromhexine-ramo-60": {
@@ -23064,6 +23512,15 @@
           "no_reference_volume_transfer"
         ],
         "contextFa": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-ramo-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:mucolin-toliddaru-60": {
@@ -23130,6 +23587,15 @@
           "no_reference_volume_transfer"
         ],
         "contextFa": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mucolin-toliddaru-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:bromosil-daroupakhsh-60": {
@@ -23196,6 +23662,15 @@
           "no_reference_volume_transfer"
         ],
         "contextFa": "غلظت مرجع ۸ میلی گرم در ۵ میلی لیتر است؛ حجم مصرف به فرآورده ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromosil-daroupakhsh-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:dextromethorphan-exir-60": {
@@ -24385,6 +24860,15 @@
           "inhaler_or_nebulizer"
         ],
         "contextFa": "فقط مسیر استنشاقی؛ غلظت، نیاز به رقیق‌سازی و سازگاری دستگاه از برچسب همان بسته بررسی شود. اختلاط با سایر محلول‌ها بدون شواهد سازگاری انجام نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
       }
     },
     "family:astalin-rayan-neb-2p5": {
@@ -24449,6 +24933,15 @@
           "inhaler_or_nebulizer"
         ],
         "contextFa": "فقط مسیر استنشاقی؛ غلظت، نیاز به رقیق‌سازی و سازگاری دستگاه از برچسب همان بسته بررسی شود. اختلاط با سایر محلول‌ها بدون شواهد سازگاری انجام نشود. پیش از ریختن دارو در مخزن، نیاز به رقیق‌سازی و نوع حلال را با داروساز بررسی کنید. داروها را خودسرانه مخلوط نکنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
       }
     },
     "family:pulmicort-cobel-neb-05": {
@@ -24524,6 +25017,15 @@
           "verify_mixing"
         ],
         "contextFa": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود. پیش از ریختن دارو در مخزن، نیاز به رقیق‌سازی و نوع حلال را با داروساز بررسی کنید. داروها را خودسرانه مخلوط نکنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:pulmicort-cobel-neb-025": {
@@ -24603,6 +25105,15 @@
           "verify_mixing"
         ],
         "contextFa": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود. پیش از ریختن دارو در مخزن، نیاز به رقیق‌سازی و نوع حلال را با داروساز بررسی کنید. داروها را خودسرانه مخلوط نکنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-025",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:budecort-koushan-neb-05": {
@@ -24672,6 +25183,15 @@
           "verify_mixing"
         ],
         "contextFa": "طبق مرجع از نبولایزر جت استفاده شود؛ سازگاری دستگاه و اختلاط با داروهای دیگر بر اساس برچسب واقعی بررسی شود. پس از مصرف دهان شسته شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود. پیش از ریختن دارو در مخزن، نیاز به رقیق‌سازی و نوع حلال را با داروساز بررسی کنید. داروها را خودسرانه مخلوط نکنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:budecort-koushan-neb-05",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:combiprasal-pars-neb-2p5": {
@@ -24748,6 +25268,15 @@
           "inhaler_or_nebulizer"
         ],
         "contextFa": "فقط استنشاق با دستگاه سازگار؛ از تماس محلول یا مه با چشم جلوگیری شود. مصرف کودک نیازمند دستور تخصصی است. پیش از ریختن دارو در مخزن، نیاز به رقیق‌سازی و نوع حلال را با داروساز بررسی کنید. داروها را خودسرانه مخلوط نکنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:combiprasal-pars-neb-2p5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "adult_reference_only",
+        "contextFa": "برچسب مرجع ترکیب ثابت برای COPD بزرگسالان است؛ ایمنی و اثربخشی زیر ۱۸ سال در این برچسب اثبات نشده است. کاربرد تخصصی ایپراتروپیوم کمکی در تشدید آسم کودک با تأیید ترکیب ثابت یکسان نیست."
       }
     },
     "family:stadin-dc-raha-200": {
@@ -26266,6 +26795,15 @@
           "nasal_pump"
         ],
         "contextFa": "فقط داخل بینی؛ آماده‌سازی پمپ و تکنیک مصرف طبق برچسب دستگاه واقعی بررسی شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fluticomax-nasal-200",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
       }
     },
     "family:apo-fluticasone-osveh-nasal-120": {
@@ -26333,6 +26871,15 @@
           "nasal_pump"
         ],
         "contextFa": "فقط داخل بینی؛ آماده‌سازی پمپ و تکنیک مصرف طبق برچسب دستگاه واقعی بررسی شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apo-fluticasone-osveh-nasal-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
       }
     },
     "family:flixotide-armad-mdi-125": {
@@ -26397,6 +26944,15 @@
           "inhaler_or_nebulizer"
         ],
         "contextFa": "پس از استنشاق دهان شسته شود؛ تکنیک دستگاه و قدرت واقعی هر پاف بررسی شود. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:flixotide-armad-mdi-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "کنترل آسم؛ نه حمله حاد. مرجع منتخب از ۴ سالگی؛ قابل تعمیم مستقیم به قدرت‌های ایرانی نیست."
       }
     },
     "family:catosin-plus-sina-mdi-25-125": {
@@ -26587,6 +27143,15 @@
           "delivered_dose"
         ],
         "contextFa": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seroflo-koushan-mdi-25-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل."
       }
     },
     "family:clobiotic-sina-5": {
@@ -27226,6 +27791,15 @@
           "eye_only"
         ],
         "contextFa": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:ketozifen-behvazan-5": {
@@ -27324,6 +27898,15 @@
           "lens"
         ],
         "contextFa": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود. قبل از مصرف، محل مصرف را روی برچسب کنترل کنید. نوک قطره‌چکان را به پوست یا سطوح نزنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:ketson-toliddaru-5": {
@@ -27422,6 +28005,15 @@
           "lens"
         ],
         "contextFa": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود. قبل از مصرف، محل مصرف را روی برچسب کنترل کنید. نوک قطره‌چکان را به پوست یا سطوح نزنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:olantin-sina-5": {
@@ -31836,6 +32428,15 @@
           "reconstitution"
         ],
         "contextFa": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cloviraz-razan-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
       }
     },
     "family:zoviramin-amin-120": {
@@ -31928,6 +32529,15 @@
           "reconstitution"
         ],
         "contextFa": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
       }
     },
     "family:asflu-dorna-75": {
@@ -32921,6 +33531,15 @@
           "verify_preparation"
         ],
         "contextFa": "این محصول جایگزین شیر خشک شیرخوار نیست. سن مجاز و روش تهیه را روی همین بسته بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-kid-350",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "food_age_lead_only",
+        "contextFa": "۳۵۰ g، بالای سه سال و چهار سویه بیفیدوباکتریا گزارش شده؛ کد سویه، CFU، قند، انرژی و آهن تأیید نشده. جایگزین شیر شیرخوار نیست؛ ادعای ارگانیک و ایمنی از فروشگاه تایید نشود."
       }
     },
     "family:behestan-prospan-cherry-100": {
@@ -39077,6 +39696,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-dana-250": {
@@ -39160,6 +39788,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-jaber-125": {
@@ -39244,6 +39881,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-jaber-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-jaber-250": {
@@ -39328,6 +39974,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-jaber-250",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-loghman-125": {
@@ -39412,6 +40067,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-loghman-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-loghman-250": {
@@ -39496,6 +40160,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-loghman-250",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-kowsar-125": {
@@ -39580,6 +40253,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-kowsar-125",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-kowsar-250": {
@@ -39664,6 +40346,15 @@
           "no_adult_renal_extrapolation"
         ],
         "contextFa": "غلظت نهایی و دستور بازسازی و نگهداری بسته واقعی بررسی شود؛ جدول تنظیم کلیوی بزرگسالان به کودک کم‌سن تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-kowsar-250",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "indication_dependent_not_pack_age",
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:bsk-colief-30": {
@@ -40263,6 +40954,15 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-wheat-date-pieces",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "food_age_lead_only",
+        "contextFa": "۴۰۰ g و از پایان ۸ ماهگی گزارش شده؛ تکه‌های خرما و شیر و گندم، بافت و آلرژن و سن دقیق بررسی شوند؛ با گندم خرمای ساده ادغام نشود."
       }
     },
     "family:lactulose-kimazi-120": {
@@ -40429,6 +41129,15 @@
           "measurement_and_label"
         ],
         "contextFa": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:neotadine-abidi-120",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
       }
     },
     "family:cetirizine-abidi-60": {
@@ -40520,6 +41229,15 @@
           "calibrated_device"
         ],
         "contextFa": "غلظت واقعی و وسیله اندازه‌گیری مدرج بسته بررسی شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-abidi-60",
+        "sourceField": "indicationSummaryFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_or_safety_only",
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:nystatin-kimazi": {
@@ -40640,6 +41358,15 @@
           "iron_basis_and_device"
         ],
         "contextFa": "سازنده دمای کمتر از ۲۵ درجه، حفاظت از نور، رطوبت و یخ‌زدگی را ذکر می‌کند. مهلت پس از بازشدن تأیید نشده. سازنده عدم نیاز به فاصله با مهارکننده‌های اسید را گزارش می‌کند؛ این ادعا به همه داروها تعمیم داده نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. صفحه سازنده ۱۴ mg آهن در هر ۱ mL، تکان دادن بطری پیش از مصرف و قطره‌چکان مدرج را ذکر می‌کند؛ از آن دستور دوز فردی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-liposofer-forte-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "سن و اندیکاسیون مطابق بسته ایران؛ نیاز نوزاد نارس یا درمان کم‌خونی باید فردی تعیین شود."
       }
     },
     "family:vivakids-multivitamin-drops-30": {
@@ -40789,6 +41516,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vivakids-multivitamin-drops-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "retail_only",
+        "contextFa": "منابع فروشگاهی برای شیرخواران گزارش می‌کنند؛ سن و مقدار مصرف اختصاصی ایران تأیید نشده."
       }
     },
     "family:alltone-folimax-30": {
@@ -40860,6 +41596,16 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:alltone-folimax-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "کاربرد اختصاصی کودک و حداقل سن از برچسب خوانا تأیید نشده؛ صرف شکل قطره یا گزارش فروشگاه، مجوز توصیه به کودک نیست.",
+        "preserveExistingIdentityReview": true
       }
     },
     "family:dayonix-irofix-drops-30": {
@@ -40927,6 +41673,15 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "سازنده برای قطره معمولی نگهداری پس از بازشدن در یخچال و مصرف تا ۳۰ روز را ذکر می‌کند؛ بسته فیزیکی ایران و تاریخ انقضا تطبیق شوند. دوز درمانی کم‌خونی از دستور مکمل استنباط نشود؛ توصیه فردی و محاسبه دوز فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dayonix-irofix-drops-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "سن درج‌شده در بسته ایران باید تطبیق شود؛ مقدار درمان کم‌خونی از توصیه پیشگیری جداست."
       }
     },
     "family:peliom-behshad": {
@@ -40995,6 +41750,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:peliom-behshad",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "monograph_only",
+        "contextFa": "تک‌نگار نهایی EMA، بازنگری دوم مورخ ۲۹ مه ۲۰۲۴، برای آماده‌سازی‌های مشمول مصرف خوراکی زیر ۳ سال را توصیه نمی‌کند و در ۳ تا ۵ سال فقط شکل مایع را مطرح می‌کند؛ خلاصه عمومی قدیمی سن ۶ سال را ذکر کرده است. این تغییر مجوز سن یا دوز برای فرآورده ایران نیست."
       }
     },
     "family:peliom-plus-behshad-120": {
@@ -41052,6 +41816,16 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقادیر پلیوم ساده به نسخه پلاس منتقل نشوند."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:peliom-plus-behshad-120",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "monograph_only",
+        "contextFa": "فرآورده‌های حاوی پیچک طبق EMA زیر ۲ سال منع مصرف دارند. این حد به معنی مجاز بودن خودکار پلیوم پلاس از دو سالگی نیست؛ حد سن بالاتر و شرایط مصرف بسته ایرانی باید بررسی شود. تک‌نگار نهایی EMA، بازنگری دوم مورخ ۲۹ مه ۲۰۲۴، برای آماده‌سازی‌های مشمول مصرف خوراکی زیر ۳ سال را توصیه نمی‌کند و در ۳ تا ۵ سال فقط شکل مایع را مطرح می‌کند؛ خلاصه عمومی قدیمی سن ۶ سال را ذکر کرده است. این تغییر مجوز سن یا دوز برای فرآورده ایران نیست.",
+        "preserveExistingIdentityReview": true
       }
     },
     "family:thymex-irandarouk": {
@@ -41120,6 +41894,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. مقدار نشانگر فنولی با جرم کل عصاره یکسان نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:thymex-irandarouk",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "monograph_only",
+        "contextFa": "طبق خلاصه EMA اکثر فرآورده‌های آویشن برای بالای ۱۲ سال و برخی برای بالای ۴ سال هستند. حد سن تیمکس ایران تا تعیین نوع عصاره و برچسب تأیید نشده."
       }
     },
     "family:thymex-plus-irandarouk-140": {
@@ -41187,6 +41970,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، دمای نگهداری پیش و پس از بازکردن، مدت مصرف و ابزار اندازه‌گیری باید از بروشور همین فرآورده ایرانی تأیید شوند؛ انتقال دستور مصرف از برند یا عصاره دیگر مجاز نیست. اطلاعات تیمکس ساده به پلاس منتقل نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:thymex-plus-irandarouk-140",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "honey_safety_not_authorization",
+        "contextFa": "عسل زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار نباید مصرف شود. این محدودیت به معنی مجوز مصرف تیمکس پلاس در یک‌سالگی نیست؛ سن مجاز به فرمولاسیون و بروشور ایران وابسته است."
       }
     },
     "family:chymublock-kimazi-5": {
@@ -41637,6 +42429,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. منابع ثانویه نگهداری ساشه بسته در دمای کمتر از ۳۰ درجه و دور از نور و رطوبت را گزارش می‌کنند؛ دیجی فارماسی حل کردن در آب سرد را ذکر می‌کند. مهلت نگهداری پودر بازشده یا محلول آماده تعیین نشده؛ شرایط ساشه بسته به محلول منتقل نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sam-health-colostrum-lysine-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "سن مصرف تأیید نشده؛ در شیرخوار و نوزاد نارس مصرف خودسرانه مجاز نیست."
       }
     },
     "family:fefol-kids-immunity-120": {
@@ -41695,6 +42496,30 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "تصویر رسمی بسته توت‌فرنگی ۱۲۰ میلی‌لیتر، نگهداری زیر ۲۵ درجه پیش از بازشدن و پس از بازشدن یخچال و حداکثر ۳۰ روز را ذکر می‌کند؛ دمای عددی یخچال مشخص نیست. این شاهد نگهداری به طعم دیگر یا قطره تعمیم داده نشود. غلظت، سن و دستور مصرف بسته واقعی باید تطبیق شوند؛ توصیه فردی و محاسبه دوز فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fefol-kids-immunity-120",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "variant_match_required",
+        "contextFa": "سازنده گروه ۲ تا ۸ سال را معرفی می‌کند و زیر ۲ سال توصیه نمی‌کند؛ هیچ مجوز مصرف خودکار صادر نشود.",
+        "preserveExistingIdentityReview": true,
+        "candidate": {
+          "source": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+          "sourceName": "FefolKids Immunity syrup",
+          "pack": "120 mL",
+          "reportedYears": [
+            2,
+            8
+          ],
+          "manufacturerFa": "داروسازی افق دارو",
+          "manufacturedIn": "IR",
+          "licensorFa": "اینترافارم آمریکا",
+          "licenseCountry": "US",
+          "holdFa": "نام صفحهٔ سازنده بدون پلاس است؛ تا تطبیق نسخه، اطلاعات به مدل پلاس تعمیم داده نشود."
+        }
       }
     },
     "family:dayonix-irofix-syrup-150": {
@@ -41767,6 +42592,15 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "منبع ثانویه نگهداری زیر ۲۵ درجه، حفاظت از نور و رطوبت و یخ‌زدگی و بستن درب را ذکر کرده؛ مدت مصرف پس از باز شدن مشخص نیست. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. تعارض نگهداری پس از بازشدن در منابع بازار حل نشده است؛ مدت یخچالی یا خارج یخچال نسخه قطره منتقل نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dayonix-irofix-syrup-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "retail_only",
+        "contextFa": "سن نسخه شربت از قطره منتقل نشود؛ فروشگاه گروه‌های ۳ تا ۶ و ۶ تا ۱۲ سال را گزارش می‌کند، برچسب لازم است."
       }
     },
     "family:vitane-vitaglobin-tonic-200": {
@@ -41838,6 +42672,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. داروژی دمای اتاق، دور از نور و رطوبت و مصرف حداکثر ۳۰ روز پس از بازشدن را گزارش می‌کند؛ الزام یخچال و دمای عددی تأیید نشده است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-vitaglobin-tonic-200",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "سن مجاز و هدف مصرف براساس بسته ایران و وضعیت کودک تعیین شود."
       }
     },
     "family:vitabiotics-feroglobin-b12-liquid-200": {
@@ -41910,6 +42753,15 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "مرجع بریتانیا قبل از باز شدن زیر ۲۵ درجه در جای خشک، پس از باز شدن یخچال و حداکثر ۸ هفته را ذکر می‌کند؛ به نسخه ایران خودکار منتقل نشود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. مدی‌سیب ایران نگهداری پس از بازشدن خارج از یخچال را گزارش می‌کند ولی مهلت مشخص نکرده؛ تعارض با ۸ هفته یخچالی بریتانیا حفظ شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-feroglobin-b12-liquid-200",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_local_conflict",
+        "contextFa": "دستور رسمی بریتانیا گروه‌های ۳ تا ۶ و ۷ تا ۱۲ سال را مشخص می‌کند؛ عسل زیر ۱۲ ماه ممنوع است. سن ایران تأیید نشده. مدی‌سیب مصرف از یک سالگی را گزارش می‌کند؛ با دستور رسمی بریتانیا از ۳ سالگی متفاوت است و حد سنی بسته ایران تأیید نشده. عبارت عمومی FAQ بریتانیا درباره شیرخواران بر محدودیت دستور رسمی و هشدار عسل غلبه نمی‌کند."
       }
     },
     "family:vitabiotics-feroglobin-plus-liquid-200": {
@@ -41968,6 +42820,18 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "شرایط نگهداری و مدت پس از باز شدن از بسته اختصاصی ایران تأیید شود. مقدار مصرف، غلظت، سن مجاز و مدت نگهداری پس از باز شدن باید از برچسب اختصاصی همین محصول ایران تعیین شوند؛ توصیه فردی و محاسبه دوز فعال نشود. مدی‌سیب نسخه ۲۰۰ mL ایران را زیر ۲۵ درجه، پس از بازشدن خارج یخچال و حداکثر ۳ ماه گزارش می‌کند؛ سازنده بریتانیا زیر ۲۵ درجه پیش از بازشدن، یخچال پس از بازشدن و حداکثر ۸ هفته را ذکر می‌کند. تا تطبیق بسته واقعی تعارض حل نشده است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-feroglobin-plus-liquid-200",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_pediatric_exclusion",
+        "contextFa": "سازنده بریتانیا صراحتاً برای کودکان نامناسب اعلام می‌کند. تا تعیین هویت بسته ایران، توصیه کودک و جایگزینی مسدود بماند. هشدار اختصاصی عصاره چای سبز در برچسب رسمی بریتانیا منع مصرف زیر ۱۸ سال را تصریح می‌کند؛ عبارت کلی FAQ درباره همه سنین این محدودیت را لغو نمی‌کند.",
+        "preserveExistingIdentityReview": true,
+        "source": "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+        "doNotTransferToIranianPack": true
       }
     },
     "family:nan-ar-iran-370": {
@@ -42094,6 +42958,16 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "منبع فروشگاهی نگهداری خشک و خنک و مصرف ظرف ۳۰ روز را ذکر می‌کند، اما مبنای زمانی و یخچالی بودن روشن نیست. دستور قطره معمولی به فورت تعمیم داده نشود. برچسب ایران تطبیق شود؛ محاسبه دوز فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dayonix-irofix-forte-drops-30",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "retail_only",
+        "contextFa": "داروخانه‌های ایران بازه ۶ ماه تا ۵ سال را گزارش می‌کنند؛ سن مجاز بسته واقعی و اندیکاسیون باید توسط داروساز تطبیق شوند.",
+        "preserveExistingIdentityReview": true
       }
     },
     "family:acetagrophen-drops-100": {
@@ -42159,6 +43033,15 @@
           "measurement_and_label"
         ],
         "contextFa": "فقط پس از تطبیق برچسب و وسیله مدرج؛ تبدیل تعداد قطره به میلی‌لیتر بدون کالیبراسیون معتبر مجاز نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetagrophen-drops-100",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "طبق AAP مصرف زیر دو سال نیازمند راهنمایی پزشک است؛ تب در ۱۲ هفته اول نیازمند ارزیابی فوری است."
       }
     },
     "family:ibuprofen-pharmachemi-100": {
@@ -42229,6 +43112,15 @@
           "measurement_and_label"
         ],
         "contextFa": "تطبیق غلظت و وسیله مدرج همان بسته ضروری است؛ هیچ دوز اجرایی ثبت نشده است. سوسپانسیون مطابق برچسب همان محصول پیش از مصرف تکان داده شود و فقط وسیله مدرج مناسب همان فرآورده استفاده شود؛ تعداد قطره بدون کالیبراسیون معتبر معادل حجم نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibuprofen-pharmachemi-100",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "AAP و برچسب آمریکا مصرف زیر ۶ ماه را بدون دستور پزشک توصیه نمی‌کنند؛ سن برچسب ایران جداگانه بررسی شود."
       }
     },
     "family:acetaminophen-pharmachemi-rectal-125": {
@@ -42283,6 +43175,15 @@
           "rectal_only"
         ],
         "contextFa": "فقط مسیر مقعدی؛ دستور مصرف و شرایط نگهداری دقیق نیازمند برچسب همان محصول است. دست‌ها را بشویید و شیاف را درست پیش از مصرف از پوشش خارج کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-pharmachemi-rectal-125",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "AAP مصرف شیاف را بدون دستور پزشک توصیه نمی‌کند؛ سن و وزن مجاز برای هر بسته ایرانی نیازمند بررسی است."
       }
     },
     "pack:babyeast-zist-takhmir-15": {
@@ -42817,6 +43718,15 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_only",
+        "contextFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۶ ماه تا ۴ سال. این بازه برای بستهٔ ایران تأیید نشده است."
       }
     },
     "pack:eurho-vital-fokusplus-kids-60": {
@@ -43089,6 +43999,15 @@
           "measurement_and_label"
         ],
         "contextFa": "طبق برچسب این نسخه، بطری پیش از استفاده تکان داده می‌شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_only",
+        "contextFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۴ تا ۱۲ سال. این بازه برای بستهٔ ایران تأیید نشده است."
       }
     },
     "pack:magnum-zincomax-200": {
@@ -43791,6 +44710,15 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:drasanvi-sananitos-appetite-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_only",
+        "contextFa": "برچسب نسخهٔ اسپانیا سن ۳ سال و بالاتر را ذکر می‌کند؛ تأیید بستهٔ ایران نیست."
       }
     },
     "pack:bebewink-defense-strawberry-150": {
