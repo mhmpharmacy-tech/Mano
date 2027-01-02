@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/21339275/",
+  "study": "Randomized trial",
+  "population": "200 outpatients aged 6 months to 18 years with uncomplicated skin and soft tissue infection; 97% had spontaneous or procedural drainage",
+  "comparison": "Cephalexin vs clindamycin",
+  "outcome": "Clinical improvement by 48–72 hours",
+  "effect": {
+    "cephalexinPercent": 94,
+    "clindamycinPercent": 97,
+    "p": 0.5
+  },
+  "certainty": null,
+  "limitsFa": "تفاوت معنادار نبود؛ به معنی پوشش MRSA با سفالکسین یا امکان صرف‌نظر از تخلیه آبسه نیست. الگوی مقاومت محلی جدا بررسی شود.",
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:cephalexin-dana-125",
+    "family:cephalexin-dana-250",
+    "family:cephalexin-jaber-125",
+    "family:cephalexin-jaber-250",
+    "family:cephalexin-loghman-125",
+    "family:cephalexin-loghman-250",
+    "family:cephalexin-kowsar-125",
+    "family:cephalexin-kowsar-250"
+  ]
+}

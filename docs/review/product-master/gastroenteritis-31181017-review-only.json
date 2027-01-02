@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31181017/",
+  "study": "Double-blind randomized phase 3 trial stopped early for futility",
+  "population": "292 children aged 6 months to 12 years with acute gastroenteritis",
+  "comparison": "Domperidone vs placebo alongside oral rehydration",
+  "outcome": "No vomiting in first 48 hours",
+  "effect": {
+    "domperidonePercent": 32,
+    "placeboPercent": 33.8
+  },
+  "certainty": null,
+  "safetySource": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents",
+  "safety": "UK MHRA: not licensed below age 12 or below 35 kg; serious cardiac risks including QT prolongation. Not Iranian labeling.",
+  "limitsFa": "برتری نسبت به دارونما ثابت نشد. مطالعه درباره استفراغ ناشی از گاستروانتریت است، نه رفلاکس.",
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:domperidone-sinapishgam-120",
+    "family:domperidone-nona-100",
+    "family:motilomid-omid-100",
+    "family:domperidone-ofogh-200"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.cochrane.org/evidence/CD012119_emollients-and-moisturisers-eczema",
+  "outcomeFa": "در مرور اگزما، بهبود خشکی به ارزیابی پژوهشگر با کرم اوره نسبت به شاهد بیشتر بود (۱۲۸ نفر، RR 1.40؛ 95% CI 1.14–1.71). عوارض نیز بیشتر بود (۱۲۹ نفر، RR 1.65؛ 95% CI 1.16–2.34).",
+  "limitsFa": "داده مختص کودکان یا مقایسه درصدهای مختلف نیست. نتیجه را به کراتوز پیلاریس یا برتری غلظت بالاتر تعمیم ندهید.",
+  "certainty": "moderate for both cited outcomes",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:seagull-babyfirst-urea-6-100",
+    "pack:facedoux-keratosome-urea-5-75",
+    "pack:facedoux-keratosome-urea-10-75",
+    "pack:facedoux-keratosome-urea-15-75"
+  ]
+}

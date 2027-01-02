@@ -1,0 +1,32 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Multicentre randomized double-blind trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/9555757/",
+  "population": "336 children aged 6–14 with chronic asthma; some also used stable inhaled corticosteroids",
+  "comparison": "Montelukast 5 mg chewable tablet vs placebo, not granules",
+  "outcome": "Morning FEV1 percent change from baseline in 8-week trial",
+  "effect": {
+    "montelukast": 8.23,
+    "montelukastCI95": [
+      6.33,
+      10.13
+    ],
+    "placebo": 3.58,
+    "placeboCI95": [
+      1.29,
+      5.87
+    ],
+    "p": "<0.001"
+  },
+  "safety": "US boxed warning for serious neuropsychiatric events, including suicidal thoughts or actions. Separate from efficacy; not Iranian labeling.",
+  "safetySource": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+  "interpretation": "Lung function endpoint only. No acute relief, rhinitis or exacerbation inference.",
+  "certainty": null,
+  "limits": "Ingredient context only; no local pack validation, GRADE, brand scores, age rules or prescribing advice. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:montelukast-daroupakhsh-5-chew",
+    "family:montex-aburaihan-5-chew",
+    "family:actolukast-5-chew",
+    "family:airokast-abidi-5-chew"
+  ]
+}

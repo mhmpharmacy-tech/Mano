@@ -1,0 +1,31 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized double-blind trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10657332/",
+  "population": "240 children aged 6 months to 2 years with acute otitis media in primary care",
+  "comparison": "Amoxicillin alone vs placebo",
+  "outcome": "Persistent symptoms on day 4",
+  "effect": {
+    "measure": "absolute risk reduction in percentage points (placebo minus amoxicillin)",
+    "estimate": 13,
+    "ci95": [
+      1,
+      25
+    ]
+  },
+  "limitsFa": "تفاوت معناداری در مدت درد یا گریه دیده نشد. نتیجه مختص عفونت حاد گوش میانی است، نه هر گوش‌درد.",
+  "certainty": null,
+  "limits": "Ingredient context only; no Iranian brand validation or ranking. No dosing, permitted age, treatment recommendation, safety or certainty rating. Do not extrapolate to combination products. Requires pharmacist review.",
+  "linkedProfileKeys": [
+    "family:amoxicillin-kowsar",
+    "family:amoxicillin-farabi",
+    "family:amoxicillin-loghman",
+    "family:amorax-dana",
+    "family:afamox-afachemi",
+    "family:amoxil-jaber",
+    "family:amorax-dana-125",
+    "family:amoxicillin-tehranchemie-125",
+    "family:amoxicillin-loghman-125",
+    "family:faramox-bd-200"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/9076817/",
+  "study": "Open randomized multicenter trial",
+  "population": "Immunocompetent infants with oral thrush; 227 enrolled, 183 analyzed per protocol",
+  "comparison": "Nystatin suspension vs miconazole gel",
+  "outcome": "Clinical cure by day 5",
+  "effect": {
+    "nystatinPercent": 21.2,
+    "nystatinN": 85,
+    "miconazolePercent": 84.7,
+    "miconazoleN": 98,
+    "p": "<0.0001"
+  },
+  "limitsFa": "نتیجه بر اساس تکمیل‌کنندگان پروتکل است. دستور جایگزینی دارو یا مجوز مصرف ژل در شیرخوار نیست.",
+  "certainty": null,
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:nystat-jaber",
+    "family:nystatin-emad",
+    "family:nystatin-kimazi"
+  ]
+}

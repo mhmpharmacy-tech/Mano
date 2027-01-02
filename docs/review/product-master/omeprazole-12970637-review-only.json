@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/12970637/",
+  "study": "Double-blind placebo-controlled trial of omeprazole in irritable infants with gastroesophageal reflux.",
+  "population": "Irritable infants with reflux evaluated in a controlled trial",
+  "comparison": "Omeprazole vs placebo",
+  "outcome": "Oesophageal acid exposure and irritability",
+  "effect": {
+    "summary": "Acid exposure decreased but irritability did not improve relative to placebo."
+  },
+  "certainty": null,
+  "limitsFa": "کاهش اسید معادل کاهش بی‌قراری نیست. آماده‌سازی این بسته بررسی نشده است.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:kidizol-ddp-90"
+  ],
+  "evidenceType": "published_findings"
+}

@@ -1,0 +1,20 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36501090/",
+  "outcomeFa": "در مرور شیر غنی‌شده در برابر شیر گاو یا فرمول مقایسه‌ای غنی‌نشده در کودکان خردسال، تفاوت میانگین افزایش وزن ۰٫۱۴ کیلوگرم بود.",
+  "limitsFa": "تفاوت جمعیتی کوچک، نه اثبات نیاز همگانی، برتری برند یا رشد قد. تطبیق غنی‌سازی و گروه سنی هر محصول الزامی است. تأمین مالی: Infant Nutrition Council. حد بالای فاصله اطمینان در چکیده مبهم بود و نقل نشد.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:aptamil-3",
+    "base:nan-optipro-3",
+    "base:bebelac-3",
+    "family:guigoz-3-400",
+    "family:biomil-plus-3-400",
+    "family:truvital-3-400",
+    "family:bebjunior-400",
+    "family:supramil-3-400",
+    "family:biomil-plus-junior-400"
+  ]
+}

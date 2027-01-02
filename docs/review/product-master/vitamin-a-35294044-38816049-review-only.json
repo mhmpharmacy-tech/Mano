@@ -1,0 +1,50 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "evidenceType": "contrasting_systematic_reviews",
+  "outcomes": [
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/35294044/",
+      "population": "6–59 months, preventive vitamin A versus control",
+      "mortalityLongestFollowUp": {
+        "model": "fixed",
+        "rr": 0.88,
+        "ci95": [
+          0.83,
+          0.93
+        ],
+        "certainty": "high"
+      },
+      "vomitingWithin48h": {
+        "rr": 1.97,
+        "ci95": [
+          1.44,
+          2.69
+        ],
+        "certainty": "moderate"
+      }
+    },
+    {
+      "source": "https://pubmed.ncbi.nlm.nih.gov/38816049/",
+      "population": "Children in 78 individually randomized trials; broader prevention review",
+      "mortality": {
+        "model": "random",
+        "rr": 0.96,
+        "ci95": [
+          0.88,
+          1.04
+        ]
+      },
+      "clusterContext": "Separate cluster result includes adults and children, very low certainty; not assigned to children."
+    }
+  ],
+  "limitsFa": "تفاوت جمعیت، روش تصادفی‌سازی و مدل تحلیل مانع ادغام ساده است. نتایج پیشگیری جمعیتی برای قطره ترکیبی، تجویز روزانه، رتبه برند یا حداقل سن قابل انتقال نیست.",
+  "linkedProfileKeys": [
+    "base:eurhovital-baby-juice",
+    "family:bsk-klevikids-30",
+    "pack:darou-afshan-pedia-ad-plus-k",
+    "pack:eurhovital-ad3k2-30"
+  ]
+}

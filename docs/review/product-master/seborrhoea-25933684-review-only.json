@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25933684/",
+  "study": "Topical antifungals for seborrhoeic dermatitis.",
+  "population": "Participants with seborrhoeic dermatitis in a systematic review",
+  "comparison": "Topical ketoconazole vs placebo",
+  "outcome": "Rash clearance",
+  "effect": {
+    "summary": "Ketoconazole improved clearance compared with placebo."
+  },
+  "certainty": null,
+  "limitsFa": "اثر گروهی برای درماتیت سبورئیک است. شامپو و لوسیون یا گروه‌های سنی قابل جایگزینی فرض نشوند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:ketoconazole-behvazan-shampoo-100",
+    "family:ketoconazole-daroupakhsh-lotion-20"
+  ],
+  "evidenceType": "published_findings"
+}

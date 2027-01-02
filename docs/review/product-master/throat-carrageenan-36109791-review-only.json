@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36109791/",
+  "study": "A study protocol for a double-blind randomised placebo-controlled trial evaluating the efficacy of carrageenan nasal and throat spray for COVID-19 prophylaxis-ICE-COVID.",
+  "population": "Planned COVID-19 prevention trial participants",
+  "comparison": "Combined nasal and throat iota/kappa-carrageenan spray vs saline",
+  "outcome": "Planned laboratory-confirmed SARS-CoV-2 infection",
+  "effect": null,
+  "certainty": null,
+  "limitsFa": "پروتکل مصرف هم‌زمان بینی و حلق است. نتیجه‌ای برای اسپری حلق به‌تنهایی یا درمان گلودرد ندارد.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:colda-maris-throat-carragelose-20"
+  ],
+  "evidenceType": "protocol_only",
+  "resultsAvailable": false,
+  "registry": "https://clinicaltrials.gov/study/NCT04590365?tab=results"
+}

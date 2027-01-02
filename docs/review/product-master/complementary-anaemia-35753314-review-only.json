@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35753314/",
+  "outcomeFa": "در ۶ کارآزمایی با ۱۲۰۹ کودک ۶ تا ۲۳ ماهه، خطر نسبی کم‌خونی با غذای کمکی غنی‌شده در برابر نوع غیرغنی‌شده ۰٫۵۷ بود (فاصله اطمینان ۹۵٪: ۰٫۳۹ تا ۰٫۸۲).",
+  "limitsFa": "بیشتر پژوهش‌های مرور در مناطق بومی مالاریا انجام شدند. وجود گزارش آهن به تنهایی تطابق غنی‌سازی را ثابت نمی‌کند؛ مقدار و نوع آهن، سن مجاز و کارایی برند از مطالعه استنتاج نشود.",
+  "certainty": "moderate for anaemia",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:cerelac-wheat-fruit-milk",
+    "family:cerelac-multigrain-fruit",
+    "family:cerelac-almond-puree"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36849195/",
+  "population": "Children and adolescents under 20; 129 trials, 34564 participants; oral iron vs placebo or control",
+  "outcomes": [
+    {
+      "outcome": "haemoglobin",
+      "measure": "weighted mean difference g/L",
+      "estimate": 6.3,
+      "ci95": [
+        5.5,
+        7.1
+      ],
+      "iSquaredPercent": 94.1,
+      "certainty": null
+    },
+    {
+      "outcome": "overall anaemia prevalence",
+      "measure": "relative reduction percent",
+      "estimate": 39,
+      "ci95": [
+        33,
+        45
+      ],
+      "certainty": null
+    }
+  ],
+  "limitsFa": "ناهمگونی نتایج بالاست. کاهش نسبی شیوع کم‌خونی به معنی کاهش مطلق یا اثبات مزیت نوع لیپوزومال نیست. مقدار آهن عنصری، تأیید سن، دوز یا قابلیت جایگزینی برندها از مطالعه استخراج نشود.",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:sanostol-plus-iron",
+    "base:meyer-mim-drops",
+    "base:meyer-mim-syrup",
+    "base:kimiakala-lipiferr-forte",
+    "base:vivakids-ferosis-liposomal",
+    "family:zadiron-30",
+    "family:liposofer-multi",
+    "family:vivakids-ferosis-drops-30",
+    "family:kimazi-lipiferr-drops-30",
+    "family:hihealth-felip-fort-30",
+    "family:hihealth-felip-30",
+    "family:simorgh-ferrosomal-30",
+    "family:vitane-vitaglobin-drops-30",
+    "family:bsk-adzofer-30",
+    "family:eadeh-sunactin-forte-30",
+    "family:vitane-multi-iron-zinc-30",
+    "family:vitabiotics-wellkid-liposomal-iron-200",
+    "family:meyer-kidicare-200",
+    "family:bsk-liposofer-forte-30",
+    "family:dayonix-irofix-drops-30",
+    "family:dayonix-irofix-syrup-150",
+    "family:vitane-vitaglobin-tonic-200",
+    "family:vitabiotics-feroglobin-b12-liquid-200",
+    "family:dayonix-irofix-forte-drops-30",
+    "pack:eurho-vital-minajuice-200",
+    "pack:vanda-hemosom-plus-150",
+    "pack:pediabest-multi-iron-zinc-30",
+    "pack:bioprosyn-liposomal-iron-30",
+    "pack:bioformula-lipokid-15",
+    "pack:vitane-irovit-lipo-forte-30"
+  ]
+}

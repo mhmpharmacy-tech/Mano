@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41908342/",
+  "outcomeFa": "در کودکان پیش از بلوغ با کوتاهی قد ایدیوپاتیک، برآورد بازبیان‌شده تفاوت سرعت رشد با آرژینین خوراکی در تحلیل تجمیعی ۶ و ۱۲ ماه، ۰٫۵۹ سانتی‌متر در سال بود (فاصله اطمینان ۹۵٪: ۰٫۱۹ تا ۱). در تحلیل محدود به ۱۲ ماه تفاوت معنی‌دار نبود.",
+  "limitsFa": "سرعت رشد کوتاه‌مدت معادل افزایش قد نهایی نیست. نتیجه قابل تعمیم به همه کودکان یا تأیید کارایی فرآورده‌های ترکیبی و مقایسه نمک با آرژینین آزاد نیست.",
+  "brandComparisonAllowed": false,
+  "certainty": "Only low-quality studies identified by authors; not a product grade.",
+  "linkedProfileKeys": [
+    "base:healthaid-argitall",
+    "base:kinder-l-arginine-plus",
+    "family:argibest-nutribest",
+    "family:pediabest-arginine",
+    "family:abian-liquo-up-250",
+    "family:vitamediq-tallfactor-240",
+    "family:buddy-baby-arginine-multi-200",
+    "family:eurhovital-argi-plus-200",
+    "family:smartymax-arginine-lysine-150",
+    "pack:eurho-vital-argizink-plus-30",
+    "pack:behestan-l-arginine-strawberry-200",
+    "pack:kharazmi-l-arginine-peach-200",
+    "pack:vita-khosh-arginine-200",
+    "pack:pediamond-three-amino",
+    "pack:arginine-chocolate-180"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/9224082/",
+  "study": "Randomized double-blind trial",
+  "population": "72 children aged 1–6 years presenting within 72 hours; 61 HSV culture-positive completers",
+  "comparison": "Oral aciclovir suspension vs placebo",
+  "outcome": "Duration of oral lesions in herpetic gingivostomatitis",
+  "effect": {
+    "measure": "median days saved",
+    "estimate": 6,
+    "ci95": [
+      4,
+      8
+    ],
+    "aciclovirDays": 4,
+    "placeboDays": 10
+  },
+  "limitsFa": "فقط برای ژنژیواستوماتیت هرپسی با شروع زودهنگام درمان؛ نه هر زخم دهانی.",
+  "certainty": null,
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:cloviraz-razan-120",
+    "family:zoviramin-amin-120"
+  ]
+}

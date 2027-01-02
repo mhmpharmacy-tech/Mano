@@ -1,0 +1,24 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/17264159/",
+  "study": "Efficacy and safety of oral phenylephrine: systematic review and meta-analysis.",
+  "population": "Participants in a systematic review of oral decongestants",
+  "comparison": "Oral phenylephrine vs placebo",
+  "outcome": "Nasal decongestion",
+  "effect": {
+    "summary": "The review found insufficient evidence of efficacy for nonprescription decongestion."
+  },
+  "certainty": null,
+  "limitsFa": "فقط جزء فنیل‌افرین خوراکی بررسی شده است. نتیجه به کل شربت ترکیبی یا سایر علائم تعمیم داده نشود.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:stadin-g-raha-200",
+    "family:tidiflu-toliddaru-120",
+    "family:stadin-dc-raha-200",
+    "family:stadin-d-raha-200",
+    "family:dextacold-c-amin-60",
+    "family:stadex-raha-200",
+    "family:fourcold-tidi-120"
+  ],
+  "evidenceType": "published_findings"
+}

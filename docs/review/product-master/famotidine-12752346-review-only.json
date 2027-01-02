@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/12752346/",
+  "study": "Famotidine for infant gastro-oesophageal reflux: a multi-centre, randomized, placebo-controlled, withdrawal trial.",
+  "population": "35 infants enrolled with gastro-oesophageal reflux",
+  "comparison": "Famotidine dose comparison followed by placebo-controlled withdrawal",
+  "outcome": "Regurgitation and crying",
+  "effect": {
+    "summary": "Only eight completed double-blind withdrawal, preventing meaningful placebo comparisons."
+  },
+  "certainty": null,
+  "limitsFa": "بهبود در مرحلهٔ اول برای نتیجه‌گیری دربارهٔ برتری نسبت به دارونما کافی نیست.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:pepsomid-omid-50"
+  ],
+  "evidenceType": "published_findings"
+}

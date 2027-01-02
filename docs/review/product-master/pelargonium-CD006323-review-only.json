@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://www.cochrane.org/evidence/CD006323_pelargonium-sidoides-umckaloabo-herbal-remedy-treating-acute-respiratory-tract-infections",
+  "outcomeFa": "در مرور کاکرین سه مطالعه با ۸۱۹ کودک درباره برونشیت حاد، نتایج به شکل فرآورده وابسته بود. به دلیل ناهمگونی نتایج شکل‌های متفاوت با هم تجمیع نشدند.",
+  "limitsFa": "نتایج به هر سرفه یا سرماخوردگی تعمیم ندارد. تطبیق گونه سیدوئیدس، روش استخراج و شکل فرآورده لازم است؛ اثر اجزای همراه ارزیابی نشده است.",
+  "certainty": "low for paediatric acute bronchitis",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:pelargin-drops",
+    "family:peliom-behshad",
+    "family:peliom-plus-behshad-120",
+    "pack:pelaroka-kids-120"
+  ]
+}

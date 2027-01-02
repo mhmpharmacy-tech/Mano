@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37856126/",
+  "outcomeFa": "در کارآزمایی ۳۷۲ شیرخوار مبتلا به برونشیولیت پس از ترخیص از اورژانس، بین مکش با پوآر و دستگاه باتری‌دار از نظر مراجعه مجدد، کفایت تغذیه یا خواب تفاوتی دیده نشد.",
+  "limitsFa": "کاهش نیاز به وسیله دیگر را با بهبود سیر بیماری اشتباه نگیرید. این مقایسه با عدم مکش نیست و دستور نظافت یا کارکرد مدل اف‌تی‌ای‌کو را تعیین نمی‌کند.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:fteco-nasal-aspirator"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized trial; Freedman et al.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16625009/",
+  "population": "215 children aged 6 months through 10 years with dehydration and gastroenteritis in an emergency department; orally disintegrating tablet, NOT the catalog solutions",
+  "comparison": "Single oral ondansetron dose vs placebo",
+  "outcome": "Vomiting during protocolized oral rehydration",
+  "effect": {
+    "ondansetronPercent": 14,
+    "placeboPercent": 35,
+    "measure": "RR",
+    "estimate": 0.4,
+    "ci95": [
+      0.26,
+      0.61
+    ]
+  },
+  "certainty": null,
+  "limits": "Ingredient and oral route only. No local solution or brand validation. Different populations and endpoints; do not pool or rank. No age cutoff, safety rating, dosing or use recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:ondansetron-exir",
+    "family:ondansetron-asa",
+    "family:ondansetron-daroupakhsh"
+  ]
+}

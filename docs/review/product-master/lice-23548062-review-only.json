@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/23548062/",
+  "study": "Single application of 4% dimeticone liquid gel versus two applications of 1% permethrin creme rinse for treatment of head louse infestation: a randomised controlled trial.",
+  "population": "Participants with head lice",
+  "comparison": "Dimeticone 4% liquid gel vs permethrin 1% creme rinse",
+  "outcome": "Treatment success",
+  "effect": {
+    "summary": "Success favored the gel under the trial regimens."
+  },
+  "certainty": null,
+  "limitsFa": "ژل و کرم آبکشی‌شونده با لوسیون و شامپوی فهرست تفاوت دارند. برنامه‌های مصرف نیز متفاوت بودند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:dilice-4-lotion-60",
+    "pack:nixetrin-1-shampoo-60"
+  ],
+  "evidenceType": "published_findings"
+}

@@ -1,0 +1,42 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://www.cochrane.org/evidence/CD013534_skin-care-interventions-preventing-eczema-and-food-allergy",
+  "study": "Cochrane systematic review",
+  "population": "Healthy term infants; prevention context only",
+  "comparison": "Infant skin care interventions including emollients vs standard care",
+  "outcome": "Eczema by age 1–3 years",
+  "effect": {
+    "measure": "RR",
+    "estimate": 1.03,
+    "ci95": [
+      0.81,
+      1.31
+    ],
+    "n": 3075,
+    "trials": 7
+  },
+  "certainty": "moderate",
+  "safety": {
+    "outcome": "Skin infection during intervention",
+    "measure": "RR",
+    "estimate": 1.33,
+    "ci95": [
+      1.01,
+      1.75
+    ],
+    "n": 2728,
+    "certainty": "moderate"
+  },
+  "limitsFa": "برای کنترل ادعای پیشگیری در پوست سالم است، نه درمان اگزمای موجود. اثر یا عارضه به فرمول خاص نسبت داده نشود.",
+  "limits": "Class context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "base:firooz-baby-moisturizing-cream",
+    "family:matilda-atopic-200",
+    "family:seagull-babyfirst-moisture-100",
+    "family:seagull-babyfirst-moisture-lotion-200",
+    "pack:irox-baby-moisturizer-50",
+    "pack:cinere-baby-moisturizer-75",
+    "pack:nini-love-kids-body-lotion-200",
+    "pack:ardene-baby-moisturizing-75"
+  ]
+}

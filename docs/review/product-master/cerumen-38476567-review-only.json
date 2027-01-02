@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38476567/",
+  "study": "Cerumenolytic Effects of Carbamide Peroxide in Patients with Ear Wax Obstruction.",
+  "population": "29 patients with bilateral cerumen impaction in the clinical phase",
+  "comparison": "Phenol glycerin vs carbamide peroxide ear drops",
+  "outcome": "Time needed for wax removal",
+  "effect": {
+    "summary": "No statistically significant difference in clinical removal time."
+  },
+  "certainty": null,
+  "limitsFa": "نتیجهٔ آزمایشگاهی تخریب جرم از زمان تخلیه در بیمار جداست. نبود اختلاف معنادار اثبات برابری نیست.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:phenolglycerin-kimiagar-10",
+    "family:phenolglycerin-hannan-10"
+  ],
+  "evidenceType": "published_findings"
+}

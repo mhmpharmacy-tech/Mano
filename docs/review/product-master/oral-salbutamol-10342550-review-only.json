@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10342550/",
+  "study": "Randomized placebo-controlled trial, abstract only",
+  "population": "59 children with acute cough, normal chest examination and no history of asthma, outpatient setting",
+  "comparison": "Oral albuterol (salbutamol) vs placebo for seven days",
+  "outcome": "Cough frequency and duration",
+  "effect": {
+    "summary": "No reduction reported for either outcome. The abstract gives no numerical cough effect estimate."
+  },
+  "certainty": null,
+  "safety": "Shaking or trembling in 5/30 vs 0/29 (p = 0.05).",
+  "limitsFa": "این مطالعه دربارهٔ سرفهٔ حاد کودکان بدون سابقهٔ آسم و با معاینهٔ طبیعی قفسهٔ سینه است. نتیجه به درمان آسم، اسپری یا محلول نبولایزر قابل تعمیم نیست.",
+  "limits": "Oral ingredient context only. No local formulation verification, dosing, brand comparison or approval. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:salbutamol-kharazmi-120",
+    "family:salbudic-caspian-120",
+    "family:salbutamol-emad-120",
+    "pack:salbutamol-exir-120",
+    "pack:salbutamol-alborz-120",
+    "pack:salbutamol-raha-120"
+  ]
+}

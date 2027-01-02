@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22250190/",
+  "outcomeFa": "در مطالعه متقاطع کاربرد ضدآفتاب توسط کودکان، میانه مقدار استفاده‌شده با رول ۰٫۲۲ و با پمپ ۰٫۷۵ میلی‌گرم بر سانتی‌متر مربع بود.",
+  "limitsFa": "مقادیر مشاهده‌شده، نه دستور مصرف یا سنجه SPF واقعی. نتایج، مقایسه مستقیم دو برند یا اسپری نیستند.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:my-kids-roll-spf50plus",
+    "family:matilda-kids-roll-spf50plus"
+  ]
+}

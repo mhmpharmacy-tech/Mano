@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_context_only",
+  "source": "https://www.bfarm.de/SharedDocs/Downloads/DE/Arzneimittel/Pharmakovigilanz/PSUSAS/s-z/saccharomyces-boulardii_beschluss_cmdh.pdf?__blob=publicationFile#page=4",
+  "outcomeFa": "به دلیل خطر قارچ‌خونی، در ارزیابی اروپایی فرآورده‌های دارویی حاوی S. boulardii برای بیماران بدحال، بیماران تحت سرکوب ایمنی یا دارای کاتتر ورید مرکزی منع مصرف ذکر شده است.",
+  "limitsFa": "گزارش ایمنی خارجی فقط برای بررسی داروساز است؛ جایگزین برچسب همان محصول در ایران نیست.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:yomogi-capsule",
+    "family:farabiotic-sabular-sachet-10",
+    "pack:babyeast-zist-takhmir-15",
+    "pack:gmp-proflor-pouya-10"
+  ]
+}

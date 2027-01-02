@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/23282979/",
+  "study": "Open-label uncontrolled study; 30% also used corticosteroids",
+  "population": "455 children aged 6–12 with seasonal or perennial allergic rhinitis",
+  "comparison": "Desloratadine syrup; within-group change only",
+  "outcome": "Mean Total Symptom Severity 4 score over six weeks",
+  "effect": {
+    "baseline": 7.54,
+    "end": 1.96,
+    "controlledEstimate": null
+  },
+  "safetySource": "https://pubmed.ncbi.nlm.nih.gov/15701213/",
+  "safety": "Separate 14-day placebo-controlled studies: adverse events ages 2–5: 7/55 vs 6/56; ages 6–11: 1/60 vs 6/60. Not long-term safety evidence.",
+  "limitsFa": "بدون گروه کنترل نمی‌توان بهبود را فقط به دارو نسبت داد. مطالعه ایمنی جداست؛ مقایسه عددی با سایر داروها مجاز نیست.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. Different populations, designs and outcomes preclude ranking. No local pack validation, dosing advice or age permission.",
+  "linkedProfileKeys": [
+    "family:dezokid-alhavi-120",
+    "family:desloratadine-asa-60",
+    "family:neotadine-abidi-120"
+  ]
+}

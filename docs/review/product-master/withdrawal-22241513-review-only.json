@@ -1,0 +1,22 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22241513/",
+  "study": "Double-blind randomized withdrawal trial",
+  "population": "Infants aged 1–11 months with GERD; 80 randomized after open-label improvement",
+  "comparison": "Continue esomeprazole vs switch to placebo",
+  "outcome": "Time to discontinuation for worsening symptoms in 4-week blinded phase",
+  "effect": {
+    "measure": "HR",
+    "estimate": 0.69,
+    "p": 0.28,
+    "esomeprazole": "15/39",
+    "placebo": "20/41"
+  },
+  "certainty": null,
+  "limitsFa": "تفاوت پیامد اصلی معنادار نبود. بهبود مرحله بدون کورسازی اثبات اثر نیست. به ازوفاژیت فرسایشی تعمیم داده نشود.",
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:chymublock-kimazi-5",
+    "family:chymublock-kimazi-10"
+  ]
+}

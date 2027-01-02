@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37776587/",
+  "linkedProfileKeys": [
+    "pack:norm-life-mct-oil-250",
+    "pack:simorgh-mct-oil-120"
+  ],
+  "evidenceType": "scoping_review",
+  "population": "Children with cholestatic liver disease; 24 studies including 3 small randomized trials (19 participants total in those trials)",
+  "effect": {
+    "absorption": "9 of 9 studies reporting fat absorption found greater absorption with MCT supplementation.",
+    "growth": "Only 2 of 4 studies reported improved growth in some children.",
+    "safety": "Very high MCT proportions associated with essential fatty acid deficiency."
+  },
+  "limitations": "Mostly old observational studies. Counts are studies, not patient response rates. Not evidence of routine growth benefit or an oil mixing ratio.",
+  "scope": "Pharmacist review of category or ingredient only; not evidence for the Iranian pack, dose, minimum age, authorization or brand comparison.",
+  "certainty": null,
+  "brandGrade": null
+}

@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38426798/",
+  "outcomeFa": "از پنج کارآزمایی لاکتاز در کولیک شیرخوار، تحلیل دو مطالعه در هفته اول تفاوت معنی‌دار زمان گریه با دارونما نشان نداد (تفاوت میانگین منفی ۱۷٫۶۶ دقیقه در روز، فاصله اطمینان ۹۵٪ از منفی ۶۰٫۸ تا مثبت ۲۵٫۵).",
+  "limitsFa": "شواهد قطعی نیست؛ کولیک را با تشخیص عدم تحمل لاکتوز یکی نگیرید. فعالیت آنزیمی، روش افزودن به شیر و مدت انتظار بسته مستقل‌اند.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:avival-pepazym-15"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32918266/",
+  "study": "Observer-blind randomized trial in Ahvaz, Iran",
+  "population": "444 schoolgirls aged 7–13 with head lice across study arms",
+  "comparison": "Selected arms: dimeticone 4% lotion vs permethrin 1% shampoo",
+  "outcome": "Cure at day 15",
+  "effect": {
+    "dimeticonePercent": 94.6,
+    "permethrinPercent": 90.1
+  },
+  "limitsFa": "اعداد توصیفی دو بازوی مطالعه اهواز است؛ برتری آماری، مقاومت فعلی منطقه یا هم‌ارزی برند ایرانی را ثابت نمی‌کند.",
+  "certainty": null,
+  "limits": "Abstract-level pharmacist review only; not pack, strength or device validation, brand scores, dose or age approval.",
+  "linkedProfileKeys": [
+    "pack:dilice-4-lotion-60",
+    "pack:nixetrin-1-shampoo-60"
+  ]
+}

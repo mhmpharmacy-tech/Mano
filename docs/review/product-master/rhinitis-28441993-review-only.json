@@ -1,0 +1,28 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Multicentre randomized double-blind trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28441993/",
+  "population": "683 children aged 6–11 with seasonal allergic rhinitis",
+  "comparison": "Cetirizine vs loratadine vs placebo",
+  "outcome": "14-day reflective TSSC change, least-squares means (negative = improvement)",
+  "effect": {
+    "cetirizine": -2.1,
+    "loratadine": -1.8,
+    "placebo": -1.6,
+    "pCetirizineVsPlacebo": 0.006,
+    "pLoratadineVsPlacebo": 0.23,
+    "pCetirizineVsLoratadine": 0.124
+  },
+  "safety": "Somnolence reported in 3 on cetirizine and none in other arms. No safety ranking.",
+  "interpretation": "No demonstrated head-to-head superiority; nonsignificance does not prove equivalence. Not desloratadine.",
+  "certainty": null,
+  "limits": "Ingredient context only; no local pack validation, GRADE, brand scores, age rules or prescribing advice. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:cetirizine-amin",
+    "family:cetirizine-daroupakhsh",
+    "family:cetirizine-nixada",
+    "family:loratadine-tehranchemie-60",
+    "family:loratadine-nixada-60",
+    "family:cetirizine-abidi-60"
+  ]
+}

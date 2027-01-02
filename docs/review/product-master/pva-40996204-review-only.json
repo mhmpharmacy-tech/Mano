@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/40996204/",
+  "study": "Clinical effectiveness of polyvinyl alcohol in post-cataract dry eye and their effects on ccl1, IL-13 and IL-10 tear levels.",
+  "population": "100 patients with postoperative dry eye after cataract surgery",
+  "comparison": "Polyvinyl alcohol eye drops added to conventional treatment vs conventional treatment",
+  "outcome": "Tear film stability",
+  "effect": {
+    "summary": "The authors reported improvement with adjunctive drops."
+  },
+  "certainty": null,
+  "limitsFa": "زمینهٔ پس از جراحی است و اثربخشی در خشکی چشم کودکان را مشخص نمی‌کند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:sinatears-sina-10"
+  ],
+  "evidenceType": "published_findings"
+}

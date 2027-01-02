@@ -1,0 +1,30 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/21226577/",
+  "population": "319 children aged 6–35 months with strictly diagnosed acute otitis media",
+  "comparison": "Amoxicillin-clavulanate vs placebo",
+  "outcome": "Time to composite treatment failure through day 8 (clinical condition, including adverse events, and otoscopy)",
+  "effect": {
+    "measure": "HR",
+    "estimate": 0.38,
+    "ci95": [
+      0.25,
+      0.59
+    ],
+    "failurePercent": 18.6,
+    "placeboPercent": 44.9
+  },
+  "safety": "Diarrhea 47.8% with combination vs 26.6% with placebo.",
+  "limitsFa": "نسبت دو جزء و قدرت بسته‌ها قابل جایگزینی فرض نشود. مقایسه با دارونماست، نه با آموکسی‌سیلین تنها.",
+  "certainty": null,
+  "limits": "Ingredient context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:clavicillin-kowsar",
+    "family:clavonate-arad",
+    "family:coamoxiclav-jaber",
+    "family:coamoxiclav-tehranchemie-125",
+    "family:coamoxiclav-shafa-125",
+    "family:coamoxiclav-afachemi-125"
+  ]
+}

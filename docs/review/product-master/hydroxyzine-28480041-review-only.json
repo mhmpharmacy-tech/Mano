@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28480041/",
+  "study": "Risk of QT prolongation and torsade de pointes associated with exposure to hydroxyzine: re-evaluation of an established drug.",
+  "population": "Spontaneous safety reports and nonclinical data",
+  "comparison": "Pharmacovigilance review without a randomized comparator",
+  "outcome": "QT prolongation and torsade de pointes",
+  "effect": {
+    "summary": "The authors identified a conditional risk of torsade de pointes."
+  },
+  "certainty": null,
+  "limitsFa": "از گزارش‌های خودجوش نمی‌توان بروز عارضه در کودکان یا ایمنی یک شربت را برآورد کرد.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:hydroxyzine-alborz-120"
+  ],
+  "evidenceType": "safety_review"
+}

@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37917062/",
+  "outcomeFa": "در ۸۲۷ کودک یک تا شش ساله، طی شش ماه، حداقل یک اوتیت میانی حاد نیازمند آنتی‌میکروبیال در گروه K12 در ۸٫۲٪ و در شاهد در ۵٫۸٪ رخ داد. کاهش خطر ثابت نشد (RR 1.42؛ 95% CI 0.86–2.34).",
+  "limitsFa": "فقط پیشگیری از اوتیت میانی، نه درمان گلودرد یا اثبات زیان. تطبیق بسته لازم است.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:zisttakhmir-kidiguard"
+  ]
+}

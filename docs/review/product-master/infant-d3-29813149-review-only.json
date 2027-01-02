@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "VIDI randomized trial, abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29813149/",
+  "population": "975 healthy term infants in Finland, mostly vitamin D sufficient at birth",
+  "comparison": "Higher vs standard oral vitamin D3 intake, not placebo (study period: age 2 weeks to 24 months)",
+  "outcome": "Parent-reported infection incidence",
+  "effect": {
+    "measure": "incidence rate ratio",
+    "estimate": 1,
+    "ci95": [
+      0.93,
+      1.06
+    ]
+  },
+  "certainty": null,
+  "limitsFa": "برای کاهش عفونت برتری دریافت بیشتر نشان داده نشد. این مقایسه بین دو سطح دریافت است نه بین غلظت بطری‌ها؛ به درمان کمبود تعمیم داده نشود.",
+  "limits": "Ingredient context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:pediabest-d3-30",
+    "family:vitabiotics-ultra-d3-30",
+    "family:bsk-kid3-15",
+    "family:bsk-kid3-fort-15",
+    "family:vitane-d-trol-30"
+  ]
+}

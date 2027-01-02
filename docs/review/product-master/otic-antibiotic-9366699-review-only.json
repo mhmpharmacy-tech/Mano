@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/9366699/",
+  "study": "Ofloxacin otic solution for treatment of otitis externa in children and adults.",
+  "population": "Children and adults with otitis externa in two randomized trials",
+  "comparison": "Neomycin, polymyxin B and hydrocortisone solution vs ofloxacin",
+  "outcome": "Clinical and bacteriological cure",
+  "effect": {
+    "summary": "No significant difference in cure rates."
+  },
+  "certainty": null,
+  "limitsFa": "محلول با سوسپانسیون یکسان فرض نشود. مطالعه دربارهٔ گوش خارجی است.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:mixacort-sina-5"
+  ],
+  "evidenceType": "published_findings"
+}

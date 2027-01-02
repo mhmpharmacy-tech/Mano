@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31274197/",
+  "study": "A Multicenter, Randomized, Placebo-Controlled Study of Pseudoephedrine for the Temporary Relief of Nasal Congestion in Children With the Common Cold.",
+  "population": "Children aged 6 to 11 with common cold",
+  "comparison": "Oral pseudoephedrine tablets vs placebo",
+  "outcome": "Nasal congestion during the first eight hours on day one",
+  "effect": {
+    "summary": "Less congestion with pseudoephedrine on the primary endpoint."
+  },
+  "certainty": null,
+  "limitsFa": "جزء سودوافدرین به‌تنهایی در قرص بررسی شده است. ترکیب شربت با کلرفنیرامین ارزیابی نشده است.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:pedicold-alborz-60"
+  ],
+  "evidenceType": "published_findings"
+}

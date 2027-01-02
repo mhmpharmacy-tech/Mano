@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Multicentre double-blind randomized controlled trial; abstract review",
+  "certainty": null,
+  "limits": "No GRADE assessment here. Study ages do not establish permitted ages. No brand equivalence, cross-trial ranking, dose advice or safety score. Check Iranian leaflet and pharmacist approval before any use.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/11898004/",
+  "population": "560 children aged 2–15 with moderate to severe atopic dermatitis",
+  "comparison": "Tacrolimus ointments 0.03% and 0.1% vs hydrocortisone acetate ointment 1%",
+  "outcome": "Median modified EASI mean area under curve relative to baseline over three weeks",
+  "effect": {
+    "direction": "Both tacrolimus groups favored over hydrocortisone acetate",
+    "p": "<0.001",
+    "magnitude": null
+  },
+  "caution": "More transient burning was reported with tacrolimus. No pediatric authorization inferred for either strength.",
+  "linkedProfileKeys": [
+    "family:hydrocortisone-jaber-oint-15",
+    "family:hydrocortisone-irandarou-oint-15",
+    "family:hydrocortisone-kharazmi-oint-15",
+    "family:tacril-tehranchemie-003-30",
+    "family:tacril-tehranchemie-01-30"
+  ]
+}

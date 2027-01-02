@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38266683/",
+  "study": "Efficacy and safety of apremilast in pediatric patients with moderate-to-severe plaque psoriasis: 16-week results from SPROUT, a randomized controlled trial.",
+  "population": "Pediatric plaque psoriasis in SPROUT",
+  "comparison": "Apremilast vs placebo",
+  "outcome": "Global disease activity and skin involvement",
+  "effect": {
+    "summary": "Greater improvement with apremilast on both measures."
+  },
+  "certainty": null,
+  "limitsFa": "این مطالعه مجوز مصرف قرص با قدرت مشخص برای کودک نیست و تحلیل زیرگروه‌ها محدود است.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:arvand-premilatic-20-tablets-60"
+  ],
+  "evidenceType": "published_findings"
+}

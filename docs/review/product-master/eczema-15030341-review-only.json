@@ -1,0 +1,21 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15030341/",
+  "study": "Double blind randomized trial, 624 children aged 2–15 with moderate to severe atopic dermatitis",
+  "comparison": "Hydrocortisone acetate 1% ointment vs two tacrolimus 0.03% ointment regimens",
+  "outcome": "Median percent reduction in modified EASI at treatment end",
+  "effect": {
+    "hydrocortisone": 47.6,
+    "tacrolimusOnceDaily": 66.7,
+    "tacrolimusTwiceDaily": 76.7,
+    "p": "<0.001 vs hydrocortisone"
+  },
+  "limitsFa": "شکل مطالعه پماد بود؛ برای کرم صرفاً زمینه پژوهشی است. درصد کاهش نمره، درصد بیماران درمان‌شده نیست.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. No local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:hydrocortisone-irandarou-cream-15",
+    "family:hydrocortisone-toliddaru-cream-15",
+    "family:dermid-pouber-cream-15"
+  ]
+}

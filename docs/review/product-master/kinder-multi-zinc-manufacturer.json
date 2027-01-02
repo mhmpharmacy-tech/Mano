@@ -1,0 +1,34 @@
+{
+  "id": "kinder-multi-zinc-manufacturer",
+  "key": "pack:fisher-kinder-multi-zinc-200",
+  "url": "https://kinder.ir/multi-zinc/",
+  "status": "manufacturer_page_pack_match_pending",
+  "facts": {
+    "manufacturer": "هگمتان داروی غرب",
+    "license": "Fisher, Belgium",
+    "ageReported": "۳ تا ۱۲ سال؛ نوجوانان جداگانه",
+    "administrationReported": "تکان دادن پیش از مصرف",
+    "storageReported": "پس از بازشدن در یخچال، تا یک ماه",
+    "ingredientsReported": [
+      "A",
+      "D3",
+      "C",
+      "E",
+      "K1",
+      "B1",
+      "B2",
+      "B3",
+      "B5",
+      "B6",
+      "B12",
+      "فولیک اسید",
+      "بیوتین",
+      "روی"
+    ]
+  },
+  "limits": [
+    "حجم ۲۰۰ میلی‌لیتر و برچسب واقعی تطبیق نشده",
+    "مقادیر مواد از صفحه احراز نشده"
+  ],
+  "approvalGranted": false
+}

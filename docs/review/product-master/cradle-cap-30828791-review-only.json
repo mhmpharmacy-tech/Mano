@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30828791/",
+  "outcomeFa": "مرور شش مطالعه کوتاه با ۳۱۰ شرکت‌کننده، ۲۹۷ نفر در تحلیل: درباره ایمنی و اثر درمان‌های درماتیت سبورئیک شیرخوار نتیجه قابل اتکایی حاصل نشد.",
+  "limitsFa": "شواهد مربوط به بیماری است؛ نه تأیید اثر روغن‌های موجود در این دو کرم یا تعیین سن مصرف.",
+  "certainty": "very low",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:matilda-cradle-cap-50",
+    "pack:hydroderm-cradle-cap-30"
+  ]
+}

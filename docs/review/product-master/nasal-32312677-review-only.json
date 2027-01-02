@@ -1,0 +1,33 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32312677/",
+  "study": "Systematic review and meta-analysis; 4 trials, 569 participants overall",
+  "population": "Infants and children with acute upper respiratory infections",
+  "comparison": "Nasal saline irrigation vs control",
+  "outcome": "Selected nasal symptoms",
+  "effect": {
+    "measure": "SMD",
+    "estimate": -0.29,
+    "ci95": [
+      -0.45,
+      -0.13
+    ]
+  },
+  "limitsFa": "شواهد شست‌وشوی بینی است، نه تأیید اثربخشی اسپری خاص. برای بهبود کلی وضعیت سلامت نتیجه معناداری مشاهده نشد. غلظت و ابزار یکسان فرض نشده‌اند.",
+  "certainty": null,
+  "limits": "Abstract review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:saline-ani-spray-09",
+    "family:rhinop-spray-09",
+    "family:saline-ani-spray-065",
+    "family:saline-ramo-drop-065",
+    "family:normonix-jaber",
+    "family:soloride-kharazmi",
+    "family:rhinop-drop-065",
+    "family:db-saline-spray",
+    "family:saline-toliddaru-drop",
+    "family:saline-amin-drop",
+    "family:rinosaltin-sina",
+    "family:rhinop-spray-065"
+  ]
+}

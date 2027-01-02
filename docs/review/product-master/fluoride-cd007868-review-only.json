@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.cochrane.org/evidence/CD007868_fluoride-toothpastes-different-strengths-preventing-tooth-decay",
+  "outcomeFa": "در مرور کاکرین، برای دندان شیری کاهش پوسیدگی جدید با خمیردندان ۱۵۰۰ ppm در برابر بدون فلوراید گزارش شد. نتایج ۱۰۵۵ در برابر ۵۵۰ ppm مشابه بود.",
+  "limitsFa": "غلظت‌ها فقط مربوط به پژوهش هستند. برای این بسته‌ها مقدار فلوراید بر حسب ppm تعیین نشده؛ درصد نمک فلوراید معادل ppm یون نیست. هیچ توصیه سنی یا رتبه‌بندی برای ژل یا خمیردندان استخراج نشود.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "family:vione-bubblegum-60",
+    "family:misswake-kitty-50",
+    "family:irox-kids-dental-strawberry",
+    "family:irox-kids-dental-banana"
+  ]
+}

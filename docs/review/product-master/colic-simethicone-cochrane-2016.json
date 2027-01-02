@@ -1,0 +1,19 @@
+{
+  "id": "colic-simethicone-cochrane-2016",
+  "key": "family:bsk-colief-30",
+  "source": "https://www.cochrane.org/evidence/CD009999_pain-relieving-agents-infantile-colic",
+  "population": "Infants with colic",
+  "outcome": "Responders, simethicone vs placebo",
+  "effect": {
+    "rr": 0.95,
+    "ci95": [
+      0.73,
+      1.23
+    ],
+    "n": 110
+  },
+  "certainty": "low",
+  "limits": "Two crossover studies; ingredient evidence, not proof for combination product. No demonstrated benefit.",
+  "status": "review_only",
+  "approvalGranted": false
+}

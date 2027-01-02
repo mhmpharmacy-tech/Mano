@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "single_ingredient_pediatric_evidence_gap",
+  "source": "https://www.cochrane.org/evidence/CD001831_over-counter-otc-medications-acute-cough-children-and-adults-community-settings",
+  "outcomeFa": "در مرور کاکرین ۲۰۱۴ برای سرفه حاد سرپایی، هیچ مطالعه خلط‌آور در کودکان واجد معیار ورود نبود. از سه مطالعه گایافنزین در بزرگسالان تنها یکی برتری معنی‌دار نسبت به دارونما نشان داد.",
+  "limitsFa": "این خلأ مختص مرور مذکور است؛ نه اثبات بی‌اثری در کودکان و نه نتیجه‌ای درباره شربت‌های ترکیبی. مطالعات جدیدتر باید جداگانه بررسی شوند.",
+  "pediatricEfficacyGrade": null,
+  "linkedProfileKeys": [
+    "family:guaiaphax-kharazmi-60",
+    "family:guaifenesin-amin-60",
+    "family:guaifenesin-ramo-60",
+    "family:guaifenesin-shahrdaru-60"
+  ]
+}

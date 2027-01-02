@@ -1,0 +1,25 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/12704355/",
+  "study": "Randomized double-blind trial",
+  "population": "935 children aged 6–11 with seasonal allergic rhinitis",
+  "comparison": "Fexofenadine tablets vs placebo, not suspension",
+  "outcome": "14-day mean change in evening 12-hour reflective total symptom score excluding nasal congestion",
+  "effect": {
+    "direction": "favored fexofenadine",
+    "estimate": null,
+    "p": "<=0.0001"
+  },
+  "limitsFa": "مطالعه روی قرص است نه سوسپانسیون. فقط زمینه پژوهشی ماده مؤثره؛ اندازه اثر از مقدار احتمال استنباط نشود.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. Different populations, designs and outcomes preclude ranking. No local pack validation, dosing advice or age permission.",
+  "linkedProfileKeys": [
+    "family:fexofenadine-shayegan-120",
+    "family:fexofenadine-kharazmi-120",
+    "family:fexofenadine-amin-120",
+    "family:kidofast-alhavi-120",
+    "family:allerband-darudarman-120",
+    "family:allegrax-omid-100",
+    "pack:joyfast-ofogh-120"
+  ]
+}

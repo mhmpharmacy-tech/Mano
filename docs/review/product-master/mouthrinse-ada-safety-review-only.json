@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.ada.org/resources/ada-library/oral-health-topics/mouthrinse-mouthwash",
+  "outcomeFa": "راهنمای عمومی ADA: به دلیل خطر بلع، دهان‌شویه برای زیر شش سال توصیه نمی‌شود مگر به دستور دندان‌پزشک.",
+  "limitsFa": "این هشدار عمومی مجوز مصرف در شش‌سالگی نیست. ترکیب، مقدار، روش و سن هر دو بطری باید با برچسب تطبیق داده شود. محدودیت مقایسه باقی است.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:misswake-labubu-mouthwash-blue",
+    "pack:misswake-labubu-mouthwash-pink"
+  ]
+}

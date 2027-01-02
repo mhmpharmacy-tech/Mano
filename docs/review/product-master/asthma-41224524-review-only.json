@@ -1,0 +1,29 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41224524/",
+  "study": "Systematic review and meta-analysis of randomized trials",
+  "population": "Children with asthma exacerbations",
+  "comparison": "Adding ipratropium to inhaled short-acting beta agonist and systemic steroid vs standard therapy alone",
+  "outcome": "Hospital admission",
+  "effect": {
+    "measure": "RR",
+    "estimate": 0.84,
+    "ci95": [
+      0.7,
+      1
+    ],
+    "nebulizerSubgroup": {
+      "estimate": 0.76,
+      "ci95": [
+        0.64,
+        0.9
+      ]
+    }
+  },
+  "limitsFa": "نتیجه زیرگروه نبولایزر جدا از نتیجه کلی است و تأیید ترکیب ثابت بازار ایران نیست.",
+  "certainty": null,
+  "limits": "Abstract-level pharmacist review only; not pack, strength or device validation, brand scores, dose or age approval.",
+  "linkedProfileKeys": [
+    "family:combiprasal-pars-neb-2p5"
+  ]
+}

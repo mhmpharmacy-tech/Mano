@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35634881/",
+  "study": "Antipyretic Effectiveness of Oral Acetaminophen Versus Rectal Acetaminophen in Pediatric Patients With Fever.",
+  "population": "362 febrile children across five randomized studies",
+  "comparison": "Oral vs rectal acetaminophen",
+  "outcome": "Temperature reduction at one and three hours",
+  "effect": {
+    "summary": "No statistically significant difference at either time point."
+  },
+  "certainty": null,
+  "limitsFa": "این مقایسه برابری جذب یا امکان تبدیل دوز بین دو مسیر را نشان نمی‌دهد.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:acetaminophen-pharmachemi-rectal-125"
+  ],
+  "evidenceType": "published_findings"
+}

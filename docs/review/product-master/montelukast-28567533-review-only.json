@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28567533/",
+  "study": "A meta-analysis of montelukast for recurrent wheeze in preschool children.",
+  "population": "Preschool children with recurrent wheeze",
+  "comparison": "Montelukast vs placebo in pooled trials",
+  "outcome": "Wheeze episodes and unscheduled care",
+  "effect": {
+    "summary": "No demonstrated reduction in episodes or unscheduled visits."
+  },
+  "certainty": null,
+  "limitsFa": "محدود به خس‌خس عودکننده در سن پیش‌دبستانی است و همهٔ موارد آسم را پوشش نمی‌دهد.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:loterix-kimazi-4-gran",
+    "family:actolukast-4-gran"
+  ],
+  "evidenceType": "published_findings"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2772373",
+  "study": "Tan et al., JAMA Network Open 2020, systematic review and meta-analysis",
+  "population": "Children younger than 2 years; study population is NOT a minimum approved age.",
+  "comparison": "Ibuprofen versus acetaminophen. Ingredient comparison only; no brand or pack ranking.",
+  "outcome": "Temperature reduction before 4 hours",
+  "effect": {
+    "measure": "standardized mean difference favoring ibuprofen, not degrees Celsius",
+    "estimate": 0.38,
+    "ci95": [
+      0.08,
+      0.67
+    ],
+    "studies": 4,
+    "participants": 435
+  },
+  "certainty": "moderate, as reported by authors",
+  "limits": "No dose, age authorization, safety grade, substitution, or extrapolation to other indications. Review route, label eligibility, contraindications and newer studies before release.",
+  "linkedProfileKeys": [
+    "family:minophen-minoo",
+    "family:acetaminophen-shafa",
+    "family:acetaminophen-soha",
+    "family:acetaminophen-emad",
+    "family:acetaminophen-kharazmi-susp",
+    "family:acetaminophen-hakim",
+    "family:ibukim-hakim",
+    "family:ibuprofen-kharazmi",
+    "family:ibuprofen-daroupakhsh",
+    "family:ibuprofen-pharmachemi-100",
+    "family:tylofen-exir",
+    "family:volotil-kharazmi",
+    "family:sasfen-pharmachemi",
+    "family:novafen-children-alhavi",
+    "family:adwikid-alhavi",
+    "family:acetagrophen-drops-100",
+    "pack:children-advalgin-abidi-120"
+  ]
+}

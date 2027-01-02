@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.ema.europa.eu/en/medicines/herbal/passiflorae-herba",
+  "evidenceType": "traditional_use_monograph",
+  "outcomeFa": "مبنای ارزیابی EMA برای کمک به خواب، سابقه مصرف سنتی گل ساعتی است، نه اثبات اثر بالینی در کودک.",
+  "limitsFa": "گونه و عصاره و ترکیبات همراه باید تطبیق داده شوند؛ نه شواهد ملاتونین و نه تأیید سن، ایمنی یا رفع فراخوان.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "base:arsham-baby-sleep",
+    "pack:simosed-sleep-120"
+  ]
+}

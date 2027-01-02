@@ -1,0 +1,22 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/28331610/",
+  "study": "A reappraisal of the mucoactive activity and clinical efficacy of bromhexine.",
+  "population": "Heterogeneous respiratory conditions in a narrative review",
+  "comparison": "Bromhexine across studies with different comparators",
+  "outcome": "Mucoactive activity and clinical outcomes",
+  "effect": {
+    "summary": "The review describes modest positive findings and calls for better trials."
+  },
+  "certainty": null,
+  "limitsFa": "مرور روایی است و اثر شربت یا محلول مشخصی را در کودکان تعیین نمی‌کند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:bromhexine-kharazmi-60",
+    "family:bromhexine-kharazmi-120",
+    "family:bromhexine-ramo-60",
+    "family:mucolin-toliddaru-60",
+    "family:bromosil-daroupakhsh-60"
+  ],
+  "evidenceType": "published_findings"
+}

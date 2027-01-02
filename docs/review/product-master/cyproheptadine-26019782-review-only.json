@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26019782/",
+  "study": "Beneficial effect of cyproheptadine on body mass index in undernourished children: a randomized controlled trial.",
+  "population": "77 evaluable children with mild to moderate undernutrition",
+  "comparison": "Cyproheptadine plus multivitamin vs multivitamin",
+  "outcome": "BMI at eight weeks",
+  "effect": {
+    "summary": "Higher BMI in the cyproheptadine arm."
+  },
+  "certainty": null,
+  "limitsFa": "ترکیبات همراه محصول باید جداگانه تطبیق داده شوند. این پیامد معادل رشد قدی نیست.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:rasip-raha"
+  ],
+  "evidenceType": "published_findings"
+}

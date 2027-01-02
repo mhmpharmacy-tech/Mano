@@ -1,0 +1,16 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://www.cochrane.org/evidence/CD007094_honey-acute-cough-children",
+  "outcomeFa": "مرور شش کارآزمایی در ۸۹۹ کودک ۱۲ ماه تا ۱۸ ساله: عسل احتمالاً در کوتاه‌مدت علائم سرفه حاد را در قیاس با عدم درمان کاهش می‌دهد.",
+  "limitsFa": "مطالعه عسل معادل کارآزمایی شربت ترکیبی نیست. غلظت عسل، دوز یا سن مجاز شربت از پژوهش استخراج نشود.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:pelargin-kids",
+    "family:pediabest-cough",
+    "family:zingavish-artiman",
+    "family:aras-co-night-60",
+    "family:thymex-plus-irandarouk-140"
+  ]
+}

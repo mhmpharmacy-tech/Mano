@@ -1,0 +1,40 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25104162/",
+  "study": "Systematic review and meta-analysis of randomized trials; abstract review",
+  "population": "Children aged 4–23 months",
+  "comparison": "Daily oral iron supplementation vs control",
+  "outcome": "Anaemia (not restricted to iron deficiency anaemia)",
+  "effect": {
+    "measure": "RR",
+    "estimate": 0.61,
+    "ci95": [
+      0.5,
+      0.74
+    ],
+    "trials": 17,
+    "n": 4825
+  },
+  "certainty": null,
+  "safety": {
+    "outcome": "vomiting",
+    "measure": "RR",
+    "estimate": 1.38,
+    "ci95": [
+      1.1,
+      1.73
+    ]
+  },
+  "limitsFa": "فقط شواهد عمومی مکمل آهن است؛ مزیت فناوری لیپوزومال یا سوکروزومیال و هم‌ارزی قطره‌ها اثبات نمی‌شود. سن مطالعه به معنی سن مجاز محصول نیست.",
+  "limits": "Class context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "base:bsk-liposofer",
+    "base:pharmanutra-sideral-gocce",
+    "base:eurhovital-ferrokids",
+    "base:abidi-ferro-fort-children",
+    "base:intrapharm-fefol-kids",
+    "base:freshmorning-lipoferrous",
+    "family:pediabest-iron",
+    "family:vitabiotics-wellbaby-iron-30"
+  ]
+}

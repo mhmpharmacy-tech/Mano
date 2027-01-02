@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27958643/",
+  "outcomeFa": "در ۱۱ کارآزمایی فرمول پس از ترخیص در برابر فرمول استاندارد نوزاد ترم، اثر یکنواختی بر رشد تا ۱۲ تا ۱۸ ماه پس از موعد ترم دیده نشد.",
+  "limitsFa": "گروه فرمول نارس با انرژی بیشتر جداست. شواهد دسته محصول است، نه تأیید نسخه ایران یا ضرورت مصرف. شناسه قدیمی نئوشور ۴۰۰ ملاک وزن نیست؛ رکورد ۳۷۰ گرمی حفظ شود.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:aptamil-pdf-400",
+    "family:similac-neosure-400"
+  ]
+}

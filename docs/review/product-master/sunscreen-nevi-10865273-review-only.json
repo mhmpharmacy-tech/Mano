@@ -1,0 +1,21 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10865273/",
+  "linkedProfileKeys": [
+    "family:ardene-solaris-newgen-kids-100",
+    "family:babyskin-kids-sun-35-50"
+  ],
+  "certainty": null,
+  "brandGrade": null,
+  "evidenceType": "randomized_trial",
+  "population": "Vancouver grades 1 and 4; 458 randomized, analysis restricted to 309 white children with data.",
+  "scope": "Category context only. Not a comparison of Iranian products, SPF values, UVA grades or age eligibility.",
+  "outcome": "New melanocytic nevi over 3 years, broad-spectrum SPF 30 supplied with instructions versus no supply or advice",
+  "effect": {
+    "medianIntervention": 24,
+    "medianControl": 28,
+    "p": 0.048,
+    "ci": null
+  },
+  "limitations": "Post-randomization exclusions; effect varied by freckling. Not melanoma incidence. No extrapolation to infants."
+}

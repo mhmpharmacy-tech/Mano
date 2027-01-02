@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/14630756/",
+  "study": "Clinical efficacy of three common treatments in acute otitis externa in primary care: randomised controlled trial.",
+  "population": "213 adults with acute otitis externa",
+  "comparison": "Steroid plus acetic acid vs acetic acid alone or steroid plus antibiotic",
+  "outcome": "Symptom duration and clinical recovery",
+  "effect": {
+    "summary": "Steroid-containing drops performed better than acetic acid alone."
+  },
+  "certainty": null,
+  "limitsFa": "شواهد گروه دارویی در بزرگسالان است. نوع کورتون و فرمول محلی تأیید نشده‌اند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:otisept-sina-10"
+  ],
+  "evidenceType": "published_findings"
+}
