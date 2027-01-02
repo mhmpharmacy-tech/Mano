@@ -6117,7 +6117,18 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ملاتونین",
+          "2.3 mg",
+          "هر 1 mL"
+        ],
+        [
+          "ویتامین B6 (پیریدوکسین هیدروکلراید)",
+          "4.8 mg",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -6243,6 +6254,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "sleep"
+      },
+      "amountReview": {
+        "status": "retailer_report_review_only",
+        "sources": [
+          "https://darunet.com/product/kharazmi-melatonin-vitamin-b6/",
+          "https://ebneyamin.ir/shop-2/page/19/?per_page=25&shop_view=list&stock_status=onsale"
+        ],
+        "approvalGranted": false,
+        "noteFa": "مقدار گزارش‌شده در دو منبع؛ نه دوز کودک. تطبیق برچسب لازم است."
       }
     },
     "base:amivital-melatonin-25": {
@@ -6814,7 +6834,31 @@
         "reportedCompositionFa": "زینک اکساید، بنزیل الکل، لانولین",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
-        "compositionReference": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%AA%D8%B1%D9%85%DB%8C%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%88%D8%AF%D9%88%DA%A9%D8%B1%D9%85-sudocrem-%D8%AD%D8%AC%D9%85-125-%DA%AF%D8%B1%D9%85/"
+        "compositionReference": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%AA%D8%B1%D9%85%DB%8C%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%88%D8%AF%D9%88%DA%A9%D8%B1%D9%85-sudocrem-%D8%AD%D8%AC%D9%85-125-%DA%AF%D8%B1%D9%85/",
+        "quantitativeFormulaVariants": {
+          "currentUK": {
+            "source": "https://www.medicines.org.uk/emc/product/8860/smpc",
+            "percentWW": {
+              "Zinc oxide": 15.29,
+              "Benzyl alcohol": 0.39,
+              "Benzyl benzoate": 1.02,
+              "Benzyl cinnamate": 0.15,
+              "Lanolin": 4.02
+            }
+          },
+          "olderReported": {
+            "source": "https://www.chemist.net/media/catalog/product/file/Sudocrem_Antiseptic_Healing_Cream_ds88_1.pdf",
+            "percentWW": {
+              "Zinc oxide": 15.25,
+              "Benzyl alcohol": 0.39,
+              "Benzyl benzoate": 1.01,
+              "Benzyl cinnamate": 0.15,
+              "Lanolin": 4
+            }
+          },
+          "requiresPackCheck": true,
+          "approvalGranted": false
+        }
       },
       "administrationReview": {
         "status": "catalog_transcription_only",
