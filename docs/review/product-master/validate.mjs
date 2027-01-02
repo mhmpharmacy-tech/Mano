@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
@@ -23,6 +23,36 @@ for (const [key, record] of records) {
   }
   if (record.amountReview?.approvalGranted || record.sourceReview?.approvalGranted)
     errors.push(key + ': review cannot grant approval');
+}
+const sources = new Map();
+for (const file of readdirSync(here)) {
+  if (!file.endsWith('.json') || file === 'records.json') continue;
+  const id = file.slice(0, -5);
+  const source = JSON.parse(readFileSync(join(here, file), 'utf8'));
+  sources.set(id, source);
+  // Older reviews only have forward references.
+  if (!Object.hasOwn(source, 'linkedProfileKeys')) continue;
+  const keys = source.linkedProfileKeys;
+  if (!Array.isArray(keys) || !keys.length || new Set(keys).size !== keys.length) {
+    errors.push(id + ': invalid linkedProfileKeys');
+    continue;
+  }
+  for (const key of keys) {
+    const ids = master.records[key]?.evidenceIds;
+    if (!Array.isArray(ids) || !ids.includes(id)) errors.push(id + ': missing reference from ' + key);
+  }
+}
+for (const [key, record] of records) {
+  const ids = record.evidenceIds;
+  if (!Array.isArray(ids) || new Set(ids).size !== ids.length) {
+    errors.push(key + ': invalid or duplicate evidenceIds');
+    continue;
+  }
+  for (const id of ids) {
+    if (!sources.has(id)) errors.push(key + ': unknown evidence ' + id);
+    const keys = sources.get(id)?.linkedProfileKeys;
+    if (Array.isArray(keys) && !keys.includes(key)) errors.push(key + ': absent from ' + id);
+  }
 }
 if (process.argv[2]) {
   const baseline = JSON.parse(readFileSync(process.argv[2], 'utf8'));

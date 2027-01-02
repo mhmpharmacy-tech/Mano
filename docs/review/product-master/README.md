@@ -14,4 +14,4 @@ Next: complete source verification and applicable missing fields across all six 
 
 ## Review integrity
 
-Run `node docs/review/product-master/validate.mjs src/data/clinical-rules/catalog-reference-profiles.json` against the pinned baseline checkout. The check covers active-key coverage, tuple shape and review-only approval flags. It does not validate clinical accuracy. Composition transcription retains partial-composition flags. BioGaia US evidence is a foreign-label lead only; match the Iranian pack before approval.
+Run `node docs/review/product-master/validate.mjs src/data/clinical-rules/catalog-reference-profiles.json` against the pinned baseline checkout. The check covers active-key coverage, tuple shape, review-only approval flags, evidence file existence, duplicate evidence IDs and reciprocal links where linkedProfileKeys is present. It does not validate clinical accuracy. Composition transcription retains partial-composition flags. BioGaia US evidence is a foreign-label lead only; match the Iranian pack before approval.

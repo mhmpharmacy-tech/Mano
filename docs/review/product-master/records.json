@@ -34660,7 +34660,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:salbutamol-kharazmi-120",
@@ -34827,7 +34829,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "edition_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "edition": {
         "key": "family:salbudic-caspian-120",
         "pack": "120 میلی‌لیتر",
@@ -35006,7 +35010,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:salbutamol-emad-120",
@@ -75717,7 +75723,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "اکسیر",
       "amountReview": {
@@ -75779,7 +75787,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "البرز دارو",
       "amountReview": {
@@ -75841,7 +75851,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-salbutamol-10342550-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "داروسازی رها اصفهان",
       "amountReview": {
