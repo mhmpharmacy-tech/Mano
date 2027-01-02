@@ -375,7 +375,20 @@
         "reportedCompositionFa": "مولتی‌ویتامین + مواد معدنی + عصاره انگور"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس"
+      "authorizationHolderReported": "تحت لیسانس Vitapharmed سوئیس",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-multivitamin-liquid",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تکمیل دریافت تغذیه‌ای در صورت نیاز"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "تکمیل دریافت تغذیه‌ای در صورت نیاز؛ شواهد عمومی مولتی‌ویتامین‌ها به این فرمول تجاری یا ادعای افزایش قد و اشتها تعمیم داده نمی‌شود."
+      }
     },
     "base:eurhovital-kinder-multivitamin": {
       "group": "supplement",
@@ -495,6 +508,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "ویتامین A",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-baby-juice",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
       }
     },
     "base:alhavi-vitokid": {
@@ -597,6 +621,17 @@
         "comparisonGroupFa": "مولتی‌ویتامین کودکان (به‌همراه یا بدون زینک/آهن)",
         "reportedCompositionFa": "مولتی‌ویتامین کودکان (حاوی ویتامین‌های A تا E طبق بروشور)",
         "referenceLead": "https://statics.darukade.com/Images/Products/1257386732202341611.jpg"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-vitokid",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
       }
     },
     "base:meyer-mim-drops": {
@@ -638,6 +673,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/Mim-Drops-Meyer-2.jpg",
         "reportedCompositionFa": "ویتامین‌های A، D3، C، B1، B2، B6، B12، آهن و روی (مقادیر دقیق نیازمند تطبیق برچسب)",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
       }
     },
     "base:meyer-mim-syrup": {
@@ -683,6 +729,17 @@
         "referenceLead": "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/",
         "reportedCompositionFa": "آهن (فریک آمونیوم سیترات) + روی (زینک) + مس + سلنیوم + ید، ویتامین‌های گروه B و عصاره بابونه، مقادیر دقیق میلی‌گرمی در هر ۵ میلی‌لیتر در برچسب فارسی جعبه باید کنترل شود",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-syrup",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -710,7 +767,18 @@
         "reportedCompositionFa": "زینک (روی) + ویتامین‌های A، D3، E، C و گروه B (B1، B6، بیوتین، فولیک اسید)، برخی منابع به وجود کلسیم و آهن نیز اشاره دارند (نیازمند تطبیق جدول فارسی جعبه)"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "آریا داروساز (سندروس)"
+      "authorizationHolderReported": "آریا داروساز (سندروس)",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:sandrous-multivitamin-zinc",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
+      }
     },
     "base:bsk-liposofer": {
       "group": "supplement",
@@ -761,6 +829,20 @@
         "storageFa": "طبق سازنده زیر ۲۵ درجه و دور از نور و رطوبت.",
         "formFa": "قطره خوراکی",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bsk-liposofer",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "base:pharmanutra-sideral-gocce": {
@@ -808,6 +890,17 @@
         "comparisonGroupFa": "مکمل آهن خوراکی کودکان (قطره، شربت و فرم‌های لیپوزومال/سوکروزومیال)",
         "reportedCompositionFa": "آهن سوکروزومیال / پیروفسفات (عنصری) — 7 mg / 1 mL (حدود 0.7 mg در هر قطره)",
         "referenceLead": "https://digionlinepharmacy.com/product/sideral-gocce/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pharmanutra-sideral-gocce",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی مکمل‌های آهن و تمایز اشکال مختلف",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر."
       }
     },
     "base:eurhovital-ferrokids": {
@@ -929,6 +1022,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
         "referenceLead": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81-2/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kimiakala-lipiferr-forte",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "base:abidi-ferro-fort-children": {
@@ -985,6 +1092,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن لیپوزومال",
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2022/04/Dr.Abidi-CHC-Ferrofort-Children-001221-V01-1.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:abidi-ferro-fort-children",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "base:intrapharm-fefol-kids": {
@@ -1064,7 +1185,18 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "هگمتان داروی غرب"
+      "authorizationHolderReported": "هگمتان داروی غرب",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:freshmorning-lipoferrous",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی مکمل‌های آهن و تمایز اشکال مختلف",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر."
+      }
     },
     "base:vivakids-ferosis-liposomal": {
       "group": "supplement",
@@ -1132,6 +1264,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "آهن لیپوزومال (فریک پیروفسفات میکرونایزد، عنصری)، اسید فولیک (ویتامین B9)، ویتامین B12",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی مکمل‌های آهن و تمایز اشکال مختلف",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر."
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -1289,6 +1432,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "زینک (روی)",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-zinc-plus",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
       }
     },
     "base:alhavi-neo-zinc": {
@@ -1346,6 +1500,17 @@
         "comparisonGroupFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
         "reportedCompositionFa": "زینک گلوکونات خوراکی کودکان",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/163632104232026113041.webp"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-neo-zinc",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
       }
     },
     "base:alborzdarou-zinc-sulfate": {
@@ -1398,6 +1563,17 @@
         "comparisonGroupFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
         "reportedCompositionFa": "زینک المنتال (به‌فرم زینک سولفات هپتاهیدرات) — 5 mg / 5 mL",
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/شربت-زینک-سولفات-البرز-دارو-120-میلی-لیتر-2.jpg"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alborzdarou-zinc-sulfate",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
       }
     },
     "base:razak-zinc-sulfate-5": {
@@ -1445,7 +1621,18 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "لابراتوارهای رازک"
+      "authorizationHolderReported": "لابراتوارهای رازک",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:razak-zinc-sulfate-5",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
+      }
     },
     "base:razak-zinc-sulfate-10": {
       "group": "supplement",
@@ -1480,7 +1667,18 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "لابراتوارهای رازک"
+      "authorizationHolderReported": "لابراتوارهای رازک",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:razak-zinc-sulfate-10",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
+      }
     },
     "base:abyan-liqo-zinc": {
       "group": "supplement",
@@ -1532,6 +1730,17 @@
         "comparisonGroupFa": "مکمل زینک (روی) مایع کودکان — سولفات، گلوکونات و زینک پلاس",
         "reportedCompositionFa": "زینک المنتال (به‌فرم زینک گلوکونات) — 5 mg / 5 mL",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Liqo-Zinc3.webp"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:abyan-liqo-zinc",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
       }
     },
     "base:hihealth-zinc-sulfate-drops": {
@@ -1567,7 +1776,18 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "دارو سلامت فارمد (برند های هلث)"
+      "authorizationHolderReported": "دارو سلامت فارمد (برند های هلث)",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hihealth-zinc-sulfate-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی زینک و تفاوت غلظت‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "مرجع بین‌المللی ایمنی زینک خوراکی اطفال در تغذیه و حمایت دوره اسهال حاد؛ تفکیک دقیق غلظت‌های ۵ و ۱۰ میلی‌گرم در ۵ میلی‌لیتر."
+      }
     },
     "base:alhavi-adokid": {
       "group": "supplement",
@@ -1605,7 +1825,18 @@
         "reportedCompositionFa": "ویتامین A و ویتامین D3 خوراکی کودکان"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "داروسازی الحاوی"
+      "authorizationHolderReported": "داروسازی الحاوی",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-adokid",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
+      }
     },
     "base:eurhovital-ad-drops": {
       "group": "supplement",
@@ -1662,6 +1893,17 @@
         "comparisonGroupFa": "قطره خوراکی ویتامین A+D کودکان",
         "reportedCompositionFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D3 — 400 IU / 1 mL",
         "referenceLead": "https://statics.darukade.com/Images/Products/125372174820241121.jpg"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-ad-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
       }
     },
     "base:vivakids-ad-drops": {
@@ -1727,6 +1969,19 @@
         "comparisonGroupFa": "مکمل ویتامین A و D3؛ مرجع اولیه",
         "reportedCompositionFa": "ویتامین A + ویتامین D3",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/hh-1329.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-ad-drops",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تأمین نیاز تغذیه‌ای طبق برنامه محلی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "تأمین نیاز تغذیه‌ای و پیشگیری طبق برنامه محلی، نه درمان خودکار کمبود و نه توصیه عمومی به همه شیرخواران."
       }
     },
     "base:pediabest-ad-drops": {
@@ -1764,6 +2019,17 @@
         "approvalGranted": false,
         "event": "opening",
         "requiresPackCheck": true
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-ad-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
       }
     },
     "base:hihealth-camvit-ad": {
@@ -1826,6 +2092,17 @@
         "comparisonGroupFa": "قطره خوراکی ویتامین A+D کودکان",
         "reportedCompositionFa": "ویتامین A — 1500 IU / 1 mL، ویتامین D — 400 IU / 1 mL",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/12/1648322009220259931.webp"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hihealth-camvit-ad",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
       }
     },
     "base:hegmatan-ad-drops": {
@@ -1853,7 +2130,18 @@
         "reportedCompositionFa": "ویتامین A و ویتامین D3 (مقدار دقیق نیازمند تطبیق برچسب بسته)"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "هگمتان داروی غرب"
+      "authorizationHolderReported": "هگمتان داروی غرب",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hegmatan-ad-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
+      }
     },
     "base:kharazmi-adsol": {
       "group": "supplement",
@@ -1910,6 +2198,17 @@
         "comparisonGroupFa": "قطره خوراکی ویتامین A+D کودکان",
         "reportedCompositionFa": "ویتامین A — 1500 IU / 1 mL (25 قطره)، ویتامین D3 — 400 IU / 1 mL (25 قطره)",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_ADSOL_30ml_Pharmacy_V00.pdf"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-adsol",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز شواهد ویتامین D از ترکیب A+D",
+        "scope": "not_an_indication",
+        "contextFa": "شواهد مکمل‌یاری ویتامین D و ایمنی دریافت ویتامین A و D در شیرخواران؛ توصیه ویتامین D به معنی نیاز خودکار به ترکیب A+D یا تأیید فرآورده‌های ایران نیست."
       }
     },
     "base:dayonix-kidssi-ad": {
@@ -1972,6 +2271,19 @@
         "comparisonGroupFa": "مکمل ویتامین A و D3؛ مرجع اولیه",
         "reportedCompositionFa": "ویتامین A + ویتامین D3",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Dayonix-Kidssi-AD-Drops.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:dayonix-kidssi-ad",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تأمین نیاز تغذیه‌ای طبق برنامه محلی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "تأمین نیاز تغذیه‌ای و پیشگیری طبق برنامه محلی، نه درمان خودکار کمبود و نه توصیه عمومی به همه شیرخواران."
       }
     },
     "base:zisttakhmir-pedilact": {
@@ -2023,6 +2335,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "لاکتوباسیلوس روتری، لاکتوباسیلوس رامنوسوس، بیفیدوباکتریوم اینفنتیس، فروکتوالیگوساکارید (FOS)",
         "referenceLead": "https://digionlinepharmacy.com/product/pedilact/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-pedilact",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:zisttakhmir-kidilact": {
@@ -2072,6 +2395,17 @@
         "referenceLead": "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
         "reportedCompositionFa": "۱۰ سویه پروبیوتیک (لاکتوباسیلوس‌ها، بیفیدوباکتریوم‌ها و استرپتوکوکوس ترموفیلوس)، فروکتوالیگوساکارید (FOS)",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidilact",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:zisttakhmir-kidilact-zinc": {
@@ -2129,6 +2463,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "زینک گلوکونات",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidilact-zinc",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:zisttakhmir-kidiguard": {
@@ -2174,6 +2519,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "پروبیوتیک دهانی Streptococcus salivarius K12",
         "referenceLead": "https://daroubank.com/product/کیدی-گارد-زیست-تخمیر/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidiguard",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:biogaia-drops": {
@@ -2229,6 +2585,17 @@
           "inUse": "پس از بازشدن/آماده‌سازی: طبق راهنمای سازنده، دمای اتاق پایدار و دور از گرما یا سرمای شدید؛ تعمیم به بسته ایران بدون تطبیق مجاز نیست.",
           "discard": "مهلت دورریختن: تا سه ماه پس از بازشدن طبق راهنمای سازنده برای Baby Drops؛ برچسب بسته ایرانی باید تطبیق داده شود."
         }
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biogaia-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "محدودیت تعمیم شواهد کولیک",
+        "scope": "not_an_indication",
+        "contextFa": "هویت گزارش‌شده نسخه معمولی؛ شواهد کولیک وابسته به سویه و جمعیت مطالعه است. توصیه عمومی برای همه شیرخواران یا همه اختلالات گوارشی تأیید نشده."
       }
     },
     "base:takgene-biolact": {
@@ -2276,6 +2643,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "لاکتوباسیلوس روتری (گزارش حدود ۱ میلیارد CFU در دوز مصرفی)، پایه روغنی (روغن MCT و روغن آفتابگردان)",
         "referenceLead": "https://sabads.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A8%D8%A7%DB%8C%D9%88-%D9%84%D8%A7%DA%A9%D8%AA-%D8%AA%DA%A9-%DA%98%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:takgene-biolact",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:takgene-biokid": {
@@ -2323,6 +2701,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "بیفیدوباکتریوم لاکتیس",
         "referenceLead": "https://www.davacenter.com/product/takgene-bio-kid-no-15/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:takgene-biokid",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:gmp-prokid-drops": {
@@ -2364,6 +2753,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "لاکتوباسیلوس روتری",
         "referenceLead": "https://sabads.com/product/gostaresh-milad-pharmed-prokid-oral-drops-15ml/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-prokid-drops",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:gmp-prokid-sachet": {
@@ -2409,6 +2809,17 @@
         "referenceLead": "https://daroozhi.com/brand/gostaresh-milad-pharmed/",
         "reportedCompositionFa": "سویه‌های پروبیوتیک (جزئیات سویه‌ها نیازمند تطبیق برچسب)",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-prokid-sachet",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:gmp-protect-pouya": {
@@ -2456,6 +2867,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "لاکتوباسیلوس رامنوسوس (بیش از ۱ میلیارد CFU در دوز مصرفی)، پری‌بیوتیک",
         "referenceLead": "https://daroomaroo.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%BE%D8%B1%D9%88%D8%AA%DA%A9%D8%AA-%D9%BE%D9%88%DB%8C%D8%A7-15-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-protect-pouya-15-ml-drop/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-protect-pouya",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:parsilact-kidiflora": {
@@ -2509,6 +2931,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "لاکتوباسیلوس روتری",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:parsilact-kidiflora",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تطبیق سویه و مقدار ساشه با برچسب",
+        "scope": "not_an_indication",
+        "contextFa": "سازنده گونه L. reuteri و ۱۰۰ میلیون CFU در هر ساشه را در متن نمایه‌شده گزارش می‌کند؛ متن مستقیم صفحه در دسترس نبود. این اطلاعات اثبات شناسه سویه، مقدار زنده در پایان عمر قفسه‌ای یا اثربخشی محصول نیست."
       }
     },
     "base:yomogi-capsule": {
@@ -2556,6 +2989,17 @@
         "comparisonGroupFa": "پروبیوتیک‌ها و سین‌بیوتیک‌های اطفال (قطره، ساشه و کپسول مخمری/باکتریایی)",
         "reportedCompositionFa": "ساکارومایسس بولاردی (مخمر پروبیوتیک زنده خشک‌شده)",
         "referenceLead": "https://darunex.com/product/yomogi-irianic-capsule/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:yomogi-capsule",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و جمعیت مطالعه پروبیوتیک",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی شواهد و ایمنی پروبیوتیک‌ها بر اساس سویه، اندیکاسیون، جمعیت مطالعه و فرمولاسیون؛ وجود نام گونه یا CFU بالا به تنهایی اثربخشی یک برند را ثابت نمی‌کند."
       }
     },
     "base:eurhovital-omega3-plus": {
@@ -2644,6 +3088,17 @@
         "comparisonGroupFa": "امگا ۳ و ویتامین‌ها",
         "reportedCompositionFa": "روغن ماهی (EPA و DHA) + ویتامین‌های A، D و E",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/10/396cee67e95c504f1f9ff426548b8b8a686bfd8f_1663512695.webp"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-omega3-plus",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ترکیب روغن ماهی و ویتامین‌ها",
+        "scope": "not_an_indication",
+        "contextFa": "ترکیبات گزارش‌شده روغن ماهی و ویتامین‌های A، D و E؛ نسخه ایرانی از لحاظ کمی تأیید نشده است."
       }
     },
     "base:eurhovital-omega3-zinc-kids": {
@@ -2821,6 +3276,17 @@
         "comparisonGroupFa": "امگا ۳ پدیابست لیمویی، ۱۵۰ میلی‌لیتر",
         "reportedCompositionFa": "کل امگا ۳ — 700 mg / 5 mL، EPA — 360 mg / 5 mL، DHA — 240 mg / 5 mL",
         "referenceLead": "https://multikade.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%84%DB%8C%D9%85%D9%88-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA-150-%D9%85%DB%8C%D9%84/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-omega3",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز روغن ماهی و DHA",
+        "scope": "not_an_indication",
+        "contextFa": "برند برای این مدل DHA حاصل از روغن ماهی و ویتامین‌های محلول در چربی را معرفی می‌کند. مقدار روغن ماهی، مجموع امگا ۳، EPA و DHA در شواهد قابل بررسی این مدل مشخص نشد."
       }
     },
     "base:eternivit-omega3": {
@@ -2878,6 +3344,17 @@
         "comparisonGroupFa": "امگا ۳ اترنیویت پرتقالی، ۱۵۰ میلی‌لیتر",
         "reportedCompositionFa": "کل امگا ۳ — 700 mg / 5 mL، EPA — 360 mg / 5 mL، DHA — 240 mg / 5 mL",
         "referenceLead": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D9%85%DA%AF%D8%A7-3-%D8%A7%D8%AA%D8%B1%D9%86%DB%8C%D9%88%DB%8C%D8%AA-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eternivit-omega3",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تفکیک امگا ۳ از EPA و DHA",
+        "scope": "not_an_indication",
+        "contextFa": "جدول برند در هر ۵ میلی‌لیتر ۷۰۰ میلی‌گرم امگا ۳، ۳۶۰ میلی‌گرم EPA و ۲۴۰ میلی‌گرم DHA ذکر می‌کند. مجموع دو جزء ۶۰۰ میلی‌گرم است. جرم کل روغن ماهی در این جدول درج نشده است."
       }
     },
     "base:vitabiotics-osteocare": {
@@ -2997,6 +3474,19 @@
         "approvalGranted": false,
         "formFa": "شربت خوراکی",
         "storageFa": "در دمای کمتر از ۲۵ درجه سانتی‌گراد در محل خشک و دور از دسترس کودکان نگهداری شود."
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-osteo-juice",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه استخوان، نه افزایش قد"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "مکمل تغذیه‌ای استخوان؛ ترکیب کمی ایرانی هنوز تأیید نشده است؛ افزایش قد نهایی اثبات نشده است."
       }
     },
     "base:kharazmi-calcicare": {
@@ -3045,7 +3535,18 @@
         "reportedCompositionFa": "کلسیم، منیزیم، زینک و ویتامین D3"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-calcicare",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "تمایز کلسیم عنصری و نمک کلسیم",
+        "scope": "not_an_indication",
+        "contextFa": "بررسی داروساز برای استئوکر، کلسی‌کر و استئوکینون. مقدار کلسیم عنصری، نوع نمک، حجم مرجع و ترکیبات همراه باید برای هر بطری جداگانه ثبت شوند."
+      }
     },
     "base:vitalogic-osteo-wellchild": {
       "group": "supplement",
@@ -3365,6 +3866,17 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "ملاتونین، عصاره بادرنجبویه (Melissa officinalis)، عصاره گل ساعتی (Passiflora incarnata)",
         "completeFormulaVerified": false
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-sleep",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
       }
     },
     "base:arsham-baby-sleep": {
@@ -3412,7 +3924,18 @@
         }
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "آرشام دارو"
+      "authorizationHolderReported": "آرشام دارو",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:arsham-baby-sleep",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
+      }
     },
     "base:kharazmi-meldox": {
       "group": "supplement",
@@ -3460,6 +3983,17 @@
         "comparisonGroupFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
         "reportedCompositionFa": "ملاتونین و ویتامین B6",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/10/Kharazmi-Melatonin-And-Vitamin-B6-Oral-Drops.jpg"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-meldox",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
       }
     },
     "base:amivital-melatonin-25": {
@@ -3487,7 +4021,18 @@
         "reportedCompositionFa": "ملاتونین (دوزهای ۱، ۲.۵ و ۵ میلی‌گرم در بازار موجود؛ نیازمند تطبیق برچسب)"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "داروسازی امین (برند امی‌ویتال)"
+      "authorizationHolderReported": "داروسازی امین (برند امی‌ویتال)",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:amivital-melatonin-25",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
+      }
     },
     "base:vitaviva-melatonight": {
       "group": "supplement",
@@ -3544,6 +4089,17 @@
         "comparisonGroupFa": "فرآورده‌های خواب کودکان — ملاتونین و شربت‌های آرام‌بخش گیاهی",
         "reportedCompositionFa": "ملاتونین — 1 mg / 1 mL",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2025/08/Vitaviva-Melatonight-Drop-30.webp"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vitaviva-melatonight",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
+        "scope": "not_an_indication",
+        "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
       }
     },
     "base:irox-nappy-cream-10": {
@@ -4049,6 +4605,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://asamdaroo.com/product/nutricia-aptamil-1milk-powder-400g/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:aptamil-2": {
@@ -4097,6 +4666,19 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-2",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:aptamil-3": {
@@ -4142,6 +4724,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://asamdaroo.com/product/nutricia-aptamil-3-milk-powder-400-g/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-3",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "نیاز تغذیه‌ای پس از ارزیابی رژیم"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک."
       }
     },
     "base:aptamil-pepti-1": {
@@ -4292,6 +4887,19 @@
           "reference": "https://rx1.ir/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%D9%88%D9%BE%D8%AA%DB%8C-%D9%BE%D8%B1%D9%88-1-400-%DA%AF%D8%B1%D9%85%DB%8C/",
           "status": "partial_external_listing"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:nan-optipro-2": {
@@ -4343,6 +4951,19 @@
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "reportedCompositionFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
         "referenceLead": "https://daroomaroo.com/wp-content/uploads/2023/11/d8b4db8cd8b1-d8aed8b4daa9-d986d8a7d986-dbb2-d8a7d988d9bed8aadb8c-d9bed8b1d988-d986d8b3d8aad984d987-d985d986d8a7d8b3d8a8-dbb6-d8aad8a7_6551782a1b67c.jpeg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-2",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:nan-optipro-3": {
@@ -4394,6 +5015,19 @@
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "reportedCompositionFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/6-1.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-3",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "نیاز تغذیه‌ای پس از ارزیابی رژیم"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک."
       }
     },
     "base:nan-ha-1": {
@@ -4497,6 +5131,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.davacenter.com/product/bebelac-1-infant-milk-formulla-metal-box/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:bebelac-2": {
@@ -4547,6 +5194,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://asamdaroo.com/product/milupa-bebelac-2-milk-powder-for-infants-from-6-months-onwards-400-g/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-2",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:bebelac-3": {
@@ -4598,6 +5258,19 @@
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "reportedCompositionFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/779.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-3",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "نیاز تغذیه‌ای پس از ارزیابی رژیم"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک."
       }
     },
     "base:bebelac-ar": {
@@ -4654,6 +5327,19 @@
         "compositionReference": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1-%C2%A0-400-%DA%AF%D8%B1%D9%85/product_10390510",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-ar",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برگشت شیر در موارد منتخب تحت نظر متخصص"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است."
       }
     },
     "base:bebelac-lf": {
@@ -4711,6 +5397,19 @@
         "compositionReference": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-lf-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D9%87%D8%A7%D9%84-%D9%88-%D8%B9%D8%AF%D9%85-%D8%AA%D8%AD%D9%85%D9%84-%D9%84%D8%A7%DA%A9/",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-lf",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عدم تحمل لاکتوز با تشخیص بالینی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد."
       }
     },
     "base:bebelac-comfort": {
@@ -4834,6 +5533,19 @@
         "approvalGranted": false,
         "event": "dry_powder_opening",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-plus-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:biomil-2": {
@@ -4907,6 +5619,19 @@
         "approvalGranted": false,
         "event": "dry_powder_opening",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-2",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:biomil-soy": {
@@ -5020,6 +5745,19 @@
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "reportedCompositionFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Supramil-1-Milk-Powder-2.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:supramil-2": {
@@ -5077,6 +5815,19 @@
           "reference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
           "status": "partial_external_listing"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-2",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "base:guigoz-1": {
@@ -5128,6 +5879,19 @@
         "comparisonGroupFa": "شیر خشک معمولی نوزاد و کودک",
         "reportedCompositionFa": "فرمول شیر خشک نوزاد/کودک (ترکیبات دقیق، لاکتوز و نوع پروتئین از روی جدول ارزش غذایی قوطی کنترل شود)",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%DA%AF%DB%8C%DA%AF%D9%88%D8%B2-1-%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-Guigoz-1-Milk-Powder-3.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:guigoz-1",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:cerelac-wheat-milk": {
@@ -13087,6 +13851,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.davacenter.com/product/nestle-guigoz-2-powder-400gr/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guigoz-2-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:guigoz-3-400": {
@@ -13132,6 +13909,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.davacenter.com/product/nestle-guigoz-400gr/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guigoz-3-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "نیاز تغذیه‌ای پس از ارزیابی رژیم"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک."
       }
     },
     "family:biomil-plus-3-400": {
@@ -13177,6 +13967,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://asamdaroo.com/product/fassbel-biomil-plus-3-for-children-from-1-to-3-years-400-g/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-3-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "نیاز تغذیه‌ای پس از ارزیابی رژیم"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در صورت وجود نیاز تغذیه‌ای مشخص پس از ارزیابی رژیم کودک."
       }
     },
     "family:majan-rice-135": {
@@ -14209,6 +15012,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن + فولیک اسید + ویتامین C + B12",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/ooooo-28.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vivakids-ferosis-drops-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:kimazi-lipiferr-drops-30": {
@@ -14276,6 +15093,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن نانولیپوزومال + ویتامین B12 + فولیک اسید",
         "referenceLead": "https://kimiakalarazi.com/%D9%82%D8%B7%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%A7%DA%A9%DB%8C-%D8%A2%D9%87%D9%86-%D9%86%D8%A7%D9%86%D9%88%D9%84%DB%8C%D9%BE%D9%88%D8%B2%D9%88%D9%85%D8%A7%D9%84-%D9%84%DB%8C%D9%BE%DB%8C%D9%81/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kimazi-lipiferr-drops-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:hihealth-felip-fort-30": {
@@ -14333,6 +15164,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن لیپوزومال",
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/09/163816243482025121631.webp"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hihealth-felip-fort-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:hihealth-felip-30": {
@@ -14382,6 +15227,20 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hihealth-felip-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:shayegan-quatrekids-zinc-30": {
@@ -14462,7 +15321,21 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "سیمرغ داروی عطار"
+      "authorizationHolderReported": "سیمرغ داروی عطار",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:simorgh-ferrosomal-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      }
     },
     "family:vitabiotics-wellbaby-iron-30": {
       "group": "supplement",
@@ -14518,6 +15391,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن لیپوزومال",
         "referenceLead": "https://multikade.ir/wp-content/uploads/2024/04/IMG_1758.jpeg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-wellbaby-iron-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:pediabest-multivitamin-drops-30": {
@@ -14610,7 +15497,21 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "دارو درمان سپهر"
+      "authorizationHolderReported": "دارو درمان سپهر",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-vitaglobin-drops-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
+      }
     },
     "family:bsk-adzofer-30": {
       "group": "supplement",
@@ -14811,6 +15712,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن میکروکپسوله",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2021/06/eadeh-darou-teb-sun-actin-iron-oral-drop-30-ml-1.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:eadeh-sunactin-forte-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:vitane-kids-plus-drops-30": {
@@ -14915,6 +15830,20 @@
         "comparisonGroupFa": "مکمل ویتامین D3",
         "reportedCompositionFa": "ویتامین D3",
         "referenceLead": "https://www.davacenter.com/product/pedia-best-vitamin-d3-drop-30-ml/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-d3-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود ویتامین D",
+          "درمان کمبود ویتامین D"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
       }
     },
     "family:vitabiotics-ultra-d3-30": {
@@ -14972,6 +15901,20 @@
         "comparisonGroupFa": "مکمل ویتامین D3",
         "reportedCompositionFa": "ویتامین D3",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/بروشورقطره-اولترا-د3-1000-ویتابیوتیکس.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-ultra-d3-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود ویتامین D",
+          "درمان کمبود ویتامین D"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
       }
     },
     "family:bsk-kid3-15": {
@@ -15021,6 +15964,20 @@
         "storageFa": "زیر ۲۵ درجه، دور از نور، رطوبت، یخ‌زدگی و دسترس کودکان؛ فقط کید۳ معمولی.",
         "formFa": "قطره خوراکی",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-kid3-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود ویتامین D",
+          "درمان کمبود ویتامین D"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
       }
     },
     "family:bsk-kid3-fort-15": {
@@ -15141,6 +16098,20 @@
         "comparisonGroupFa": "مکمل ویتامین D3",
         "reportedCompositionFa": "ویتامین D3",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2019/01/Vitane-D-trol-Oral-Drops-30.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-d-trol-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود ویتامین D",
+          "درمان کمبود ویتامین D"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "پیشگیری یا درمان کمبود؛ مقدار IU در هر قطره و دریافت از سایر منابع بررسی شود."
       }
     },
     "family:vitane-immusense-30": {
@@ -24419,6 +25390,20 @@
         "comparisonGroupFa": "مکمل آهن",
         "reportedCompositionFa": "آهن لیپوزومال + فولیک اسید + ویتامین B12",
         "referenceLead": "https://darunex.com/wp-content/uploads/2024/11/25319f.webp"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-wellkid-liposomal-iron-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پیشگیری از کمبود آهن",
+          "درمان کمبود آهن"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "بررسی پیشگیری یا درمان کمبود آهن؛ مقدار آهن عنصری و اندیکاسیون باید تایید شود."
       }
     },
     "family:majan-wheat-135": {
@@ -24750,6 +25735,19 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-1-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:truvital-2-400": {
@@ -24817,6 +25815,19 @@
             "approvalGranted": false
           }
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-2-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:truvital-3-400": {
@@ -25071,6 +26082,19 @@
           "reference": "https://mer30daru.com/product/18254/fasska-biomil-plus-2-milk-powder/",
           "status": "partial_external_listing"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-2-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:biomil-lf-400": {
@@ -25116,6 +26140,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D8%B3%D8%A8%D9%84/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-lf-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عدم تحمل لاکتوز با تشخیص بالینی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد."
       }
     },
     "family:biomil-ar-400": {
@@ -25171,6 +26208,19 @@
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-Biomil-AR-3.jpg",
         "reportedCompositionFa": "پروتئین شیر و نشاسته گزارش‌شده؛ ترکیب کمی تأیید نشده",
         "compositionScope": "reported_only"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-ar-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برگشت شیر در موارد منتخب تحت نظر متخصص"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است."
       }
     },
     "family:bebjunior-400": {
@@ -25263,6 +26313,19 @@
         "comparisonGroupFa": "شیر خشک تخصصی",
         "reportedCompositionFa": "پروتئین وی، شیر بدون چربی، مالتودکسترین، MCT، لاکتوز؛ فرمول نوزاد نارس یا کم‌وزن",
         "referenceLead": "https://www.nestle.ir/fa/brands/pre-nan"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pre-nan-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه نوزاد نارس یا کم‌وزن با نظر تیم نوزادان"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان."
       }
     },
     "family:pre-aptamil-400": {
@@ -25319,6 +26382,19 @@
         "compositionReference": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-pre-aptamil/",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pre-aptamil-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه نوزاد نارس یا کم‌وزن با نظر تیم نوزادان"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان."
       }
     },
     "family:bebelac-premature-400": {
@@ -25375,6 +26451,19 @@
         "compositionReference": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D9%BE%D8%B1%D9%87-%D9%85%DA%86%D9%88%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%86%D9%88%D8%B2%D8%A7%D8%AF%D8%A7%D9%86-%D9%86%D8%A7%D8%B1/",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bebelac-premature-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه نوزاد نارس یا کم‌وزن با نظر تیم نوزادان"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "برای برخی شیرخواران نارس یا کم‌وزن با نیاز تغذیه‌ای تعیین‌شده توسط تیم نوزادان."
       }
     },
     "family:sma-pro-1-400": {
@@ -25444,6 +26533,19 @@
           "reference": "https://digionlinepharmacy.com/product/sma-pro-first-infant-milk-from-birth/",
           "status": "partial_external_listing"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-1-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:sma-pro-2-400": {
@@ -25505,6 +26607,19 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-2-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تغذیه شیرخوار متناسب با سن و دسترسی به شیر مادر یا اهدایی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول متناسب با سن برای شیرخواری که به شیر مادر یا شیر اهدایی مناسب دسترسی کافی ندارد، با رعایت نیاز فردی."
       }
     },
     "family:supramil-3-400": {
@@ -25790,6 +26905,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-ar",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برگشت شیر در موارد منتخب تحت نظر متخصص"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است."
       }
     },
     "family:alfamino-400-recall-review": {
@@ -26364,6 +27492,17 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/11/wmremove-transformed.jpeg",
         "reportedCompositionFa": "پروبیوتیک + پری‌بیوتیک؛ سویه‌ها و مقادیر نیازمند تطبیق",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-bbcare-15",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
       }
     },
     "family:zist-wellgut-d3-15": {
@@ -26392,7 +27531,18 @@
         "comparisonBasisFa": "شناسهٔ سویه، تعداد CFU و مبنای هر وعده جداگانه بررسی شوند."
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-d3-15",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      }
     },
     "family:zist-wellgut-one-15": {
       "group": "supplement",
@@ -26420,7 +27570,18 @@
         "comparisonBasisFa": "شناسهٔ سویه، تعداد CFU و مبنای هر وعده جداگانه بررسی شوند."
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "زیست تخمیر"
+      "authorizationHolderReported": "زیست تخمیر",
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-one-15",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
+      }
     },
     "family:zist-wellgut-eczema-30": {
       "group": "supplement",
@@ -26472,6 +27633,17 @@
         "referenceLead": "https://darunex.com/wp-content/uploads/2025/01/102582967920247821.jpeg",
         "reportedCompositionFa": "سه نوع پروبیوتیک + اینولین؛ شناسه سویه‌ها نیازمند تطبیق",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-eczema-30",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
       }
     },
     "family:zist-wellgut-gum-gut-30": {
@@ -26524,6 +27696,17 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/02/قرص-جویدنی-ول-گات-گام-و-گات-زیست-تخمیر-30-عددی-2.jpg",
         "reportedCompositionFa": "پروبیوتیک؛ ترکیب کامل نیازمند تطبیق",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-gum-gut-30",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
       }
     },
     "family:zist-wellgut-multi-kids-30": {
@@ -26576,6 +27759,17 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2025/02/1657282869720242321.webp",
         "reportedCompositionFa": "پروبیوتیک + ویتامین‌ها + مواد معدنی؛ مقادیر نیازمند تطبیق",
         "compositionScope": "reported_only"
+      },
+      "evidenceScopeReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zist-wellgut-multi-kids-30",
+        "sourceField": "indicationSummaryFa",
+        "reviewQuestionFa": "سویه و تعداد واحدهای زنده",
+        "scope": "not_an_indication",
+        "contextFa": "اثربخشی وابسته به سویه، CFU و اندیکاسیون است؛ هیچ ادعای درمانی اختصاصی تایید نشده."
       }
     },
     "family:eurhovital-calcikid-200": {
@@ -31101,6 +32295,19 @@
         "compositionScope": "international_reference_only",
         "completeFormulaVerified": false,
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nan-expertpro-lf",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عدم تحمل لاکتوز با تشخیص بالینی"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "در برخی موارد عدم تحمل لاکتوز با تشخیص بالینی، فرمول بدون لاکتوز ممکن است کاربرد داشته باشد."
       }
     },
     "family:sam-health-colostrum-lysine-30": {
@@ -31455,6 +32662,19 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nan-ar-iran-370",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برگشت شیر در موارد منتخب تحت نظر متخصص"
+        ],
+        "scope": "conditional_review_not_pack_approval",
+        "contextFa": "فرمول غلیظ‌شده در موارد منتخب برگشت شیر تحت نظر متخصص قابل بررسی است."
       }
     },
     "family:dayonix-irofix-forte-drops-30": {
