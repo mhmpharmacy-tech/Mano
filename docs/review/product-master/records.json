@@ -6143,7 +6143,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:vitabiotics-osteocare",
@@ -6261,7 +6263,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:eurhovital-osteo-juice",
         "status": "catalog_transcription_only",
@@ -6329,7 +6333,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:kharazmi-calcicare",
         "status": "catalog_transcription_only",
@@ -6433,7 +6439,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:vitalogic-osteo-wellchild",
@@ -6514,7 +6522,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:osteo-quinone-syrup",
@@ -6612,7 +6622,9 @@
       ],
       "strengthReported": "۵۰۰ میلی‌گرم (mg) / ۶ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "تحت لیسانس HealthAid انگلستان",
       "storageReview": {
@@ -6678,7 +6690,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://kinder.ir/l-arginine-plus-syrup/",
@@ -6767,7 +6781,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:pediabest-sleep",
@@ -6951,7 +6967,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:kharazmi-meldox",
@@ -7126,7 +7144,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:amivital-melatonin-25",
         "status": "catalog_transcription_only",
@@ -7256,7 +7276,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:vitaviva-melatonight",
@@ -24065,7 +24087,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:argibest-nutribest",
@@ -24148,7 +24172,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "storageReview": {
@@ -51183,7 +51209,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:eurhovital-calcikid-200",
@@ -51281,7 +51309,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:alltone-albone-150",
@@ -51369,7 +51399,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitane-calcisure-200",
@@ -51454,7 +51486,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vanda-bonizom-plus-150",
@@ -51524,7 +51558,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:kharazmi-calcicare-200",
@@ -51632,7 +51668,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:arian-calcipower-300",
@@ -52666,7 +52704,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:apovital-calcium-saft-150",
         "status": "catalog_transcription_only",
@@ -52760,7 +52800,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:abian-liquo-up-250",
@@ -52853,7 +52895,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) / ۳ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitamediq-tallfactor-240",
@@ -52967,7 +53011,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:buddy-baby-arginine-multi-200",
@@ -53127,7 +53173,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:eurhovital-argi-plus-200",
@@ -53223,7 +53271,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:smartymax-arginine-lysine-150",
@@ -59458,7 +59508,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:bioformula-osteokid-chocolate-200",
         "status": "catalog_transcription_only",
@@ -60078,7 +60130,92 @@
         "status": "hold_for_exact_basis_or_conflict",
         "approvalGranted": false,
         "comparisonAuthorized": false,
-        "sourceKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150"
+        "sourceKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+        "foreignManufacturerCandidate": {
+          "source": "https://www.vitabiotics.com/products/wellbaby-multi-vitamin-liquid?variant=29084131983429",
+          "audience": "pharmacist_review_only",
+          "pack": "150 mL",
+          "localPackVerified": false,
+          "comparisonAuthorized": false,
+          "limitsFa": "مبنای جدول انگلیسی، نه مقدار مصرف یا تأیید نسخه ایران.",
+          "components": [
+            [
+              "ویتامین A",
+              "133 µg RE",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین D3",
+              "10 µg",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین E",
+              "5 mg α-TE",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین C",
+              "30 mg",
+              "هر 5 mL"
+            ],
+            [
+              "B1",
+              "0.5 mg",
+              "هر 5 mL"
+            ],
+            [
+              "B2",
+              "0.8 mg",
+              "هر 5 mL"
+            ],
+            [
+              "نیاسین",
+              "6 mg NE",
+              "هر 5 mL"
+            ],
+            [
+              "B6",
+              "0.5 mg",
+              "هر 5 mL"
+            ],
+            [
+              "فولیک اسید",
+              "80 µg",
+              "هر 5 mL"
+            ],
+            [
+              "B12",
+              "1 µg",
+              "هر 5 mL"
+            ],
+            [
+              "پانتوتنیک اسید",
+              "2 mg",
+              "هر 5 mL"
+            ],
+            [
+              "آهن",
+              "4 mg",
+              "هر 5 mL"
+            ],
+            [
+              "روی",
+              "2.5 mg",
+              "هر 5 mL"
+            ],
+            [
+              "مس",
+              "150 µg",
+              "هر 5 mL"
+            ],
+            [
+              "عصاره مالت",
+              "500 mg",
+              "هر 5 mL"
+            ]
+          ]
+        }
       }
     },
     "pack:eurho-vital-fokusplus-kids-60": {
@@ -60534,7 +60671,97 @@
         "status": "hold_for_exact_basis_or_conflict",
         "approvalGranted": false,
         "comparisonAuthorized": false,
-        "sourceKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150"
+        "sourceKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+        "foreignManufacturerCandidate": {
+          "source": "https://www.vitabiotics.com/products/wellkid-multi-vitamin-liquid",
+          "audience": "pharmacist_review_only",
+          "pack": "150 mL",
+          "localPackVerified": false,
+          "comparisonAuthorized": false,
+          "limitsFa": "مبنای جدول انگلیسی، نه مقدار مصرف یا تأیید نسخه ایران.",
+          "components": [
+            [
+              "ویتامین A",
+              "200 µg RE",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین D3",
+              "10 µg",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین E",
+              "5 mg α-TE",
+              "هر 5 mL"
+            ],
+            [
+              "ویتامین C",
+              "12 mg",
+              "هر 5 mL"
+            ],
+            [
+              "B1",
+              "0.7 mg",
+              "هر 5 mL"
+            ],
+            [
+              "B2",
+              "0.8 mg",
+              "هر 5 mL"
+            ],
+            [
+              "نیاسین",
+              "8 mg NE",
+              "هر 5 mL"
+            ],
+            [
+              "B6",
+              "0.8 mg",
+              "هر 5 mL"
+            ],
+            [
+              "فولیک اسید",
+              "100 µg",
+              "هر 5 mL"
+            ],
+            [
+              "B12",
+              "2.5 µg",
+              "هر 5 mL"
+            ],
+            [
+              "پانتوتنیک اسید",
+              "2 mg",
+              "هر 5 mL"
+            ],
+            [
+              "آهن",
+              "5 mg",
+              "هر 5 mL"
+            ],
+            [
+              "روی",
+              "4 mg",
+              "هر 5 mL"
+            ],
+            [
+              "مس",
+              "150 µg",
+              "هر 5 mL"
+            ],
+            [
+              "عصاره مالت",
+              "500 mg",
+              "هر 5 mL"
+            ],
+            [
+              "ید",
+              "40 µg",
+              "هر 5 mL"
+            ]
+          ]
+        }
       }
     },
     "pack:magnum-zincomax-200": {
@@ -60638,7 +60865,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-argizink-plus-30",
@@ -65229,7 +65458,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:behestan-l-arginine-strawberry-200",
@@ -66176,7 +66407,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:kharazmi-l-arginine-peach-200",
@@ -66479,7 +66712,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bio-sleep-melatonin-180",
@@ -66551,7 +66786,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:vita-khosh-arginine-200",
         "status": "catalog_transcription_only",
@@ -66607,7 +66844,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:pediamond-three-amino",
         "status": "catalog_transcription_only",
@@ -66693,7 +66932,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "arginine-growth-41908342-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:arginine-chocolate-180",
         "status": "catalog_transcription_only",
@@ -67096,7 +67337,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:apovital-new-calciumsoft-200",
         "status": "catalog_transcription_only",
@@ -67277,7 +67520,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vivakids-calcijoy-200",
@@ -67375,7 +67620,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:kharazmi-calcium-200",
@@ -68874,7 +69121,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:osteo-healthimin-200",
         "status": "catalog_transcription_only",
@@ -73156,7 +73405,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "melatonin-insomnia-37457117-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:baby-and-dad-royal-sleep-30",
         "status": "catalog_transcription_only",
@@ -73340,7 +73591,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:alltone-allbone-liquid-200",
         "status": "catalog_transcription_only",
