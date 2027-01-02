@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16770138/",
+  "outcomeFa": "کارآزمایی کوچک با مشارکت ۳۶ والد شیرخوار مبتلا به کولیک، بر اساس ثبت والدین در دو هفته، گریه و بی‌قراری کمتری برای Natural Flow در مقایسه با بطری شاهد گزارش کرد.",
+  "limitsFa": "مطالعه سال ۲۰۰۶ روی مدل دیگری است. شاهد مستقیم برای Options+ گردن‌باریک ۱۲۰ میلی‌لیتر یا تضمین درمان کولیک نیست.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:dr-browns-options-plus-narrow-120"
+  ]
+}

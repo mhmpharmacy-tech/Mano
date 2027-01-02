@@ -7696,7 +7696,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -7760,7 +7762,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -8310,7 +8314,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-spray-aad-review-only"
+      ],
       "formReportedFa": "اسپری موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -25676,7 +25682,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cradle-cap-30828791-review-only"
+      ],
       "formReportedFa": "کرم",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -25885,7 +25893,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "شامپو",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -25975,7 +25985,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-application-22250190-review-only"
+      ],
       "formReportedFa": "رول موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -26062,7 +26074,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-application-22250190-review-only"
+      ],
       "formReportedFa": "لوسیون",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -54141,7 +54155,9 @@
       ],
       "strengthReported": "اوره ۶% گزارش‌شده",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "urea-CD012119-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "لابراتوار دکتر اخوی",
       "percentReview": {
@@ -54913,7 +54929,9 @@
       "amountsByServing": [],
       "strengthReported": "SPF30",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-spray-aad-review-only"
+      ],
       "formReportedFa": "اسپری ضدآفتاب",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "sunProtectionReview": {
@@ -55085,7 +55103,9 @@
       "amountsByServing": [],
       "strengthReported": "SPF50+",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-spray-aad-review-only"
+      ],
       "formReportedFa": "اسپری ضدآفتاب",
       "authorizationHolderReported": "سایا طب مانا",
       "sunProtectionReview": {
@@ -61594,7 +61614,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bottle-16770138-review-only"
+      ],
       "formReportedFa": "شیشه‌شیر گردن‌باریک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -71075,7 +71097,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "فوم شست‌وشو",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -71135,7 +71159,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "talc-aap-safety-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:firooz-baby-powder-120",
         "status": "catalog_transcription_only",
@@ -71195,7 +71221,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "talc-aap-safety-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:firooz-baby-powder-200",
         "status": "catalog_transcription_only",
@@ -71255,7 +71283,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cradle-cap-30828791-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:hydroderm-cradle-cap-30",
         "status": "catalog_transcription_only",
@@ -71735,7 +71765,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-suction-37856126-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:fteco-nasal-aspirator",
         "status": "catalog_transcription_only",
@@ -71802,7 +71834,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "toothbrush-plaque-32847667-review-only"
+      ],
       "formReportedFa": "مسواک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -71866,7 +71900,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "toothbrush-plaque-32847667-review-only"
+      ],
       "formReportedFa": "مسواک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -72000,7 +72036,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "mouthrinse-ada-safety-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:misswake-labubu-mouthwash-blue",
         "status": "catalog_transcription_only",
@@ -72074,7 +72112,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "mouthrinse-ada-safety-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:misswake-labubu-mouthwash-pink",
         "status": "catalog_transcription_only",
@@ -74754,7 +74794,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "urea-CD012119-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:facedoux-keratosome-urea-5-75",
         "status": "catalog_transcription_only",
@@ -74871,7 +74913,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "urea-CD012119-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:facedoux-keratosome-urea-10-75",
         "status": "catalog_transcription_only",
@@ -74988,7 +75032,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "edition_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "urea-CD012119-review-only"
+      ],
       "edition": {
         "key": "pack:facedoux-keratosome-urea-15-75",
         "pack": "۷۵ میلی‌لیتر",

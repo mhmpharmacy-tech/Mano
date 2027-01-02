@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/How-to-Choose-Safer-Personal-Care-Products.aspx",
+  "outcomeFa": "راهنمای آکادمی اطفال آمریکا پرهیز از فرآورده‌های حاوی تالک را برای کودکان توصیه می‌کند.",
+  "limitsFa": "فقط هشدار عمومی برای بررسی ترکیب برچسب است؛ به معنی آلودگی یا فراخوان این دو بسته نیست.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:firooz-baby-powder-120",
+    "pack:firooz-baby-powder-200"
+  ]
+}

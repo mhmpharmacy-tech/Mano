@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32847667/",
+  "outcomeFa": "در فراتحلیل ۹ مقاله کودکان، کاهش پلاک با مسواک برقی بیشتر از دستی بود، اما ناهمگونی بسیار بالا بود (I²=96%).",
+  "limitsFa": "مقایسه دو مدل دستی نیست. کاهش پلاک با کاهش پوسیدگی یکسان نیست؛ رتبه‌بندی یا تغییر سن مجاز مدل‌ها انجام نشود.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:babyland-kids-toothbrush-379",
+    "pack:rejoy-reborn-toothbrush-202"
+  ]
+}
