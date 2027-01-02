@@ -12198,7 +12198,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "febrile-uti-10390264-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cefixime-tehranchemie",
@@ -12285,7 +12287,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "febrile-uti-10390264-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:afaxim-afachemi",
@@ -12386,7 +12390,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "febrile-uti-10390264-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:loprax-exir",
@@ -12476,7 +12482,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "febrile-uti-10390264-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cefixigen-behestan",
@@ -12567,7 +12575,9 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clavicillin-kowsar",
@@ -12666,7 +12676,9 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clavonate-arad",
@@ -12752,7 +12764,9 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg) + ۵۷ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:coamoxiclav-jaber",
@@ -12846,7 +12860,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pertussis-15231980-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zimexir-exir",
@@ -12946,7 +12962,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pertussis-15231980-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:azithromycin-toliddaru",
@@ -13035,7 +13053,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pertussis-15231980-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:azithromycin-farabi",
@@ -19177,7 +19197,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:coamoxiclav-tehranchemie-125",
@@ -19374,7 +19396,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:coamoxiclav-shafa-125",
@@ -19460,7 +19484,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۳۱٫۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-21226577-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:coamoxiclav-afachemi-125",
