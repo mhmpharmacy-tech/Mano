@@ -11249,7 +11249,9 @@
       ],
       "strengthReported": "۲۲۷٫۵ میلی‌گرم (mg) عصاره پلارگونیوم در ۱۰۰ میلی‌لیتر (mL) (حدود 11.4 میلی‌گرم در 5 میلی‌لیتر)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "honey-CD007094-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pelargin-kids",
@@ -11315,6 +11317,14 @@
         "approvalGranted": false,
         "scope": "cough_safety",
         "contextFa": "محدودیت سنی فرآورده سرفه بسیار حساس است؛ در کودکان زیر ۴ تا ۶ سال بدون نظر پزشک مصرف نشود"
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "family:pelargin-kids",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "family:pediabest-cough": {
@@ -11348,7 +11358,10 @@
       ],
       "strengthReported": "۳۵ میلی‌گرم (mg) عصاره برگ پیچک / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only",
+        "honey-CD007094-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pediabest-cough",
@@ -11417,6 +11430,14 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "family:pediabest-cough",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "family:tylofen-exir": {
@@ -12177,7 +12198,10 @@
       ],
       "strengthReported": "۰٫۸۵ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only",
+        "honey-CD007094-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zingavish-artiman",
@@ -12243,6 +12267,14 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "family:zingavish-artiman",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "family:tussiyan-kids-goldaru": {
@@ -12411,7 +12443,9 @@
       ],
       "strengthReported": "۱۳۶٫۵ میلی‌گرم (mg) / ۳۰ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pelargonium-CD006323-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pelargin-drops",
@@ -12721,7 +12755,9 @@
       ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "اهورادارو",
       "amountReview": {
@@ -12780,7 +12816,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pedi-cough-dineh",
@@ -12888,7 +12926,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) عصاره برگ پیچک در ۵ میلی‌لیتر (mL) (همراه ویتامین‌ها)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:respovit-vitane",
@@ -24537,7 +24577,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:colicez-vitane",
@@ -47615,7 +47657,9 @@
       ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:behestan-prospan-cherry-100",
@@ -47689,7 +47733,9 @@
       ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL) (عصاره برگ عشقه)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:behestan-prospan-menthol-100",
@@ -55165,7 +55211,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only",
+        "honey-CD007094-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:aras-co-night-60",
@@ -55210,6 +55259,14 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "family:aras-co-night-60",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "family:artiman-thyme-120": {
@@ -55315,7 +55372,9 @@
       ],
       "strengthReported": "۳۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "سینا پیشگام دارو نوین",
       "amountReview": {
@@ -56617,7 +56676,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pediabest-colic-mint-30",
@@ -57797,7 +57858,9 @@
       ],
       "strengthReported": "۱۲٫۲ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pelargonium-CD006323-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "بهشاد دارو",
       "storageReview": {
@@ -57868,7 +57931,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ivy-33523253-review-only",
+        "pelargonium-CD006323-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:peliom-plus-behshad-120",
@@ -57986,7 +58052,9 @@
       ],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "thyme-ema-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "ایران داروک",
       "storageReview": {
@@ -58063,7 +58131,10 @@
       ],
       "strengthReported": "۱٫۱ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "honey-CD007094-review-only",
+        "thyme-ema-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:thymex-plus-irandarouk-140",
@@ -58121,6 +58192,14 @@
         "approvalGranted": false,
         "scope": "honey_safety_not_authorization",
         "contextFa": "عسل زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار نباید مصرف شود. این محدودیت به معنی مجوز مصرف تیمکس پلاس در یک‌سالگی نیست؛ سن مجاز به فرمولاسیون و بروشور ایران وابسته است."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "family:thymex-plus-irandarouk-140",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "family:chymublock-kimazi-5": {
@@ -61718,7 +61797,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "lactase-38426798-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:avival-pepazym-15",
         "status": "catalog_transcription_only",
@@ -64727,7 +64808,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:meyer-colicaid-30",
         "status": "catalog_transcription_only",
@@ -65030,7 +65113,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colic-CD009999-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:giah-essence-kolitic-30",
         "status": "catalog_transcription_only",
@@ -71300,7 +71385,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pelargonium-CD006323-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:pelaroka-kids-120",

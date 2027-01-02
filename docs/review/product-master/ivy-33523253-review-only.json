@@ -1,0 +1,21 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33523253/",
+  "outcomeFa": "در مرور برگ عشقه برای سرفه حاد، سه کارآزمایی تصادفی کاهش سریع‌تر شدت یا دفعات سرفه را گزارش کردند؛ اهمیت بالینی این تفاوت کوچک و نامطمئن بود.",
+  "limitsFa": "مرور شامل عصاره‌های متفاوت و فرآورده‌های ترکیبی است. استانداردسازی، هویت عصاره، سن و اثربخشی برند محلی تأیید نشده است.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:pediabest-cough",
+    "family:zingavish-artiman",
+    "family:ivoramy-kids-ahura",
+    "family:pedi-cough-dineh",
+    "family:respovit-vitane",
+    "family:behestan-prospan-cherry-100",
+    "family:behestan-prospan-menthol-100",
+    "family:sina-icough-kids-60",
+    "family:peliom-plus-behshad-120",
+    "family:aras-co-night-60"
+  ]
+}

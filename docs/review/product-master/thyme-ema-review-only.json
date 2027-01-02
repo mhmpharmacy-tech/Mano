@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+  "outcomeFa": "ارزیابی EMA در سرفه خلط‌دار ناشی از سرماخوردگی بر مصرف سنتی آویشن تکیه دارد؛ شواهد کارآزمایی بالینی کافی نیست.",
+  "limitsFa": "محدود به گیاه Thymus vulgaris یا Thymus zygis در صورت تطبیق عصاره. شامل آویشن شیرازی، اسانس و اثربخشی ترکیب با عسل نیست.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:thymex-irandarouk",
+    "family:thymex-plus-irandarouk-140"
+  ]
+}
