@@ -1,0 +1,15 @@
+name: Care mounted key bootstrap (synthetic only)
+on:
+  pull_request:
+    paths:
+      - 'infra/care-postgres-candidate/mounted-key-pilot/**'
+      - '.github/workflows/care-mounted-key-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  mounted-key-bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash infra/care-postgres-candidate/mounted-key-pilot/smoke.sh
