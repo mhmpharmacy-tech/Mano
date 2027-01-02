@@ -1,0 +1,25 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20553355/",
+  "study": "Randomized trial, 96 infants with diaper dermatitis; 91 evaluable",
+  "comparison": "Clotrimazole 1% paste vs nystatin plus zinc oxide paste",
+  "outcome": "Symptom score reduction at day 7 (primary) and day 14 (secondary)",
+  "effect": {
+    "day7": {
+      "clotrimazole": 4.5,
+      "comparator": 4.2
+    },
+    "day14": {
+      "clotrimazole": 6.1,
+      "comparator": 5.4,
+      "pForDay14Score": 0.0434
+    }
+  },
+  "limitsFa": "مطالعه روی خمیر است، نه کرم ایرانی. نتیجه روز چهاردهم ثانویه است و مجوز درمان هر سوختگی پوشک با ضدقارچ نیست.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. No local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:clotrimazole-tehranchemie-cream-15",
+    "family:clotrimazole-parsdaru-cream-15"
+  ]
+}

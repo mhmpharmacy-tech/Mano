@@ -40339,7 +40339,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-15030341-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:hydrocortisone-irandarou-cream-15",
@@ -40445,7 +40447,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-15030341-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
@@ -40551,7 +40555,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-15030341-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dermid-pouber-cream-15",
@@ -40958,7 +40964,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11923161-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:betamethasone-aburaihan-cream-15",
@@ -41052,7 +41060,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11923161-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:betazone-caspian-oint-15",
@@ -41146,7 +41156,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11923161-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:betamethasone-behsa-oint-15",
@@ -41252,7 +41264,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-11923161-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:betamethasone-behsa-cream-15",
@@ -41440,7 +41454,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-30983001-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:triamcinolone-irandarou-oint-15",
@@ -41546,7 +41562,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-30983001-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:trimizan-behvazan-oint-15",
@@ -41652,7 +41670,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-20553355-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
@@ -41752,7 +41772,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-20553355-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clotrimazole-parsdaru-cream-15",
@@ -42122,7 +42144,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "seborrhoea-2144249-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
