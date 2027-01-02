@@ -123,8 +123,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "مولتی‌ویتامین + کلسیم + آهن",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_73100364/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%87%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%C2%A0155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آهن و مولتی‌ویتامین",
+        "compositionReference": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_73100364/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%85%D9%88%D9%84%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A2%D9%87%D9%86-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%C2%A0155-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "شرکت روژین فارمد"
@@ -401,8 +408,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): برند یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید/پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بطری ملاک است.",
           "catalogDescriptorFa": "ویتامین C",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://ebneyamin.ir/Store/eurho-vital-new-kinder-multivitaminsaft-200-ml/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "بیوتین و سولفات روی",
+        "compositionReference": "https://ebneyamin.ir/Store/eurho-vital-new-kinder-multivitaminsaft-200-ml/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شربت",
@@ -833,8 +847,16 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): قطره فروکیدز یوروویتال تحت لیسانس Euro OTC Pharma آلمان و تولید شرکت حکیمان طب کار در ایران گزارش شده است؛ برچسب فیزیکی بسته و غلظت آهن المنتال پیش از مصرف بررسی شود.",
           "catalogDescriptorFa": "آهن پیروفسفات میکروکپسوله",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunet.com/product/eurho-vital-ferrokids-drops/",
+          "ingredientReview": "partial_no_dose",
+          "qualificationFa": "نوع آهن ثبت شد؛ مقدار در هر میلی‌لیتر وارد نشده است."
+        },
+        "reportedCompositionFa": "آهن پیروفسفات",
+        "compositionReference": "https://darunet.com/product/eurho-vital-ferrokids-drops/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "قطره",
@@ -996,8 +1018,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "آهن لیپوزومال",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunet.com/product/interpharm-fefol-kids-drops/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آهن",
+        "compositionReference": "https://darunet.com/product/interpharm-fefol-kids-drops/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "افق تولید دارو پارس"
@@ -2654,8 +2683,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Euro OTC Pharma آلمان و دارنده پروانه شرکت حکیمان طب کار در ایران گزارش شده است؛ به دلیل حفظ تعارض اولیه، قفل بالینی باز نمی‌شود.",
           "catalogDescriptorFa": "کل امگا ۳",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "امگا ۳ شامل EPA و DHA، روی",
+        "compositionReference": "https://hakimanteb.com/products/%D8%A8%D9%87%D8%A8%D9%88%D8%AF-%D8%B9%D9%85%D9%84%DA%A9%D8%B1%D8%AF-%D8%B4%D9%86%D8%A7%D8%AE%D8%AA%DB%8C/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شربت",
@@ -2704,8 +2740,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۱۵۵ میلی‌لیتری پرتقالی سانستول امگا ۳ به نام روژین فارمد در داروکده ثبت شده است؛ به دلیل حفظ تعارض اولیه، برچسب فیزیکی بسته بررسی شود.",
           "catalogDescriptorFa": "روغن ماهی",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunex.com/product/sunstol-omega3-syrup/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "روغن ماهی، امگا ۳ و ویتامین‌های A و D3",
+        "compositionReference": "https://darunex.com/product/sunstol-omega3-syrup/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شربت",
@@ -2868,8 +2911,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۲۰۰ میلی‌لیتری تحت لیسانس Vitabiotics انگلستان (ویتا آریا / داروسازی مداوا) در داروکده گزارش شده است؛ قفل تعارض بالینی تا تأیید جعبه فیزیکی فعال می‌ماند.",
           "catalogDescriptorFa": "کلسیم",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "کلسیم، منیزیم، روی و ویتامین D3",
+        "compositionReference": "https://drahmadipharmacy.com/product/sharbat-osteocare-vitabiotics-200-ml/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شربت",
@@ -3098,8 +3148,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی منابع (۲۰۲۶۱۲۲۴): شربت ۳۰۰ میلی‌لیتری ساخت ایران توسط شرکت آرین سلامت سینا در داروکده ثبت شده است؛ قفل تعارض تا تطبیق برچسب فیزیکی باقی می‌ماند.",
           "catalogDescriptorFa": "کلسیم",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunet.com/product/osteo-quinone-liquid/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "کلسیم و ویتامین‌های D3 و K2",
+        "compositionReference": "https://darunet.com/product/osteo-quinone-liquid/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شربت",
@@ -4574,8 +4631,14 @@
           "packFa": "400 g",
           "formFa": "پودر شیر خشک",
           "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1/",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1-%C2%A0-400-%DA%AF%D8%B1%D9%85/product_10390510",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "صمغ دانه خرنوب، لاکتوز، مالتودکسترین، روغن ماهی و روغن‌های گیاهی",
+        "compositionReference": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1-%C2%A0-400-%DA%AF%D8%B1%D9%85/product_10390510",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false
       }
     },
     "base:bebelac-lf": {
@@ -4625,8 +4688,14 @@
           "formFa": "پودر شیر خشک",
           "referenceLead": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-lf-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D9%87%D8%A7%D9%84-%D9%88-%D8%B9%D8%AF%D9%85-%D8%AA%D8%AD%D9%85%D9%84-%D9%84%D8%A7%DA%A9/",
           "reasonFa": "بدون لاکتوز بودن جایگزین فهرست مواد نیست.",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-lf-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D9%87%D8%A7%D9%84-%D9%88-%D8%B9%D8%AF%D9%85-%D8%AA%D8%AD%D9%85%D9%84-%D9%84%D8%A7%DA%A9/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "اسیدهای چرب ضروری و نوکلئوتیدها",
+        "compositionReference": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-lf-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D9%87%D8%A7%D9%84-%D9%88-%D8%B9%D8%AF%D9%85-%D8%AA%D8%AD%D9%85%D9%84-%D9%84%D8%A7%DA%A9/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false
       }
     },
     "base:bebelac-comfort": {
@@ -5748,8 +5817,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "آهن لیپوزومال",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darooshafa.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-30-%D9%85%DB%8C%D9%84-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آهن لیپوزومال",
+        "compositionReference": "https://darooshafa.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D9%87%D9%86-30-%D9%85%DB%8C%D9%84-%D9%BE%D8%AF%DB%8C%D8%A7%D8%A8%D8%B3%D8%AA/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "قطره",
       "authorizationHolderReported": "کیان سلامت پایدار"
@@ -6015,8 +6091,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "مولتی‌ویتامین و مواد معدنی + ال-لیزین + بیوفلاونوئیدهای مرکبات",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "لیزین و بیوفلاونوئیدهای مرکبات",
+        "compositionReference": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A2%D8%B3%D9%85%D8%A7%D9%88%DB%8C%D8%AA-%D9%88%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9%D8%B3-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "سوسپانسیون خوراکی",
       "authorizationHolderReported": "ویتا آریا"
@@ -10949,9 +11032,9 @@
         },
         "requiresPackCheck": true,
         "ingredientLeadFa": "بابونه، مریم‌گلی، پروویتامین B5",
-        "compositionScope": "variant_check_required",
+        "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
-        "compositionReference": "https://darumika.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AA%DB%8C-%DA%A9%DB%8C%D8%AF-dentikid-gel/",
+        "compositionReference": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
         "compositionAssessment": {
           "approvalGranted": false,
           "sourceKey": "family:dentikid-barij",
@@ -10961,8 +11044,11 @@
           "referenceLead": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
           "candidateOnlyFa": "بابونه، مریم‌گلی، پروویتامین B5",
           "reasonFa": "بسته ۵ گرمی باید مستقل از اندازه‌های دیگر بررسی شود.",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://www.davacenter.com/product/barij-dentikid-gel-5g/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "بابونه، مریم‌گلی و پروویتامین B5"
       }
     },
     "family:adt-baby-vanilla": {
@@ -11774,8 +11860,15 @@
           "sourceKey": "family:similac-neosure-400",
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): سیمیلاک نئوشور در بازارهای بین‌المللی ۳۷۰ گرم و در بسته‌بندی رایج بازار ایران ۴۰۰ گرم عرضه می‌شود؛ وزن دقیق روی قوطی فیزیکی بررسی شود.",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "DHA و AA",
+        "compositionReference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=2",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شیر خشک",
@@ -11823,8 +11916,15 @@
           "sourceKey": "family:similac-total-comfort-1-400",
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۱ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "پروتئین وی تا حدی هیدرولیزشده، DHA، AA، تائورین، کولین، آهن، لوتئین، نوکلئوتیدها و GOS",
+        "compositionReference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شیر خشک",
@@ -11872,8 +11972,15 @@
           "sourceKey": "family:similac-total-comfort-2-400",
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است. بازبینی حجم بسته (۲۰۲۶۱۲۲۴): وزن رایج سیمیلاک توتال کامفورت ۲ در دارویاب ۳۶۰ گرم گزارش شده (کلید قدیمی ۴۰۰ گرم)؛ وزن روی قوطی فیزیکی بررسی شود.",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "پروتئین وی تا حدی هیدرولیزشده، DHA، AA، تائورین، کولین، آهن، لوتئین، نوکلئوتیدها و GOS",
+        "compositionReference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReview": {
         "candidateFa": "شیر خشک",
@@ -12431,9 +12538,9 @@
         },
         "requiresPackCheck": true,
         "ingredientLeadFa": "ویتامین B5 و E",
-        "compositionScope": "variant_check_required",
+        "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
-        "compositionReference": "https://www.highshop.ir/index.aspx?act=view&fid=1250",
+        "compositionReference": "https://www.ninisalamat.com/product/397_%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
         "compositionAssessment": {
           "approvalGranted": false,
           "sourceKey": "family:firooz-shampoo-tropical",
@@ -12442,8 +12549,11 @@
           "formFa": "شامپو",
           "referenceLead": "https://firooz.com/product/%d8%b4%d8%a7%d9%85%d9%be%d9%88-%d9%88%db%8c%d8%aa%d8%a7%d9%85%db%8c%d9%86%d9%87-%da%a9%d9%88%d8%af%da%a9-%d8%a8%d8%a7-%d8%b1%d8%a7%db%8c%d8%ad%d9%87-%d9%85%db%8c%d9%88%d9%87%d9%87%d8%a7%db%8c-2/",
           "candidateOnlyFa": "ویتامین B5 و E",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://www.ninisalamat.com/product/397_%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "ویتامین‌های E و B5"
       }
     },
     "family:firooz-soap-blueberry": {
@@ -12523,7 +12633,7 @@
         ],
         "nameTermsOnly": true,
         "ingredientLeadFa": "گندم، عسل",
-        "compositionScope": "title_only",
+        "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionSourceField": "name",
         "compositionAssessment": {
@@ -12534,8 +12644,12 @@
           "formFa": "فرنی آمادهٔ مصرف",
           "referenceLead": "https://lifepulsepharma.com/product/kaleh-majan-wheat-and-honey-puree/",
           "candidateOnlyFa": "گندم، عسل",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آرد گندم و عسل",
+        "compositionReference": "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/"
       }
     },
     "family:amorax-dana-125": {
@@ -13902,8 +14016,16 @@
           "catalogNameFa": "قطره کید۳ فورت BSK — ۱۵ میلی‌لیتر؛ غلظت بر حسب میلی‌لیتر نیازمند رفع تعارض",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "ویتامین D3",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://multikade.ir/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA-%DB%B1%DB%B2%DB%B0%DB%B0%DB%B0-%D9%88%D8%A7%D8%AD%D8%AF-%D8%A8%DB%8C-%D8%A7%D8%B3-%DA%A9%DB%8C-kid3fort-drops-bsk/",
+          "ingredientReview": "partial_no_dose",
+          "qualificationFa": "غلظت بر حسب میلی‌لیتر و مقدار هر قطره جداگانه بررسی شوند."
+        },
+        "reportedCompositionFa": "ویتامین D3",
+        "compositionReference": "https://multikade.ir/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%DB%8C%D8%AF3-%D9%81%D9%88%D8%B1%D8%AA-%DB%B1%DB%B2%DB%B0%DB%B0%DB%B0-%D9%88%D8%A7%D8%AD%D8%AF-%D8%A8%DB%8C-%D8%A7%D8%B3-%DA%A9%DB%8C-kid3fort-drops-bsk/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "قطره خوراکی"
     },
@@ -21954,7 +22076,7 @@
         ],
         "nameTermsOnly": true,
         "ingredientLeadFa": "گندم",
-        "compositionScope": "title_only",
+        "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionSourceField": "name",
         "compositionAssessment": {
@@ -21965,8 +22087,12 @@
           "formFa": "فرنی",
           "referenceLead": "https://www.daromaroo.com/product/%D9%81%D8%B1%D9%86%DB%8C-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A8%D8%B9%D8%AF-%D8%A7/",
           "candidateOnlyFa": "گندم",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://asamdaroo.com/product/kale-majan-wheat-puree-135-g/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آرد گندم، برنج، ذرت و جو",
+        "compositionReference": "https://asamdaroo.com/product/kale-majan-wheat-puree-135-g/"
       }
     },
     "family:majan-almond-135": {
@@ -23364,8 +23490,14 @@
           "packFa": "400 گرم",
           "formFa": "پودر",
           "referenceLead": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7/",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://salamdaro.ir/product/nutricia-aptamil-ha1-milk/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "پروتئین هیدرولیزشده",
+        "compositionReference": "https://salamdaro.ir/product/nutricia-aptamil-ha1-milk/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false
       }
     },
     "family:biomil-plus-junior-400": {
@@ -23673,8 +23805,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "در بازبینی ۲۰۲۶۱۲۲۳ تعارض/ابهام فرمولاسیون ثبت شده است؛ تطبیق فیزیکی برچسب بسته الزامی است.",
           "catalogDescriptorFa": "Lactobacillus reuteri؛ تفاوت فرمول‌های گزارش‌شده نیازمند تطبیق",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "لاکتوباسیلوس روتری",
+        "compositionReference": "https://farabiotic.com/fa_ir/%D8%B3%D8%A7%D8%B4%D9%87-%D8%B1%D9%88%D8%AA%D9%81%D9%84%D9%88%D8%B1/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "ساشه خوراکی",
       "authorizationHolderReported": "فرا دارو فن‌آور مهر"
@@ -23710,8 +23849,16 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "Bifidobacterium lactis BB-12 + FOS",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://artabiotic.com/products/artabiotic-baby-sachets/",
+          "ingredientReview": "partial_no_dose",
+          "qualificationFa": "صفحه سازنده دو سویه و ویتامین D3 ذکر می‌کند. نسخه بسته و سویه‌ها باید تطبیق داده شوند."
+        },
+        "reportedCompositionFa": "فروکتوالیگوساکارید و ویتامین D3",
+        "compositionReference": "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "ساشه خوراکی",
       "authorizationHolderReported": "بهیان طب آرتا"
@@ -27765,8 +27912,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "فولیک اسید",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunet.com/product/alltone-folimax/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "فولیک اسید",
+        "compositionReference": "https://darunet.com/product/alltone-folimax/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "آلتون"
@@ -27910,8 +28064,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "عصاره ریشه پلارگونیوم سیدوئیدز + عصاره برگ پیچک",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A8%D9%87%D8%B4%D8%A7%D8%AF-%D8%AF%D8%A7%D8%B1%D9%88/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "عصاره ریشه پلارگونیوم سیدوئیدز و برگ پیچک",
+        "compositionReference": "https://darunet.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%BE%D9%84%DB%8C%D9%88%D9%85-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A8%D9%87%D8%B4%D8%A7%D8%AF-%D8%AF%D8%A7%D8%B1%D9%88/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "بهشاد دارو"
@@ -28355,8 +28516,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "آهن المنتال (فریک گلیسینات) + مولتی‌ویتامین + زینک",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://hpharmacy.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D8%AA%DB%8C-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D8%A7%D9%81/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آهن و روی",
+        "compositionReference": "https://hpharmacy.ir/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D9%81%D9%81%D9%88%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D9%BE%D9%84%D8%A7%D8%B3-%D8%A7%DB%8C%D9%85%DB%8C%D9%88%D9%86%DB%8C%D8%AA%DB%8C-%D8%A7%DB%8C%D9%86%D8%AA%D8%B1%D8%A7%D9%81/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "افق تولید دارو پارس"
@@ -28566,8 +28734,15 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "آهن + زینک + مس + ویتامین‌های B و C و D3 + عصاره‌های گیاهی",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://salamdaro.ir/product/feroglobin-plus/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آهن",
+        "compositionReference": "https://salamdaro.ir/product/feroglobin-plus/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "مایع خوراکی",
       "authorizationHolderReported": "ویتا آریا"
@@ -28644,8 +28819,16 @@
           "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
           "reasonFa": "این قلم دارای تعارض یا ابهام هویتی/منبع در فهرست بررسی است؛ پیش از مصرف، برچسب فیزیکی بسته و تأیید داروساز الزامی است.",
           "catalogDescriptorFa": "آهن میکروکپسوله (گزارش سازنده)",
-          "status": "identity_hold"
-        }
+          "status": "identity_hold",
+          "reference": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+          "ingredientReview": "partial_no_dose",
+          "qualificationFa": "میکروکپسوله و لیپوزومال در منابع متفاوت گزارش شده‌اند. تنها آهن ثبت شده است."
+        },
+        "reportedCompositionFa": "آهن",
+        "compositionReference": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%DB%8C%D8%B1%D9%88%D9%81%DB%8C%DA%A9%D8%B3-%D9%81%D9%88%D8%B1%D8%AA-%D8%AF%D8%A7%DB%8C%D9%88%D9%86%DB%8C%DA%A9%D8%B3-%D9%81%D8%A7%D8%B1%D9%85%D8%A7-30-%D9%85%DB%8C/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       },
       "formReportedFa": "قطره خوراکی"
     },
@@ -33133,8 +33316,15 @@
           "packFa": "۲۰۰ گرم",
           "formFa": "شامپو بدن",
           "referenceLead": "https://ninisalam.com/product/3926/شامپو-بدن-کرمی-بچه-ایروکس/",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "گلیسیرین، بوتیلن گلایکول، کوکوگلوکوزید",
+        "compositionReference": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       }
     },
     "pack:cinere-baby-moisturizer-75": {
@@ -35944,7 +36134,7 @@
           "name"
         ],
         "externalReference": "https://myrivan.com/product/1090554/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86",
-        "compositionScope": "variant_check_required",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "variantIngredientLeadFa": "روغن بادام شیرین، روغن کالاندولا، گلیسرین",
         "catalogPack": {
@@ -35954,7 +36144,7 @@
         },
         "ingredientLeadFa": "روغن بادام شیرین و کالاندولا",
         "completeFormulaVerified": false,
-        "compositionReference": "https://myrivan.com/product/1090554/%DA%A9%D8%B1%D9%85-%D9%86%D8%B1%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%88-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%B1%D8%AF%D9%86",
+        "compositionReference": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=12772&subcatid=&tabid=1",
         "compositionAssessment": {
           "approvalGranted": false,
           "sourceKey": "pack:ardene-baby-moisturizing-75",
@@ -35963,8 +36153,11 @@
           "formFa": "کرم",
           "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2024/07/1623221561202681021.webp",
           "candidateOnlyFa": "روغن بادام شیرین و کالاندولا",
-          "status": "label_required"
-        }
+          "status": "partial_external_listing",
+          "reference": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=12772&subcatid=&tabid=1",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "روغن بادام شیرین و ویتامین E"
       }
     },
     "pack:firooz-baby-body-lavender-300": {
