@@ -11626,7 +11626,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxicillin-kowsar",
@@ -11719,7 +11722,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxicillin-farabi",
@@ -11811,7 +11817,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxicillin-loghman",
@@ -11904,7 +11913,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amorax-dana",
@@ -11996,7 +12008,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:afamox-afachemi",
@@ -12088,7 +12103,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxil-jaber",
@@ -13849,7 +13867,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-exir",
@@ -13916,7 +13936,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-shahrdaru",
@@ -13982,7 +14004,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-yarateb",
@@ -14049,7 +14073,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-razak",
@@ -14137,7 +14163,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-asa",
@@ -14226,7 +14254,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-alborz",
@@ -14302,7 +14332,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-ramo",
@@ -18956,7 +18988,10 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amorax-dana-125",
@@ -19049,7 +19084,10 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxicillin-tehranchemie-125",
@@ -19227,7 +19265,10 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amoxicillin-loghman-125",
@@ -19507,7 +19548,10 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otitis-10657332-review-only",
+        "artic-pc-34562391-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:faramox-bd-200",
@@ -41008,7 +41052,9 @@
       ],
       "strengthReported": "۱۰ گرم (g)/۱۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "constipation-15479678-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:lactulose-kimazi-120",

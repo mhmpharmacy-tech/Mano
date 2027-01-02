@@ -1,0 +1,33 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized double-blind trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/34562391/",
+  "population": "432 children aged 6 months to 12 years, uncomplicated acute lower respiratory infection without suspected pneumonia, English primary care",
+  "comparison": "Oral amoxicillin alone vs placebo",
+  "outcome": "Duration of at least moderately bad symptoms, follow-up up to 28 days",
+  "effect": {
+    "medianDaysAmoxicillin": 5,
+    "medianDaysPlacebo": 6,
+    "measure": "HR",
+    "estimate": 1.13,
+    "ci95": [
+      0.9,
+      1.42
+    ]
+  },
+  "limitsFa": "کوتاه شدن مدت علائم به‌طور آماری اثبات نشد. این یافته شامل موارد مشکوک به پنومونی نیست.",
+  "certainty": null,
+  "limits": "Ingredient context only; no Iranian brand validation or ranking. No dosing, permitted age, treatment recommendation, safety or certainty rating. Do not extrapolate to combination products. Requires pharmacist review.",
+  "linkedProfileKeys": [
+    "family:amoxicillin-kowsar",
+    "family:amoxicillin-farabi",
+    "family:amoxicillin-loghman",
+    "family:amorax-dana",
+    "family:afamox-afachemi",
+    "family:amoxil-jaber",
+    "family:amorax-dana-125",
+    "family:amoxicillin-tehranchemie-125",
+    "family:amoxicillin-loghman-125",
+    "family:faramox-bd-200"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized double-blind trial; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/15479678/",
+  "population": "100 children, 6 months to 15 years, functional constipation after disimpaction; 91 completed",
+  "comparison": "Lactulose sachet vs PEG 3350 with electrolytes",
+  "outcome": "At week 8: at least three bowel movements weekly and no more than one encopresis episode per two weeks",
+  "effect": {
+    "measure": "composite success percent",
+    "lactulose": 29,
+    "peg3350": 56
+  },
+  "safety": "Less abdominal pain and painful defecation reported with PEG, but taste more often disliked.",
+  "limitsFa": "مقایسه بر اساس پیامد ترکیبی است؛ تفاوت دفعات دفع به‌تنهایی معنادار نبود. ساشهٔ مطالعه معادل شربت‌های فهرست فرض نشده است.",
+  "certainty": null,
+  "limits": "Ingredient context only; no Iranian brand validation or ranking. No dosing, permitted age, treatment recommendation, safety or certainty rating. Do not extrapolate to combination products. Requires pharmacist review.",
+  "linkedProfileKeys": [
+    "family:lactulose-exir",
+    "family:lactulose-shahrdaru",
+    "family:lactulose-yarateb",
+    "family:lactulose-razak",
+    "family:lactulose-asa",
+    "family:lactulose-alborz",
+    "family:lactulose-ramo",
+    "family:lactulose-kimazi-120"
+  ]
+}
