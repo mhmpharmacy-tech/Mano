@@ -11354,7 +11354,13 @@
       "manufacturerReported": "آنی درمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11413,6 +11419,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:saline-ani-spray-065",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:saline-ramo-drop-065": {
@@ -11422,7 +11435,13 @@
       "manufacturerReported": "رامو فارمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -11469,6 +11488,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:saline-ramo-drop-065",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:normonix-jaber": {
@@ -11478,7 +11504,13 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11538,6 +11570,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:normonix-jaber",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:soloride-kharazmi": {
@@ -11547,7 +11586,13 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11607,6 +11652,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:soloride-kharazmi",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:rhinop-drop-065": {
@@ -11616,7 +11668,13 @@
       "manufacturerReported": "ایران آوند فر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11675,6 +11733,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:rhinop-drop-065",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:saline-ani-spray-09": {
@@ -11684,7 +11749,13 @@
       "manufacturerReported": "آنی درمان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.9%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11744,6 +11815,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:saline-ani-spray-09",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:rhinop-spray-09": {
@@ -11753,7 +11831,13 @@
       "manufacturerReported": "ایران آوند فر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.9%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11814,6 +11898,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:rhinop-spray-09",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:db-saline-spray": {
@@ -11823,7 +11914,13 @@
       "manufacturerReported": "لابراتوارهای دنیای بهداشت",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -11884,6 +11981,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:db-saline-spray",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:saline-toliddaru-drop": {
@@ -11893,7 +11997,13 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -11941,6 +12051,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:saline-toliddaru-drop",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:saline-amin-drop": {
@@ -11950,7 +12067,13 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12019,6 +12142,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:saline-amin-drop",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:rinosaltin-sina": {
@@ -12028,7 +12158,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12088,6 +12224,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:rinosaltin-sina",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:rhinop-spray-065": {
@@ -12097,7 +12240,13 @@
       "manufacturerReported": "ایران آوند فر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سدیم کلراید",
+          "0.65%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -12158,6 +12307,13 @@
           "پاکسازی و مرطوب کردن بینی"
         ],
         "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:rhinop-spray-065",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:pediabest-appetite": {
@@ -20204,7 +20360,13 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.05%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20265,6 +20427,13 @@
           "رینیت آلرژیک"
         ],
         "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:momenix-jaber-nasal-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:mometomax-nasal-20": {
@@ -20274,7 +20443,13 @@
       "manufacturerReported": "لابراتوارهای دنیای بهداشت",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.05%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20347,6 +20522,13 @@
           "رینیت آلرژیک"
         ],
         "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:mometomax-nasal-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:megacort-nasal-15": {
@@ -20356,7 +20538,13 @@
       "manufacturerReported": "کیش مدیفارم",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.05%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20416,6 +20604,13 @@
           "رینیت آلرژیک"
         ],
         "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:megacort-nasal-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ravizone-raha-nasal-20": {
@@ -20425,7 +20620,13 @@
       "manufacturerReported": "داروسازی رها اصفهان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.05%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20498,6 +20699,13 @@
           "رینیت آلرژیک"
         ],
         "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:restanex-sina-nasal-20": {
@@ -20507,7 +20715,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.05%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20556,6 +20770,13 @@
           "رینیت آلرژیک"
         ],
         "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:restanex-sina-nasal-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:fluticomax-nasal-200": {
@@ -20886,7 +21107,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلرامفنیکل",
+          "0.5%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -20959,6 +21186,13 @@
           "عفونت باکتریایی حساس چشم"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:clobiotic-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:clobiotic-sina-10": {
@@ -20968,7 +21202,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلرامفنیکل",
+          "0.5%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21041,6 +21281,13 @@
           "عفونت باکتریایی حساس چشم"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:clobiotic-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ciplex-sina-5": {
@@ -21050,7 +21297,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سیپروفلوکساسین (به صورت هیدروکلراید)",
+          "0.3%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21123,6 +21376,13 @@
           "عفونت باکتریایی حساس چشم"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ciplex-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ciplex-sina-10": {
@@ -21132,7 +21392,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سیپروفلوکساسین (به صورت هیدروکلراید)",
+          "0.3%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21205,6 +21471,13 @@
           "عفونت باکتریایی حساس چشم"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ciplex-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
@@ -21214,7 +21487,13 @@
       "manufacturerReported": "داروسازی دانا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سیپروفلوکساسین (به صورت هیدروکلراید)",
+          "0.3%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21275,6 +21554,13 @@
           "عفونت باکتریایی حساس چشم"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ketoftalmic-sina-5": {
@@ -21284,7 +21570,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن (به صورت فومارات)",
+          "0.025%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21357,6 +21649,13 @@
           "خارش آلرژیک چشم"
         ],
         "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ketozifen-behvazan-5": {
@@ -21366,7 +21665,13 @@
       "manufacturerReported": "داروسازی بهوزان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن (به صورت فومارات)",
+          "0.025%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -21428,6 +21733,13 @@
           "خارش آلرژیک چشم"
         ],
         "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ketson-toliddaru-5": {
@@ -21437,7 +21749,13 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوتیفن (به صورت فومارات)",
+          "0.025%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -21499,6 +21817,13 @@
           "خارش آلرژیک چشم"
         ],
         "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:olantin-sina-5": {
@@ -21508,7 +21833,13 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "اولوپاتادین (به صورت هیدروکلراید)",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21581,6 +21912,13 @@
           "خارش ناشی از آلرژی"
         ],
         "contextFa": "خارش ناشی از آلرژی؛ حداقل سن و دفعات وابسته به غلظت و برچسب."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:olantin-sina-5",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:sinatears-sina-10": {
@@ -22025,7 +22363,13 @@
       "manufacturerReported": "ایران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22091,6 +22435,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:hydrocortisone-irandarou-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:hydrocortisone-toliddaru-cream-15": {
@@ -22100,7 +22451,13 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22166,6 +22523,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:dermid-pouber-cream-15": {
@@ -22175,7 +22539,13 @@
       "manufacturerReported": "Ego Pharmaceuticals",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -22229,6 +22599,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:dermid-pouber-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:hydrocortisone-jaber-oint-15": {
@@ -22238,7 +22615,13 @@
       "manufacturerReported": "داروسازی جابرابن حیان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
@@ -22307,6 +22690,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:hydrocortisone-jaber-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:hydrocortisone-irandarou-oint-15": {
@@ -22316,7 +22706,13 @@
       "manufacturerReported": "ایران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
@@ -22384,6 +22780,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:hydrocortisone-kharazmi-oint-15": {
@@ -22393,7 +22796,13 @@
       "manufacturerReported": "داروسازی خوارزمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "review",
       "evidenceIds": [
@@ -22449,6 +22858,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:hydrocortisone-kharazmi-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:betamethasone-aburaihan-cream-15": {
@@ -22458,7 +22874,13 @@
       "manufacturerReported": "داروسازی ابوریحان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بتامتازون والرات",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -22512,6 +22934,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:betamethasone-aburaihan-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:betazone-caspian-oint-15": {
@@ -22521,7 +22950,13 @@
       "manufacturerReported": "داروسازی کاسپین تأمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بتامتازون والرات",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -22575,6 +23010,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:betazone-caspian-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:betamethasone-behsa-oint-15": {
@@ -22584,7 +23026,13 @@
       "manufacturerReported": "داروسازی بهسا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بتامتازون والرات",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22650,6 +23098,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:betamethasone-behsa-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:betamethasone-behsa-cream-15": {
@@ -22659,7 +23114,13 @@
       "manufacturerReported": "داروسازی بهسا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "بتامتازون والرات",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -22713,6 +23174,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:betamethasone-behsa-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:mometasone-irandarou-cream-15": {
@@ -22722,7 +23190,13 @@
       "manufacturerReported": "ایران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مومتازون فوروآت",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -22776,6 +23250,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:mometasone-irandarou-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:triamcinolone-irandarou-oint-15": {
@@ -22785,7 +23266,13 @@
       "manufacturerReported": "ایران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تریامسینولون استوناید",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22851,6 +23338,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:triamcinolone-irandarou-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:trimizan-behvazan-oint-15": {
@@ -22860,7 +23354,13 @@
       "manufacturerReported": "داروسازی بهوزان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تریامسینولون استوناید",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22926,6 +23426,13 @@
           "درماتوز پاسخ دهنده به استروئید"
         ],
         "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:trimizan-behvazan-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:clotrimazole-tehranchemie-cream-15": {
@@ -22935,7 +23442,13 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلوتریمازول",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -22995,6 +23508,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:clotrimazole-parsdaru-cream-15": {
@@ -23004,7 +23524,13 @@
       "manufacturerReported": "پارس دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلوتریمازول",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23064,6 +23590,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:clotrimazole-parsdaru-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:clotrimazole-pakdaru-sol-20": {
@@ -23073,7 +23606,13 @@
       "manufacturerReported": "داروسازی پاک دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلوتریمازول",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23133,6 +23672,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:clotrimazole-pakdaru-sol-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
@@ -23245,7 +23791,13 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوکونازول",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23305,6 +23857,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ketoconazole-behvazan-shampoo-100": {
@@ -23314,7 +23873,13 @@
       "manufacturerReported": "داروسازی بهوزان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوکونازول",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23374,6 +23939,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
@@ -23383,7 +23955,13 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کتوکونازول",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -23431,6 +24009,13 @@
           "عفونت قارچی حساس"
         ],
         "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:ketoconazole-daroupakhsh-lotion-20",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:afirocin-oint-15": {
@@ -23440,7 +24025,13 @@
       "manufacturerReported": "ایران آوند فر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "موپیروسین",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23500,6 +24091,13 @@
           "عفونت باکتریایی موضعی حساس"
         ],
         "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:afirocin-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:mupirocin-daroupakhsh-oint-15": {
@@ -23509,7 +24107,13 @@
       "manufacturerReported": "کارخانجات دارو پخش",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "موپیروسین",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23569,6 +24173,13 @@
           "عفونت باکتریایی موضعی حساس"
         ],
         "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:mupirocin-najo-oint-15": {
@@ -23578,7 +24189,13 @@
       "manufacturerReported": "ایران ناژو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "موپیروسین",
+          "2%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23638,6 +24255,13 @@
           "عفونت باکتریایی موضعی حساس"
         ],
         "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:mupirocin-najo-oint-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:zinc-irandarou-oint-30": {
@@ -23647,7 +24271,13 @@
       "manufacturerReported": "ایران دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "زینک اکساید",
+          "25%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲۵%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -23695,6 +24325,13 @@
           "محافظت پوست در برابر رطوبت و تحریک پوشک"
         ],
         "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:zinc-irandarou-oint-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:zinc-sobhan-oint-30": {
@@ -23704,7 +24341,13 @@
       "manufacturerReported": "سبحان دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "زینک اکساید",
+          "25%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23764,6 +24407,13 @@
           "محافظت پوست در برابر رطوبت و تحریک پوشک"
         ],
         "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:zinc-sobhan-oint-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:behzinc-behvazan-oint-30": {
@@ -23773,7 +24423,13 @@
       "manufacturerReported": "داروسازی بهوزان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "زینک اکساید",
+          "25%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -23833,6 +24489,13 @@
           "محافظت پوست در برابر رطوبت و تحریک پوشک"
         ],
         "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:behzinc-behvazan-oint-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:exidel-aburaihan-cream-30": {
@@ -23842,7 +24505,13 @@
       "manufacturerReported": "داروسازی ابوریحان",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پیمکرولیموس",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
@@ -23904,6 +24573,13 @@
           "درماتیت آتوپیک"
         ],
         "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:exidel-aburaihan-cream-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:pimoderm-tehranchemie-cream-15": {
@@ -23913,7 +24589,13 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پیمکرولیموس",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "review",
       "evidenceIds": [
@@ -23982,6 +24664,13 @@
           "درماتیت آتوپیک"
         ],
         "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:pimoderm-tehranchemie-cream-30": {
@@ -23991,7 +24680,13 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پیمکرولیموس",
+          "1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۱%",
       "storageBasis": "review",
       "evidenceIds": [
@@ -24060,6 +24755,13 @@
           "درماتیت آتوپیک"
         ],
         "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:tacril-tehranchemie-003-30": {
@@ -24069,7 +24771,13 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تاکرولیموس",
+          "0.03%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۰۳%",
       "storageBasis": "review",
       "evidenceIds": [
@@ -24133,6 +24841,13 @@
           "درماتیت آتوپیک"
         ],
         "contextFa": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:tacril-tehranchemie-003-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:tacril-tehranchemie-01-30": {
@@ -24142,7 +24857,13 @@
       "manufacturerReported": "داروسازی تهران شیمی",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "تاکرولیموس",
+          "0.1%",
+          "غلظت اسمی ثبت‌شده فرآورده؛ مبنای وزنی/حجمی نیازمند برچسب"
+        ]
+      ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [
@@ -24206,6 +24927,13 @@
           "درماتیت آتوپیک"
         ],
         "contextFa": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
+      },
+      "amountReview": {
+        "status": "catalog_percentage_transcription_only",
+        "sourceKey": "family:tacril-tehranchemie-01-30",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
       }
     },
     "family:mebendazole-mehr-100": {
