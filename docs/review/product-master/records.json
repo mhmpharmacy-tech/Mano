@@ -7650,6 +7650,25 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer_reference",
         "sourceCategory": "baby_care"
+      },
+      "manufacturerSkuReview": {
+        "sku": "0504003",
+        "source": "https://iranavandfar.com/en/product/irox-baby-nappy-cream/",
+        "sourceKey": "base:irox-nappy-cream-10",
+        "packGrams": 100,
+        "useFa": "کرم محافظ پا",
+        "ingredientsFa": [
+          "زینک اکساید"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "concentration": [
+          "زینک اکساید",
+          "10%",
+          "غلظت اعلامی کرم"
+        ]
       }
     },
     "base:irox-nappy-cream-20": {
@@ -7754,6 +7773,28 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer_reference",
         "sourceCategory": "baby_care"
+      },
+      "manufacturerSkuReview": {
+        "sku": "0504011",
+        "source": "https://iranavandfar.com/en/product/irox-baby-pre-nappy-cream/",
+        "sourceKey": "base:irox-nappy-cream-20",
+        "packGrams": 90,
+        "useFa": "کرم پیش‌محافظ پا",
+        "ingredientsFa": [
+          "زینک اکساید",
+          "آلانتوئین",
+          "روغن جوانه گندم",
+          "روغن کرچک"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "concentration": [
+          "زینک اکساید",
+          "20%",
+          "غلظت اعلامی کرم"
+        ]
       }
     },
     "base:firooz-nappy-cream-calendula": {
@@ -8063,6 +8104,23 @@
           "سولفات"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0501005",
+        "source": "https://iranavandfar.com/en/product/irox-sweet-sleep-baby-hair-and-body-shampoo/",
+        "sourceKey": "base:irox-sweet-sleep-hair-body",
+        "packGrams": 200,
+        "useFa": "سر و بدن",
+        "ingredientsFa": [
+          "عصاره بابونه"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "directionsSource": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "directionsFa": "بخش روش مصرف برند فقط ماساژ ملایم موی خیس و سپس آبکشی کامل را شرح داده است.",
+        "limitsFa": "نام محصول شامل بدن است؛ بخش روش مصرف را به بدن تعمیم ندهید. متن مبهم انگلیسی درباره عصاره دیگر وارد ترکیبات نشد."
       }
     },
     "base:irox-sweet-sleep-shampoo": {
@@ -8221,6 +8279,21 @@
           "سولفات"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0506001",
+        "source": "https://iranavandfar.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A8%DA%86%D9%87/",
+        "sourceKey": "base:irox-baby-body-lotion",
+        "packGrams": 100,
+        "useFa": "لوسیون بدن",
+        "ingredientsFa": [
+          "روغن آووکادو",
+          "عصاره کالاندولا"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "base:firooz-baby-lotion": {
@@ -58469,6 +58542,27 @@
           "سولفات"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0508001",
+        "source": "https://iranavandfar.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+        "sourceKey": "family:irox-kids-dental-strawberry",
+        "packGrams": 80,
+        "useFa": "ژل دندان توت‌فرنگی",
+        "ingredientsFa": [
+          "فلوراید",
+          "ویتامین B5",
+          "ویتامین E"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "manufacturerTargetYears": [
+          7,
+          12
+        ],
+        "fluoridePpm": null
       }
     },
     "family:irox-kids-dental-banana": {
@@ -58534,6 +58628,26 @@
         "catalogPack": "80 گرم",
         "sourceTermsForReview": [],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0508002",
+        "source": "https://iranavandfar.com/en/product/irox-baby-tooth-gel-banana/",
+        "sourceKey": "family:irox-kids-dental-banana",
+        "packGrams": 80,
+        "useFa": "ژل دندان موز",
+        "ingredientsFa": [
+          "فلوراید"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "manufacturerTargetYears": [
+          7,
+          12
+        ],
+        "fluoridePpm": null,
+        "limitsFa": "وجود فلوراید تأیید شده؛ نوع و مقدار از مدل دیگر منتقل نشود."
       }
     },
     "family:cerelac-wheat-date-pieces": {
@@ -72111,6 +72225,23 @@
           "دایمتیکون"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0501001",
+        "source": "https://iranavandfar.com/en/product/irox-baby-shampoo/",
+        "sourceKey": "pack:irox-baby-shampoo",
+        "packGrams": 200,
+        "useFa": "مو",
+        "ingredientsFa": [
+          "پروتئین جوانه گندم",
+          "عصاره بید کانادایی"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "directionsSource": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "directionsFa": "روی موی خیس آرام ماساژ داده و پس از چند دقیقه کاملاً آبکشی شود."
       }
     },
     "pack:irox-kids-anti-dandruff-200": {
@@ -72174,6 +72305,30 @@
           "پیروکتون اولامین"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0501002",
+        "source": "https://iranavandfar.com/en/product/irox-baby-anti-dandruff-shampoo/",
+        "sourceKey": "pack:irox-kids-anti-dandruff-200",
+        "packGrams": 200,
+        "useFa": "شوره سر کودک",
+        "ingredientsFa": [
+          "اکتوپیروکس",
+          "آویشن",
+          "اکیناسه",
+          "کالاندولا"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "concentration": [
+          "اکتوپیروکس",
+          "0.5%",
+          "غلظت اعلامی شامپو"
+        ],
+        "directionsSource": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "contactTimeReviewFa": "طبق صفحه برند، حداقل ۵ دقیقه پیش از آبکشی؛ فقط برای بررسی داروساز. با شامپو ۱٪ بزرگسال اشتباه نشود."
       }
     },
     "pack:irox-baby-moisturizer-50": {
@@ -72246,6 +72401,21 @@
           "روغن زیتون"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0504008",
+        "source": "https://iranavandfar.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A8%DA%86%D9%87/",
+        "sourceKey": "pack:irox-baby-moisturizer-50",
+        "packGrams": 50,
+        "useFa": "کرم مرطوب‌کننده",
+        "ingredientsFa": [
+          "روغن جوانه گندم",
+          "روغن آووکادو"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "pack:irox-creamy-baby-body-wash": {
@@ -72320,6 +72490,23 @@
           "پانتنول"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "manufacturerSkuReview": {
+        "sku": "0501006",
+        "source": "https://iranavandfar.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE/",
+        "sourceKey": "pack:irox-creamy-baby-body-wash",
+        "packGrams": 200,
+        "useFa": "شوینده کرمی بدن",
+        "ingredientsFa": [
+          "اسطوخودوس",
+          "بابونه"
+        ],
+        "completeComposition": false,
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "audience": "pharmacist_review_only",
+        "requiresVariantCheck": true,
+        "limitsFa": "صفحه سازنده مدل کرمی سوییت اسلیپ است؛ نام روی بسته باید تطبیق داده شود."
       }
     },
     "pack:cinere-baby-moisturizer-75": {
