@@ -6263,7 +6263,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:firooz-baby-moisturizing-cream",
@@ -7514,7 +7516,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005433-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-lf",
@@ -17687,7 +17691,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "formReportedFa": "کرم",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -31615,7 +31621,9 @@
       ],
       "strengthReported": "۲۵%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zinc-irandarou-oint-30",
@@ -31698,7 +31706,9 @@
       ],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zinc-sobhan-oint-30",
@@ -31793,7 +31803,9 @@
       ],
       "strengthReported": "۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:behzinc-behvazan-oint-30",
@@ -34844,7 +34856,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005433-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-lf-400",
@@ -39077,7 +39091,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -39185,7 +39201,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "formReportedFa": "لوسیون موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -42893,7 +42911,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005433-review-only"
+      ],
       "storageReview": {
         "sourceKey": "family:nan-expertpro-lf",
         "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران برای NAN LF چهارصد گرمی، جای خشک و خنک تا انقضای چاپ‌شده؛ تطبیق بسته واقعی ضروری است. | پس از بازشدن/آماده‌سازی: طبق همان صفحه، درب قوطی پس از هر بار استفاده محکم بسته و خشک و خنک نگهداری شود. شیر آماده هر وعده بلافاصله مصرف و باقیمانده دور ریخته شود؛ مهلت پودر با شیر آماده متفاوت است. | مهلت دورریختن: طبق صفحه رسمی برای پودر قوطی بازشده تا ۳ هفته و پیش از انقضا؛ تطبیق قوطی واقعی ضروری است. به AL 110 یا شیر آماده تعمیم داده نشود.",
@@ -50444,7 +50464,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:irox-baby-moisturizer-50",
         "status": "catalog_transcription_only",
@@ -50553,7 +50575,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:cinere-baby-moisturizer-75",
@@ -50950,7 +50974,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:nini-love-kids-body-lotion-200",
         "status": "catalog_transcription_only",
@@ -54490,7 +54516,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eczema-prevention-CD013534-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:ardene-baby-moisturizing-75",
