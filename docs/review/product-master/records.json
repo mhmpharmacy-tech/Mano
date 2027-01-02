@@ -2595,7 +2595,18 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین A",
+          "1500 IU",
+          "هر 1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "400 IU",
+          "هر 1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -2657,6 +2668,16 @@
         "approvalGranted": false,
         "scope": "general_supplement_guidance",
         "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
+      },
+      "amountReview": {
+        "status": "retailer_report_review_only",
+        "sources": [
+          "https://baladdaroo.com/product/pedia-best-ad-drop/",
+          "https://darunet.com/product/قطره-آ-د-پدیابست/",
+          "https://www.kiansalamat.com/قطره-ویتامین-آد-پدیابست/"
+        ],
+        "approvalGranted": false,
+        "noteFa": "مقدار گزارش‌شده؛ برچسب نهایی و مبنای مقدار نیازمند تأیید. دستور مصرف نیست."
       }
     },
     "base:hihealth-camvit-ad": {
@@ -3268,7 +3289,13 @@
       "manufacturerReported": "زیست تخمیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "Streptococcus salivarius K12",
+          "approximately 1 billion CFU",
+          "هر ساشه"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -3340,6 +3367,14 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "amountReview": {
+        "status": "retailer_report_review_only",
+        "sources": [
+          "https://ebneyamin.ir/Store/zist-takhmir-kidi-guard-۱۵-sachets/"
+        ],
+        "approvalGranted": false,
+        "noteFa": "مقدار گزارش‌شده؛ برچسب نهایی و مبنای مقدار نیازمند تأیید. دستور مصرف نیست."
       }
     },
     "base:biogaia-drops": {
