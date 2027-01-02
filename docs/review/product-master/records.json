@@ -6696,6 +6696,27 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:firooz-nappy-cream-calendula",
+        "source": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%AD%D8%A7%D9%88%DB%8C-%D8%B9%D8%B5%D8%A7%D8%B1%D9%87-%DA%A9%D8%A7%D9%84%D9%86%D8%AF%D9%88%D9%84%D8%A7/",
+        "sourceTitle": "کرم محافظ پای کودک حاوی عصاره کالندولا (Baby Nappy Cream With Calendula) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "65 g",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "کالاندولا",
+          "گلیسیرین",
+          "لانولین",
+          "دایمتیکون",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:mustela-vitamin-barrier-123": {
@@ -6742,6 +6763,24 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:mustela-vitamin-barrier-123",
+        "source": "https://maxtelshop.ir/product/mustela-vitamin-barrier-cream-123-50ml/",
+        "sourceTitle": "خرید کرم ضد سوختگی پای کودک ماستلا ۵۰ میل",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 mL",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "گلیسیرین",
+          "عسل",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:sudocrem-125g": {
@@ -6790,6 +6829,22 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:sudocrem-125g",
+        "source": "https://bizdanal.org/product/%DA%A9%D8%B1%D9%85-%D8%AA%D8%B1%D9%85%DB%8C%D9%85-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%88%D8%AF%D9%88%DA%A9%D8%B1%D9%85-sudocrem-%D8%AD%D8%AC%D9%85-125-%DA%AF%D8%B1%D9%85/",
+        "sourceTitle": "کرم ترمیم کننده سودوکرم SUDOCREM حجم 125 گرم - فروشگاه بیزدن آل",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "125 g",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "لانولین"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:irox-sweet-sleep-hair-body": {
@@ -6852,6 +6907,28 @@
         "excludeFromComparison": true,
         "reasonFa": "الگوی کلی پوست خشک برای این شوینده بدون تطبیق روش مصرف و آبکشی معتبر نیست.",
         "sourceRevision": "5aafb12e81600b342ce0cfcbf3eb2799888b7682"
+      },
+      "marketPackReview": {
+        "sourceKey": "base:irox-sweet-sleep-hair-body",
+        "source": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-%D8%B3%D9%88%DB%8C%DB%8C%D8%AA-%D8%A7%D8%B3%D9%84%DB%8C%D9%BE-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "sourceTitle": "شامپو سر و بدن بچه سوییت اسلیپ ایروکس – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 g",
+        "sourceTermsForReview": [
+          "بابونه",
+          "گلیسیرین",
+          "لانولین",
+          "دایمتیکون",
+          "اسطوخودوس",
+          "اوره",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:irox-sweet-sleep-shampoo": {
@@ -6923,6 +7000,25 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "فقط برای استعمال خارجی است؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:irox-sweet-sleep-shampoo",
+        "source": "https://ebneyamin.ir/Store/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%AE%D9%88%D8%A7%D8%A8-%D8%B4%DB%8C%D8%B1%DB%8C%D9%86-200%DA%AF%D8%B1%D9%85-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "sourceTitle": "شامپو بچه سوئیت اسلیپ ایروکس (200 گرم) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": null,
+        "sourceTermsForReview": [
+          "بابونه",
+          "اسطوخودوس",
+          "اوره",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:irox-baby-body-lotion": {
@@ -6969,6 +7065,28 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:irox-baby-body-lotion",
+        "source": "https://darumika.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%A8%D8%AF%D9%86-%D8%A8%DA%86%D9%87-100-%DA%AF%D8%B1%D9%85%DB%8C-baby-body-lotion-100-g/",
+        "sourceTitle": "لوسیون بدن بچه 100 گرمی (Baby Body Lotion 100 g) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 گرم",
+        "sourceTermsForReview": [
+          "بابونه",
+          "پانتنول",
+          "ویتامین E",
+          "ویتامین B5",
+          "دایمتیکون",
+          "اوره",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:firooz-baby-lotion": {
@@ -7017,6 +7135,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:firooz-baby-lotion",
+        "source": "https://drahmadipharmacy.com/product/firooz-lotion-baby/",
+        "sourceTitle": "لوسیون بچه فیروز ۲۰۰ میلی لیتر – داروخانه آنلاین دکتر سحر احمدی",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 mL",
+        "sourceTermsForReview": [
+          "لانولین"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:firooz-baby-moisturizing-cream": {
@@ -7084,6 +7217,26 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:firooz-baby-moisturizing-cream",
+        "source": "https://ebneyamin.ir/Store/firooz-moisturizing-cream/",
+        "sourceTitle": "خرید کرم مرطوب کننده پوست های حساس فیروز 75 گرم ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "75 گرم",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "گلیسیرین",
+          "پانتنول",
+          "ویتامین E",
+          "شی باتر",
+          "دکسپانتنول"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:seagull-kids-sunscreen-spf30": {
@@ -7131,6 +7284,27 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:seagull-kids-sunscreen-spf30",
+        "source": "https://asamdaroo.com/product/seagull-sunscreen-cream-for-children-spf30-50-ml/",
+        "sourceTitle": "کرم ضد آفتاب کودکان SPF30 بیبی فرست سی گل ۵۰ میلی لیتر - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 mL",
+        "sourceTermsForReview": [
+          "گلیسرین",
+          "آلوئه ورا",
+          "ویتامین E",
+          "ویتامین B5",
+          "ویتامین A",
+          "تیتانیوم دی اکساید",
+          "عسل"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "base:seagull-kids-sunscreen-spray-spf50": {
@@ -7178,6 +7352,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "base:seagull-kids-sunscreen-spray-spf50",
+        "source": "https://darumika.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B3%DB%8C-%DA%AF%D9%84-spf50-%D8%AD%D8%AC%D9%85-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84/",
+        "sourceTitle": "اسپری ضدآفتاب کودکان سی گل SPF50 حجم 150 میلی لیتر (Seagull Kids Sunscreen Spray 150 ml) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_or_formula_conflict",
+        "catalogPack": "200 mL",
+        "sourceTermsForReview": [
+          "ویتامین E"
+        ],
+        "limitsFa": "حجم منبع ۱۵۰ و حجم کاتالوگ ۲۰۰ میلی‌لیتر است. ادغام نشوند."
       }
     },
     "base:aptamil-1": {
@@ -11062,6 +11251,19 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "cough"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:asmavit-vitabiotics",
+        "source": "https://salamdaro.ir/product/suspension-asmavit/",
+        "sourceTitle": "شربت سوسپانسیون آسماویت میر ویتابیوتیکس 200 میل - سلام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:bb-cold-goldaru": {
@@ -11143,6 +11345,39 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "cough"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:bb-cold-goldaru",
+        "source": "https://mosbatesabz.com/product/gol-daru-be-be-cold-ointment/",
+        "sourceTitle": "خرید و قیمت پماد ب ب کلد گل دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "30 گرم",
+        "sourceTermsForReview": [
+          "آویشن",
+          "منتول"
+        ],
+        "limitsFa": "عنوان جدول مبنای ۱۰۰ گرم دارد اما سربرگ وعده روزانه است. در انتظار تطبیق بروشور.",
+        "reportedComposition": [
+          [
+            "اسانس برگ اکالیپتوس",
+            "2 g",
+            "100 g ointment"
+          ],
+          [
+            "منتول",
+            "1.5 g",
+            "100 g ointment"
+          ],
+          [
+            "اسانس اندام هوایی آویشن",
+            "0.5 g",
+            "100 g ointment"
+          ]
+        ]
       }
     },
     "family:ivoramy-kids-ahura": {
@@ -18612,6 +18847,19 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "colic_support"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:gripe-mixture-nurse-harveyse",
+        "source": "https://darunex.com/product/grape-mixture-syrup/",
+        "sourceTitle": "شربت گریپ میکسچر نرس هارویز ۱۴۵ میلی لیتر – داروخانه آنلاین دارونکس",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "145 میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:dentikid-barij": {
@@ -18673,6 +18921,22 @@
           "gum_application"
         ],
         "contextFa": "فقط به صورت موضعی و در مقدار کم طبق بروشور استفاده شود؛ از مصرف محصولات حاوی بنزوکائین در کودکان خودداری شود. پیش از تماس با لثه دست‌ها را بشویید و روش استفاده از اپلیکاتور یا انگشت را روی بسته بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:dentikid-barij",
+        "source": "https://darumika.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AA%DB%8C-%DA%A9%DB%8C%D8%AF-dentikid-gel/",
+        "sourceTitle": "ژل دنتی کید (Dentikid Gel) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "5 گرم",
+        "sourceTermsForReview": [
+          "بابونه",
+          "ویتامین B5"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:adt-baby-vanilla": {
@@ -18720,6 +18984,21 @@
           "gum_application"
         ],
         "contextFa": "فقط به صورت موضعی و در مقدار کم طبق بروشور استفاده شود؛ از مصرف محصولات حاوی بنزوکائین در کودکان خودداری شود. پیش از تماس با لثه دست‌ها را بشویید و روش استفاده از اپلیکاتور یا انگشت را روی بسته بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:adt-baby-vanilla",
+        "source": "https://sabads.com/product/baby-adt-gel/",
+        "sourceTitle": "ژل دهانی بچه ای دی تی با طعم وانیل | داروخانه آنلاین صبا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "15 گرم",
+        "sourceTermsForReview": [
+          "بابونه"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:vione-bubblegum-60": {
@@ -18791,6 +19070,21 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:vione-bubblegum-60",
+        "source": "https://darumika.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%88%DB%8C-%D9%88%D8%A7%D9%86-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A2%D8%AF%D8%A7%D9%85%D8%B3-60-%DA%AF%D8%B1%D9%85-v/",
+        "sourceTitle": "خمیر دندان کودک وی وان با طعم آدامس 60 گرم (Vi-one 2 Plus Toothpaste For Kids 60 g) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "60 گرم",
+        "sourceTermsForReview": [
+          "فلوراید"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:misswake-kitty-50": {
@@ -18840,6 +19134,23 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود. پیش از مصرف، دست‌ها را بشویید. روش استفاده و آبکشی را از روی برچسب همین محصول بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:misswake-kitty-50",
+        "source": "https://ebneyamin.ir/Store/%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%DB%8C%D8%AA%DB%8C/",
+        "sourceTitle": "خمیر دندان کودک کیتی میسویک(50 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "کلسیم",
+          "فلوراید",
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:misswake-labubu-50": {
@@ -18904,6 +19215,21 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:misswake-labubu-50",
+        "source": "https://ebneyamin.ir/Store/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9-%D9%85%D8%AF%D9%84-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%AD%D8%AC%D9%85-50-%D9%85/",
+        "sourceTitle": "خمیر دندان کودک میسویک مدل لبوبو حجم (50 میلی لیتر ) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:firooz-zinc-10-50": {
@@ -18913,7 +19239,13 @@
       "manufacturerReported": "گروه بهداشتی فیروز",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "زینک اکساید",
+          "10%",
+          "finished cream"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -18971,6 +19303,38 @@
           "external_use"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:firooz-zinc-10-50",
+        "source": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%A8%DA%86%D9%87-%D8%B2%DB%8C%D9%86%DA%A9-%D8%A7%DA%A9%D8%B3%D8%A7%DB%8C%D8%AF-10-%D8%AF%D8%B1%D8%B5%D8%AF-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-50-%DA%AF%D8%B1%D9%85/",
+        "sourceTitle": "خرید کرم بچه زینک اکساید 10 درصد فیروز - داروخانه ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "50 گرم",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "گلیسیرین",
+          "لانولین",
+          "عسل"
+        ],
+        "limitsFa": "درصد فرآورده مستقل از جرم کل تیوب ثبت شد.",
+        "reportedComposition": [
+          [
+            "زینک اکساید",
+            "10%",
+            "finished cream"
+          ]
+        ]
+      },
+      "amountReview": {
+        "sourceKey": "family:firooz-zinc-10-50",
+        "source": "https://ebneyamin.ir/Store/%DA%A9%D8%B1%D9%85-%D8%A8%DA%86%D9%87-%D8%B2%DB%8C%D9%86%DA%A9-%D8%A7%DA%A9%D8%B3%D8%A7%DB%8C%D8%AF-10-%D8%AF%D8%B1%D8%B5%D8%AF-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-50-%DA%AF%D8%B1%D9%85/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "درصد فرآورده مستقل از جرم کل تیوب ثبت شد."
       }
     },
     "family:ardene-nappy": {
@@ -19028,6 +19392,21 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:ardene-nappy",
+        "source": "https://multikade.ir/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A8%DA%86%D9%87-%D8%A2%D8%B1%D8%AF%D9%86-%D9%85%D8%AF%D9%84-001-%D8%AD%D8%AC%D9%85-100-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+        "sourceTitle": "کرم محافظ پای بچه آردن مدل 001 حجم 100 میلی لیتر - مولتی کده | داروخانه آنلاین زند",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 mL (گزارش‌شده در بازار؛ روی تیوپ بررسی شود)",
+        "sourceTermsForReview": [
+          "زینک اکساید"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:proderma-cicavest": {
@@ -19083,6 +19462,27 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:proderma-cicavest",
+        "source": "https://asamdaroo.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%B3%DB%8C%DA%A9%D8%A7%D9%88%D8%B3%D8%AA/",
+        "sourceTitle": "پرودرما کرم محافظ پای اطفال سیکاوست - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "اکسید روی",
+          "بابونه",
+          "گلیسیرین",
+          "پانتنول",
+          "شی باتر",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:seagull-babyfirst-nappy": {
@@ -19127,6 +19527,19 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:seagull-babyfirst-nappy",
+        "source": "https://daroo-online.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA/",
+        "sourceTitle": "کرم سوختگی پای کودک بیبی فرست - دارو آنلاین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "75 mL (گزارش‌شده در داروکده؛ روی تیوپ بررسی شود)",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-nappy-3in1": {
@@ -19180,6 +19593,25 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-nappy-3in1",
+        "source": "https://digionlinepharmacy.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-3-%D8%AF%D8%B1-1-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7-matilda-3-in-1-nappy-cream/",
+        "sourceTitle": "کرم محافظ پای کودک 3 در 1 ماتیلدا دیجی فارماسی",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 mL (گزارش‌شده در بازار؛ روی تیوپ بررسی شود)",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "گلیسرین",
+          "آلوئه ورا",
+          "شی باتر",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:eczacin-atopy-control-50": {
@@ -19254,6 +19686,22 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:eczacin-atopy-control-50",
+        "source": "https://mosbatesabz.com/product/holistica-eczacin-atopy-control/",
+        "sourceTitle": "قیمت و خرید کرم مرطوب کننده پوست کودک اگزاسین هولیستیکا - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-atopic-200": {
@@ -19304,6 +19752,24 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-atopic-200",
+        "source": "https://darooshafa.com/product/%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%DB%8C%D9%84-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
+        "sourceTitle": "مرطوب کننده آتوپیک کودک 200 میل ماتیلدا | داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "آلوئه ورا",
+          "شی باتر",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-cradle-cap-50": {
@@ -19352,6 +19818,24 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-cradle-cap-50",
+        "source": "https://darooshafa.com/product/%DA%A9%D8%B1%D9%85-%D8%B1%D9%81%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%88-%DA%86%D8%B1%D8%A8%DB%8C-%DA%A9%D9%81-%D8%B3%D8%B1-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
+        "sourceTitle": "کرم رفع پوسته و چربی کف سر کودک ماتیلدا | داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "روغن بادام",
+          "شی باتر",
+          "روغن نارگیل",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-atopic-cleanser": {
@@ -19413,6 +19897,21 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-atopic-cleanser",
+        "source": "https://darooshafa.com/product/%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A2%D8%AA%D9%88%D9%BE%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%D8%A7%D8%AA%DB%8C%D9%84%D8%AF%D8%A7/",
+        "sourceTitle": "پاک کننده کرمی آتوپیک کودک 200 میل ماتیلدا | داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-gentle-shampoo": {
@@ -19462,6 +19961,24 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-gentle-shampoo",
+        "source": "https://asamdaroo.com/product/matilda-baby-gentle-shampoo-200-ml/",
+        "sourceTitle": "شامپو ملایم کودک ماتیلدا 200 میلی لیتری - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "گلیسیرین",
+          "آلوئه ورا",
+          "شی باتر"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:babyline-hair-body-shampoo": {
@@ -19537,6 +20054,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:babyline-hair-body-shampoo",
+        "source": "https://www.davacenter.com/product/baby-line-baby-care-bath-hair-body-500ml/",
+        "sourceTitle": "شامپو ملايم سر و بدن بيبی لاين 500 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "500 mL",
+        "sourceTermsForReview": [
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:my-kids-roll-spf50plus": {
@@ -19608,6 +20140,22 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:my-kids-roll-spf50plus",
+        "source": "https://mosbatesabz.com/product/my-kids-spf50-sunscreen-roll-on/",
+        "sourceTitle": "قیمت و خرید رولان ضد آفتاب کودکان SPF50 مای 50 میلی لیتر - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 mL (گزارش‌شده در داروکده؛ روی بسته بررسی شود)",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "نیاسینامید"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:matilda-kids-roll-spf50plus": {
@@ -19670,6 +20218,21 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:matilda-kids-roll-spf50plus",
+        "source": "https://asamdaroo.com/product/matilda-baby-sun-lotion-spf50-50-ml/",
+        "sourceTitle": "لوسیون رولی ضد آفتاب کودک SPF50 ماتیلدا 50 میلی لیتر - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:hydroderm-kids-spf30": {
@@ -19729,6 +20292,23 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:hydroderm-kids-spf30",
+        "source": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-spf30-%D9%87%DB%8C%D8%AF%D8%B1%D9%88%D8%AF%D8%B1%D9%85-total-sunblock-cream-spf30-for-children-hydr/",
+        "sourceTitle": "کرم ضد آفتاب کودکان SPF30 هیدرودرم (Total Sunblock Cream SPF30 For Children Hydroderm) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 mL (گزارش‌شده در داروکده؛ روی تیوپ بررسی شود)",
+        "sourceTermsForReview": [
+          "بابونه",
+          "آلوئه ورا",
+          "ویتامین A"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:sunsafe-kids-spf30": {
@@ -19799,6 +20379,26 @@
           "external_use"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:sunsafe-kids-spf30",
+        "source": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-spf30-%D8%B3%D8%A7%D9%86-%D8%B3%DB%8C%D9%81-kids-sunblock-cream-spf30-sun-safe/",
+        "sourceTitle": "کرم ضد آفتاب کودکان SPF30 سان سیف (Kids Sunblock Cream SPF30 Sun Safe) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 g (گزارش‌شده در داروکده؛ روی تیوپ بررسی شود)",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "کالاندولا",
+          "گلیسرین",
+          "آلوئه ورا",
+          "پانتنول",
+          "دایمتیکون"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:similac-neosure-400": {
@@ -20938,6 +21538,23 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:firooz-soap-aloe",
+        "source": "https://mosbatesabz.com/product/baby-land-aloe-vera-clear-baby-soap/",
+        "sourceTitle": "قیمت و خرید صابون شفاف بچه حاوی عصاره آلوئه ورا بیبی لند - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "120 گرم",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "آلوئه ورا",
+          "سوربیتول"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:firooz-shampoo-tropical": {
@@ -21000,6 +21617,19 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:firooz-shampoo-tropical",
+        "source": "https://www.ninisalamat.com/product/397_%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%87-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+        "sourceTitle": "شامپو بچه ویتامینه E & B5 فیروز Firooz حجم ۳۰۰ میل - نی نی سلامت",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "300 میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:firooz-soap-blueberry": {
@@ -21050,6 +21680,22 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:firooz-soap-blueberry",
+        "source": "https://bizdanal.org/product/%D8%B5%D8%A7%D8%A8%D9%88%D9%86-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D9%81%DB%8C%D8%B1%D9%88%D8%B2-%D9%85%D8%AF%D9%84-%D8%A8%D9%84%D9%88%D8%A8%D8%B1%DB%8C-75/",
+        "sourceTitle": "صابون ویتامینه کودک فیروز مدل بلوبری 75 گرم - فروشگاه بیزدن آل",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "75 گرم",
+        "sourceTermsForReview": [
+          "ویتامین E",
+          "روغن نارگیل"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:majan-wheat-honey-135": {
@@ -31143,6 +31789,23 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "medicine"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:phenolglycerin-kimiagar-10",
+        "source": "https://pillix.ir/medicine/med-ih96",
+        "sourceTitle": "گلیسیرین فنیکه - فنل گلیسرین محلول، قطره گوشی 6.4 g/93.6 g 10میلی لیتر 〖داروسازی کیمیاگر طوس〗 - پیلیکس",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "10 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "گلیسرین",
+          "فنل"
+        ],
+        "limitsFa": "فنل و گلیسرین جفت جرم فرمول هستند. حجم ظرف مبنای غلظت نیست."
       }
     },
     "family:phenolglycerin-hannan-10": {
@@ -31258,6 +31921,23 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "medicine"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:phenolglycerin-hannan-10",
+        "source": "https://pillix.ir/medicine/med-j12w",
+        "sourceTitle": "گلیسیرین فنیکه - فنل گلیسرین محلول، قطره گوشی 6.4 g/93.6 g 10میلی لیتر 〖داروسازی حنان بروجن〗 - پیلیکس",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "10 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "گلیسرین",
+          "فنل"
+        ],
+        "limitsFa": "فرمول حنان از کیمیاگر جدا ثبت شد. تبدیل حجمی انجام نشد."
       }
     },
     "family:mixacort-sina-5": {
@@ -42541,6 +43221,25 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:hydroderm-diaper-75",
+        "source": "https://mer30daru.com/product/12807/hydroderm-baby-diaper-rash-cream/",
+        "sourceTitle": "کرم محافظ پای کودک هیدرودرم 75 میل - مرسی دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۷۵ گرم",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "گلیسرین",
+          "پانتنول",
+          "شی باتر",
+          "سرامید"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:seagull-babyfirst-nappy-lotion-125": {
@@ -42588,6 +43287,24 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:seagull-babyfirst-nappy-lotion-125",
+        "source": "https://www.davacenter.com/product/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%AD%D8%A7%D9%81%D8%B8-%D9%BE%D8%A7-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-%D8%B3%DB%8C-%DA%AF%D9%84-125-%D9%85%DB%8C/",
+        "sourceTitle": "لوسیون محافظ پا کودک بیبی فرست سی گل 125 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "125 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "گلیسیرین",
+          "روغن بادام",
+          "روغن زیتون"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:seagull-babyfirst-moisture-100": {
@@ -42636,6 +43353,24 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:seagull-babyfirst-moisture-100",
+        "source": "https://www.ramin24.com/products/84602",
+        "sourceTitle": "خرید کرم مرطوب‌کننده گیاهی کودک بیبی فرست 100 میلی‌لیتر - داروخانه رامین 24",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "روغن بادام",
+          "شی باتر",
+          "روغن نارگیل",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:seagull-babyfirst-urea-6-100": {
@@ -42798,6 +43533,29 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:seagull-babyfirst-moisture-lotion-200",
+        "source": "https://ebneyamin.ir/Store/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%AF%DB%8C%D8%A7%D9%87%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3/",
+        "sourceTitle": "لوسیون مرطوب کننده گیاهی کودک بیبی فرست (200میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "200 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "بابونه",
+          "آلوئه ورا",
+          "لانولین",
+          "پانتنول",
+          "دکسپانتنول",
+          "روغن زیتون",
+          "اوره",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:lovesea-kids-hairbody-pink-300": {
@@ -42848,6 +43606,27 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:lovesea-kids-hairbody-pink-300",
+        "source": "https://www.davacenter.com/product/love-sea-kids-hair-body-wash-pink-300ml/",
+        "sourceTitle": "شامپو سر و بدن کودک لاوسی 300 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "300 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "گلیسیرین",
+          "پانتنول",
+          "دکسپانتنول",
+          "روغن نارگیل",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:stemcell-kids-hairbody-250": {
@@ -42898,6 +43677,28 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:stemcell-kids-hairbody-250",
+        "source": "https://asamdaroo.com/product/stem-cell-kids-shampoo-for-hair-and-body-250-ml/",
+        "sourceTitle": "شامپو سر و بدن کودک استم سل 250 میلی لیتری - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "250 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "آلوئه ورا",
+          "ویتامین E",
+          "روغن بادام",
+          "شی باتر",
+          "روغن زیتون",
+          "روغن نارگیل",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:elvina-baby-hairbody-250": {
@@ -42975,6 +43776,25 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:elvina-baby-hairbody-250",
+        "source": "https://darooshafa.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-250-%D9%85%DB%8C%D9%84-%D8%A7%D9%84%D9%88%DB%8C%D9%86%D8%A7/",
+        "sourceTitle": "شامپو سر و بدن کودک 250 میل الوینا | داروخانه داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "250 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "آلوئه ورا",
+          "پانتنول",
+          "دکسپانتنول",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:seagull-babyfirst-shampoo-250g": {
@@ -43045,6 +43865,25 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:seagull-babyfirst-shampoo-250g",
+        "source": "https://www.davacenter.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%81%D8%B1%D8%B3%D8%AA-250-%DA%AF%D8%B1%D9%85/",
+        "sourceTitle": "شامپو بچه بیبی فرست 250 گرم - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "250 گرم",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "بابونه",
+          "روغن آرگان",
+          "پارابن",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:adra-baby-gel-250": {
@@ -43124,6 +43963,27 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:adra-baby-gel-250",
+        "source": "https://mosbatesabz.com/product/adra-baby-bath-gel/",
+        "sourceTitle": "شامپو بدن بچه آدرا حاوی عصاره کالاندولا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_or_formula_conflict",
+        "catalogPack": "250 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "گلیسیرین",
+          "گلیسرین",
+          "پانتنول",
+          "شی باتر",
+          "دکسپانتنول",
+          "اوره"
+        ],
+        "limitsFa": "منبع شامپو بدن را معرفی کرده است. شکل ژل نیازمند تطبیق است."
       }
     },
     "family:medipain-baby-syndet-100": {
@@ -43174,6 +44034,21 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:medipain-baby-syndet-100",
+        "source": "https://ebneyamin.ir/Store/%D9%BE%D9%86-%D8%AF%D8%B1%D9%85%D8%A7%D8%AA%D9%88%D9%84%D9%88%DA%98%DB%8C%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D9%85%D8%AE%D8%B5%D9%88%D8%B5-%D9%BE%D9%88%D8%B3%D8%AA-%D9%87%D8%A7%DB%8C-%D8%AD/",
+        "sourceTitle": "پن درماتولوژیک کودکان مخصوص پوست های حساس مدیپن (۱۰۰ گرم) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 گرم",
+        "sourceTermsForReview": [
+          "زینک اکساید"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:ardene-solaris-newgen-kids-100": {
@@ -43249,6 +44124,21 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:ardene-solaris-newgen-kids-100",
+        "source": "https://darooshafa.com/product/%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%DB%8C%D9%84%DA%A9-%D9%86%DB%8C%D9%88%DA%98%D9%86-spf50-%D8%A2%D8%B1%D8%AF%D9%86-%D8%B3%D9%88%D9%84%D8%A7%D8%B1%DB%8C%D8%B3/",
+        "sourceTitle": "ضد آفتاب کودک میلک نیوژن SPF50 آردن سولاریس | داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "ویتامین E"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:hydroderm-baby-sun-spray-100": {
@@ -43313,6 +44203,21 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:hydroderm-baby-sun-spray-100",
+        "source": "https://mosbatesabz.com/product/hydroderm-spf30-sunblock-spray/",
+        "sourceTitle": "قیمت و خرید اسپری ضد آفتاب کودکان SPF30 هیدرودرم - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "100 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:babyskin-kids-sun-35-50": {
@@ -43390,6 +44295,22 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:babyskin-kids-sun-35-50",
+        "source": "https://ebneyamin.ir/Store/baby-skin-kids-mineral-sunscreen-cream-for-face-and-body-spf35-50-ml/",
+        "sourceTitle": "ضدآفتاب صورت و بدن کودک (SPF 35) بیبی اسکین _ 50 میلی لیتر - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "50 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "زینک اکساید",
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:elvina-kids-sun-spray-150": {
@@ -43473,6 +44394,23 @@
           "verify_sunscreen_timing"
         ],
         "contextFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:elvina-kids-sun-spray-150",
+        "source": "https://mosbatesabz.com/product/elvina-water-mist-sunscreen/",
+        "sourceTitle": "خرید و قیمت اسپری ضد آفتاب کودک الوینا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "150 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "گلیسرین",
+          "آلوئه ورا"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:aras-co-night-60": {
@@ -45010,6 +45948,24 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "colic_support"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:pediabest-colic-mint-30",
+        "source": "https://darunet.com/product/pedia-best-colic/",
+        "sourceTitle": "قطره کولیک پدیابست 30 میلی لیتر - حاوی سایمتیکون و عصاره گیاهی",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "30 میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "گلیسیرین",
+          "رازیانه",
+          "بادرنجبویه"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:irox-kids-dental-strawberry": {
@@ -45086,6 +46042,25 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:irox-kids-dental-strawberry",
+        "source": "https://iroxcare.com/product/%DA%98%D9%84-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3-%D8%AA%D9%88%D8%AA-%D9%81%D8%B1%D9%86%DA%AF%DB%8C/",
+        "sourceTitle": "ژل دندان بچه ایروکس (توت فرنگی) – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "80 گرم",
+        "sourceTermsForReview": [
+          "آلوئه ورا",
+          "پانتنول",
+          "فلوراید",
+          "سوربیتول",
+          "سولفات"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:irox-kids-dental-banana": {
@@ -45136,6 +46111,19 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "این صفحه مقدار اختصاصی این ژل را تعیین نمی‌کند؛ راهنمای همان تیوب و نظر دندان‌پزشک را ملاک قرار دهید."
+      },
+      "marketPackReview": {
+        "sourceKey": "family:irox-kids-dental-banana",
+        "source": "https://iranavandfar.com/en/product/irox-baby-tooth-gel-banana/",
+        "sourceTitle": "iranavandfar - Irox Baby Tooth Gel (Banana)",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "80 گرم",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:cerelac-wheat-date-pieces": {
@@ -46129,6 +47117,19 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "cough"
+      },
+      "marketPackReview": {
+        "sourceKey": "family:peliom-plus-behshad-120",
+        "source": "https://ebneyamin.ir/Store/behshad-peliom-syrup-120-ml/",
+        "sourceTitle": "خرید شربت پلیوم پلاس بهشاد دارو 120 میل - داروخانه ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "120 میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "family:thymex-irandarouk": {
@@ -47885,6 +48886,22 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:bioformula-osteokid-chocolate-200",
+        "source": "https://ofoghdarou.com/supplements/bioformula/osteokid-syrup/",
+        "sourceTitle": "شربت استئوکید",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "ویتامین D3",
+          "کلسیم"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:eurho-vital-minajuice-200": {
@@ -48026,6 +49043,66 @@
           "verify_preparation"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:doobis-protein-child-chocolate-300",
+        "source": "https://sabads.com/product/doobis-whey-protein-child-300g/",
+        "sourceTitle": "پودر پروتئین وی چایلد دوبیس 300 گرم | داروخانه آنلاین صبا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_or_formula_conflict",
+        "catalogPack": "۳۰۰ گرم",
+        "sourceTermsForReview": [
+          "ویتامین A",
+          "ویتامین D3",
+          "کلسیم",
+          "آهن"
+        ],
+        "limitsFa": "چربی اشباع گزارش‌شده از کل چربی بیشتر است. طعم و جدول باید بررسی شوند.",
+        "reportedComposition": [
+          [
+            "کربوهیدرات کل",
+            "21.6 g",
+            "2 scoops"
+          ],
+          [
+            "پروتئین",
+            "11.86 g",
+            "2 scoops"
+          ],
+          [
+            "ویتامین A",
+            "1333 IU",
+            "2 scoops"
+          ],
+          [
+            "ویتامین C",
+            "10 mg",
+            "2 scoops"
+          ],
+          [
+            "ویتامین D3",
+            "640 IU",
+            "2 scoops"
+          ],
+          [
+            "کلسیم",
+            "520 mg",
+            "2 scoops"
+          ],
+          [
+            "آهن",
+            "2.6 mg",
+            "2 scoops"
+          ],
+          [
+            "روی",
+            "2.4 mg",
+            "2 scoops"
+          ]
+        ]
       }
     },
     "pack:eurho-vital-multiplus-kids-60": {
@@ -48292,6 +49369,19 @@
           "specialist_supervision"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:nutricia-nutrinidrink-vanilla-400",
+        "source": "https://davastore.ir/health/%D9%BE%D9%88%D8%AF%D8%B1-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D9%86%DB%8C-%D8%AF%D8%B1%DB%8C%D9%86%DA%A9-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-nutricia-nutrini-drink/",
+        "sourceTitle": "پودر نوترینی درینک نوتریشیا 400 گرمی با طعم وانیل – فروشگاه اینترنتی دوا استور",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۴۰۰ گرم",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:vitabiotics-wellbaby-multivitamin-liquid-150": {
@@ -49298,6 +50388,19 @@
           "preparation_and_hygiene"
         ],
         "contextFa": "طبق راهنمای مدل، قطعات پس از هر استفاده جدا و شسته می‌شوند؛ برس کوچک برای سوراخ‌های دریچه و لوله است و ماشین ظرفشویی فقط سبد بالایی. پیش از تهیهٔ شیر دست‌ها را بشویید و شیشه و قطعات آن را طبق راهنمای سازنده تمیز کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:dr-browns-options-plus-narrow-120",
+        "source": "https://lux-baby.net/shop/%D8%B4%DB%8C%D8%B4%D9%87-%D8%B4%DB%8C%D8%B1-%D8%B7%D9%84%D9%82%DB%8C-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-%D8%AF%DA%A9%D8%AA%D8%B1-%D8%A8%D8%B1%D8%A7%D9%88%D9%86%D8%B2-dr-browns/",
+        "sourceTitle": "شیشه شیر طلقی باریک 120 میلی لیتر آپشن پلاس دکتر براونز DR.Brown’s – خرید سیسمونی لوکس بیبی",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:dayonix-kidssi-colic-strawberry-30": {
@@ -49389,6 +50492,54 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "maker_and_pack",
         "sourceCategory": "other"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:dayonix-kidssi-colic-strawberry-30",
+        "source": "https://ebneyamin.ir/Store/kidssi-colic-30-ml-oral-drop/",
+        "sourceTitle": "خرید قطره خوراکی کولیک کیدزی دایونیکس فارما 30میل - ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "۳۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "رازیانه",
+          "نعناع",
+          "بادرنجبویه"
+        ],
+        "limitsFa": "جدول عصاره‌ها از منبع اول و طعم توت‌فرنگی از منبع دوم است. یکسانی نسخه‌ها قطعی نیست.",
+        "additionalSources": [
+          "https://mosbatesabz.com/product/dayonix-pharma-kidssi-colic-30-ml/"
+        ],
+        "reportedComposition": [
+          [
+            "عصاره دانه رازیانه",
+            "200 mg",
+            "1 mL"
+          ],
+          [
+            "عصاره گل بابونه آلمانی",
+            "150 mg",
+            "1 mL"
+          ],
+          [
+            "عصاره برگ بادرنجبویه",
+            "100 mg",
+            "1 mL"
+          ],
+          [
+            "عصاره برگ نعناع فلفلی",
+            "75 mg",
+            "1 mL"
+          ],
+          [
+            "عصاره میوه زیره سیاه",
+            "75 mg",
+            "1 mL"
+          ]
+        ]
       }
     },
     "pack:avival-pepazym-15": {
@@ -49502,6 +50653,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:avival-mirabel-roll-on-40",
+        "source": "https://ebneyamin.ir/Store/%D8%B1%D9%88%D9%84-%D8%B6%D8%AF-%D9%86%D9%81%D8%AE-%D9%86%D9%88%D8%B2%D8%A7%D8%AF%D8%A7%D9%86-%D9%85%DB%8C%D8%B1%D8%A7%D8%A8%D9%84-40-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1%DB%8C/",
+        "sourceTitle": "خرید رول ضد نفخ میرابل 40 میلی لیتری - داروخانه ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۴۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:neo-peques-probiotic-eight-vials": {
@@ -49725,6 +50891,21 @@
         "approvalGranted": false,
         "scope": "foreign_only",
         "contextFa": "برچسب نسخهٔ اسپانیا سن ۳ سال و بالاتر را ذکر می‌کند؛ تأیید بستهٔ ایران نیست."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:drasanvi-sananitos-appetite-150",
+        "source": "https://mosbatesabz.com/product/drasanvi-sananitos-apetito-crecimiento-hunger-up-and-grow-up/",
+        "sourceTitle": "قیمت و خرید شربت سانانیتوس افزایش اشتها و رشد کودکان دراسانوی 130 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۵۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "ویتامین B5"
+        ],
+        "limitsFa": "واحدهای B9 و B12 در جدول به بررسی روی بسته نیاز دارند."
       }
     },
     "pack:bebewink-defense-strawberry-150": {
@@ -49907,7 +51088,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "مشتقات اسید رزمارینیک تام",
+          "≥0.6 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -49995,6 +51182,38 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:barij-baby-colic-120",
+        "source": "https://www.davacenter.com/product/barij-baby-colic-syrup-120-ml/",
+        "sourceTitle": "شربت بی بی کولیک باریج اسانس 120 میلی لیتر - دواسنتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "رازیانه",
+          "زنجبیل",
+          "بادرنجبویه"
+        ],
+        "limitsFa": "این حداقل مقدار نشانگر استانداردسازی است و مقدار کل عصاره نیست.",
+        "reportedComposition": [
+          [
+            "مشتقات اسید رزمارینیک تام",
+            "≥0.6 mg",
+            "5 mL"
+          ]
+        ]
+      },
+      "amountReview": {
+        "sourceKey": "pack:barij-baby-colic-120",
+        "source": "https://www.davacenter.com/product/barij-baby-colic-syrup-120-ml/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "این حداقل مقدار نشانگر استانداردسازی است و مقدار کل عصاره نیست."
       }
     },
     "pack:karen-enterameal-pediatrics-vanilla-400": {
@@ -50063,6 +51282,19 @@
           "verify_preparation"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:karen-enterameal-pediatrics-vanilla-400",
+        "source": "https://poostmootan.ir/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B1%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D8%AF%DB%8C%D8%A7%D8%AA%D8%B1%DB%8C%DA%A9-%DA%A9%D8%A7%D8%B1%D9%86-400-%DA%AF%D8%B1%D9%85/",
+        "sourceTitle": "پودر انترامیل پدیاتریک کارن - 400 گرم - پوست مو تن",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۴۰۰ گرم",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:arian-dr-kids-orange-300": {
@@ -51490,6 +52722,21 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:artiman-zingaman-120",
+        "source": "https://ebneyamin.ir/Store/artiman-zingaman-apptizer-syrup-120-ml/",
+        "sourceTitle": "شربت زینگامان سلامت گستر آرتیمان (120 میلی لیتری) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:smarty-max-attention-focus-150": {
@@ -52248,6 +53495,19 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:artiman-sega-nose-syrup-200",
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_27773415/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DA%AF%D8%A7-%D9%86%D9%88%D8%B2-%D8%B3%D9%84%D8%A7%D9%85%D8%AA-%DA%AF%D8%B3%D8%AA%D8%B1-%D8%A2%D8%B1%D8%AA%DB%8C%D9%85%D8%A7%D9%86-200-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "sourceTitle": "قیمت شربت سگا نوز سلامت گستر آرتیمان - 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:minoo-gripe-mixture-120": {
@@ -52316,6 +53576,22 @@
           "verify_device"
         ],
         "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:minoo-gripe-mixture-120",
+        "source": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%AF%D8%B1%D8%A7%DB%8C%D9%BE-%D9%85%DB%8C%DA%A9%D8%B3%DA%86%D8%B1-%D9%85%DB%8C%D9%86%D9%88-120-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "sourceTitle": "شربت گرایپ میکسچر مینو (120 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "زنجبیل",
+          "نعناع"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:ahura-nini-syrup-120": {
@@ -52378,6 +53654,22 @@
           "verify_device"
         ],
         "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:ahura-nini-syrup-120",
+        "source": "https://asamdaroo.com/product/ahura-darou-company-ahura-nini-syrup-120-ml/",
+        "sourceTitle": "شربت اهورا نی نی اهورا دارو ۱۲۰ میلی لیتری - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "رازیانه",
+          "نعناع"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:giah-essence-kolitic-30": {
@@ -52419,6 +53711,19 @@
           "device"
         ],
         "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:giah-essence-kolitic-30",
+        "source": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%DA%A9%D9%88%D9%84%DB%8C%D8%AA%DB%8C%DA%A9-%DA%AF%DB%8C%D8%A7%D9%87-%D8%A7%D8%B3%D8%A7%D9%86%D8%B3/",
+        "sourceTitle": "قطره کولیتیک - دارونت",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۳۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:dineh-gripe-water-120": {
@@ -52486,6 +53791,21 @@
           "verify_device"
         ],
         "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:dineh-gripe-water-120",
+        "source": "https://asamdaroo.com/product/dineh-gripe-water-herbal-syrup-120-ml/",
+        "sourceTitle": "شربت گرایپ واتر دینه ۱۲۰ میلی لیتری - داروخانه آنلاین آسام دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "نعناع"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:barij-appetizer-elephant-120": {
@@ -52551,6 +53871,23 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:barij-appetizer-elephant-120",
+        "source": "https://www.ramin24.com/products/224",
+        "sourceTitle": "شربت اشتهاآور باریج اسانس ۱۲۰ میلی‌لیتر | مناسب کودکان | رامین 24 - داروخانه رامین 24",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "نعناع",
+          "عسل",
+          "فنل"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:dana-omega3-plus-acde-60": {
@@ -52758,6 +54095,21 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:hihealth-app-fizz-kids-20",
+        "source": "https://mosbatesabz.com/product/hi-health-app-fizz-effervescent-tablets/",
+        "sourceTitle": "قرص جوشان اپ فیز های هلث 20 عدد - اشتها آور کودکان - داروخانه آنلاین مثبت سبز",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "pack_or_formula_conflict",
+        "catalogPack": "۲۰ عدد",
+        "sourceTermsForReview": [
+          "آهن"
+        ],
+        "limitsFa": "هویت نسخه کیدز جدا از اپ فیز معمولی تأیید نشد."
       }
     },
     "pack:hihealth-app-fizz-20": {
@@ -52818,6 +54170,21 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:hihealth-app-fizz-20",
+        "source": "https://witalife.com/product/%D8%A7%D9%BE-%D9%81%DB%8C%D8%B2/",
+        "sourceTitle": "اپ فیز - ویتا لایف - Witalife",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰ عدد",
+        "sourceTermsForReview": [
+          "آهن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:simorgh-simovit-multivitamin-30": {
@@ -52944,6 +54311,19 @@
           "verify_device"
         ],
         "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:biocol-kids-gst-apple-90",
+        "source": "https://samanpharma.com/test/en/portfolio-item/biocol7/",
+        "sourceTitle": "BIOCOL KIDS® GST – SAMAN PHARMA",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۹۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:behestan-l-arginine-strawberry-200": {
@@ -53258,6 +54638,46 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:hihealth-orix-ors-orange-12",
+        "source": "https://mosbatesabz.com/product/hi-health-orix-ors-12-effervescent-tablets/",
+        "sourceTitle": "قیمت و خرید قرص جوشان اوریکس او آر اس‌ های هلث 12 عدد",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "۱۲ عدد",
+        "sourceTermsForReview": [],
+        "limitsFa": "مخرج جدول وعده روزانه است. مقدار هر قرص و نسبت حل کردن استنباط نشد.",
+        "reportedComposition": [
+          [
+            "گلوکز بدون آب",
+            "1620 mg",
+            "reported daily serving"
+          ],
+          [
+            "سدیم کلراید",
+            "117 mg",
+            "reported daily serving"
+          ],
+          [
+            "پتاسیم کلراید",
+            "186 mg",
+            "reported daily serving"
+          ],
+          [
+            "اسید سیتریک بدون آب",
+            "384 mg",
+            "reported daily serving"
+          ],
+          [
+            "سدیم بی‌کربنات",
+            "336 mg",
+            "reported daily serving"
+          ]
+        ]
       }
     },
     "pack:sanostol-immuno-orange-155": {
@@ -54223,7 +55643,23 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ال آرژینین هیدروکلراید",
+          "1200 mg",
+          "1 sachet"
+        ],
+        [
+          "ال اورنیتین هیدروکلراید",
+          "700 mg",
+          "1 sachet"
+        ],
+        [
+          "ال لیزین هیدروکلراید",
+          "960 mg",
+          "1 sachet"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -54263,6 +55699,43 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:pediamond-three-amino",
+        "source": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-20-%D8%B9%D8%AF%D8%AF/",
+        "sourceTitle": "خرید ساشه پدیاموند دیموند (20 عدد) - داروخانه ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "تعداد نامشخص",
+        "sourceTermsForReview": [],
+        "limitsFa": "جرم نمک هیدروکلراید است. مقدار آمینواسید آزاد محاسبه نشد.",
+        "reportedComposition": [
+          [
+            "ال آرژینین هیدروکلراید",
+            "1200 mg",
+            "1 sachet"
+          ],
+          [
+            "ال اورنیتین هیدروکلراید",
+            "700 mg",
+            "1 sachet"
+          ],
+          [
+            "ال لیزین هیدروکلراید",
+            "960 mg",
+            "1 sachet"
+          ]
+        ]
+      },
+      "amountReview": {
+        "sourceKey": "pack:pediamond-three-amino",
+        "source": "https://ebneyamin.ir/Store/%D8%B3%D8%A7%D8%B4%D9%87-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-20-%D8%B9%D8%AF%D8%AF/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "جرم نمک هیدروکلراید است. مقدار آمینواسید آزاد محاسبه نشد."
       }
     },
     "pack:arginine-chocolate-180": {
@@ -56833,6 +58306,23 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:irox-baby-shampoo",
+        "source": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "sourceTitle": "شامپو بچه ایروکس – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ گرم",
+        "sourceTermsForReview": [
+          "بابونه",
+          "پانتنول",
+          "دایمتیکون"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:irox-kids-anti-dandruff-200": {
@@ -56877,6 +58367,25 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:irox-kids-anti-dandruff-200",
+        "source": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%D8%A7%D8%B7%D9%81%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "sourceTitle": "شامپو ضد شوره اطفال ایروکس – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ گرم",
+        "sourceTermsForReview": [
+          "کالاندولا",
+          "گلیسیرین",
+          "پانتنول",
+          "آویشن",
+          "پیروکتون اولامین"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:irox-baby-moisturizer-50": {
@@ -56932,6 +58441,23 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:irox-baby-moisturizer-50",
+        "source": "https://iroxcare.com/product/%DA%A9%D8%B1%D9%85-%D9%85%D8%B1%D8%B7%D9%88%D8%A8-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DB%8C-%D8%A8%DA%86%D9%87/",
+        "sourceTitle": "کرم مرطوب کننده ی بچه – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۵۰ گرم",
+        "sourceTermsForReview": [
+          "بابونه",
+          "پانتنول",
+          "روغن زیتون"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:irox-creamy-baby-body-wash": {
@@ -56988,6 +58514,22 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:irox-creamy-baby-body-wash",
+        "source": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
+        "sourceTitle": "شامپو بدن کرمی بچه ایروکس – irox",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ گرم",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "پانتنول"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:cinere-baby-moisturizer-75": {
@@ -57064,6 +58606,22 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:cinere-baby-moisturizer-75",
+        "source": "https://cinere.ir/product/baby-moisturizing-cream/",
+        "sourceTitle": "کرم مرطوب‌کننده کودک سینره - 75 میلی‌لیتر - سینره",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۷۵ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "شی باتر",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:cerita-kids-fortifying-200": {
@@ -57139,6 +58697,21 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:cerita-kids-fortifying-200",
+        "source": "https://multikade.ir/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%85%D9%88-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%B3%D8%B1%DB%8C%D8%AA%D8%A7-%DA%A9%D8%AF-01-%D8%AD/",
+        "sourceTitle": "شامپو تقویت کننده مو کودکان سریتا کد 01 حجم 200 میلی لیتر - مولتی کده | داروخانه آنلاین زند",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "ویتامین E"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:cerita-kids-anti-dandruff-200": {
@@ -57191,6 +58764,19 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:cerita-kids-anti-dandruff-200",
+        "source": "https://multikade.ir/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%B6%D8%AF-%D8%B4%D9%88%D8%B1%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%D8%B1%DB%8C%D8%AA%D8%A7-%D9%85%D8%AF%D9%84-anti-dandruff-%D8%AD%D8%AC%D9%85-200-%D9%85%DB%8C%D9%84/",
+        "sourceTitle": "شامپو ضد شوره کودک سریتا مدل Anti Dandruff حجم 200 میلی لیتر - مولتی کده | داروخانه آنلاین زند",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:babyland-aloe-shampoo-200": {
@@ -57243,6 +58829,23 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-aloe-shampoo-200",
+        "source": "https://daroocheh.com/Product/babyland-aloe-vera-extract-baby-shampoo-200-ml/",
+        "sourceTitle": "شامپو بچه حاوی عصاره آلوئه ورا بی بی لند – داروچه",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "بابونه",
+          "گلیسیرین",
+          "آلوئه ورا"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:babyland-lavender-shampoo-200": {
@@ -57295,6 +58898,22 @@
           "rinse"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-lavender-shampoo-200",
+        "source": "https://mosbatesabz.com/product/babyland-hypoallergenic-lavender-extract-shampoo/",
+        "sourceTitle": "قیمت و خرید شامپو نرم کننده بچه حاوی عصاره اسطوخودوس بیبی لند 200 میلی لیتر",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "اسطوخودوس"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:babyland-detangling-200": {
@@ -57342,6 +58961,24 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-detangling-200",
+        "source": "https://mer30daru.com/product/344172/babyland-detangling-spray/",
+        "sourceTitle": "اسپری نرم کننده مو کودک بی بی لند حاوی آلوئه ورا 200ml - مرسی دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "آلوئه ورا",
+          "پانتنول",
+          "دکسپانتنول"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:babyland-cleansing-water-200": {
@@ -57387,6 +59024,23 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-cleansing-water-200",
+        "source": "https://ebneyamin.ir/Store/%D9%85%D8%AD%D9%84%D9%88%D9%84-%D9%BE%D8%A7%DA%A9-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%BE%D9%88%D8%B3%D8%AA-%DA%A9%D9%88%D8%AF%DA%A9-200-%D9%85%DB%8C%D9%84-%D8%A8%DB%8C-%D8%A8%DB%8C-%D9%84%D9%86/",
+        "sourceTitle": "محلول پاک کننده پوست کودک بی بی لند (200 میلی لیتر) - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسیرین",
+          "آلوئه ورا",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:nini-love-kids-body-lotion-200": {
@@ -57434,6 +59088,22 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:nini-love-kids-body-lotion-200",
+        "source": "https://mer30daru.com/product/577006/nini-love-kids-hydrating-body-lotion/",
+        "sourceTitle": "لوسیون مرطوب کننده بدن کودکان نی نی لاو 200g - مرسی دارو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ گرم",
+        "sourceTermsForReview": [
+          "بابونه",
+          "اسطوخودوس"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:nini-love-hair-body-foam-150": {
@@ -57479,6 +59149,21 @@
           "verify_label"
         ],
         "contextFa": "مقدار مناسبی روی پوست/موی مرطوب ماساژ داده و به‌خوبی آبکشی شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:nini-love-hair-body-foam-150",
+        "source": "https://ebneyamin.ir/Store/nini-love-baby-hair-body-wash-foam-150-g/",
+        "sourceTitle": "شامپو فوم سر و بدن کودکان نی نی لاو | 150 گرمی - داروخانه شبانه روزی ابن یمین",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۵۰ گرم",
+        "sourceTermsForReview": [
+          "اوره"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:firooz-baby-powder-120": {
@@ -57524,6 +59209,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-baby-powder-120",
+        "source": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-120-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+        "sourceTitle": "پودر بچه 120 گرمی فیروز | داروخانه داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۱۲۰ گرم",
+        "sourceTermsForReview": [
+          "تالک"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:firooz-baby-powder-200": {
@@ -57569,6 +59269,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:firooz-baby-powder-200",
+        "source": "https://darooshafa.com/product/%D9%BE%D9%88%D8%AF%D8%B1-%D8%A8%DA%86%D9%87-200-%DA%AF%D8%B1%D9%85%DB%8C-%D9%81%DB%8C%D8%B1%D9%88%D8%B2/",
+        "sourceTitle": "پودر بچه 200 گرمی فیروز - داروخانه داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ گرم",
+        "sourceTermsForReview": [
+          "تالک"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:hydroderm-cradle-cap-30": {
@@ -57614,6 +59329,21 @@
           "verify_surface_and_rinse"
         ],
         "contextFa": "روی پوست تمیز و خشک، فقط برای استعمال خارجی استفاده شود؛ پیش از مصرف گسترده روی پوست حساس تست نقطه‌ای انجام شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:hydroderm-cradle-cap-30",
+        "source": "https://darumika.com/product/%DA%A9%D8%B1%D9%85-%D8%A8%D8%B1%D8%B7%D8%B1%D9%81-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D9%BE%D9%88%D8%B3%D8%AA%D9%87-%D9%87%D8%A7%DB%8C-%DA%86%D8%B1%D8%A8-%D8%B3%D8%B1-%D9%86%D9%88%D8%B2%D8%A7%D8%AF-cradl/",
+        "sourceTitle": "کرم برطرف کننده پوسته های چرب سر نوزاد (Cradle Cap Cream) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۳۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "آلوئه ورا"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:healthimin-zinc-gluconate-120": {
@@ -57720,6 +59450,41 @@
           "verify_age_label"
         ],
         "contextFa": "فقط طبق سن مجاز روی برچسب و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:pelaroka-kids-120",
+        "source": "https://darunet.com/product/pelaroka-kids-syrup/",
+        "sourceTitle": "شربت پلاروکا کیدز فاران شیمی 120 میلی لیتر با طعم بلوبری",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "composition_candidate",
+        "catalogPack": "۱۲۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "جدول روزانه است. غلظت حجمی استنباط نشد.",
+        "reportedComposition": [
+          [
+            "عصاره خشک ریشه پلارگونیوم سیدوایدس",
+            "6.7 mg",
+            "reported daily serving"
+          ],
+          [
+            "میوه الدربری",
+            "25 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین C",
+            "30 mg",
+            "reported daily serving"
+          ],
+          [
+            "زینک گلوکونات",
+            "1.1 mg",
+            "reported daily serving"
+          ]
+        ]
       }
     },
     "pack:eurhovital-kids-fizz-cola-20": {
@@ -57964,6 +59729,19 @@
           "device_ifu"
         ],
         "contextFa": "فقط مطابق دفترچه راهنمای سازنده (IFU) و تحت نظارت مستقیم بزرگسالان استفاده شود. پیش از مونتاژ، تمیزی و سلامت قطعات را بررسی کنید. روش شست‌وشو و خشک‌کردن را از دفترچهٔ همین مدل بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:fteco-pediatric-spacer",
+        "source": "https://mosbatesabz.com/product/f-t-e-co-pediatric-damyar-with-pediatric-mask/",
+        "sourceTitle": "قیمت و خرید دمیار اطفال با ماسک مخصوص و دریچه یک طرفه فناور طب اسپادانا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "یک عدد",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:fteco-nasal-aspirator": {
@@ -58011,6 +59789,19 @@
           "device_ifu"
         ],
         "contextFa": "فقط مطابق دفترچه راهنمای سازنده (IFU) و تحت نظارت مستقیم بزرگسالان استفاده شود. پیش از مونتاژ، تمیزی و سلامت قطعات را بررسی کنید. روش شست‌وشو و خشک‌کردن را از دفترچهٔ همین مدل بخوانید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:fteco-nasal-aspirator",
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%BE%D9%88%D8%A7%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C/pid_5526335/%D9%BE%D9%88%D8%A2%D8%B1-%D8%A8%DB%8C%D9%86%DB%8C-%D8%A7%D9%81-%D8%AA%DB%8C-%D8%A7%DB%8C-%DA%A9%D9%88-%D9%85%D8%AF%D9%84-1200/",
+        "sourceTitle": "قیمت پوآر بینی اف تی ای کو مدل 1200",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "یک عدد",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:babyland-kids-toothbrush-379": {
@@ -58063,6 +59854,19 @@
           "model_ifu"
         ],
         "contextFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:babyland-kids-toothbrush-379",
+        "source": "https://darumika.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%DA%A9%D8%AF-379-kids-toothbrush-code-379/",
+        "sourceTitle": "مسواک کودک کد 379 (Kids Toothbrush Code 379) - 62235900",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "یک عدد",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:rejoy-reborn-toothbrush-202": {
@@ -58114,6 +59918,19 @@
           "model_ifu"
         ],
         "contextFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:rejoy-reborn-toothbrush-202",
+        "source": "https://darooshafa.com/product/%D9%85%D8%B3%D9%88%D8%A7%DA%A9-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B1%DB%8C-%D8%A8%D9%88%D8%B1%D9%86-%D8%AE%DB%8C%D9%84%DB%8C-%D9%86%D8%B1%D9%85-202-%D8%B1%DB%8C%D8%AC%D9%88%DB%8C/",
+        "sourceTitle": "مسواک کودک ری بورن خیلی نرم 202 ریجوی - داروشفا",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "یک عدد",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:misswake-kids-snowman-50": {
@@ -58171,6 +59988,25 @@
           "swallowing"
         ],
         "contextFa": "مقدار مصرف متناسب با سن کودک کنترل شود (برای کودکان خردسال زیر ۳ سال لایه بسیار نازک در صورت فلورایددار بودن) تا از بلع اضافه جلوگیری شود. پیش از مصرف، دست‌ها را بشویید. روش استفاده و آبکشی را از روی برچسب همین محصول بررسی کنید."
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:misswake-kids-snowman-50",
+        "source": "https://behzito.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D8%A2%D8%AF%D9%85-%D8%A8%D8%B1%D9%81%DB%8C-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A2%D9%86%D8%A7%D9%86%D8%A7%D8%B3-%D9%85/",
+        "sourceTitle": "خمیر دندان کودک آدم برفی با طعم آناناس میسویک 50 میلی لیتر – بهزیتو",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۵۰ میلی‌لیتر",
+        "sourceTermsForReview": [
+          "گلیسرین",
+          "کلسیم",
+          "سوربیتول",
+          "نعناع",
+          "پارابن"
+        ],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:misswake-labubu-mouthwash-blue": {
@@ -58232,6 +60068,19 @@
         ],
         "reasonFa": "متن خمیردندان، هشدار تیوب و زمان‌بندی وعده‌های خوراکی با دهان‌شویه سازگار نیستند. سن، روش و زمان مصرف فقط پس از تطبیق برچسب همین بطری.",
         "sourceRevision": "e23fba5dd37d7da4783ae6ed7b3dcfb54b8287f5"
+      },
+      "marketPackReview": {
+        "sourceKey": "pack:misswake-labubu-mouthwash-blue",
+        "source": "https://poosteman.com/product/%D8%AF%D9%87%D8%A7%D9%86%D8%B4%D9%88%DB%8C%D9%87-%DA%A9%D9%88%D8%AF%DA%A9-%D9%84%D8%A8%D9%88%D8%A8%D9%88-%D8%A2%D8%A8%DB%8C-%D9%85%DB%8C%D8%B3%D9%88%DB%8C%DA%A9/",
+        "sourceTitle": "دهانشویه کودک لبوبو آبی میسویک | فروشگاه اینترنتی پوست من",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "status": "market_identity_candidate",
+        "catalogPack": "۲۰۰ میلی‌لیتر",
+        "sourceTermsForReview": [],
+        "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
       }
     },
     "pack:misswake-labubu-mouthwash-pink": {
