@@ -979,7 +979,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/قطره-لیپوزوفر/",
@@ -1059,7 +1061,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "کیمیا سلامت ایرانیان (پروانه) / فارمانوترا ایتالیا (صاحب برند)",
       "storageReview": {
@@ -1140,7 +1144,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:eurhovital-ferrokids",
@@ -1315,7 +1321,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:abidi-ferro-fort-children",
@@ -1400,7 +1408,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (بسته مشاهده‌شده)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:intrapharm-fefol-kids",
@@ -1472,7 +1482,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:freshmorning-lipoferrous",
         "status": "catalog_transcription_only",
@@ -7115,7 +7127,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "regurgitation-CD003211-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-ar",
@@ -8889,7 +8903,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:pediabest-iron",
@@ -20152,7 +20168,9 @@
       ],
       "strengthReported": "۷٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "iron-25104162-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitabiotics-wellbaby-iron-30",
@@ -34512,7 +34530,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "regurgitation-CD003211-review-only"
+      ],
       "formReportedFa": "پودر فرمول تخصصی",
       "authorizationHolderReported": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
       "storageReview": {
@@ -35406,7 +35426,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "regurgitation-CD003211-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:truvital-ar",
@@ -42999,7 +43021,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "regurgitation-CD003211-review-only"
+      ],
       "storageReview": {
         "sourceKey": "family:nan-ar-iran-370",
         "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران، قوطی در جای خشک و خنک نگهداری شود؛ برچسب نسخه فیزیکی هنوز بررسی نشده. | پس از بازشدن/آماده‌سازی: درب پس از هر بار استفاده محکم بسته شود و پودر در جای خشک و خنک بماند؛ این دستور نگهداری پودر است نه شیر آماده. | مهلت دورریختن: طبق صفحه سازنده تا ۳ هفته پس از باز کردن قوطی؛ مهلت شیر آماده نیست و برچسب بسته باید تطبیق شود.",

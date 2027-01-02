@@ -1,0 +1,27 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://www.cochrane.org/evidence/CD003211_feed-thickener-infants-six-months-age-gastro-oesophageal-reflux",
+  "study": "Cochrane systematic review",
+  "population": "Formula-fed term infants with reflux, up to 6 months",
+  "comparison": "Thickened vs unthickened feeds",
+  "outcome": "Daily regurgitation frequency",
+  "effect": {
+    "measure": "MD episodes/day",
+    "estimate": -1.97,
+    "ci95": [
+      -2.32,
+      -1.61
+    ],
+    "trials": 6,
+    "n": 442
+  },
+  "certainty": "moderate",
+  "limitsFa": "فقط درباره دفعات برگشت شیر است، نه برتری برند یا نوع غلیظ‌کننده. به نوزاد نارس یا تغذیه با شیر مادر تعمیم داده نشود. دستور تهیه را تغییر نمی‌دهد.",
+  "limits": "Class context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "base:bebelac-ar",
+    "family:biomil-ar-400",
+    "family:truvital-ar",
+    "family:nan-ar-iran-370"
+  ]
+}
