@@ -5390,6 +5390,11 @@
             "reference": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9/pid_16743445/%D9%85%DA%A9%D9%85%D9%84-%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%D8%B1%D8%A2%D9%84-%D8%A8%D8%B1%D9%86%D8%AC-%D8%B4%DB%8C%D8%B1-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-50-%DA%AF%D8%B1%D9%85-%D8%A8%D8%B3%D8%AA%D9%87-5-%D8%B9%D8%AF%D8%AF%DB%8C/",
             "noteFa": "بسته پنج ساشه ۵۰ گرمی با عنوان برنج و شیر معرفی شده است؛ جدول مواد دیده نشد.",
             "approvalGranted": false
+          },
+          "sourceCheck": {
+            "reference": "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/",
+            "noteFa": "برنج و شیر فقط در عنوان محصول مشخص‌اند؛ جدول مکمل مادران TrueMum قابل انتقال نیست.",
+            "approvalGranted": false
           }
         }
       }
@@ -12584,6 +12589,11 @@
             "reference": "https://www.davacenter.com/product/baby-line-baby-care-bath-hair-body-500ml/",
             "noteFa": "مدل Hair-Body 500 mL شناسایی شد؛ ترکیبات ژل شست‌وشوی ۲۵۰ میلی‌لیتری قابل انتقال نیست.",
             "approvalGranted": false
+          },
+          "sourceCheck": {
+            "reference": "https://gorzdrav.org/p/bebi-lajn-shampun-d-d-s-dozator-500ml-65365/instruction/#page=1",
+            "noteFa": "شامپوی روسی ۵۰۰ میلی‌لیتری سند تطبیق مدل سر و بدن بازار ایران نیست.",
+            "approvalGranted": false
           }
         }
       }
@@ -12626,6 +12636,12 @@
             "reference": "https://mosbatesabz.com/product/my-kids-spf50-sunscreen-roll-on/",
             "noteFa": "فهرست فروشگاه SPF50 است؛ علامت + برای این نسخه تأیید نشد.",
             "approvalGranted": false
+          },
+          "sourceCheck": {
+            "reference": "https://my.co.ir/wp-content/uploads/2023/01/my-mymen-black-diamond-clearbook.pdf#page=51",
+            "noteFa": "بارکد رول ۵۰ میلی‌لیتری کاتالوگ مای برای تطبیق اختلاف SPF50 و SPF50+ بررسی شود.",
+            "approvalGranted": false,
+            "catalogBarcodeCandidate": "6260482534156"
           }
         }
       }
@@ -24794,6 +24810,11 @@
             "reference": "https://www.daroosazi.com/drug-brands/truevital-2-milk-powder/",
             "noteFa": "فرآورده مرحله دوم است؛ جدول مکمل مادران TrueMum مربوط به این قوطی نیست.",
             "approvalGranted": false
+          },
+          "sourceCheck": {
+            "reference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2-truevital-2-milk-powder/",
+            "noteFa": "مرحله دوم شناسایی شد؛ ترکیبات TrueMum و تروکید قابل انتساب به این قوطی نیست.",
+            "approvalGranted": false
           }
         }
       }
@@ -28100,8 +28121,20 @@
             "noteFa": "عنوان و متن ۷۵ میلی‌لیتر و نشانی منبع ۷۵ گرم است؛ واحد بسته قطعی نیست.",
             "approvalGranted": false,
             "candidateOnlyFa": "زینک اکساید، سرامید، عصاره لوپینوس آلبوس و کالاندولا"
-          }
-        }
+          },
+          "sourceCheck": {
+            "reference": "https://ebneyamin.ir/Store/hydroderm-safe-and-pure-baby-cream-75-g/",
+            "noteFa": "اکسید روی برای بسته ۷۵ گرمی گزارش شده است؛ درصد مشخص نیست و تعارض با عنوان ۷۵ میلی‌لیتری پابرجاست.",
+            "approvalGranted": false
+          },
+          "reference": "https://ebneyamin.ir/Store/hydroderm-safe-and-pure-baby-cream-75-g/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "اکسید روی",
+        "compositionReference": "https://ebneyamin.ir/Store/hydroderm-safe-and-pure-baby-cream-75-g/",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       }
     },
     "family:seagull-babyfirst-nappy-lotion-125": {
@@ -30932,7 +30965,7 @@
           "formFa": "پودر",
           "referenceLead": "https://www.nestlehealthscience.co.uk/sites/default/files/2023-10/FS_NESTLE_SMA_ALTHERA.pdf#page=1",
           "candidateOnlyFa": "مرجع بریتانیا برای SMA Althéra: وی به‌طور گسترده هیدرولیزشده، لاکتوز، مالتودکسترین و روغن‌های گیاهی؛ نسخه بازار ایران احراز نشده است.",
-          "status": "label_required",
+          "status": "international_reference_only",
           "followUpFa": "عنوان فروشگاه برای تعیین نوع پروتئین کافی نیست. نسخه و وزن قوطی ایران باید تطبیق داده شود.",
           "followUpSource": "https://www.nestlehealthscience.co.uk/sites/default/files/2023-10/FS_NESTLE_SMA_ALTHERA.pdf#page=1",
           "catalogSourceChecked": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
@@ -30941,8 +30974,20 @@
             "noteFa": "منبع ویژه Althéra HMO است؛ نام روی بسته ایران برای تطبیق نسخه لازم است.",
             "approvalGranted": false,
             "candidateOnlyFa": "پروتئین وی با هیدرولیز گسترده، لاکتوز و الیگوساکاریدهای 2′-FL و LNnT"
-          }
-        }
+          },
+          "sourceCheck": {
+            "reference": "https://www.nestlebebe.es/nan/productos-infantiles/leches-de-formula/leches-especiales/nan-althera",
+            "noteFa": "مرجع نستله اسپانیا؛ نسخه ایران و وجود HMO از این منبع استنباط نمی‌شود.",
+            "approvalGranted": false
+          },
+          "reference": "https://www.nestlebebe.es/nan/productos-infantiles/leches-de-formula/leches-especiales/nan-althera",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "پروتئین‌های با هیدرولیز گسترده و لاکتوز تصفیه‌شده",
+        "compositionReference": "https://www.nestlebebe.es/nan/productos-infantiles/leches-de-formula/leches-especiales/nan-althera",
+        "compositionScope": "international_reference_only",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       }
     },
     "family:nan-comfort": {
@@ -34109,7 +34154,7 @@
         "comparisonGroupFa": "مکمل رشد و اشتهای کودکان",
         "formFa": "قرص جوشان",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
-        "compositionScope": "needs_label",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "compositionAssessment": {
           "approvalGranted": false,
@@ -34118,15 +34163,25 @@
           "packFa": "۲۰ عدد",
           "formFa": "قرص جوشان",
           "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
-          "status": "label_required",
+          "status": "partial_external_listing",
           "followUpFa": "صفحه برای اپ فیز با طعم کولا است؛ تطبیق نسخه کیدز احراز نشد.",
           "catalogSourceChecked": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
           "modelReview": {
             "reference": "https://sabads.com/product/hi-health-app-fizz-kids/",
             "noteFa": "اپ فیز کیدز ۲۰ عددی با کد فروشگاهی ۸۱۸۹۵۰ شناسایی شد؛ جدول مواد در دسترس نبود.",
             "approvalGranted": false
-          }
-        }
+          },
+          "sourceCheck": {
+            "reference": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+            "noteFa": "نام فایل تصویر دوم صفحه با تصویر Kids در فهرست همخوان است. ترکیبات در سطح محصول گزارش شده‌اند؛ تصویر مستقیماً بازخوانی نشد و مقادیر تأیید نشده‌اند.",
+            "approvalGranted": false
+          },
+          "reference": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "ویتامین‌های گروه B، آهن، روی و لیزین",
+        "compositionReference": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+        "completeFormulaVerified": false
       }
     },
     "pack:hihealth-app-fizz-20": {
@@ -36936,6 +36991,11 @@
           "modelReview": {
             "reference": "https://dalanypharmacy.com/products/prodentine-ice-cream-70g-gel-toothpaste/",
             "noteFa": "مدل بستنی ۷۰ گرمی شناسایی شد؛ ترکیبات فلوراید مدل‌های دیگر به آن منتقل نشد.",
+            "approvalGranted": false
+          },
+          "sourceCheck": {
+            "reference": "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
+            "noteFa": "صفحه سه طعم را معرفی کرده و جدول مواد مخصوص مدل بستنی Brave ارائه نشده است.",
             "approvalGranted": false
           }
         }
