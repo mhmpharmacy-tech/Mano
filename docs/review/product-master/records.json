@@ -441,6 +441,24 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "برچسب ایران، ترکیب کمی، سن و شرایط نگهداری تأیید شوند؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReconciliation20270102": {
+        "status": "retail_foreign_manufacturer_comparison_conflict",
+        "source": "https://vitapharmed.co.uk/multivitamin-liquid/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "retailSources": [
+          "https://asamdaroo.com/product/viva-kids-multivitamin-liquid-200-ml/",
+          "https://ebneyamin.ir/Store/viva-kids-multivitamin-liquid-200-ml/"
+        ],
+        "reportedPack": "200 mL",
+        "conflicts": [
+          "سلنیوم: ۲۰ mcg در هر ۱۰ mL در صفحه برند، ۵۰ mcg در جدول آسام دارو.",
+          "واحدهای B1، B2 و B12 در آسام دارو با صفحه برند اختلاف دارند.",
+          "نام شرکت در فهرست اولیه ایران داروک است؛ فروشنده آسام دارو فاریاب دارو و لیسانس سوئیس گزارش می‌کند؛ نقش‌ها از بسته فیزیکی بررسی شوند."
+        ],
+        "limitsFa": "جدول قبلی خارجی حفظ شود؛ هیچ مقدار مورد اختلاف یا نام شرکت بدون بسته دقیق به فیلد قطعی منتقل نشود."
       }
     },
     "base:eurhovital-kinder-multivitamin": {
@@ -822,6 +840,20 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
+      },
+      "sourceReview": {
+        "status": "retail_source_conflict_hold",
+        "source": "https://mer30daru.com/product/8382/meyer-vitabiotics-mim-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://digitandorost.com/product/قطره-میم-مایر-ویتابیوتیکس/",
+        "reportedPack": "30 mL",
+        "conflicts": [
+          "واحد ویتامین D3 و B12 در جدول مرسی‌دارو نامعتبر یا مشکوک است؛ مبنای مقدار جدول مشخص نیست.",
+          "مقدار آهن المنتال درج نشده؛ نحوه مصرف فروشگاهی متناقض یا مبهم است."
+        ],
+        "limitsFa": "جدول کمی، سن، دوز و مدت نگهداری از فهرست فروشگاهی بدون خواندن بروشور فیزیکی وارد داده اجرایی نشود."
       }
     },
     "base:meyer-mim-syrup": {
@@ -2678,6 +2710,33 @@
         ],
         "approvalGranted": false,
         "noteFa": "مقدار گزارش‌شده؛ برچسب نهایی و مبنای مقدار نیازمند تأیید. دستور مصرف نیست."
+      },
+      "sourceReview": {
+        "status": "foreign_manufacturer_and_historical_catalogue_pack_match_pending",
+        "source": "https://www.pediabest.com/vitamin-a-d/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://cdn-api.swapcard.com/public/files/b291cb2016e44484a2d27a7ff2dec852.pdf#page=7",
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A (پالمیتات)",
+            "1500 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "1 mL"
+          ]
+        ],
+        "reportedAge": "1 month to 2 years per current brand page",
+        "reportedStorage": {
+          "unopened": "cool and dry; numerical temperature unspecified",
+          "afterOpening": "refrigerate; use within 30 days"
+        },
+        "limitsFa": "جدول مربوط به کاتالوگ ۲۰۲۱ است؛ صفحه فعلی برند اطلاعات سن و نگهداری دارد. نسبت‌دادن به بسته جاری ایران نیازمند بررسی است."
       }
     },
     "base:hihealth-camvit-ad": {
@@ -4247,6 +4306,59 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "مشخصات مدل زینک کیدز و جدول بطری ایران تطبیق شود. حجم مرجع جدول، دستور مصرف کودک نیست."
+      },
+      "sourceReview": {
+        "status": "manufacturer_page_pack_match_pending",
+        "source": "https://hakimanteb.com/en/products/omega-3-plus-zinc-kids/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "additionalSource": "https://hakimanteb.com/products/بهبود-عملکرد-شناختی/",
+        "reportedComposition": [
+          [
+            "امگا ۳ کل",
+            "570 mg",
+            "5 mL"
+          ],
+          [
+            "EPA",
+            "288 mg",
+            "5 mL"
+          ],
+          [
+            "DHA",
+            "175 mg",
+            "5 mL"
+          ],
+          [
+            "روی",
+            "3 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین D3",
+            "10 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین C",
+            "12 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین E",
+            "3 mg",
+            "5 mL"
+          ]
+        ],
+        "reportedAge": "4 years and above",
+        "limitsFa": "ترکیبات کمی منبع دارنده پروانه؛ EPA و DHA زیرمجموعه امگا۳ هستند. نسخه و بسته فیزیکی تطبیق داده شود؛ قفل هویت باقی است."
       }
     },
     "base:sanostol-omega3": {
@@ -4329,6 +4441,74 @@
         "scope": "retail_only",
         "contextFa": "داروخانه‌ها مصرف بالای ۳ سال را گزارش کرده‌اند. حد سن و شکل فرآورده از روی همان بطری بررسی شود.",
         "preserveExistingIdentityReview": true
+      },
+      "sourceReview": {
+        "status": "retail_crosscheck_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/sanostol-omega-3-syrup/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://asamdaroo.com/product/sanostol-omega-3-syrup-155-ml/",
+        "reportedPack": "155 mL",
+        "reportedManufacturer": "روژین فارمد",
+        "reportedComposition": [
+          [
+            "روغن ماهی",
+            "2000 mg",
+            "10 mL"
+          ],
+          [
+            "امگا ۳ کل",
+            "600 mg",
+            "10 mL"
+          ],
+          [
+            "EPA",
+            "100 mg",
+            "10 mL"
+          ],
+          [
+            "DHA",
+            "500 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین A",
+            "1000 IU",
+            "10 mL"
+          ],
+          [
+            "ویتامین D3",
+            "800 IU",
+            "10 mL"
+          ],
+          [
+            "ویتامین C",
+            "150 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین E",
+            "18 IU",
+            "10 mL"
+          ],
+          [
+            "ویتامین B6",
+            "2 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین K",
+            "30 mcg",
+            "10 mL"
+          ]
+        ],
+        "reportedAge": "over 3 years",
+        "reportedStorage": {
+          "unopened": "below 25°C; protected from light",
+          "afterOpening": "refrigerated; within 1 month"
+        },
+        "limitsFa": "دو فهرست داروخانه‌ای ممکن است منبع مشترک داشته باشند؛ اعداد و شرایط برای نسخه ۱۵۵ میلی‌لیتر گزارش شده‌اند، نه تأیید مستقل برچسب. قفل هویت حفظ شود."
       }
     },
     "base:pediabest-omega3": {
@@ -9038,6 +9218,20 @@
         "scope": "medical_supervision",
         "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران.",
         "preserveExistingIdentityReview": true
+      },
+      "sourceReview": {
+        "status": "foreign_manufacturer_page_pack_match_pending",
+        "source": "https://www.pediabest.com/iron/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedAge": "6 months to 2 years",
+        "reportedStorage": {
+          "unopened": "cool and dry",
+          "afterOpening": "refrigerated; duration not specified"
+        },
+        "limitsFa": "صفحه برند مقدار و نوع آهن را بیان نمی‌کند؛ ۷ mg/mL قبلی با این صفحه تأیید نمی‌شود؛ قفل نوع آهن و نسخه ایران حفظ شود."
       }
     },
     "family:zingavish-artiman": {
@@ -20370,6 +20564,79 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "foreign_manufacturer_and_historical_catalogue_pack_match_pending",
+        "source": "https://www.pediabest.com/multivitamin-drop/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://cdn-api.swapcard.com/public/files/b291cb2016e44484a2d27a7ff2dec852.pdf#page=11",
+        "retailCrosscheck": "https://digionlinepharmacy.com/product/pedia-best-multi-vitamin/",
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین E",
+            "5 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین B1",
+            "0.5 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B2",
+            "0.6 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B3",
+            "8 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B5",
+            "1.7 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B6",
+            "0.4 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B12",
+            "1.5 mcg",
+            "1 mL"
+          ],
+          [
+            "اسید فولیک",
+            "65 mcg",
+            "1 mL"
+          ],
+          [
+            "ویتامین C",
+            "35 mg",
+            "1 mL"
+          ]
+        ],
+        "reportedAge": "1 month to 2 years",
+        "reportedStorage": {
+          "unopened": "cool and dry; numerical temperature unspecified on brand page",
+          "afterOpening": "refrigerated; within 30 days"
+        },
+        "limitsFa": "کاتالوگ ۲۰۲۱ برای قطره ۳۰ میلی‌لیتر است، نه شربت ۱۵۰ میلی‌لیتر. ترکیبات به نسخه ایران تعمیم خودکار داده نشود."
       }
     },
     "family:vitane-vitaglobin-drops-30": {
@@ -36299,6 +36566,37 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "manufacturer_page_conflict_identity_hold",
+        "source": "https://artabiotic.com/products/artabiotic-baby-sachets/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://artabiotic.com/en/products/artabiotic-baby-sachets/",
+        "reportedPack": "30 x 1 g sachets",
+        "reportedComposition": [
+          [
+            "پروبیوتیک مجموع دو سویه",
+            "3 billion CFU",
+            "1 sachet"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "1 sachet"
+          ]
+        ],
+        "reportedStrains": [
+          "Lacticaseibacillus rhamnosus GG",
+          "Bifidobacterium lactis BS01"
+        ],
+        "reportedOtherIngredients": [
+          "FOS"
+        ],
+        "reportedAge": "over 12 years on both current website languages",
+        "reportedAuthorizationHolder": "Behyan Teb Arta",
+        "limitsFa": "سویه BS01 با BB-12 کاتالوگ متفاوت است. سن اعلامی وب‌سایت برای محصول Baby غیرمنتظره است؛ تایید سن و ترکیب برچسب واقعی ضروری. هیچ استنتاج دوز/سویه یا جایگزینی خودکار انجام نشود."
       }
     },
     "family:zist-bbcare-15": {
@@ -42767,6 +43065,23 @@
           "licenseCountry": "US",
           "holdFa": "نام صفحهٔ سازنده بدون پلاس است؛ تا تطبیق نسخه، اطلاعات به مدل پلاس تعمیم داده نشود."
         }
+      },
+      "sourceReview": {
+        "status": "manufacturer_indexed_page_pack_match_pending",
+        "source": "https://ofoghdarou.com/supplements/%D9%81%D9%81%D9%88%D9%84/fefolkids-immunity-syrup/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "additionalSource": "https://ofoghdarou.com/en/catalog/products/",
+        "reportedPack": "120 mL",
+        "reportedName": "Fefol Kids + Immunity",
+        "reportedManufacturer": "افق تولید دارو پارس",
+        "reportedManufacturingCountry": "IR",
+        "reportedLicenseCountry": "US",
+        "reportedLicensor": "Intrapharm",
+        "reportedAge": "2–8 years",
+        "reportedFoodTiming": "after breakfast",
+        "limitsFa": "متن نمایه‌شده صفحه سازنده عنوان پلاس را نیز نشان می‌دهد؛ متن مستقیم در ابزار بازیابی نشد. مقدار و نوع دقیق آهن و پروانه همین بسته هنوز باید تطبیق یابد. مجوز مصرف صادر نشده است."
       }
     },
     "family:dayonix-irofix-syrup-150": {
