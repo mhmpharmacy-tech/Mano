@@ -3150,7 +3150,27 @@
         "formFa": "ساشه / پودر خوراکی",
         "referenceLead": "https://daroohome.com/p/ساشه-کیدی-لاکت-زیست-تخمیر/",
         "reportedCompositionFa": "۱۰ سویه پروبیوتیک (لاکتوباسیلوس‌ها، بیفیدوباکتریوم‌ها و استرپتوکوکوس ترموفیلوس)، فروکتوالیگوساکارید (FOS)",
-        "compositionScope": "reported_only"
+        "compositionScope": "reported_only",
+        "manufacturerCompositionReview": {
+          "source": "https://www.linkedin.com/posts/zist-takhmir_کیدی-لاکت-اجزا-و-مواد-تشکیل-دهنده-کیدی-لاکت-activity-6748547995505094656-aDez",
+          "reportedSpecies": [
+            "L. rhamnosus",
+            "L. reuteri",
+            "L. acidophilus",
+            "L. bulgaricus",
+            "L. casei",
+            "B. infantis",
+            "B. breve",
+            "B. bifidum",
+            "B. lactis",
+            "S. thermophilus"
+          ],
+          "prebiotic": "FOS",
+          "storageReported": "2–8 °C; up to 2 weeks at 25 °C",
+          "preparationReported": "مصرف بلافاصله پس از مخلوط کردن؛ باقیمانده ساشه نگهداری نشود",
+          "noteFa": "منبع سازنده قدیمی است؛ تعداد CFU و تطبیق نسخه فعلی نامشخص.",
+          "approvalGranted": false
+        }
       },
       "evidenceScopeReview": {
         "status": "catalog_transcription_only",
@@ -3629,7 +3649,13 @@
       "manufacturerReported": "گسترش میلاد فارمد",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "Lactobacillus reuteri",
+          ">1 billion CFU",
+          "هر 5 قطره"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -3697,6 +3723,15 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "amountReview": {
+        "status": "retailer_report_review_only",
+        "sources": [
+          "https://asamdaroo.com/product/gostaresh-milad-pharmed-prokid-pouya-oral-drop/",
+          "https://ebneyamin.ir/Store/قطره-خوراکی-پروکید-پویا-گسترش-میلاد-فا/"
+        ],
+        "approvalGranted": false,
+        "noteFa": "شناسه سویه و برچسب نهایی احراز نشده؛ مبنای مقدار نه دستور مصرف."
       }
     },
     "base:gmp-prokid-sachet": {
