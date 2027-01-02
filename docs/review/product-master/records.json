@@ -11124,7 +11124,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketotifen-alborz",
@@ -11212,7 +11214,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:amiten-amin",
@@ -11300,7 +11304,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketotifen-kharazmi-60",
@@ -11379,7 +11385,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketotifen-abidi",
@@ -11467,7 +11475,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zadikid-alhavi",
@@ -11558,7 +11568,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "foreign_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-CD001384-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketof-behestan",
@@ -24694,7 +24706,9 @@
       ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_pack_match_pending",
         "source": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8",
@@ -24763,7 +24777,9 @@
       ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:asmasol-arang-mdi-200",
@@ -24843,7 +24859,9 @@
       ],
       "strengthReported": "۱۰۰ میکروگرم (mcg)/dose",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:starix-pars-mdi-200",
@@ -24912,7 +24930,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۲٫۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:salbutamol-ghazi-neb-2p5",
@@ -25001,7 +25021,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۲٫۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:astalin-rayan-neb-2p5",
@@ -27823,7 +27845,9 @@
       ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ocular-15610370-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketoftalmic-sina-5",
@@ -27940,7 +27964,9 @@
       ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ocular-15610370-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketozifen-behvazan-5",
@@ -28047,7 +28073,9 @@
       ],
       "strengthReported": "۰٫۰۲۵%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ocular-15610370-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketson-toliddaru-5",
@@ -49960,7 +49988,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "delivery-CD000052-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:fteco-pediatric-spacer",
         "status": "catalog_transcription_only",

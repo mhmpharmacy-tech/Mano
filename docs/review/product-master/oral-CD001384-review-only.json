@@ -1,0 +1,29 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://www.cochrane.org/evidence/CD001384_ketotifen-alone-or-additional-medication-long-term-control-asthma-and-wheeze-children",
+  "study": "Historical Cochrane systematic review; limited trial quality",
+  "population": "Children with asthma or wheeze",
+  "comparison": "Oral ketotifen vs placebo",
+  "outcome": "Proportion who reduced or stopped bronchodilator use within 12–16 weeks",
+  "effect": {
+    "measure": "RR",
+    "estimate": 2.39,
+    "ci95": [
+      1.64,
+      3.48
+    ],
+    "trials": 4
+  },
+  "certainty": null,
+  "safety": "Review reports sedation 21% vs 12% and weight gain 27% vs 17% respectively.",
+  "limitsFa": "این پیامد پژوهشی قدیمی دستور کاهش یا قطع دارو نیست. به مصرف حاد یا قطره چشمی تعمیم داده نشود.",
+  "limits": "Research context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:ketotifen-alborz",
+    "family:amiten-amin",
+    "family:ketotifen-kharazmi-60",
+    "family:ketotifen-abidi",
+    "family:zadikid-alhavi",
+    "family:ketof-behestan"
+  ]
+}
