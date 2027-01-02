@@ -11415,6 +11415,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:tylofen-exir",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:minophen-minoo": {
@@ -11518,6 +11562,50 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:minophen-minoo",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:volotil-kharazmi": {
@@ -11627,6 +11715,50 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:volotil-kharazmi",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:acetaminophen-shafa": {
@@ -11709,6 +11841,50 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:acetaminophen-shafa",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:pediabest-iron": {
@@ -13243,6 +13419,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:acetaminophen-soha",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:acetaminophen-emad": {
@@ -13346,6 +13566,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:acetaminophen-emad",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:acetaminophen-kharazmi-susp": {
@@ -13449,6 +13713,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:sasfen-pharmachemi": {
@@ -13558,6 +13866,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:sasfen-pharmachemi",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:novafen-children-alhavi": {
@@ -13646,6 +13998,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:novafen-children-alhavi",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:acetaminophen-hakim": {
@@ -13728,6 +14124,50 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:acetaminophen-hakim",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:adwikid-alhavi": {
@@ -13835,6 +14275,53 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:adwikid-alhavi",
+        "ingredient": "ایبوپروفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              18
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              3,
+              11,
+              23,
+              24,
+              25,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ibukim-hakim": {
@@ -13915,6 +14402,53 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ibukim-hakim",
+        "ingredient": "ایبوپروفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              18
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              3,
+              11,
+              23,
+              24,
+              25,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ibuprofen-kharazmi": {
@@ -13995,6 +14529,53 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "ingredient": "ایبوپروفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              18
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              3,
+              11,
+              23,
+              24,
+              25,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ibuprofen-daroupakhsh": {
@@ -14096,6 +14677,53 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "ingredient": "ایبوپروفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              18
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              3,
+              11,
+              23,
+              24,
+              25,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:cetirizine-amin": {
@@ -14215,6 +14843,41 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:cetirizine-amin",
+        "ingredient": "ستیریزین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13,
+              30,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:cetirizine-daroupakhsh": {
@@ -14314,6 +14977,41 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "ingredient": "ستیریزین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13,
+              30,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:cetirizine-nixada": {
@@ -14433,6 +15131,41 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:cetirizine-nixada",
+        "ingredient": "ستیریزین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13,
+              30,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ketotifen-alborz": {
@@ -15184,6 +15917,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxicillin-kowsar",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amoxicillin-farabi": {
@@ -15298,6 +16096,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxicillin-farabi",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amoxicillin-loghman": {
@@ -15413,6 +16276,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxicillin-loghman",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amorax-dana": {
@@ -15527,6 +16455,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amorax-dana",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:afamox-afachemi": {
@@ -15641,6 +16634,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:afamox-afachemi",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amoxil-jaber": {
@@ -15755,6 +16813,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxil-jaber",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:cefixime-tehranchemie": {
@@ -15863,6 +16986,54 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:cefixime-tehranchemie",
+        "ingredient": "سفیکسیم",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              47,
+              57,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              15,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:afaxim-afachemi": {
@@ -15985,6 +17156,54 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:afaxim-afachemi",
+        "ingredient": "سفیکسیم",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              47,
+              57,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              15,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:loprax-exir": {
@@ -16096,6 +17315,54 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:loprax-exir",
+        "ingredient": "سفیکسیم",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              47,
+              57,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              15,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:cefixigen-behestan": {
@@ -16203,6 +17470,54 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:cefixigen-behestan",
+        "ingredient": "سفیکسیم",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              47,
+              57,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              15,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              10
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:clavicillin-kowsar": {
@@ -16330,6 +17645,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:clavicillin-kowsar",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:clavonate-arad": {
@@ -16444,6 +17824,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:clavonate-arad",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:coamoxiclav-jaber": {
@@ -16571,6 +18016,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:coamoxiclav-jaber",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:zimexir-exir": {
@@ -16692,6 +18202,66 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:zimexir-exir",
+        "ingredient": "آزیترومایسین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              30,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              12,
+              19,
+              22,
+              39,
+              41,
+              42,
+              57,
+              59,
+              64
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              16
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:azithromycin-toliddaru": {
@@ -16802,6 +18372,66 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:azithromycin-toliddaru",
+        "ingredient": "آزیترومایسین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              30,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              12,
+              19,
+              22,
+              39,
+              41,
+              42,
+              57,
+              59,
+              64
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              16
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:azithromycin-farabi": {
@@ -16924,6 +18554,66 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:azithromycin-farabi",
+        "ingredient": "آزیترومایسین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              30,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              12,
+              19,
+              22,
+              39,
+              41,
+              42,
+              57,
+              59,
+              64
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              16
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ondansetron-exir": {
@@ -17035,6 +18725,49 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ondansetron-exir",
+        "ingredient": "اندانسترون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              7,
+              12,
+              28,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ondansetron-asa": {
@@ -17145,6 +18878,49 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ondansetron-asa",
+        "ingredient": "اندانسترون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              7,
+              12,
+              28,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:ondansetron-daroupakhsh": {
@@ -17233,6 +19009,49 @@
         ],
         "formFa": "محلول خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "ingredient": "اندانسترون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              7,
+              12,
+              28,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:simethicone-amin": {
@@ -17346,6 +19165,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:simethicone-amin",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dimetin-toliddaru": {
@@ -17446,6 +19326,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dimetin-toliddaru",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dimetimax-shahrdaru": {
@@ -17559,6 +19500,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dicolic-kharazmi": {
@@ -17648,6 +19650,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dicolic-kharazmi",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dicolic-gut-kharazmi": {
@@ -17748,6 +19811,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salinal-sehat": {
@@ -17838,6 +19962,67 @@
         ],
         "formFa": "سوسپانسیون قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salinal-sehat",
+        "ingredient": "سایمتیکون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              22,
+              46,
+              51,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              5,
+              6,
+              45,
+              53,
+              56,
+              65
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              4,
+              10,
+              12,
+              34
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              5,
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-exir": {
@@ -17927,6 +20112,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-exir",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-shahrdaru": {
@@ -18015,6 +20228,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-shahrdaru",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-yarateb": {
@@ -18104,6 +20345,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-yarateb",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-razak": {
@@ -18214,6 +20483,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-razak",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-asa": {
@@ -18325,6 +20622,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-asa",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-alborz": {
@@ -18423,6 +20748,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-alborz",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:lactulose-ramo": {
@@ -18534,6 +20887,34 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:lactulose-ramo",
+        "ingredient": "لاکتولوز",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              9,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              29
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metronidazole-emad": {
@@ -18622,6 +21003,62 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metronidazole-emad",
+        "ingredient": "مترونیدازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              4,
+              31,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              14,
+              27,
+              50,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12,
+              17
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metronidazole-pakdaru": {
@@ -18710,6 +21147,62 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metronidazole-pakdaru",
+        "ingredient": "مترونیدازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              4,
+              31,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              14,
+              27,
+              50,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12,
+              17
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metromax-tehranchemie": {
@@ -18798,6 +21291,62 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metromax-tehranchemie",
+        "ingredient": "مترونیدازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              4,
+              31,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              14,
+              27,
+              50,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12,
+              17
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metronidazole-alhavi": {
@@ -18886,6 +21435,62 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metronidazole-alhavi",
+        "ingredient": "مترونیدازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              4,
+              31,
+              50,
+              52
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              14,
+              27,
+              50,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12,
+              17
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              4
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:nystat-jaber": {
@@ -18997,6 +21602,53 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:nystat-jaber",
+        "ingredient": "نیستاتین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              5,
+              8,
+              42,
+              48,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              21,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:nystatin-emad": {
@@ -19109,6 +21761,53 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:nystatin-emad",
+        "ingredient": "نیستاتین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              5,
+              8,
+              42,
+              48,
+              56
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              8,
+              21,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:saline-ani-spray-065": {
@@ -24202,6 +26901,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amorax-dana-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amoxicillin-tehranchemie-125": {
@@ -24302,6 +27066,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:coamoxiclav-tehranchemie-125": {
@@ -24430,6 +27259,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:amoxicillin-loghman-125": {
@@ -24546,6 +27440,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:coamoxiclav-shafa-125": {
@@ -24660,6 +27619,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:coamoxiclav-afachemi-125": {
@@ -24788,6 +27812,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:faramox-bd-200": {
@@ -24893,6 +27982,71 @@
         ],
         "formFa": "پودر تهیه سوسپانسیون خوراکی",
         "limitsFa": "مبنای حجمی فقط برای سوسپانسیون آماده‌شده طبق برچسب همین محصول است. حجم آب از این نسبت قابل استخراج نیست. نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:faramox-bd-200",
+        "ingredient": "آموکسی‌سیلین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              19,
+              20,
+              28,
+              44,
+              45,
+              50
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              10,
+              11,
+              12,
+              42,
+              48,
+              49,
+              57
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              14,
+              23,
+              25,
+              26,
+              33
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3,
+              7
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -27694,6 +30848,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -27815,6 +30988,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:fexofenadine-amin-120": {
@@ -27936,6 +31128,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:fexofenadine-amin-120",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:kidofast-alhavi-120": {
@@ -28032,6 +31243,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:kidofast-alhavi-120",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:allerband-darudarman-120": {
@@ -28154,6 +31384,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:allerband-darudarman-120",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:allegrax-omid-100": {
@@ -28275,6 +31524,25 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:allegrax-omid-100",
+        "ingredient": "فکسوفنادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dezokid-alhavi-120": {
@@ -28374,6 +31642,39 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dezokid-alhavi-120",
+        "ingredient": "دس لوراتادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:desloratadine-asa-60": {
@@ -28495,6 +31796,39 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:desloratadine-asa-60",
+        "ingredient": "دس لوراتادین",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              13
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              6
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -28799,6 +32133,40 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "ingredient": "دومپریدون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              3,
+              13,
+              48,
+              49
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              39,
+              41,
+              63,
+              64
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:domperidone-nona-100": {
@@ -28885,6 +32253,40 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:domperidone-nona-100",
+        "ingredient": "دومپریدون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              3,
+              13,
+              48,
+              49
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              39,
+              41,
+              63,
+              64
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:motilomid-omid-100": {
@@ -28996,6 +32398,40 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:motilomid-omid-100",
+        "ingredient": "دومپریدون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              3,
+              13,
+              48,
+              49
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              39,
+              41,
+              63,
+              64
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:domperidone-ofogh-200": {
@@ -29103,6 +32539,40 @@
         ],
         "formFa": "سوسپانسیون خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:domperidone-ofogh-200",
+        "ingredient": "دومپریدون",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              2,
+              3,
+              13,
+              48,
+              49
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              39,
+              41,
+              63,
+              64
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -29213,6 +32683,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metoclopramide-amin-15": {
@@ -29325,6 +32849,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metoclopramide-amin-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metoclopramide-behsa-15": {
@@ -29437,6 +33015,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:metoclopramide-hakim-15": {
@@ -29530,6 +33162,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:plamid-gut-kharazmi-15": {
@@ -29627,6 +33313,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:plazilin-zahravi-15": {
@@ -29720,6 +33460,60 @@
         ],
         "formFa": "قطره خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:plazilin-zahravi-15",
+        "ingredient": "متوکلوپرامید",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              3,
+              8,
+              47
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              36,
+              37,
+              45,
+              53,
+              63,
+              66
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              12
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              8
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salbutamol-kharazmi-120": {
@@ -29816,6 +33610,63 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salbudic-caspian-120": {
@@ -29924,6 +33775,63 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salbudic-caspian-120",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salbutamol-emad-120": {
@@ -30020,6 +33928,63 @@
         ],
         "formFa": "شربت خوراکی",
         "limitsFa": "نسبت هر جزء جداگانه محاسبه شده است. این داده برای تعیین دوز کودک، تبدیل به قطره یا جایگزینی دارو تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salbutamol-emad-120",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:bromhexine-kharazmi-60": {
@@ -31406,6 +35371,50 @@
           "no_automatic_dosing"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:stadin-g-raha-200",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:tidiflu-toliddaru-120": {
@@ -31492,6 +35501,50 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:tidiflu-toliddaru-120",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salbutamol-jaber-mdi-200": {
@@ -31563,6 +35616,63 @@
           "strength"
         ],
         "contextFa": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salbutamol-jaber-mdi-200",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:asmasol-arang-mdi-200": {
@@ -31645,6 +35755,63 @@
           "inhaler_or_nebulizer"
         ],
         "contextFa": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:asmasol-arang-mdi-200",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:starix-pars-mdi-200": {
@@ -31716,6 +35883,63 @@
           "strength"
         ],
         "contextFa": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:starix-pars-mdi-200",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:salbutamol-ghazi-neb-2p5": {
@@ -31807,6 +36031,63 @@
         "approvalGranted": false,
         "scope": "indication_dependent_not_pack_age",
         "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:astalin-rayan-neb-2p5": {
@@ -31882,6 +36163,63 @@
         "approvalGranted": false,
         "scope": "indication_dependent_not_pack_age",
         "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "ingredient": "سالبوتامول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              42,
+              55
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              4,
+              32,
+              34,
+              42,
+              49,
+              62
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              18,
+              31
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              2,
+              9
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:pulmicort-cobel-neb-05": {
@@ -32322,6 +36660,50 @@
           "no_automatic_dosing"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:stadin-dc-raha-200",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:stadin-d-raha-200": {
@@ -32411,6 +36793,50 @@
           "no_automatic_dosing"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:stadin-d-raha-200",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:dextacold-c-amin-60": {
@@ -32504,6 +36930,50 @@
           "no_automatic_dosing"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:dextacold-c-amin-60",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:stadex-raha-200": {
@@ -32684,6 +37154,50 @@
           "no_automatic_dosing"
         ],
         "contextFa": "قبل از مصرف ترکیبات و غلظت هر جزء از بسته واقعی بررسی شود؛ دوز خودکار فعال نیست."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:fourcold-tidi-120",
+        "ingredient": "استامینوفن",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              9
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              11,
+              24,
+              25,
+              32,
+              35
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_Compact_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Quick_Reference_FA.pdf",
+            "series": "V5 Quick Reference",
+            "pdfPages": [
+              3
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:loterix-kimazi-4-gran": {
@@ -39070,6 +43584,43 @@
           "chewing"
         ],
         "contextFa": "توانایی جویدن و دستور برچسب بررسی شود."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:mebendazole-mehr-100",
+        "ingredient": "مبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              50,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:mebendazole-rouz-100": {
@@ -39136,6 +43687,43 @@
           "chewing"
         ],
         "contextFa": "توانایی جویدن و دستور برچسب بررسی شود. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:mebendazole-rouz-100",
+        "ingredient": "مبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              50,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:mebendazole-modava-100": {
@@ -39202,6 +43790,43 @@
           "chewing"
         ],
         "contextFa": "توانایی جویدن و دستور برچسب بررسی شود. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:mebendazole-modava-100",
+        "ingredient": "مبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              50,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:mebendazole-nikan-100": {
@@ -39289,6 +43914,43 @@
           "chewing"
         ],
         "contextFa": "توانایی جویدن و دستور برچسب بررسی شود."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:mebendazole-nikan-100",
+        "ingredient": "مبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              50,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:albendazole-cipla-400": {
@@ -39355,6 +44017,44 @@
           "food_by_indication"
         ],
         "contextFa": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:albendazole-cipla-400",
+        "ingredient": "آلبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34,
+              35,
+              53
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:alenda-sina-400": {
@@ -39421,6 +44121,44 @@
           "food_by_indication"
         ],
         "contextFa": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
+      },
+      "pediatricReferenceIndex": {
+        "sourceKey": "family:alenda-sina-400",
+        "ingredient": "آلبندازول",
+        "ingredientRow": 0,
+        "sources": [
+          {
+            "file": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026.pdf",
+            "series": "MANO_HEALTH_Pediatric_Dosing_Scientific_Review_2026",
+            "pdfPages": [
+              4,
+              34,
+              35,
+              53
+            ]
+          },
+          {
+            "file": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3.pdf",
+            "series": "MANO_HEALTH_Pediatric_Pharmacist_Professional-3",
+            "pdfPages": [
+              23,
+              27,
+              60
+            ]
+          },
+          {
+            "file": "MANO_V5_Pediatric_Clinical_Atlas_FA.pdf",
+            "series": "MANO_V5_Pediatric_Clinical_Atlas_FA",
+            "pdfPages": [
+              21
+            ]
+          }
+        ],
+        "scope": "ingredient_mention_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
       }
     },
     "family:kingazole-rayan-400": {
