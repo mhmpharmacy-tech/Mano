@@ -13392,7 +13392,7 @@
           "packFa": "50 mL (گزارش‌شده در داروکده؛ روی بسته بررسی شود)",
           "formFa": "رول موضعی",
           "referenceLead": "https://sabads.com/product/%D8%B1%D9%88%D9%84-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D8%A7%DB%8C-%D8%A8%D8%A7-spf50/",
-          "status": "label_required",
+          "status": "partial_report_label_required",
           "followUpFa": "منبع رول ۵۰ میلی‌لیتری را SPF50 نوشته است؛ علامت مثبت روی بسته نیاز به تطبیق دارد.",
           "catalogSourceChecked": "https://asamdaroo.com/product/my-kids-spf50-sunscreen-roll-on-50-ml/",
           "candidateOnlyFa": "اتیل هگزیل متوکسینامات، گلیسیرین، هیالورونیک اسید، نیاسینامید، روغن آفتابگردان و کره کاکائو",
@@ -13406,8 +13406,18 @@
             "noteFa": "بارکد رول ۵۰ میلی‌لیتری کاتالوگ مای برای تطبیق اختلاف SPF50 و SPF50+ بررسی شود.",
             "approvalGranted": false,
             "catalogBarcodeCandidate": "6260482534156"
-          }
-        }
+          },
+          "additionalSources": [
+            "https://mosbatesabz.com/product/my-kids-spf50-sunscreen-roll-on/",
+            "https://asamdaroo.com/product/my-kids-spf50-sunscreen-roll-on-50-ml/",
+            "https://my.co.ir/wp-content/uploads/2023/01/my-mymen-black-diamond-clearbook.pdf#page=51"
+          ],
+          "noteFa": "هر دو داروخانه در جدول مشخصات SPF50+ و حجم ۵۰ میلی‌لیتر را گزارش می‌کنند؛ عنوان SPF50 است. کاتالوگ سازنده بارکد 6260482534156 را برای رول ۵۰ میلی‌لیتری دارد. درصد فیلتر و برچسب نهایی احراز نشده؛ منابع فروشگاهی ممکن است متن مشترک داشته باشند."
+        },
+        "reportedCompositionFa": "اتیل هگزیل متوکسینامات، گلیسیرین، هیالورونیک اسید، نیاسینامید، روغن دانه آفتابگردان، کره کاکائو؛ آب، گلیسریل استئارات، PEG 100، پروپیلن گلیکول و اسانس",
+        "compositionScope": "retailer_report_pack_label_pending",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       }
     },
     "family:matilda-kids-roll-spf50plus": {
