@@ -519,6 +519,20 @@
         "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-baby-juice",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_iranian_label",
+          "verify_measuring_device"
+        ],
+        "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
       }
     },
     "base:alhavi-vitokid": {
@@ -632,6 +646,20 @@
         "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-vitokid",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_iranian_label",
+          "verify_measuring_device"
+        ],
+        "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
       }
     },
     "base:meyer-mim-drops": {
@@ -684,6 +712,20 @@
         "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-drops",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_iranian_label",
+          "verify_measuring_device"
+        ],
+        "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
       }
     },
     "base:meyer-mim-syrup": {
@@ -740,6 +782,20 @@
         "reviewQuestionFa": "هم‌پوشانی دریافت ریزمغذی‌ها",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مولتی‌ویتامین‌های مایع کودکان؛ برای پیشگیری از هم‌پوشانی ویتامین‌های محلول در چربی (A و D) و ریزمغذی‌ها."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-syrup",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_iranian_label",
+          "verify_measuring_device"
+        ],
+        "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -29949,6 +30005,21 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "عصاره خشک برگ عشقه (Hedera helix)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:behestan-prospan-menthol-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_form",
+          "verify_composition",
+          "clinical_context"
+        ],
+        "contextFa": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود."
       }
     },
     "family:truvital-1-400": {
@@ -36011,6 +36082,21 @@
         "storageFa": "طبق سازنده زیر ۲۵ درجه، دور از نور، رطوبت و یخ‌زدگی.",
         "formFa": "قطره خوراکی",
         "approvalGranted": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-klevikids-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_form",
+          "verify_composition",
+          "clinical_context"
+        ],
+        "contextFa": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود."
       }
     },
     "family:bsk-dear-bear-multi-60": {
@@ -36071,6 +36157,21 @@
         "storageFa": "در دمای کمتر از ۲۵ درجهٔ سانتی‌گراد، دور از نور، رطوبت و دسترس کودکان نگهداری شود.",
         "formFa": "پاستیل",
         "approvalGranted": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-dear-bear-multi-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_form",
+          "verify_composition",
+          "clinical_context"
+        ],
+        "contextFa": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود."
       }
     },
     "family:bsk-dear-bear-d3-60": {
@@ -36120,6 +36221,21 @@
         "comparisonGroupFa": "مکمل ویتامین D3 جویدنی",
         "reportedCompositionFa": "ویتامین D3",
         "referenceLead": "https://bsk.ir/products/%D9%BE%D8%A7%D8%B3%D8%AA%DB%8C%D9%84-%D8%AE%D8%B1%D8%B3%DB%8C-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-d3/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bsk-dear-bear-d3-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_form",
+          "verify_composition",
+          "clinical_context"
+        ],
+        "contextFa": "سن، ترکیب کمی، شکل، برچسب و شرایط بالینی باید تطبیق داده شوند؛ دوز ارائه نشود."
       }
     },
     "family:pediabest-colic-mint-30": {
@@ -38111,6 +38227,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "Saccharomyces boulardii",
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/04/ساشه-بیبی-یست-زیست-تخمیر-15-عددی-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:babyeast-zist-takhmir-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:bioformula-osteokid-chocolate-200": {
@@ -38225,6 +38355,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "آهن و ویتامین‌ها",
         "referenceLead": "https://darunet.com/wp-content/uploads/2026/08/شربت-میناجویس-یوروویتال-5.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-minajuice-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:doobis-protein-child-chocolate-300": {
@@ -38337,6 +38481,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "مولتی‌ویتامین و مواد معدنی",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2023/10/Eurhovital-Multiplus-Kids-Chewable-Tablets.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-multiplus-kids-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:fisher-kinder-multi-zinc-200": {
@@ -38567,6 +38725,20 @@
         "reportedCompositionFa": "فسفولیپیدها، روی و ویتامین‌های B12، D، C و E",
         "compositionReference": "https://hakimanteb.com/products/%D8%AA%D9%82%D9%88%DB%8C%D8%AA-%D8%AD%D8%A7%D9%81%D8%B8%D9%87-%DB%8C%D8%A7%D8%AF%DA%AF%DB%8C%D8%B1%DB%8C/",
         "compositionScope": "partial_external_listing"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:apovital-immu-aktiv-family-200": {
@@ -38624,6 +38796,20 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/3ه-57.jpg",
         "reportedCompositionFa": "آهن، روی، سلنیوم، مس، منگنز و ید، ویتامین‌های A، D، B6، نیاسین، بیوتین و پانتوتنیک اسید از مواد نام‌برده‌شده‌اند.",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:apovital-immu-aktiv-family-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:eurho-vital-b12-folic-c-30": {
@@ -38689,6 +38875,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین B12، فولیک‌اسید و ویتامین C",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/قطره-ب12-فولیک-اسید-و-ویتامین-سی-یوروویتال-30-میلی-لیتری-3.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-b12-folic-c-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vitabiotics-wellkid-multivitamin-liquid-150": {
@@ -38791,6 +38991,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "روی و ویتامین‌های گروه B",
         "referenceLead": "https://darunet.com/wp-content/uploads/2025/12/جدول-شربت-زینکومکس-مگنوم-ویتامینز.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:magnum-zincomax-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:eurho-vital-argizink-plus-30": {
@@ -38850,6 +39064,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ال‌آرژینین، روی، کلسیم و ویتامین D3",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/10/کپسول-آرژی-زینک-پلاس-یوروویتال-2.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-argizink-plus-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:ams-pedia-well-multi-30": {
@@ -38885,6 +39113,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک، دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:ams-pedia-well-multi-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:bebewink-ad-dha-30": {
@@ -38944,6 +39186,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین A و D به همراه DHA",
         "referenceLead": "https://mosbatesabz.com/product/bebewink-ad-dha-oral-drops/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bebewink-ad-dha-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:biocol-kids-ctr-orange-150": {
@@ -39251,6 +39507,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "پروبیوتیک و اینولین",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Viva-Kids-Kidy-Biome-and-Inulin-15-Sachets.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vivakids-kidybiome-inulin-baby-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:drasanvi-sananitos-appetite-150": {
@@ -39354,6 +39624,20 @@
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf",
         "reportedCompositionFa": "مقادیر در ۲۰ میلی‌لیتر طبق جدول بروشور؛ این واحدِ جدول است، نه مقدار مصرف.، ویتامین C مقدار ۴۰، زینک گلوکونات ۲۰٫۸ (جرم نمک)، B1 مقدار ۰٫۵۵، B2 مقدار ۰٫۷، B3 مقدار ۸، B5 مقدار ۳ و B6 مقدار ۰٫۷ میلی‌گرم؛ فولیک‌اسید ۱۰۰، B12 مقدار ۱٫۲۵ و بیوتین ۲۵ میکروگرم، آسرولا ۸۰، فروکتوالیگوساکارید ۵۰۰، لاکتوفرین ۲۵، ریشی ۲۰، گون ۴۰ و چغندر ۴۰ میلی‌گرم",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:barij-baby-colic-120": {
@@ -39552,6 +39836,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "آهن، فولیک‌اسید و ویتامین B12",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Vanda-Pharmed-Hemosom-Plus-Suspension-150.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vanda-hemosom-plus-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:pediamond-lactoferrin-orange-30": {
@@ -39600,6 +39898,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "لاکتوفرین",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/10/Daymond-Pedia-Mond-Lactoferrin-Oral-Drop-Persian-Descriptions-%D8%AA%D9%88%D8%B6%DB%8C%D8%AD%D8%A7%D8%AA-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA%D9%88%D9%81%D8%B1%DB%8C%D9%86-%D9%BE%D8%AF%DB%8C%D8%A7%D9%85%D9%88%D9%86%D8%AF-%D8%AF%DB%8C%D9%85%D9%88%D9%86%D8%AF-.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:pediamond-lactoferrin-orange-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:abian-liqo-mune-250": {
@@ -39649,6 +39961,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "عصاره‌های الدربری، قارچ شیتاکه و آسرولا؛ بتاکاروتن، ال‌کارنیتین، ویتامین‌ها و مواد معدنی",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/شربت-لیکو-میون-ابیان-فارمد-250-میلی-لیتر-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:abian-liqo-mune-250",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:abian-liqo-multi-strawberry-250": {
@@ -39712,6 +40038,20 @@
           "reference": "https://darumika.com/product/%D9%84%DB%8C%DA%A9%D9%88-%D9%85%D9%88%D9%84%D8%AA%DB%8C/",
           "status": "partial_external_listing"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:abian-liqo-multi-strawberry-250",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:abian-liqo-royal-jelly-250": {
@@ -39761,6 +40101,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ژل رویال",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/11/شربت-لیکو-رویال-ابیان-فارمد-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:abian-liqo-royal-jelly-250",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:natures-plenty-teens-multi-30": {
@@ -39918,6 +40272,20 @@
           "approvalGranted": false,
           "usageInstruction": false
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:natures-plenty-teens-multi-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:artiman-zingaman-120": {
@@ -40015,6 +40383,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ال‌آرژنین، فسفاتیدیل‌سرین، B6، B12، اسید فولیک و منگنز در فهرست پنل فارسی آمده‌اند.",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2026/06/Smarty-Max-Attention-And-Focus-Syrup150-ml.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:smarty-max-attention-focus-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:alltone-and-infants-30": {
@@ -40079,6 +40461,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین A و D",
         "referenceLead": "https://darunet.com/wp-content/uploads/2025/10/قطره-ای-ان-دی-ویتامینز-آلتون-5.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:alltone-and-infants-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vana-bd-vitamin-e-30": {
@@ -40162,6 +40558,20 @@
         "approvalGranted": false,
         "formFa": "پاستیل",
         "storageFa": "در جای خشک و خنک، در دمای محیط و دور از تابش مستقیم نور خورشید نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:gummy-galaxy-multi-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:intrapharm-folico-15": {
@@ -40270,6 +40680,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "DHA با منشأ جلبک",
         "referenceLead": "https://bsk.ir/products/%DA%A9%D9%84%D9%88%D8%B1%DA%A9%DB%8C%D8%AF%D8%B2-200/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bsk-clever-kids-200-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:meyer-colicaid-30": {
@@ -41166,6 +41590,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین‌ها و مواد معدنی",
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/01/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%D8%A7%D9%86%D8%B3%D8%AA%D9%88%D9%84-%D8%A7%DB%8C%D9%85%D9%88%D9%86%D9%88-%D8%B1%D9%88%DA%98%DB%8C%D9%86-%D9%81%D8%A7%D8%B1%D9%85%D8%AF-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:sanostol-immuno-orange-155",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:shayegan-quatrekids-multivitamins-30": {
@@ -41302,6 +41740,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "روی و مولتی‌ویتامین",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/12/Bio-Formula-Zincokid-Syrup-200-ml-persian-description-توضیحات-فارسی-شربت-زینکوکید-بایو-فرمولا-200-میلی-لیتر.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bioformula-zincokid-chocolate-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:gmp-prokid-capsules-10": {
@@ -41347,6 +41799,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "پروبیوتیک",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Gostaresh-Milad-Pharmed-Prokid-10.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:gmp-prokid-capsules-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:kharazmi-l-arginine-peach-200": {
@@ -41469,6 +41935,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "مولتی‌ویتامین، آهن و روی",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/05/Pedia-Best-Multi-Zinc-Iron30-Ml.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:pediabest-multi-iron-zinc-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:biofant-baby-15": {
@@ -41557,6 +42037,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "Melatonin 2 mg/5 mL",
         "referenceLead": "https://asamdaroo.com/wp-content/uploads/2025/09/Bio-Sleep-Melatonin-Syrup2.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bio-sleep-melatonin-180",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vita-khosh-arginine-200": {
@@ -41715,6 +42209,20 @@
         "referenceLead": "https://www.naturesonly.ir/bio-basics-children-moh",
         "reportedCompositionFa": "مولتی‌ویتامین و مینرال",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bio-basics-children-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vitarol-kharazmi-d3-30": {
@@ -41763,6 +42271,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین D3",
         "referenceLead": "https://darunet.com/wp-content/uploads/2025/01/%D8%A8%D8%B1%D9%88%D8%B4%D9%88%D8%B1-%D9%88%DB%8C%D8%AA%D8%A7%D8%B1%D9%88%D9%84.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitarol-kharazmi-d3-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:apovital-new-calciumsoft-200": {
@@ -41865,6 +42387,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "کلسیم",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2026/07/Vivakids-Calcijoy-Liquid-200-ml.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vivakids-calcijoy-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:kharazmi-calcium-200": {
@@ -41920,6 +42456,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "کلسیم گلوبیونات و لاکتوبیونات",
         "referenceLead": "https://darunet.com/wp-content/uploads/2026/08/شربت-کلسیم-خوارزمی-4.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:kharazmi-calcium-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:nora-calci-plus": {
@@ -42015,6 +42565,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "ویتامین‌ها، روی، عسل و ژل رویال",
         "referenceLead": "https://mosbatesabz.com/wp-content/uploads/2022/06/Eurho-Vital-Royal-Jelly-Plus-Multivitamin-Syrup-200-ml.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:suprabion-calcitra-200": {
@@ -42054,6 +42618,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "کلسیم سیترات، ویتامین D3، منیزیم و روی",
         "referenceLead": "https://darunet.com/wp-content/uploads/2025/11/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D8%AA%D8%B1%D8%A7-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D8%A8%DB%8C%D9%88%D9%86-3.webp"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:suprabion-calcitra-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:simosed-sleep-120": {
@@ -42114,6 +42692,20 @@
         "reportedCompositionFa": "گل ساعتی و بادرنجبویه",
         "completeFormulaVerified": false,
         "compositionReference": "https://daroohome.com/p/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%B3%DB%8C%D9%85%D9%88%D8%B3%D8%AF-%D8%B3%DB%8C%D9%85%D8%B1%D8%BA-%D8%AF%D8%A7%D8%B1%D9%88-%D8%B9%D8%B7%D8%A7%D8%B1/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:simosed-sleep-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:nutri-fizz-calcium-forte-500": {
@@ -42285,6 +42877,20 @@
         "comparisonGroupFa": "مکمل تغذیه‌ای کودکان",
         "reportedCompositionFa": "کلسیم، منیزیم، روی و ویتامین D3",
         "referenceLead": "https://darunet.com/wp-content/uploads/2023/12/%D8%B4%D8%B1%D8%A8%D8%AA-%DA%A9%D9%84%D8%B3%DB%8C%D9%85-%D8%B3%D8%A7%D9%BE%D9%84%DA%A9%D8%B3-2.jpg"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:supplex-calcium-300",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:daymond-pediamond-dha-vitamin-d-30": {
@@ -42341,6 +42947,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "امگا ۳ گیاهی (DHA)، ویتامین D3",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:daymond-pediamond-dha-vitamin-d-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:bioformula-vitamin-d3-babies-15": {
@@ -42376,6 +42996,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک، در ظرف کاملاً دربسته و دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bioformula-vitamin-d3-babies-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:darou-afshan-pedia-ad-plus-k": {
@@ -42449,6 +43083,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "ویتامین A، ویتامین D3، ویتامین K2",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:darou-afshan-pedia-ad-plus-k",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:osteo-healthimin-200": {
@@ -42572,6 +43220,20 @@
         "reportedCompositionFa": "ویتامین‌ها و املاح از جمله کلسیم لاکتات گلوکونات و کلسیم پیروات",
         "compositionReference": "https://mosbatesabz.com/product/hakim-multikim-syruo-120-ml/",
         "compositionScope": "partial_external_listing"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:hakim-multikim-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vivatune-osticap-liquid-200": {
@@ -42661,6 +43323,20 @@
         "reportedCompositionFa": "کلسیم، منیزیم و ویتامین D3",
         "compositionReference": "https://mer30daru.com/product/380213/viva-tune-osticap-liquid-200ml/",
         "compositionScope": "partial_external_listing"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vivatune-osticap-liquid-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:alhavi-trid3-120-white-cap": {
@@ -43720,6 +44396,20 @@
         "reportedCompositionFa": "ویتامین‌های B1، B6، B12 و روی",
         "completeFormulaVerified": false,
         "compositionReference": "https://digionlinepharmacy.com/product/eurho-vital-kidz-fizz-effervescent-tablets/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurhovital-kids-fizz-cola-20",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:fteco-pediatric-spacer": {
@@ -44160,6 +44850,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک با دمای ۲۵ درجه سانتی‌گراد و دور از تابش مستقیم آفتاب و دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bioprosyn-liposomal-iron-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:bioformula-ad3-strawberry-15": {
@@ -44195,6 +44899,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک و در ظرف کاملاً دربسته، دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bioformula-ad3-strawberry-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:bioformula-lipokid-15": {
@@ -44274,6 +44992,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:ams-pediawell-d800-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:hihealth-camvit-fort-30": {
@@ -44331,6 +45063,20 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2026/10/قطره-ویتامین-د3-کامویت-فورت-های-هلث-5.webp",
         "reportedCompositionFa": "ویتامین D3 (طبق نمای بسته)",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:hihealth-camvit-fort-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:optimum-vitamin-d3-30": {
@@ -44468,6 +45214,20 @@
         "referenceLead": "https://darunet.com/wp-content/uploads/2024/05/قطره-AD3K2-یوروویتال-30-میلی-لیتر-3.jpg",
         "reportedCompositionFa": "ویتامین A و D3 و K2 (طبق نمای بسته)",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:eurhovital-ad3k2-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:holland-barrett-healthy-kids-vitamin-d3-30": {
@@ -44545,6 +45305,20 @@
         "approvalGranted": false,
         "formFa": "قطره خوراکی",
         "storageFa": "در جای خشک و خنک و دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:pedia-d3-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vivakids-lacinfant-baby-15": {
@@ -44597,6 +45371,20 @@
           "reference": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
           "status": "partial_external_listing"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vivakids-lacinfant-baby-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:vitabiotics-immunace-liquid-200": {
@@ -44746,6 +45534,20 @@
         "compositionScope": "amountsByServing",
         "quantifiedIngredientsFa": "ویتامین D3، بتاکاروتن طبیعی، ویتامین C، ویتامین B1 (تیامین)، ویتامین B3 (نیاسین)، ویتامین B6، ویتامین B12، اسید پانتوتنیک (B5)، بیوتین (B7)، آهن، منیزیم، منگنز، مس، سلنیوم، ید، کروم، کولین بی‌تارترات، ال-کارنیتین تارترات",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitabiotics-immunace-liquid-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:baby-and-dad-royal-sleep-30": {
@@ -44849,6 +45651,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "آهن (لیپوزومال)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitane-irovit-lipo-forte-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:alltone-allbone-liquid-200": {
@@ -44981,6 +45797,20 @@
         "reportedCompositionFa": "بادرنجبویه و بهارنارنج",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.davacenter.com/product/simorgh-darou-attar-attentalin-syrup-120ml/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:simorgh-attentalin-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:norm-life-mct-oil-250": {
@@ -47764,6 +48594,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "ویتامین C",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vitaland-vitamin-c-syrup-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:simorgh-calmerz-orange-syrup-200": {
@@ -47824,6 +48668,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "کلسیم (به فرم کربنات)",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:simorgh-calmerz-orange-syrup-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_and_diet",
+          "timing_not_established"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
       }
     },
     "pack:arvand-premilatic-20-tablets-60": {
