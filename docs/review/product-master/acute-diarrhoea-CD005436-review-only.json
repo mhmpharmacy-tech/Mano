@@ -1,0 +1,39 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Cochrane systematic review (2016), abstract review",
+  "source": "https://www.cochrane.org/evidence/CD005436_oral-zinc-supplementation-treating-diarrhoea-children",
+  "population": "Children older than 6 months with acute diarrhoea; many trials in populations at high risk of zinc deficiency",
+  "comparison": "Oral zinc vs placebo",
+  "outcome": "Duration of acute diarrhoea",
+  "effect": {
+    "measure": "MD hours",
+    "estimate": -11.46,
+    "ci95": [
+      -19.72,
+      -3.19
+    ],
+    "n": 2581,
+    "trials": 9
+  },
+  "certainty": "low",
+  "safety": {
+    "outcome": "vomiting in children older than 6 months",
+    "measure": "RR",
+    "estimate": 1.57,
+    "ci95": [
+      1.32,
+      1.86
+    ],
+    "certainty": "moderate",
+    "n": 2605,
+    "trials": 6
+  },
+  "limitsFa": "مختص پیامد اسهال حاد است. به بهبود رشد، پیشگیری یا شیرخواران زیر شش ماه تعمیم داده نشود. مقدار روی عنصری هر بسته جداگانه بررسی شود.",
+  "limits": "Ingredient context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "base:alborzdarou-zinc-sulfate",
+    "base:razak-zinc-sulfate-5",
+    "base:razak-zinc-sulfate-10",
+    "base:hihealth-zinc-sulfate-drops"
+  ]
+}

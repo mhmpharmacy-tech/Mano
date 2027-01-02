@@ -1938,7 +1938,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005436-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:alborzdarou-zinc-sulfate",
@@ -2024,7 +2026,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "edition_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005436-review-only"
+      ],
       "edition": {
         "key": "base:razak-zinc-sulfate-5",
         "pack": "120 mL",
@@ -2105,7 +2109,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005436-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:razak-zinc-sulfate-10",
         "status": "catalog_transcription_only",
@@ -2260,7 +2266,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "acute-diarrhoea-CD005436-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:hihealth-zinc-sulfate-drops",
         "status": "catalog_transcription_only",
@@ -20690,7 +20698,9 @@
       ],
       "strengthReported": "۱۰۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-d3-29813149-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -20760,7 +20770,9 @@
       ],
       "strengthReported": "۱۰۰۰ واحد بین‌المللی (IU) / میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-d3-29813149-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "ویتا آریا",
       "storageReview": {
@@ -20846,7 +20858,9 @@
       ],
       "strengthReported": "۴۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-d3-29813149-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/کید3/",
@@ -20924,7 +20938,9 @@
       ],
       "strengthReported": "12000 IU/mL",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-d3-29813149-review-only"
+      ],
       "restriction": "owner confirmed 15 mL only; never infer per-drop dose",
       "sourceReview": {
         "status": "manufacturer_page_review_only",
@@ -21003,7 +21019,9 @@
       ],
       "strengthReported": "۴۰۰ واحد بین‌المللی بر میلی‌لیتر (واحد بین‌المللی (IU)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-d3-29813149-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitane-d-trol-30",
