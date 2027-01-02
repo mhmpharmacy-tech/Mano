@@ -25801,7 +25801,7 @@
           "packFa": "400 گرم",
           "formFa": "پودر شیرخشک",
           "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
-          "status": "label_required",
+          "status": "partial_report_label_required",
           "followUpFa": "توضیح تغییر نیاز به پروتئین پس از شش ماهگی، جدول ترکیبات تروویتال ۲ نیست.",
           "catalogSourceChecked": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
           "modelReview": {
@@ -25813,8 +25813,17 @@
             "reference": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2-truevital-2-milk-powder/",
             "noteFa": "مرحله دوم شناسایی شد؛ ترکیبات TrueMum و تروکید قابل انتساب به این قوطی نیست.",
             "approvalGranted": false
-          }
-        }
+          },
+          "additionalSource": {
+            "reference": "https://mer30daru.com/product/8494/truevial-6-to-12-month-milk-powder/",
+            "noteFa": "بسته ۴۰۰ گرم؛ فهرست جزئی بدون مقادیر یا جدول کامل.",
+            "approvalGranted": false
+          },
+          "ironSource": "https://payadaroo.com/product/شیرخشک-تروویتال-2/"
+        },
+        "reportedCompositionFa": "پروتئین، چربی، کربوهیدرات، نوکلئوتید، اسید سیالیک، GOS و FOS، ویتامین‌های D، C، K و گروه B؛ آهن گزارش‌شده در پایادارو",
+        "compositionScope": "partial_retailer_report",
+        "completeFormulaVerified": false
       },
       "indicationReview": {
         "status": "catalog_transcription_only",
