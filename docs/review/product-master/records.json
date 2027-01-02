@@ -4278,16 +4278,12 @@
       "manufacturerReported": "زیست تخمیر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "پروبیوتیک چندسویه (روتری، رامنوسوس، اینفنتیس) + FOS",
-          "کمتر از 0.1 × 10^9 CFU",
-          "طبق بروشور/وعده"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:zisttakhmir-pedilact",
@@ -4356,6 +4352,24 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "strainReview": {
+        "sourceKey": "base:zisttakhmir-pedilact",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "missing_serving_size",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند.",
+        "unresolvedAmounts": [
+          [
+            "پروبیوتیک چندسویه (روتری، رامنوسوس، اینفنتیس) + FOS",
+            "کمتر از 0.1 × 10^9 CFU",
+            "طبق بروشور/وعده"
+          ]
+        ]
       }
     },
     "base:zisttakhmir-kidilact": {
@@ -4368,7 +4382,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:zisttakhmir-kidilact",
@@ -4500,6 +4516,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "probiotics"
+      },
+      "strainReview": {
+        "sourceKey": "base:zisttakhmir-kidilact",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:zisttakhmir-kidilact-zinc": {
@@ -4518,7 +4545,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:zisttakhmir-kidilact-zinc",
@@ -4606,6 +4635,17 @@
         "approvalGranted": false,
         "comparisonAuthorized": false,
         "sourceKey": "base:zisttakhmir-kidilact-zinc"
+      },
+      "strainReview": {
+        "sourceKey": "base:zisttakhmir-kidilact-zinc",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:zisttakhmir-kidiguard": {
@@ -4624,7 +4664,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "k12-aom-37917062-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:zisttakhmir-kidiguard",
@@ -4701,6 +4743,17 @@
         ],
         "approvalGranted": false,
         "noteFa": "مقدار گزارش‌شده؛ برچسب نهایی و مبنای مقدار نیازمند تأیید. دستور مصرف نیست."
+      },
+      "strainReview": {
+        "sourceKey": "base:zisttakhmir-kidiguard",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": "Streptococcus salivarius K12",
+        "scope": "strain_reported_not_pack_verified",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:biogaia-drops": {
@@ -4810,13 +4863,7 @@
       "manufacturerReported": "تک ژن فارما",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "لاکتوباسیلوس روتری",
-          "حدود 1 × 10^9 CFU (۱ میلیارد)",
-          "هر دوز مصرفی"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -4884,6 +4931,24 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "strainReview": {
+        "sourceKey": "base:takgene-biolact",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "missing_serving_size",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند.",
+        "unresolvedAmounts": [
+          [
+            "لاکتوباسیلوس روتری",
+            "حدود 1 × 10^9 CFU (۱ میلیارد)",
+            "هر دوز مصرفی"
+          ]
+        ]
       }
     },
     "base:takgene-biokid": {
@@ -4967,6 +5032,17 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "strainReview": {
+        "sourceKey": "base:takgene-biokid",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:gmp-prokid-drops": {
@@ -5059,6 +5135,17 @@
         ],
         "approvalGranted": false,
         "noteFa": "شناسه سویه و برچسب نهایی احراز نشده؛ مبنای مقدار نه دستور مصرف."
+      },
+      "strainReview": {
+        "sourceKey": "base:gmp-prokid-drops",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:gmp-prokid-sachet": {
@@ -5191,6 +5278,17 @@
           ]
         ],
         "limitsFa": "پودر ده‌تایی از کپسول جدا بماند. سویه و واحد شمارش تأیید نشده."
+      },
+      "strainReview": {
+        "sourceKey": "base:gmp-prokid-sachet",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:gmp-protect-pouya": {
@@ -5200,16 +5298,12 @@
       "manufacturerReported": "گسترش میلاد فارمد",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "لاکتوباسیلوس رامنوسوس",
-          "بیش از 1 × 10^9 CFU (۱ میلیارد)",
-          "هر دوز مصرفی"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "گسترش میلاد فارمد",
       "storageReview": {
@@ -5274,6 +5368,24 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "strainReview": {
+        "sourceKey": "base:gmp-protect-pouya",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "missing_serving_size",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند.",
+        "unresolvedAmounts": [
+          [
+            "لاکتوباسیلوس رامنوسوس",
+            "بیش از 1 × 10^9 CFU (۱ میلیارد)",
+            "هر دوز مصرفی"
+          ]
+        ]
       }
     },
     "base:parsilact-kidiflora": {
@@ -5351,6 +5463,17 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "برچسب فیزیکی، شرایط نگهداری، شناسه سویه و مبنای CFU بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "base:parsilact-kidiflora",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:yomogi-capsule": {
@@ -5369,7 +5492,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "boulardii-aad-26216624-review-only",
+        "boulardii-eu-safety-review-only"
+      ],
       "formReportedFa": "کپسول خوراکی",
       "authorizationHolderReported": "آیریانیک",
       "storageReview": {
@@ -5434,6 +5560,17 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "strainReview": {
+        "sourceKey": "base:yomogi-capsule",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "yeast_species_only",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "base:eurhovital-omega3-plus": {
@@ -50338,6 +50475,17 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "family:farabiotic-ramnoflor-drops-5",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cell_count_or_mass_not_cfu",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:farabiotic-ramnoflor-sachet-10": {
@@ -50356,7 +50504,9 @@
       ],
       "strengthReported": "۱۵ میلیارد سلول فعال / ساشه",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "lgg-age-30462938-review-only"
+      ],
       "formReportedFa": "ساشه خوراکی",
       "authorizationHolderReported": "فرا دارو فن‌آور مهر",
       "storageReview": {
@@ -50401,6 +50551,17 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "family:farabiotic-ramnoflor-sachet-10",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": "Lacticaseibacillus rhamnosus GG",
+        "scope": "strain_reported_not_pack_verified",
+        "quantityScope": "cell_count_or_mass_not_cfu",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:farabiotic-atoflor-drops-5": {
@@ -50464,6 +50625,17 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "family:farabiotic-atoflor-drops-5",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cell_count_or_mass_not_cfu",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:farabiotic-sabular-sachet-10": {
@@ -50482,7 +50654,10 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/sachet؛ واحد کلنی‌ساز (CFU) نیازمند تطبیق",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "boulardii-aad-26216624-review-only",
+        "boulardii-eu-safety-review-only"
+      ],
       "formReportedFa": "ساشه خوراکی",
       "authorizationHolderReported": "فرا دارو فن‌آور مهر",
       "storageReview": {
@@ -50527,6 +50702,17 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "family:farabiotic-sabular-sachet-10",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "yeast_species_only",
+        "quantityScope": "cell_count_or_mass_not_cfu",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:farabiotic-reuteflor-sachet-10": {
@@ -50598,6 +50784,17 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "family:farabiotic-reuteflor-sachet-10",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:arta-baby-synbiotic-30": {
@@ -50719,6 +50916,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:arta-baby-synbiotic-30",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-bbcare-15": {
@@ -50731,7 +50939,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:zist-bbcare-15",
@@ -50841,6 +51051,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-bbcare-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-wellgut-d3-15": {
@@ -50939,6 +51160,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-wellgut-d3-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-wellgut-one-15": {
@@ -51043,6 +51275,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-wellgut-one-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-wellgut-eczema-30": {
@@ -51163,6 +51406,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-wellgut-eczema-30",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-wellgut-gum-gut-30": {
@@ -51282,6 +51536,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-wellgut-gum-gut-30",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:zist-wellgut-multi-kids-30": {
@@ -51453,6 +51718,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_reference",
         "sourceCategory": "supplement"
+      },
+      "strainReview": {
+        "sourceKey": "family:zist-wellgut-multi-kids-30",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "family:eurhovital-calcikid-200": {
@@ -59713,7 +59989,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "boulardii-aad-26216624-review-only",
+        "boulardii-eu-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:babyeast-zist-takhmir-15",
@@ -59826,6 +60105,17 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer",
         "sourceCategory": "probiotics"
+      },
+      "strainReview": {
+        "sourceKey": "pack:babyeast-zist-takhmir-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "yeast_species_only",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:bioformula-osteokid-chocolate-200": {
@@ -62013,6 +62303,17 @@
         "status": "candidate_identity_only",
         "reportedComposition": [],
         "limitsFa": "ویال ده میلی‌لیتری با شربت بطری اشتباه نشود."
+      },
+      "strainReview": {
+        "sourceKey": "pack:neo-peques-probiotic-eight-vials",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:vivakids-kidybiome-inulin-baby-15": {
@@ -62036,7 +62337,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vivakids-kidybiome-inulin-baby-15",
@@ -62086,6 +62389,17 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "strainReview": {
+        "sourceKey": "pack:vivakids-kidybiome-inulin-baby-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:drasanvi-sananitos-appetite-150": {
@@ -66741,6 +67055,17 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "strainReview": {
+        "sourceKey": "pack:gmp-prokid-capsules-10",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_reported_check_basis_and_viability",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:kharazmi-l-arginine-peach-200": {
@@ -66975,7 +67300,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "synbiotic-35900172-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:biofant-baby-15",
         "status": "catalog_transcription_only",
@@ -67048,6 +67375,17 @@
         "reportedComposition": [],
         "limitsFa": "فایل آرشیوی موجود است. سویه و CFU از نمای موجود در داده‌ها قابل تأیید نیست.",
         "archiveBlob": "91533633d9557c00bf3939ca4bb85fe12070e499"
+      },
+      "strainReview": {
+        "sourceKey": "pack:biofant-baby-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "combination_requires_exact_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:bio-sleep-melatonin-180": {
@@ -73616,6 +73954,17 @@
         "status": "candidate_identity_only",
         "reportedComposition": [],
         "limitsFa": "تطبیق نسخه بیبی و سویه‌ها لازم است."
+      },
+      "strainReview": {
+        "sourceKey": "pack:vivakids-lacinfant-baby-15",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:vitabiotics-immunace-liquid-200": {
@@ -76211,6 +76560,17 @@
         "status": "candidate_identity_only",
         "reportedComposition": [],
         "limitsFa": "تعداد کل باکتری‌ها جایگزین مقدار هر سویه نمی‌شود."
+      },
+      "strainReview": {
+        "sourceKey": "pack:gmp-prodigest-30",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "no_confirmed_strain_match",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:ardene-healing-soothing-50": {
@@ -76304,7 +76664,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "boulardii-aad-26216624-review-only",
+        "boulardii-eu-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:gmp-proflor-pouya-10",
@@ -76401,6 +76764,17 @@
         "status": "candidate_identity_only",
         "reportedComposition": [],
         "limitsFa": "صفحه کپسول از پنج قطره به عنوان مبنا نام می‌برد. انتقال مقدار متوقف شد."
+      },
+      "strainReview": {
+        "sourceKey": "pack:gmp-proflor-pouya-10",
+        "source": "https://pubmed.ncbi.nlm.nih.gov/36219218/",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "reportedStrainCandidate": null,
+        "scope": "yeast_species_only",
+        "quantityScope": "cfu_not_structured",
+        "limitsFa": "نام گونه به‌تنهایی برای نسبت‌دادن نتیجه مطالعه کافی نیست. شناسه سویه، ترکیب، مقدار زنده در واحد مشخص و پیامد باید تطبیق داده شوند."
       }
     },
     "pack:iramox-kosar-125": {

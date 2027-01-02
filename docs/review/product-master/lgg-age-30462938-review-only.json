@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30462938/",
+  "outcomeFa": "در کارآزمایی کودکان ۳ ماهه تا ۴ ساله، گاستروانتریت متوسط تا شدید طی ۱۴ روز در گروه LGG در ۱۱٫۸٪ و دارونما در ۱۲٫۶٪ مشاهده شد (RR 0.96؛ 95% CI 0.68–1.35). تفاوت معنی‌دار نبود.",
+  "limitsFa": "فقط برای بررسی سویه گزارش‌شده در ساشه؛ به قطره با شناسه نامعلوم یا پیشگیری از اسهال ناشی از آنتی‌بیوتیک تعمیم داده نشود.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:farabiotic-ramnoflor-sachet-10"
+  ]
+}

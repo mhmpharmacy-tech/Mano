@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/35900172/",
+  "outcomeFa": "موضع‌نامه ESPGHAN برای ترکیب‌های سین‌بیوتیک بررسی‌شده در گاستروانتریت حاد و اختلالات عملکردی گوارشی کودکان توصیه موافق یا مخالف ارائه نکرد.",
+  "limitsFa": "خلأ شواهد، نه اثبات بی‌اثری. تطبیق جزء زنده و بستر پری‌بیوتیک هر بسته جداست.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:zisttakhmir-pedilact",
+    "base:zisttakhmir-kidilact",
+    "base:zisttakhmir-kidilact-zinc",
+    "base:gmp-protect-pouya",
+    "family:zist-bbcare-15",
+    "pack:vivakids-kidybiome-inulin-baby-15",
+    "pack:biofant-baby-15"
+  ]
+}

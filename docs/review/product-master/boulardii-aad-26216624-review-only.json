@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26216624/",
+  "outcomeFa": "در شش کارآزمایی کودکان با ۱۶۵۳ شرکت‌کننده، بروز اسهال ناشی از آنتی‌بیوتیک با S. boulardii از ۲۰٫۹٪ در شاهد به ۸٫۸٪ رسید (RR 0.43؛ 95% CI 0.30–0.60).",
+  "limitsFa": "فقط پیشگیری و در سطح گونه؛ بدون تأیید هم‌ارزی سویه، مقدار زنده یا فرآورده ترکیبی. هشدار ایمنی جداگانه بررسی شود.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:yomogi-capsule",
+    "family:farabiotic-sabular-sachet-10",
+    "pack:babyeast-zist-takhmir-15",
+    "pack:gmp-proflor-pouya-10"
+  ]
+}
