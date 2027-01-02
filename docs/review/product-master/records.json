@@ -32196,7 +32196,9 @@
       ],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-15993231-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clobiotic-sina-5",
@@ -32304,7 +32306,9 @@
       ],
       "strengthReported": "۰٫۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-15993231-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clobiotic-sina-10",
@@ -32412,7 +32416,9 @@
       ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-9272316-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ciplex-sina-5",
@@ -32521,7 +32527,9 @@
       ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-9272316-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ciplex-sina-10",
@@ -32630,7 +32638,9 @@
       ],
       "strengthReported": "۰٫۳%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-9272316-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
@@ -33064,7 +33074,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "eye-24764588-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:olantin-sina-5",
@@ -33765,7 +33777,9 @@
       ],
       "strengthReported": "۰٫۳% + ۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otic-14702493-review-only"
+      ],
       "formReportedFa": "سوسپانسیون قطره گوشی",
       "productIdentityReview": {
         "sourceKey": "family:ciprosonate-sina-otic",
@@ -35940,7 +35954,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "impetigo-CD003261-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:afirocin-oint-15",
@@ -36040,7 +36056,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "impetigo-CD003261-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
@@ -36140,7 +36158,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "impetigo-CD003261-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mupirocin-najo-oint-15",

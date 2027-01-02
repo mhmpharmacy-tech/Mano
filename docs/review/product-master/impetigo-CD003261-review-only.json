@@ -1,0 +1,24 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://www.cochrane.org/evidence/CD003261_interventions-skin-infection-impetigo",
+  "study": "Cochrane review; 10 trials, 581 participants in comparison",
+  "population": "Impetigo; not a pediatric-only estimate",
+  "comparison": "Topical mupirocin vs oral erythromycin",
+  "outcome": "Clinical cure or improvement",
+  "effect": {
+    "measure": "RR",
+    "estimate": 1.07,
+    "ci95": [
+      1.01,
+      1.13
+    ]
+  },
+  "limitsFa": "برای زردزخم گسترده شواهد کافی نیست. نتیجه را به سایر عفونت‌ها یا الگوی مقاومت محلی تعمیم ندهید.",
+  "certainty": null,
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:afirocin-oint-15",
+    "family:mupirocin-daroupakhsh-oint-15",
+    "family:mupirocin-najo-oint-15"
+  ]
+}

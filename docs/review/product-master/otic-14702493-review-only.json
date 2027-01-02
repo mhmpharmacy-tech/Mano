@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/14702493/",
+  "study": "Randomized observer-masked trial",
+  "population": "599 children aged 6 months–12 years with acute otitis media and drainage through tympanostomy tubes",
+  "comparison": "Otic ciprofloxacin 0.3% plus dexamethasone 0.1% vs ofloxacin 0.3% with different treatment durations",
+  "outcome": "Clinical cure at day 18",
+  "effect": {
+    "combinationPercent": 90,
+    "ofloxacinPercent": 78
+  },
+  "limitsFa": "فقط ترشح از لوله تهویه گوش میانی؛ نه هر گوش‌درد یا قطره چشمی. حجم بسته تأیید نشده است.",
+  "certainty": null,
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:ciprosonate-sina-otic"
+  ]
+}
