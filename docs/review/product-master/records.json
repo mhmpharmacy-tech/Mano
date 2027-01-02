@@ -541,6 +541,97 @@
         "scope": "label_required",
         "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است.",
         "preserveExistingIdentityReview": true
+      },
+      "sourceReview": {
+        "status": "archived_identity_discrepancy_review_only",
+        "source": "https://ebneyamin.ir/Store/eurho-vital-new-kinder-multivitaminsaft-200-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "ویتامین C",
+            "40 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین E",
+            "4.6 mg",
+            "5 mL"
+          ],
+          [
+            "نیاسین",
+            "6 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین A",
+            "450 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B5",
+            "2 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B2",
+            "0.5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B1",
+            "0.5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "0.5 mg",
+            "5 mL"
+          ],
+          [
+            "فولیک اسید",
+            "200 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین K",
+            "15 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B12",
+            "1.2 mcg",
+            "5 mL"
+          ],
+          [
+            "بیوتین",
+            "8 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین D",
+            "10 mcg",
+            "5 mL"
+          ],
+          [
+            "روی",
+            "5 mg",
+            "5 mL"
+          ]
+        ],
+        "additionalSources": [
+          "https://hakimanteb.com/en/products/kinder-multivitaminsaft-2/",
+          "https://asamdaroo.com/product/eurho-vital-new-kinder-multivitaminsaft-200-ml/"
+        ],
+        "reportedManufacturer": "هگمتان داروی غرب per retailer",
+        "reportedLicenseCountry": "Germany per retailer",
+        "reportedAge": "4 years and above per retailer",
+        "reportedStorage": {
+          "afterOpening": "refrigeration; duration unspecified"
+        },
+        "limitsFa": "فرمول جدید با روی گزارش شده است؛ اختلاف هویت آرشیوی تا تطبیق جعبه رفع نشده."
       }
     },
     "base:eurhovital-baby-juice": {
@@ -863,7 +954,53 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین B1",
+          "4.5 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B2",
+          "2.5 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B6",
+          "1.5 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B12",
+          "5 mcg",
+          "10 mL"
+        ],
+        [
+          "آهن",
+          "18 mg",
+          "10 mL"
+        ],
+        [
+          "روی",
+          "7.5 mg",
+          "10 mL"
+        ],
+        [
+          "ید",
+          "75 mcg",
+          "10 mL"
+        ],
+        [
+          "مس",
+          "0.45 mg",
+          "10 mL"
+        ],
+        [
+          "سلنیوم",
+          "40 mcg",
+          "10 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -933,6 +1070,74 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://darumika.com/product/شربت-میم-اورنجmimorange-li/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL orange",
+        "reportedComposition": [
+          [
+            "ویتامین B1",
+            "4.5 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B2",
+            "2.5 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B6",
+            "1.5 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B12",
+            "5 mcg",
+            "10 mL"
+          ],
+          [
+            "آهن",
+            "18 mg",
+            "10 mL"
+          ],
+          [
+            "روی",
+            "7.5 mg",
+            "10 mL"
+          ],
+          [
+            "ید",
+            "75 mcg",
+            "10 mL"
+          ],
+          [
+            "مس",
+            "0.45 mg",
+            "10 mL"
+          ],
+          [
+            "سلنیوم",
+            "40 mcg",
+            "10 mL"
+          ]
+        ],
+        "reportedManufacturer": "ویتابیوتیکس فارمد per retailer",
+        "reportedLicenseCountry": "UK per retailer",
+        "additionalSources": [
+          "https://www.davacenter.com/product/vitabiotics-orange-syrup-200ml/"
+        ],
+        "limitsFa": "تطبیق نسخه مایر/ویتابیوتیکس و سن و شکل نمک آهن با برچسب لازم است."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "base:meyer-mim-syrup",
+        "source": "https://darumika.com/product/شربت-میم-اورنجmimorange-li/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -993,6 +1198,76 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://mer30daru.com/product/10846/sandrous-multivitamin-zinc-syrup/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A پالمیتات",
+            "1000 IU",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین D3",
+            "600 IU",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین E",
+            "14 IU",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین B1",
+            "1 mg",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین C",
+            "40 mg",
+            "unspecified table basis"
+          ],
+          [
+            "ویتامین B12",
+            "1 mcg",
+            "unspecified table basis"
+          ],
+          [
+            "بیوتین",
+            "12 mcg",
+            "unspecified table basis"
+          ],
+          [
+            "فولیک اسید",
+            "150 mcg",
+            "unspecified table basis"
+          ],
+          [
+            "کلسیم گلوکونات",
+            "5 mg",
+            "unspecified table basis"
+          ],
+          [
+            "روی گلوکونات",
+            "5 mg",
+            "unspecified table basis"
+          ]
+        ],
+        "reportedAge": "2 years and above per retailer",
+        "reportedStorage": {
+          "unopened": "below 35°C per retailer; requires label verification"
+        },
+        "limitsFa": "مبنای جدول صریح نیست؛ به ازای پیمانه فرض نشده است."
       }
     },
     "base:bsk-liposofer": {
@@ -20943,6 +21218,70 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://darunet.com/product/قطره-مولتی-ویتامین-تروپفن-فور-کیدز-آپو/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین B1",
+            "0.6 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B2",
+            "0.7 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین D",
+            "10 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B6",
+            "0.4 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B12",
+            "1 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین K",
+            "11 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین C",
+            "40 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین E",
+            "6 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین A",
+            "450 mcg",
+            "reported daily serving"
+          ],
+          [
+            "نیاسین",
+            "4 mg",
+            "reported daily serving"
+          ]
+        ],
+        "additionalSources": [
+          "https://www.davacenter.com/product/apovital-multivitamin-drops-30ml/"
+        ],
+        "limitsFa": "جدول ناقص با مبنای وعده روزانه؛ حجم دقیق از برچسب لازم است."
       }
     },
     "family:eadeh-sunactin-forte-30": {
@@ -21550,6 +21889,23 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_qualitative_composition_only",
+        "source": "https://www.davacenter.com/product/immusense-drop-vitane/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL orange",
+        "reportedComposition": [],
+        "reportedManufacturer": "داروسازی امین",
+        "reportedIngredients": [
+          "vitamins",
+          "minerals",
+          "L-arginine",
+          "choline"
+        ],
+        "limitsFa": "جدول قرص ایمیوسنس به قطره منتقل نشده است."
       }
     },
     "family:alhavi-zitokid-15": {
@@ -21760,7 +22116,53 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین A",
+          "1000 IU",
+          "1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "200 IU",
+          "1 mL"
+        ],
+        [
+          "ویتامین B1",
+          "1 mg",
+          "1 mL"
+        ],
+        [
+          "ویتامین B2",
+          "0.5 mg",
+          "1 mL"
+        ],
+        [
+          "ویتامین B3",
+          "5 mg",
+          "1 mL"
+        ],
+        [
+          "ویتامین B6",
+          "0.6 mg",
+          "1 mL"
+        ],
+        [
+          "ویتامین B12",
+          "1 mcg",
+          "1 mL"
+        ],
+        [
+          "فروس گلوکونات",
+          "17.14 mg",
+          "1 mL"
+        ],
+        [
+          "زینک گلوکونات",
+          "6.97 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -21815,6 +22217,73 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://drahmadipharmacy.com/product/ghatre-multi-vitamin-vitan-30-m-l/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1000 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین D3",
+            "200 IU",
+            "1 mL"
+          ],
+          [
+            "ویتامین B1",
+            "1 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B2",
+            "0.5 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B3",
+            "5 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B6",
+            "0.6 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B12",
+            "1 mcg",
+            "1 mL"
+          ],
+          [
+            "فروس گلوکونات",
+            "17.14 mg",
+            "1 mL"
+          ],
+          [
+            "زینک گلوکونات",
+            "6.97 mg",
+            "1 mL"
+          ]
+        ],
+        "reportedManufacturer": "ویتان فارما per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C"
+        },
+        "limitsFa": "مقادیر آهن و روی به صورت نمک ثبت شده‌اند، نه عنصر؛ در دوزینگ عنصری استفاده نشوند."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "family:vitane-multi-iron-zinc-30",
+        "source": "https://drahmadipharmacy.com/product/ghatre-multi-vitamin-vitan-30-m-l/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "family:fexofenadine-shayegan-120": {
@@ -33676,7 +34145,73 @@
       "manufacturerReported": "داروسازی افق دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین D3",
+          "800 IU",
+          "10 mL"
+        ],
+        [
+          "ویتامین C",
+          "120 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B6",
+          "1.5 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B1",
+          "3 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B3",
+          "5 mg",
+          "10 mL"
+        ],
+        [
+          "ویتامین B5",
+          "3 mg",
+          "10 mL"
+        ],
+        [
+          "آهن",
+          "8 mg",
+          "10 mL"
+        ],
+        [
+          "منگنز",
+          "1 mg",
+          "10 mL"
+        ],
+        [
+          "مس",
+          "600 mcg",
+          "10 mL"
+        ],
+        [
+          "سلنیوم",
+          "40 mcg",
+          "10 mL"
+        ],
+        [
+          "منیزیم",
+          "20 mg",
+          "10 mL"
+        ],
+        [
+          "ید",
+          "50 mcg",
+          "10 mL"
+        ],
+        [
+          "کروم",
+          "8 mcg",
+          "10 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -33731,6 +34266,94 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_partial_table_conflicting_units",
+        "source": "https://www.ramin24.com/products/87599",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "800 IU",
+            "10 mL"
+          ],
+          [
+            "ویتامین C",
+            "120 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B6",
+            "1.5 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B1",
+            "3 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B3",
+            "5 mg",
+            "10 mL"
+          ],
+          [
+            "ویتامین B5",
+            "3 mg",
+            "10 mL"
+          ],
+          [
+            "آهن",
+            "8 mg",
+            "10 mL"
+          ],
+          [
+            "منگنز",
+            "1 mg",
+            "10 mL"
+          ],
+          [
+            "مس",
+            "600 mcg",
+            "10 mL"
+          ],
+          [
+            "سلنیوم",
+            "40 mcg",
+            "10 mL"
+          ],
+          [
+            "منیزیم",
+            "20 mg",
+            "10 mL"
+          ],
+          [
+            "ید",
+            "50 mcg",
+            "10 mL"
+          ],
+          [
+            "کروم",
+            "8 mcg",
+            "10 mL"
+          ]
+        ],
+        "additionalSources": [
+          "https://darunet.com/product/magnum-vitamins-immumax/"
+        ],
+        "reportedLicenseCountry": "USA per retailer",
+        "reportedAge": "above 1 year per retailer",
+        "limitsFa": "B12 به علت اختلاف mg/mcg و B7 به علت خطای نام حذف شدند؛ جدول جزئی است نه تأیید کامل."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "family:magnum-immumax-200",
+        "source": "https://www.ramin24.com/products/87599",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "family:vitalogic-immune-wellchild-200": {
@@ -36742,6 +37365,26 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://ebneyamin.ir/Store/قطره-خوراکی-پروبیوتیک-بی-بی-کر-زیست-تخم/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [
+          [
+            "پروبیوتیک",
+            "10^9 CFU",
+            "unspecified basis"
+          ]
+        ],
+        "reportedManufacturer": "زیست تخمیر",
+        "additionalSources": [
+          "https://digionlinepharmacy.com/product/bbcare/"
+        ],
+        "limitsFa": "شناسه سویه و مخرج CFU باید از بسته کنترل شوند."
       }
     },
     "family:zist-wellgut-d3-15": {
@@ -36795,6 +37438,30 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/zist-takhmir-well-gut-d3-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "400 IU",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "زیست تخمیر",
+        "reportedIngredients": [
+          "Bifidobacterium lactis"
+        ],
+        "reportedStorage": {
+          "unopened": "2–8°C per retailer",
+          "afterOpening": "up to 2 months refrigerated per retailer"
+        },
+        "limitsFa": "توان CFU ناقص چاپ شده است؛ از نسخه AD3 به D3 تعمیم داده نشود."
       }
     },
     "family:zist-wellgut-one-15": {
@@ -36848,6 +37515,26 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_qualitative_composition_only",
+        "source": "https://mosbatesabz.com/product/zist-takhmir-well-gut-one-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 mL",
+        "reportedComposition": [],
+        "reportedManufacturer": "زیست تخمیر",
+        "reportedIngredients": [
+          "Lactobacillus reuteri"
+        ],
+        "reportedStorage": {
+          "unopened": "2–8°C per retailer"
+        },
+        "additionalSources": [
+          "https://ebneyamin.ir/Store/zist-takhmir-well-gut-one-drops-15-ml/"
+        ],
+        "limitsFa": "توان CFU در نمایش وب ناقص و سویه اختصاصی نامعلوم است."
       }
     },
     "family:zist-wellgut-eczema-30": {
@@ -36926,6 +37613,27 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_qualitative_composition_only",
+        "source": "https://ebneyamin.ir/Store/prozist-wellgut-eczema-30-sachet/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 sachets",
+        "reportedComposition": [],
+        "reportedManufacturer": "زیست تخمیر",
+        "reportedIngredients": [
+          "Lactobacillus casei",
+          "Bifidobacterium longum",
+          "Bifidobacterium lactis",
+          "inulin",
+          "lactose"
+        ],
+        "additionalSources": [
+          "https://darunex.com/product/prozist-eczema-well-gut-sachet/"
+        ],
+        "limitsFa": "شناسه سویه و توان CFU مشخص نشده؛ ادعای درمان اگزما تأیید نشده است."
       }
     },
     "family:zist-wellgut-gum-gut-30": {
@@ -37004,6 +37712,26 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://ebneyamin.ir/Store/zist-takhmir-prozist-well-gut-gum-and-gut-30-tabs/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 chewable tablets",
+        "reportedComposition": [
+          [
+            "Lactobacillus rhamnosus",
+            "10^9 CFU",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "زیست تخمیر",
+        "additionalSources": [
+          "https://mer30daru.com/product/466636/zist-takhmir-prozist-wellgut-gum-gut-tablet/"
+        ],
+        "limitsFa": "شناسه سویه و تعداد قرص در وعده نیازمند تأیید است."
       }
     },
     "family:zist-wellgut-multi-kids-30": {
@@ -37082,6 +37810,78 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://darunex.com/product/well-gut-multi-kids-chewable-tablets/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 chewable tablets",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1200 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین C",
+            "45 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین D3",
+            "1200 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین E",
+            "15 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B5",
+            "2.5 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B6",
+            "0.85 mg",
+            "reported daily serving"
+          ],
+          [
+            "بیوتین",
+            "7.5 mcg",
+            "reported daily serving"
+          ],
+          [
+            "فولیک اسید",
+            "120 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B12",
+            "1.2 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ید",
+            "30 mcg",
+            "reported daily serving"
+          ],
+          [
+            "روی",
+            "1.88 mg",
+            "reported daily serving"
+          ],
+          [
+            "Lactobacillus rhamnosus",
+            "10^9 CFU",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "زیست تخمیر",
+        "limitsFa": "مبنای تعداد قرص و شناسه سویه مشخص نشده؛ ویتامین D باید با مصرف همزمان بررسی شود."
       }
     },
     "family:eurhovital-calcikid-200": {
@@ -38880,6 +39680,83 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://drahmadipharmacy.com/product/sharbat-kidi-care-vitabiotics-200-m-l/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین D3",
+            "100 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین E",
+            "3 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B1",
+            "1.5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B2",
+            "1.5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B12",
+            "1.5 mcg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B3",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین C",
+            "30 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B5",
+            "2.5 mg",
+            "5 mL"
+          ],
+          [
+            "ال لیزین هیدروکلراید",
+            "40 mg",
+            "5 mL"
+          ],
+          [
+            "فروس گلوکنات",
+            "60 mg",
+            "5 mL"
+          ],
+          [
+            "زینک گلوکنات",
+            "34.85 mg",
+            "5 mL"
+          ]
+        ],
+        "reportedLicenseCountry": "UK per retailer",
+        "limitsFa": "نسخه ویتابیوتیکس در منبع و مایر در کاتالوگ؛ تطبیق شرکت و نسخه لازم است؛ مقدار نمک معادل عنصر نیست."
       }
     },
     "family:supplex-multivitamin-mineral-300": {
@@ -43464,6 +44341,24 @@
         "preserveExistingIdentityReview": true,
         "source": "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
         "doNotTransferToIranianPack": true
+      },
+      "sourceReview": {
+        "status": "foreign_manufacturer_adult_only_pack_match_pending",
+        "source": "https://www.vitabiotics.com/products/feroglobin-liquid-plus",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL Iran catalog; foreign pack match pending",
+        "reportedComposition": [],
+        "reportedAge": "manufacturer UK: not suitable for children",
+        "reportedStorage": {
+          "unopened": "below 25°C dry",
+          "afterOpening": "refrigerate and use within 8 weeks per UK manufacturer"
+        },
+        "additionalSources": [
+          "https://www.vitabiotics.com/products/feroglobin-liquid-plus?variant=29079593615429"
+        ],
+        "limitsFa": "منبع رسمی بریتانیا برای کودک مناسب نمی‌داند؛ محصول معمولی با پلاس یکی نیست؛ برچسب ایران باید بررسی شود."
       }
     },
     "family:nan-ar-iran-370": {
@@ -43900,6 +44795,26 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://asamdaroo.com/product/zist-takhmir-baby-yeast-zt-15-sachets/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 sachets",
+        "reportedComposition": [
+          [
+            "Saccharomyces boulardii",
+            "250 mg",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "زیست تخمیر",
+        "additionalSources": [
+          "https://salamdaro.ir/product/sachet-baby-yeast/"
+        ],
+        "limitsFa": "توان CFU و شناسه سویه و مبنای هر ساشه از بروشور کنترل شود."
       }
     },
     "pack:bioformula-osteokid-chocolate-200": {
@@ -48276,6 +49191,110 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/sanostol-immuno-syrup/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "155 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1000 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین C",
+            "100 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین E",
+            "10 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین D3",
+            "600 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B1",
+            "3 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B2",
+            "0.8 mg",
+            "reported daily serving"
+          ],
+          [
+            "نیاسین",
+            "6 mg",
+            "reported daily serving"
+          ],
+          [
+            "پانتوتنیک اسید",
+            "2 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "reported daily serving"
+          ],
+          [
+            "بیوتین",
+            "8 mcg",
+            "reported daily serving"
+          ],
+          [
+            "فولیک اسید",
+            "150 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B12",
+            "0.5 mcg",
+            "reported daily serving"
+          ],
+          [
+            "روی (گلوکونات)",
+            "7 mg",
+            "reported daily serving"
+          ],
+          [
+            "سلنیوم",
+            "20 mcg",
+            "reported daily serving"
+          ],
+          [
+            "منیزیم",
+            "20 mg",
+            "reported daily serving"
+          ],
+          [
+            "ید",
+            "60 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ال لیزین",
+            "40 mg",
+            "reported daily serving"
+          ],
+          [
+            "ژل رویال",
+            "50 mg",
+            "reported daily serving"
+          ]
+        ],
+        "additionalSources": [
+          "https://sabads.com/product/sanostol-immuno-syrup/"
+        ],
+        "limitsFa": "حجم وعده و مبنای عنصر روی مشخص نشده؛ حساسیت به ژل رویال نیازمند توجه است."
       }
     },
     "pack:shayegan-quatrekids-multivitamins-30": {
@@ -48318,6 +49337,72 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/shaygan-darou-afshan-quatrekids-multivitamins-oral-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B1",
+            "0.5 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B2",
+            "0.6 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B6",
+            "0.4 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B12",
+            "1.5 mcg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین E",
+            "5 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین C",
+            "35 mg",
+            "reported daily serving"
+          ],
+          [
+            "نیکوتینامید",
+            "8 mg",
+            "reported daily serving"
+          ],
+          [
+            "5 متیل فولات",
+            "150 mcg",
+            "reported daily serving"
+          ]
+        ],
+        "reportedManufacturer": "دارو افشان شایگان per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C; protect from light, moisture and freezing",
+          "afterOpening": "30 days per retailer"
+        },
+        "limitsFa": "حجم وعده روزانه مستقل از دستور مصرف باید از جدول برچسب تعیین شود."
       }
     },
     "pack:natures-plenty-kids-multi-effervescent-strawberry-20": {
@@ -50111,7 +51196,63 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین A",
+          "1200 IU",
+          "5 mL"
+        ],
+        [
+          "ویتامین D3",
+          "100 IU",
+          "5 mL"
+        ],
+        [
+          "ویتامین E",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B1",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B2",
+          "1 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B6",
+          "0.5 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین C",
+          "50 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B3",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "ویتامین B5",
+          "2 mg",
+          "5 mL"
+        ],
+        [
+          "کلسیم گلوکونات",
+          "25 mg",
+          "5 mL"
+        ],
+        [
+          "کلسیم فسفولاکتات",
+          "25 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -50159,6 +51300,80 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_explicit_composition_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/hakim-multikim-syruo-120-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "120 mL",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1200 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین D3",
+            "100 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین E",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B1",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B2",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "0.5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین C",
+            "50 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B3",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B5",
+            "2 mg",
+            "5 mL"
+          ],
+          [
+            "کلسیم گلوکونات",
+            "25 mg",
+            "5 mL"
+          ],
+          [
+            "کلسیم فسفولاکتات",
+            "25 mg",
+            "5 mL"
+          ]
+        ],
+        "reportedManufacturer": "حکیم per retailer",
+        "limitsFa": "مقادیر دو نمک کلسیم جدا هستند و نباید به کلسیم المنتال تبدیل فرضی شوند."
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:hakim-multikim-120",
+        "source": "https://mosbatesabz.com/product/hakim-multikim-syruo-120-ml/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
       }
     },
     "pack:vivatune-osticap-liquid-200": {
@@ -51354,6 +52569,45 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_candidate_pack_match_pending",
+        "source": "https://darunet.com/product/eurhovital-kids-fizz-eff-tablets/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "20 cola effervescent tablets",
+        "reportedComposition": [
+          [
+            "ویتامین B1",
+            "0.9 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B6",
+            "0.9 mg",
+            "reported daily serving"
+          ],
+          [
+            "ویتامین B12",
+            "2.2 mcg",
+            "reported daily serving"
+          ],
+          [
+            "روی",
+            "3 mg",
+            "reported daily serving"
+          ],
+          [
+            "ال لیزین",
+            "150 mg",
+            "reported daily serving"
+          ]
+        ],
+        "additionalSources": [
+          "https://digionlinepharmacy.com/product/eurho-vital-kidz-fizz-effervescent-tablets/"
+        ],
+        "limitsFa": "تعداد قرص در وعده باید تأیید شود."
       }
     },
     "pack:fteco-pediatric-spacer": {
