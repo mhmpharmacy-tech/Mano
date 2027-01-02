@@ -13112,7 +13112,10 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ondansetron-16625009-review-only",
+        "ondansetron-30392735-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ondansetron-exir",
@@ -13201,7 +13204,10 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ondansetron-16625009-review-only",
+        "ondansetron-30392735-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ondansetron-asa",
@@ -13289,7 +13295,10 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ondansetron-16625009-review-only",
+        "ondansetron-30392735-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ondansetron-daroupakhsh",

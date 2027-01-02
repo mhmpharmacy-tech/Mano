@@ -1,0 +1,26 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "Randomized trial; Freedman et al.",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/30392735/",
+  "population": "626 children with gastroenteritis and vomiting WITHOUT dehydration in Pakistani emergency departments",
+  "comparison": "Single oral ondansetron dose vs placebo",
+  "outcome": "IV bolus fluid administration within 72 hours (not all IV rehydration)",
+  "effect": {
+    "ondansetron": "32/312",
+    "placebo": "34/314",
+    "measure": "OR",
+    "estimate": 0.95,
+    "ci95": [
+      0.56,
+      1.59
+    ],
+    "interpretation": "No clear difference; not proof of equivalence"
+  },
+  "certainty": null,
+  "limits": "Ingredient and oral route only. No local solution or brand validation. Different populations and endpoints; do not pool or rank. No age cutoff, safety rating, dosing or use recommendation. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:ondansetron-exir",
+    "family:ondansetron-asa",
+    "family:ondansetron-daroupakhsh"
+  ]
+}
