@@ -1,0 +1,12 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/23440782/",
+  "outcomeFa": "در مرور کاکرین، مصرف منظم ویتامین C در کودکان با کاهش نسبی ۱۴ درصدی مدت سرماخوردگی همراه بود (فاصله اطمینان ۹۵٪: ۷ تا ۲۱ درصد).",
+  "limitsFa": "کوتاه شدن مدت بیماری معادل پیشگیری از ابتلا نیست. این نتیجه برای شروع بعد از علائم، تعیین دوز یا تأیید شربت خاص به کار نرود.",
+  "outcomes": [],
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:vitaland-vitamin-c-syrup-200"
+  ]
+}

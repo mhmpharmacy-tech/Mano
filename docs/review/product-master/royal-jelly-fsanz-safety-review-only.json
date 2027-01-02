@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.foodstandards.gov.au/consumer/labelling/advisory",
+  "outcomeFa": "هشدار FSANZ درباره واکنش حساسیتی شدید گزارش‌شده با ژل رویال، به‌ویژه در مبتلایان به آسم یا آلرژی.",
+  "limitsFa": "هشدار ترکیب در منبع خارجی، نه قانون برچسب‌گذاری ایران یا شاهد افزایش اشتها و رشد.",
+  "outcomes": [],
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:pediabest-appetite",
+    "family:kidssi-appetite",
+    "pack:abian-liqo-royal-jelly-250",
+    "pack:eurho-vital-gelee-royal-plus-200"
+  ]
+}

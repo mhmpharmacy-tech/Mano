@@ -68,7 +68,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:multi-sanostol",
         "status": "catalog_transcription_only",
@@ -24121,7 +24123,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "royal-jelly-fsanz-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pediabest-appetite",
@@ -24307,7 +24311,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "royal-jelly-fsanz-safety-review-only"
+      ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "امید دارو سلامت (برند دایونیکس فارما آلمان)",
       "storageReview": {
@@ -24562,7 +24568,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "کیان سلامت پایدار",
       "storageReview": {
@@ -30024,7 +30032,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "کیان سلامت پایدار",
       "storageReview": {
@@ -30417,7 +30427,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:apovital-multivitamin-tropfen-30",
@@ -31364,7 +31376,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:vitane-immusense-30",
         "status": "catalog_transcription_only",
@@ -47045,7 +47059,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:magnum-immumax-200",
@@ -54114,7 +54130,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:supplex-multivitamin-mineral-300",
         "status": "catalog_transcription_only",
@@ -56914,7 +56932,9 @@
       ],
       "strengthReported": "۶۰۰ واحد بین‌المللی (IU) / gummy",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/پاستیل-ویتامین-د3-دیر-بر/",
@@ -60405,7 +60425,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-multiplus-kids-60",
@@ -60691,7 +60713,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
         "status": "catalog_transcription_only",
@@ -60886,7 +60910,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
@@ -61148,7 +61174,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-b12-folic-c-30",
@@ -61234,7 +61262,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150",
         "status": "catalog_transcription_only",
@@ -62576,7 +62606,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bebewink-defense-strawberry-150",
@@ -63007,7 +63039,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:arian-dr-kids-orange-300",
         "status": "catalog_transcription_only",
@@ -63812,7 +63846,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "royal-jelly-fsanz-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:abian-liqo-royal-jelly-250",
@@ -64080,7 +64116,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:natures-plenty-teens-multi-30",
@@ -64804,7 +64842,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:gummy-galaxy-multi-60",
         "status": "catalog_transcription_only",
@@ -65587,7 +65627,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-honey-cdc-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:barij-appetizer-elephant-120",
@@ -65657,6 +65699,14 @@
           "فنل"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "pack:barij-appetizer-elephant-120",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "pack:dana-omega3-plus-acde-60": {
@@ -67760,7 +67810,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bio-basics-children-30",
@@ -67869,7 +67921,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vitarol-kharazmi-d3-30",
@@ -68395,7 +68449,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:nora-calci-plus",
         "status": "catalog_transcription_only",
@@ -68554,7 +68610,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "royal-jelly-fsanz-safety-review-only",
+        "oral-honey-cdc-safety-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
@@ -68850,6 +68909,14 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "pack:suprabion-calcitra-200": {
@@ -68862,7 +68929,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:suprabion-calcitra-200",
@@ -69097,7 +69166,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:nutri-fizz-calcium-forte-500",
         "status": "catalog_transcription_only",
@@ -69208,7 +69279,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:calciren-kharazmi-200",
         "status": "catalog_transcription_only",
@@ -69371,7 +69444,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:supplex-calcium-300",
@@ -70032,7 +70107,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:hakim-multikim-120",
@@ -70283,7 +70360,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "sourceReview": {
         "status": "foreign_manufacturer_page_pack_match_pending",
         "source": "https://vitapharmed.ch/en-gb/products/osticap-liquid",
@@ -70435,7 +70514,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:alhavi-trid3-120-white-cap",
@@ -70507,7 +70588,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-honey-cdc-safety-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:arti-cold-kids-artiman-60",
         "status": "catalog_transcription_only",
@@ -70579,6 +70662,14 @@
         "reportedComposition": [],
         "limitsFa": "وجود فایل آرشیو کنترل شد. مقدار بره‌موم و عسل تأیید نشد.",
         "archiveBlob": "bc4b644bae21cf9fcddfe0cda09a620292e9d6bc"
+      },
+      "honeySafetyReview": {
+        "approvalGranted": false,
+        "audience": "pharmacist_review_only",
+        "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "sourceKey": "pack:arti-cold-kids-artiman-60",
+        "requiresPackCheck": true,
+        "warningFa": "در صورت وجود عسل، مصرف زیر ۱۲ ماه به دلیل خطر بوتولیسم شیرخوار ممنوع است. رسیدن به ۱۲ ماه به معنی تأیید مصرف این فرآورده نیست."
       }
     },
     "pack:irox-baby-shampoo": {
@@ -71872,7 +71963,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "micronutrients-cognition-42224478-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurhovital-kids-fizz-cola-20",
@@ -72999,7 +73092,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:ams-pediawell-d800-30",
         "status": "catalog_transcription_only",
@@ -73122,7 +73217,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:hihealth-camvit-fort-30",
@@ -73273,7 +73370,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:optimum-vitamin-d3-30",
         "status": "catalog_transcription_only",
@@ -73369,7 +73468,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:vitabiotics-ultra-vitamin-d-30",
         "status": "catalog_transcription_only",
@@ -73663,7 +73764,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:holland-barrett-healthy-kids-vitamin-d3-30",
         "status": "catalog_transcription_only",
@@ -73746,7 +73849,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-d-respiratory-42037591-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:pedia-d3-30",
         "status": "catalog_transcription_only",
@@ -78113,7 +78218,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-c-cold-23440782-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vitaland-vitamin-c-syrup-200",
@@ -78191,7 +78298,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "calcium-bone-16980314-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:simorgh-calmerz-orange-syrup-200",

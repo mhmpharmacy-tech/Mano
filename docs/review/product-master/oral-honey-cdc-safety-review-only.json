@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+  "outcomeFa": "هشدار بوتولیسم برای عسل خوراکی پیش از ۱۲ ماهگی.",
+  "limitsFa": "فقط هشدار عمومی؛ نه مجوز سنی، اثر درمانی یا تعمیم به لوسیون موضعی.",
+  "outcomes": [],
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "pack:barij-appetizer-elephant-120",
+    "pack:eurho-vital-gelee-royal-plus-200",
+    "pack:arti-cold-kids-artiman-60"
+  ]
+}

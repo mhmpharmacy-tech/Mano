@@ -1,0 +1,51 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/42224478/",
+  "outcomeFa": "مرور ۳۵ مطالعه با ۱۹۳۴۳ شرکت‌کننده تا ۱۸ سال، برای مکمل‌های دارای دست‌کم سه ریزمغذی اثر کوچک بر زبان و حافظه گزارش کرد. قطعیت این دو پیامد متفاوت است. برای سایر حوزه‌های شناختی تفاوت معنی‌دار نبود.",
+  "limitsFa": "تنها چهار مطالعه خطر سوگیری پایین داشتند. این یافته‌ها توصیه به مصرف روتین برای تقویت شناخت، تأیید ترکیب بسته یا برتری برند نیستند.",
+  "outcomes": [
+    {
+      "measure": "SMD",
+      "outcome": "language",
+      "estimate": 0.09,
+      "ci95": [
+        0.03,
+        0.16
+      ],
+      "certainty": "high"
+    },
+    {
+      "measure": "SMD",
+      "outcome": "memory",
+      "estimate": 0.22,
+      "ci95": [
+        0.08,
+        0.35
+      ],
+      "certainty": "very low"
+    }
+  ],
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:multi-sanostol",
+    "family:pediabest-multivitamin",
+    "family:pediabest-multivitamin-drops-30",
+    "family:apovital-multivitamin-tropfen-30",
+    "family:magnum-immumax-200",
+    "family:vitane-immusense-30",
+    "family:supplex-multivitamin-mineral-300",
+    "pack:eurho-vital-multiplus-kids-60",
+    "pack:vitabiotics-wellbaby-multivitamin-liquid-150",
+    "pack:eurho-vital-fokusplus-kids-60",
+    "pack:eurho-vital-b12-folic-c-30",
+    "pack:vitabiotics-wellkid-multivitamin-liquid-150",
+    "pack:bebewink-defense-strawberry-150",
+    "pack:arian-dr-kids-orange-300",
+    "pack:natures-plenty-teens-multi-30",
+    "pack:gummy-galaxy-multi-60",
+    "pack:bio-basics-children-30",
+    "pack:hakim-multikim-120",
+    "pack:eurhovital-kids-fizz-cola-20"
+  ]
+}
