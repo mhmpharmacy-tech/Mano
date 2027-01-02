@@ -7130,21 +7130,12 @@
       "manufacturerReported": "داروسازی سپیداج",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "عصاره آبی بادرنجبویه",
-          "50 mg",
-          "هر وعده پایه سازنده"
-        ],
-        [
-          "عصاره آبی گل ساعتی",
-          "50 mg",
-          "هر وعده پایه سازنده"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ema-passiflora-sleep-review-only"
+      ],
       "productIdentityReview": {
         "status": "historical_recall_review",
         "sourceKey": "base:arsham-baby-sleep",
@@ -7201,6 +7192,25 @@
         "approvalGranted": false,
         "scope": "sleep_guidance",
         "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "عصاره آبی بادرنجبویه",
+            "50 mg",
+            "هر وعده پایه سازنده"
+          ],
+          [
+            "عصاره آبی گل ساعتی",
+            "50 mg",
+            "هر وعده پایه سازنده"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "base:arsham-baby-sleep",
+        "reasonFa": "حجم وعده پایه برای دو عصاره مشخص نیست. حجم دستور مصرف جایگزین مبنای جدول ترکیبات نشود."
       }
     },
     "base:kharazmi-meldox": {
@@ -13128,7 +13138,9 @@
       ],
       "strengthReported": "۰٫۷–۰٫۹ میلی‌گرم (mg) تیمول / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ema-thymi-herba-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:tussiyan-kids-goldaru",
@@ -13260,6 +13272,11 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "thymeScopeReview": {
+        "comparisonAuthorized": false,
+        "source": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+        "reasonFa": "آویشن شیرازی؛ شواهد گونه‌های Thymus به این عصاره منتقل نشود."
       }
     },
     "family:pelargin-drops": {
@@ -25594,7 +25611,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gripe-water-26673749-review-only"
+      ],
       "formReportedFa": "محلول خوراکی",
       "authorizationHolderReported": "Nurse Harvey's (تحت لیسانس در ایران)",
       "storageReview": {
@@ -57184,6 +57203,11 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "thymeScopeReview": {
+        "comparisonAuthorized": false,
+        "source": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+        "reasonFa": "آویشن شیرازی؛ شواهد گونه‌های Thymus به این عصاره منتقل نشود."
       }
     },
     "family:sina-icough-kids-60": {
@@ -57325,6 +57349,11 @@
         "approvalGranted": false,
         "scope": "cold_product_safety",
         "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
+      },
+      "thymeScopeReview": {
+        "comparisonAuthorized": false,
+        "source": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+        "reasonFa": "گونه مشخص نیست؛ معادل فنلی برحسب تیمول با جرم مستقیم تیمول یکی نیست."
       }
     },
     "family:cephalexin-dana-125": {
@@ -64531,7 +64560,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "colimil-16041731-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:barij-baby-colic-120",
@@ -67069,7 +67100,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gripe-water-26673749-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:minoo-gripe-mixture-120",
@@ -67287,7 +67320,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gripe-water-26673749-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:dineh-gripe-water-120",
@@ -70790,7 +70825,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ema-passiflora-sleep-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:simosed-sleep-120",

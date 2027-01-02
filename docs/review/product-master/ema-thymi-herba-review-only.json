@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://www.ema.europa.eu/en/medicines/herbal/thymi-herba",
+  "evidenceType": "traditional_use_monograph",
+  "outcomeFa": "کاربرد برای سرفه خلط‌دار در ارزیابی EMA بر سابقه مصرف سنتی متکی است؛ شواهد کارآزمایی کافی نیست.",
+  "limitsFa": "دامنه گونه‌ها Thymus vulgaris و Thymus zygis است، نه آویشن شیرازی. جرم عصاره با مقدار تیمول یا معادل فنلی قابل مقایسه نیست؛ دوز و سن استنباط نشود.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "family:tussiyan-kids-goldaru"
+  ]
+}

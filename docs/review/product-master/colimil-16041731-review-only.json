@@ -1,0 +1,13 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/16041731/",
+  "evidenceType": "indirect_randomized_trial",
+  "outcomeFa": "در کارآزمایی دوسوکور ColiMil روی ۹۳ شیرخوار شیرمادرخوار مبتلا به کولیک، ۸۸ نفر مطالعه را تمام کردند. میانگین گریه در پایان هفته اول ۷۶٫۹ در برابر ۱۶۹٫۹ دقیقه در روز با دارونما بود.",
+  "limitsFa": "فرآورده مطالعه سه عصاره بابونه، رازیانه و بادرنجبویه داشت؛ بیبی کولیک باریج زنجبیل هم دارد. نتیجه، ایمنی و دوز قابل انتقال نیستند.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "pack:barij-baby-colic-120"
+  ]
+}
