@@ -23967,7 +23967,18 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "هیدروکورتیزون",
+          "1%",
+          "غلظت گزارش‌شده"
+        ],
+        [
+          "استیک اسید",
+          "2%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "۱% + ۲%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -24042,6 +24053,13 @@
           "التهاب و عفونت مجرای خارجی گوش"
         ],
         "contextFa": "التهاب و عفونت مجرای خارجی گوش؛ نیازمند تشخیص"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:otisept-sina-10",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "family:ciprosonate-sina-otic": {
@@ -24051,7 +24069,18 @@
       "manufacturerReported": "لابراتوارهای سینا دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "سیپروفلوکساسین",
+          "0.3%",
+          "غلظت گزارش‌شده"
+        ],
+        [
+          "دگزامتازون",
+          "0.1%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "۰٫۳% + ۰٫۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -24120,6 +24149,13 @@
           "اوتیت میانی با لوله تهویه طبق مجوز فرآورده"
         ],
         "contextFa": "اوتیت خارجی یا اوتیت میانی با لوله تهویه طبق مجوز فرآورده"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:ciprosonate-sina-otic",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "family:hydrocortisone-irandarou-cream-15": {
@@ -25742,7 +25778,18 @@
       "manufacturerReported": "داروسازی تولید دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلوتریمازول",
+          "1%",
+          "غلظت گزارش‌شده"
+        ],
+        [
+          "هیدروکورتیزون استات",
+          "1%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "۱% + ۱%",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -25794,6 +25841,13 @@
           "no_unverified_mixing"
         ],
         "contextFa": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود. پیش از استعمال دست‌ها را بشویید. دارو را بدون دستور پزشک با کرم دیگری مخلوط نکنید."
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-hydrocortisone-tolid-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "family:clotrimazole-betamethasone-caspian-15": {
@@ -25803,7 +25857,18 @@
       "manufacturerReported": "داروسازی کاسپین تأمین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "کلوتریمازول",
+          "1%",
+          "غلظت گزارش‌شده"
+        ],
+        [
+          "بتامتازون دی‌پروپیونات",
+          "0.05%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "۱% + ۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -25853,6 +25918,13 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ همراه استروئید",
         "reportedCompositionFa": "کلوتریمازول + بتامتازون دی‌پروپیونات",
         "referenceLead": "https://pillix.ir/medicine/med-iikw"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
@@ -45046,7 +45118,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "دایمتیکون",
+          "4%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "دایمتیکون ۴٪",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -45094,6 +45172,13 @@
         "referenceLead": "https://ebneyamin.ir/wp-content/uploads/2026/11/%D9%84%D9%88%D8%B3%DB%8C%D9%88%D9%86-%D8%B6%D8%AF-%D8%B4%D9%BE%D8%B4-%D8%AF%D8%A7%DB%8C-%D9%84%DB%8C%D8%B3-4-%D8%AF%D8%B1%D8%B5%D8%AF-60-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1-5-1.webp",
         "reportedCompositionFa": "دایمتیکون ۴٪",
         "compositionScope": "reported_only"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:dilice-4-lotion-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "pack:nixetrin-1-shampoo-60": {
@@ -45103,7 +45188,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پرمترین",
+          "1%",
+          "غلظت گزارش‌شده"
+        ]
+      ],
       "strengthReported": "پرمترین ۱٪",
       "storageBasis": "review",
       "evidenceIds": [],
@@ -45142,6 +45233,13 @@
         "referenceLead": "https://asamdaroo.com/product/gilaranco-nixetrin-1-permethrin-shampoo-60-ml/",
         "reportedCompositionFa": "پرمترین ۱٪",
         "compositionScope": "reported_only"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:nixetrin-1-shampoo-60",
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
       }
     },
     "pack:laminin-baby-cleanser-200": {
