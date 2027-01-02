@@ -13358,6 +13358,14 @@
             "reference": "https://gorzdrav.org/p/bebi-lajn-shampun-d-d-s-dozator-500ml-65365/instruction/#page=1",
             "noteFa": "شامپوی روسی ۵۰۰ میلی‌لیتری سند تطبیق مدل سر و بدن بازار ایران نیست.",
             "approvalGranted": false
+          },
+          "latestSourceReview": {
+            "status": "label_required",
+            "sources": [
+              "https://www.davacenter.com/product/baby-line-baby-care-bath-hair-body-500ml/"
+            ],
+            "noteFa": "حجم و مدل تأیید فروشگاهی؛ فهرست INCI ارائه نشده است. بیبی لند و بیونیج برندهای متفاوت‌اند.",
+            "approvalGranted": false
           }
         }
       }
@@ -38235,6 +38243,15 @@
           "sourceCheck": {
             "reference": "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
             "noteFa": "صفحه سه طعم را معرفی کرده و جدول مواد مخصوص مدل بستنی Brave ارائه نشده است.",
+            "approvalGranted": false
+          },
+          "latestSourceReview": {
+            "status": "conflicting_fluoride_reports",
+            "sources": [
+              "https://mer30daru.com/product/27506/prodentine-gel-toothpaste/",
+              "https://darumika.com/product/خمیر-دندان-ژله-ای-بچه-طعم-آبنبات-چوبی-d-22259-loll/"
+            ],
+            "noteFa": "مرسی دارو طعم بستنی را در گروه فاقد فلوراید آورده؛ دارومیکا برای مدل آبنبات چوبی مونوفلوئوروفسفات گزارش کرده و بستنی را نیز در گزینه‌ها دارد. وضعیت فلوراید مدل دقیق نامشخص است.",
             "approvalGranted": false
           }
         }
