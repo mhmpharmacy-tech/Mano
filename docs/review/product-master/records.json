@@ -17268,7 +17268,9 @@
       ],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:saline-ani-spray-09",
@@ -17365,7 +17367,9 @@
       ],
       "strengthReported": "۰٫۹%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:rhinop-spray-09",
@@ -26444,7 +26448,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cough-15231978-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dextromethorphan-exir-60",
@@ -26510,7 +26516,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cough-15231978-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dextromethorphan-exir-120",
@@ -26600,7 +26608,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cough-15231978-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dextromethorphan-amin-60",
@@ -26690,7 +26700,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cough-15231978-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dex-debet-alhavi-60",
@@ -26756,7 +26768,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cough-15231978-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dex-debet-alhavi-120",
@@ -27725,7 +27739,9 @@
       ],
       "strengthReported": "۰٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "croup-8022437-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pulmicort-cobel-neb-05",
@@ -27809,7 +27825,9 @@
       ],
       "strengthReported": "۰٫۲۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "croup-8022437-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pulmicort-cobel-neb-025",
@@ -27897,7 +27915,9 @@
       ],
       "strengthReported": "۰٫۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "croup-8022437-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:budecort-koushan-neb-05",
