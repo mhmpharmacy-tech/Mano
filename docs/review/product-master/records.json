@@ -10836,7 +10836,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cetirizine-amin",
@@ -10934,7 +10936,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cetirizine-daroupakhsh",
@@ -11012,7 +11016,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cetirizine-nixada",
@@ -22063,7 +22069,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:loratadine-tehranchemie-60",
@@ -22151,7 +22159,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:loratadine-nixada-60",
@@ -25931,7 +25941,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-9555757-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "کارخانجات دارو پخش",
       "amountReview": {
@@ -26007,7 +26019,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-9555757-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "داروسازی ابوریحان",
       "amountReview": {
@@ -26083,7 +26097,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-9555757-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "اکتوورکو",
       "storageReview": {
@@ -26168,7 +26184,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "asthma-9555757-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:airokast-abidi-5-chew",
@@ -41165,7 +41183,9 @@
       ],
       "strengthReported": "۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-28441993-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cetirizine-abidi-60",
