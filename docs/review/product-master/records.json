@@ -592,15 +592,15 @@
         "status": "catalog_transcription_only",
         "audience": "pharmacist_review_only",
         "approvalGranted": false,
-        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceFile": "src/data/catalog-review/20261225-reviewed-profile-display.json",
         "sourceKey": "base:eurhovital-baby-juice",
         "sourceField": "administrationFa",
         "scope": "general_review_not_pack_instructions",
         "reviewTags": [
-          "verify_iranian_label",
-          "verify_measuring_device"
+          "calibrated_device",
+          "verify_meal_timing"
         ],
-        "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
+        "contextFa": "با ابزار مدرج همان بسته اندازه‌گیری شود. زمان نسبت به غذا طبق برچسب بررسی شود."
       }
     },
     "base:alhavi-vitokid": {
@@ -728,6 +728,15 @@
           "verify_measuring_device"
         ],
         "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-vitokid",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
       }
     },
     "base:meyer-mim-drops": {
@@ -794,6 +803,15 @@
           "verify_measuring_device"
         ],
         "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
       }
     },
     "base:meyer-mim-syrup": {
@@ -864,6 +882,15 @@
           "verify_measuring_device"
         ],
         "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:meyer-mim-syrup",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
       }
     },
     "base:sandrous-multivitamin-zinc": {
@@ -915,6 +942,15 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "دوز دقیق تنها پس از خواندن جدول ترکیبات برچسب فیزیکی نسخه ایران توسط پزشک یا داروساز با سرنگ مدرج اندازه‌گیری شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:sandrous-multivitamin-zinc",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "label_required",
+        "contextFa": "تطبیق حداقل سن مجاز و وجود ویتامین K یا آهن روی برچسب فیزیکی بسته ایران پیش از مصرف الزامی است."
       }
     },
     "base:bsk-liposofer": {
@@ -1067,6 +1103,15 @@
           "basis"
         ],
         "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pharmanutra-sideral-gocce",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران."
       }
     },
     "base:eurhovital-ferrokids": {
@@ -1448,6 +1493,15 @@
           "iron_basis_and_device"
         ],
         "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:freshmorning-lipoferrous",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران."
       }
     },
     "base:vivakids-ferosis-liposomal": {
@@ -1541,6 +1595,15 @@
           "basis"
         ],
         "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "medical_supervision",
+        "contextFa": "مصرف در نوزادان نارس، زیر ۶ ماه یا دوز درمانی کم‌خونی صرفاً با تجویز پزشک و کنترل غلظت آهن المنتال روی بسته ایران."
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -1737,6 +1800,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-zinc-plus",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:alhavi-neo-zinc": {
@@ -1819,6 +1891,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-neo-zinc",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:alborzdarou-zinc-sulfate": {
@@ -1896,6 +1977,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alborzdarou-zinc-sulfate",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:razak-zinc-sulfate-5": {
@@ -1968,6 +2058,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:razak-zinc-sulfate-5",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:razak-zinc-sulfate-10": {
@@ -2028,6 +2127,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:razak-zinc-sulfate-10",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:abyan-liqo-zinc": {
@@ -2105,6 +2213,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:abyan-liqo-zinc",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:hihealth-zinc-sulfate-drops": {
@@ -2165,6 +2282,15 @@
           "reference_volume"
         ],
         "contextFa": "پیش از مصرف، مقدار زینک المنتال (نه صرفاً وزن نمک زینک سولفات) در هر ۵ میلی‌لیتر یا ۱ میلی‌لیتر را روی برچسب فیزیکی جعبه ایران بررسی کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hihealth-zinc-sulfate-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "intake_limit_not_age",
+        "contextFa": "سقف دریافت معمول روزانه (UL) وابسته به سن است و با دوز درمانی تحت نظارت پزشکی یکسان نیست؛ در شیرخوار کم‌سن یا کودک مبتلا به بیماری زمینه‌ای، تصمیم درمانی با پزشک است."
       }
     },
     "base:alhavi-adokid": {
@@ -2228,6 +2354,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:alhavi-adokid",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:eurhovital-ad-drops": {
@@ -2310,6 +2445,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eurhovital-ad-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:vivakids-ad-drops": {
@@ -2464,6 +2608,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-ad-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:hihealth-camvit-ad": {
@@ -2551,6 +2704,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hihealth-camvit-ad",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:hegmatan-ad-drops": {
@@ -2603,6 +2765,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:hegmatan-ad-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:kharazmi-adsol": {
@@ -2685,6 +2856,15 @@
           "vitamins_per_drop_vs_ml"
         ],
         "contextFa": "از وسیله اندازه‌گیری همان بطری استفاده شود؛ غلظت و نوع شیمیایی هر دو ویتامین و مقدار در هر قطره یا میلی‌لیتر، مصرف شیرخشک و دیگر مکمل‌ها بررسی شود. هیچ تبدیل یا دستور مصرف اختصاصی بدون برچسب معتبر و تأیید بالینی فعال نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-adsol",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "general_supplement_guidance",
+        "contextFa": "AAP و CDC شروع مکمل ویتامین D شیرخوار با شیر مادر یا تغذیه مختلط را از روزهای نخست زندگی توصیه می‌کنند؛ زمان شروع قطره ترکیبی A+D باید با دستورالعمل معتبر ایران و برچسب محصول تطبیق داده شود. شروع از روز ۱۵ به‌عنوان قاعده عمومی بین‌المللی تأیید نشده است."
       }
     },
     "base:dayonix-kidssi-ad": {
@@ -2852,6 +3032,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-pedilact",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:zisttakhmir-kidilact": {
@@ -2928,6 +3117,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidilact",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:zisttakhmir-kidilact-zinc": {
@@ -3012,6 +3210,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidilact-zinc",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:zisttakhmir-kidiguard": {
@@ -3084,6 +3291,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:zisttakhmir-kidiguard",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:biogaia-drops": {
@@ -3237,6 +3453,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:takgene-biolact",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:takgene-biokid": {
@@ -3311,6 +3536,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:takgene-biokid",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:gmp-prokid-drops": {
@@ -3379,6 +3613,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-prokid-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:gmp-prokid-sachet": {
@@ -3451,6 +3694,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-prokid-sachet",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:gmp-protect-pouya": {
@@ -3525,6 +3777,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:gmp-protect-pouya",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:parsilact-kidiflora": {
@@ -3676,6 +3937,15 @@
           "verify_preparation"
         ],
         "contextFa": "سویه، CFU، سن مجاز، مهلت پس از باز شدن و شرایط نگهداری یا آماده‌سازی دقیق همان بسته ایران بررسی شود؛ در صورت وجود دستور معتبر از حرارت نامناسب پرهیز شود. دستور مصرف یا جایگزینی خودکار از پرونده عمومی صادر نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:yomogi-capsule",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "risk_population",
+        "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
       }
     },
     "base:eurhovital-omega3-plus": {
@@ -4021,6 +4291,15 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "روش نگهداری پیش و پس از باز شدن را برای بطری لیمویی بررسی کنید. اعداد مربوط به گروه سنی یا حجم بطری، غلظت ماده مؤثره را تعیین نمی‌کنند."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-omega3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "conflicting_age_sources",
+        "contextFa": "صفحه برند گروه سنی ۴ تا ۶ سال را ذکر می‌کند؛ یک داروخانه ایرانی «بالای ۳ سال» نوشته است. برای حد سن به بسته همان بازار مراجعه شود."
       }
     },
     "base:eternivit-omega3": {
@@ -4103,6 +4382,15 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "منبع برند برای نگهداری عمومی، محل خشک زیر ۲۵ درجه را ذکر می‌کند. دستور اختصاصی یخچال یا مهلت پس از باز شدن تأیید نشده است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:eternivit-omega3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "brand_age_group_only",
+        "contextFa": "اولین گروه سنی صفحه برند ۴ تا ۶ سال است. محدوده سنی بسته ایران پیش از هر توصیه باید تطبیق داده شود."
       }
     },
     "base:vitabiotics-osteocare": {
@@ -4795,6 +5083,15 @@
           "not_for_infant_crying"
         ],
         "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pediabest-sleep",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "sleep_guidance",
+        "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
       }
     },
     "base:arsham-baby-sleep": {
@@ -4866,6 +5163,15 @@
           "sleep_assessment"
         ],
         "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:arsham-baby-sleep",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "sleep_guidance",
+        "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
       }
     },
     "base:kharazmi-meldox": {
@@ -4939,6 +5245,15 @@
           "not_for_infant_crying"
         ],
         "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:kharazmi-meldox",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "sleep_guidance",
+        "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
       }
     },
     "base:amivital-melatonin-25": {
@@ -4990,6 +5305,15 @@
           "sleep_assessment"
         ],
         "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:amivital-melatonin-25",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "sleep_guidance",
+        "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
       }
     },
     "base:vitaviva-melatonight": {
@@ -5072,6 +5396,15 @@
           "not_for_infant_crying"
         ],
         "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vitaviva-melatonight",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "sleep_guidance",
+        "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
       }
     },
     "base:irox-nappy-cream-10": {
@@ -5777,6 +6110,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:aptamil-2": {
@@ -5854,6 +6196,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:aptamil-3": {
@@ -5927,6 +6278,15 @@
           "water_preparation"
         ],
         "contextFa": "نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "base:aptamil-pepti-1": {
@@ -5977,6 +6337,15 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-pepti-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:aptamil-pepti-2": {
@@ -6048,6 +6417,15 @@
           "verify_temperature"
         ],
         "contextFa": "دقیقاً مطابق نسبت پیمانه و آب روی قوطی (پیمانه هم‌سطح، آب جوشیده سردشده) تهیه شود و باقی‌مانده تغذیه دور ریخته شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:aptamil-pepti-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:nan-optipro-1": {
@@ -6134,6 +6512,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:nan-optipro-2": {
@@ -6212,6 +6599,15 @@
           "verify_temperature"
         ],
         "contextFa": "دقیقاً مطابق نسبت پیمانه و آب روی قوطی (پیمانه هم‌سطح، آب جوشیده سردشده) تهیه شود و باقی‌مانده تغذیه دور ریخته شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:nan-optipro-3": {
@@ -6291,6 +6687,15 @@
           "water_preparation"
         ],
         "contextFa": "نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-optipro-3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "base:nan-ha-1": {
@@ -6358,6 +6763,15 @@
           "verify_temperature"
         ],
         "contextFa": "دقیقاً مطابق نسبت پیمانه و آب روی قوطی (پیمانه هم‌سطح، آب جوشیده سردشده) تهیه شود و باقی‌مانده تغذیه دور ریخته شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:nan-ha-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:bebelac-1": {
@@ -6437,6 +6851,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:bebelac-2": {
@@ -6516,6 +6939,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:bebelac-3": {
@@ -6595,6 +7027,15 @@
           "water_preparation"
         ],
         "contextFa": "نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:bebelac-3",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "base:bebelac-ar": {
@@ -6934,6 +7375,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-plus-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:biomil-2": {
@@ -7036,6 +7486,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:biomil-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:biomil-soy": {
@@ -7194,6 +7653,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:supramil-2": {
@@ -7280,6 +7748,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:supramil-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "base:guigoz-1": {
@@ -7360,6 +7837,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:guigoz-1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:cerelac-wheat-milk": {
@@ -7422,6 +7908,15 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cerelac-wheat-milk",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "retail_only",
+        "contextFa": "گزارش‌شده در منابع فروشگاهی: ۶ ماه به بالا؛ برچسب رسمی بررسی شود"
       }
     },
     "family:cerelac-wheat-apple-milk": {
@@ -7949,6 +8444,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediabest-cough",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:tylofen-exir": {
@@ -8428,6 +8932,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zingavish-artiman",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:tussiyan-kids-goldaru": {
@@ -8506,6 +9019,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tussiyan-kids-goldaru",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:bronchotidi-toliddaru": {
@@ -8560,6 +9082,15 @@
           "cough_screen"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bronchotidi-toliddaru",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:pelargin-drops": {
@@ -8635,6 +9166,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pelargin-drops",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:asmavit-vitabiotics": {
@@ -8974,6 +9514,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:respovit-vitane",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:cerelac-wheat-fruit-milk": {
@@ -16387,6 +16936,15 @@
           "verify_label"
         ],
         "contextFa": "در هر تعویض پوشک روی پوست تمیز و خشک لایه مناسبی زده شود؛ فقط برای استعمال خارجی است. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:matilda-nappy-3in1",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:eczacin-atopy-control-50": {
@@ -17382,6 +17940,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guigoz-2-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:guigoz-3-400": {
@@ -17455,6 +18022,15 @@
           "water_preparation"
         ],
         "contextFa": "نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guigoz-3-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:biomil-plus-3-400": {
@@ -17528,6 +18104,15 @@
           "water_preparation"
         ],
         "contextFa": "نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-3-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:majan-rice-135": {
@@ -32573,6 +33158,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-1-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:truvital-2-400": {
@@ -32678,6 +33272,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-2-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:truvital-3-400": {
@@ -32727,6 +33330,15 @@
           "age"
         ],
         "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-3-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -32780,6 +33392,15 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aptamil-pepti-junior-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:aptamil-ha2-400": {
@@ -32839,6 +33460,15 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aptamil-ha2-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:aptamil-pdf-400": {
@@ -33019,6 +33649,15 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-2-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:biomil-lf-400": {
@@ -33230,6 +33869,15 @@
           "age"
         ],
         "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bebjunior-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:pre-nan-400": {
@@ -33572,6 +34220,15 @@
           "verify_temperature"
         ],
         "contextFa": "دقیقاً مطابق نسبت پیمانه و آب روی قوطی (پیمانه هم‌سطح، آب جوشیده سردشده) تهیه شود و باقی‌مانده تغذیه دور ریخته شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-1-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:sma-pro-2-400": {
@@ -33660,6 +34317,15 @@
           "verify_temperature"
         ],
         "contextFa": "دقیقاً مطابق نسبت پیمانه و آب روی قوطی (پیمانه هم‌سطح، آب جوشیده سردشده) تهیه شود و باقی‌مانده تغذیه دور ریخته شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sma-pro-2-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:supramil-3-400": {
@@ -33733,6 +34399,15 @@
           "verify_preparation"
         ],
         "contextFa": "این محصول جایگزین شیر خشک شیرخوار نیست. سن مجاز و روش تهیه را روی همین بسته بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:supramil-3-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:aptakid-pronutra-3plus-400": {
@@ -33793,6 +34468,15 @@
           "age"
         ],
         "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aptakid-pronutra-3plus-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:aptamil-fms": {
@@ -33932,6 +34616,15 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nan-ha-2",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:truvital-ar": {
@@ -34228,6 +34921,15 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aptamil-ha1-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
       }
     },
     "family:biomil-plus-junior-400": {
@@ -34283,6 +34985,15 @@
           "verify_preparation"
         ],
         "contextFa": "این محصول جایگزین شیر خشک شیرخوار نیست. سن مجاز و روش تهیه را روی همین بسته بررسی کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:biomil-plus-junior-400",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:kidowit-junior-vitap-500": {
@@ -34337,6 +35048,15 @@
           "preparation_and_hygiene"
         ],
         "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kidowit-junior-vitap-500",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:farabiotic-ramnoflor-drops-5": {
@@ -35735,6 +36455,15 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apovital-omega3-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:bioformula-megakid-200": {
@@ -35818,6 +36547,15 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bioformula-megakid-200",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:dana-omega3-plus-kids-100": {
@@ -35907,6 +36645,15 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dana-omega3-plus-kids-100",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:eurhovital-omega3-max-200": {
@@ -36060,6 +36807,15 @@
           "no_dose"
         ],
         "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-ultra-omega-d-250",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:nova-liposomag-omega3-120": {
@@ -36130,6 +36886,15 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nova-liposomag-omega3-120",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "stage_not_minimum_age",
+        "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
       }
     },
     "family:kasra-vitargin-200": {
@@ -37994,6 +38759,15 @@
           "cough_screen"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aras-co-night-60",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:artiman-thyme-120": {
@@ -38072,6 +38846,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:artiman-thyme-120",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:sina-icough-kids-60": {
@@ -38202,6 +38985,15 @@
           "verify_honey_alcohol_age"
         ],
         "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dineh-avipact-120",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "cold_product_safety",
+        "contextFa": "FDA درباره مصرف فرآورده سرماخوردگی حاوی آنتی‌هیستامین یا ضداحتقان زیر ۲ سال هشدار می‌دهد. سازندگان آمریکایی برچسب داروهای بدون نسخه این گروه را به «زیر ۴ سال مصرف نشود» تغییر داده‌اند. در راهنمای AAP، مصرف داروی سرفه در ۴ تا ۶ سالگی به توصیه پزشک کودک وابسته است. سن مصرف هر شربت گیاهی ایرانی به فرمول و بروشور آن بستگی دارد."
       }
     },
     "family:cephalexin-dana-125": {
@@ -40463,6 +41255,15 @@
           "no_foreign_water_volume_transfer"
         ],
         "contextFa": "طبق صفحه رسمی سازنده آب جوشیده سردشده و نگهداری ساشه خشک زیر ۳۰ درجه دور از نور و رطوبت؛ بروشور تصویری مشترک ۵ و ۱۰ mg غلیظ شدن پس از ۲ تا ۳ دقیقه، هم زدن مجدد و مصرف حداکثر طی ۳۰ دقیقه را گزارش می‌کند؛ گرانول‌ها جویده نشوند. عبارت بروشور دو قاشق غذاخوری پر (۱۵ میلی‌لیتر) از نظر حجم کل مبهم است؛ حجم عددی آب برای استفاده عملیاتی تعیین نشود. برچسب Nexium آمریکا برای ساشه ۵ mg حجم آب ۵ mL و برای ۱۰ mg حجم آب ۱۵ mL و مصرف طی ۳۰ دقیقه گزارش می‌کند؛ دستور حجم خارجی به کیموبلاک منتقل نشود. تقسیم ساشه یا محاسبه غلظت یکنواخت از این اطلاعات مجاز نیست. تطبیق بروشور همراه بسته واقعی ضروری است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:chymublock-kimazi-5",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_only",
+        "contextFa": "برچسب مرجع آمریکایی برای شیرخوار ۱ ماه تا کمتر از ۱ سال فقط درمان کوتاه‌مدت ازوفاژیت فرسایشی ناشی از GERD اسیدی را پوشش می‌دهد؛ اثربخشی برای GERD صرفاً علامتی این سن ثابت نشده است. در زیر یک ماه ایمنی و اثربخشی ثابت نشده است."
       }
     },
     "family:chymublock-kimazi-10": {
@@ -40531,6 +41332,15 @@
           "no_foreign_water_volume_transfer"
         ],
         "contextFa": "طبق صفحه رسمی سازنده آب جوشیده سردشده و نگهداری ساشه خشک زیر ۳۰ درجه دور از نور و رطوبت؛ بروشور تصویری مشترک ۵ و ۱۰ mg غلیظ شدن پس از ۲ تا ۳ دقیقه، هم زدن مجدد و مصرف حداکثر طی ۳۰ دقیقه را گزارش می‌کند؛ گرانول‌ها جویده نشوند. عبارت بروشور دو قاشق غذاخوری پر (۱۵ میلی‌لیتر) از نظر حجم کل مبهم است؛ حجم عددی آب برای استفاده عملیاتی تعیین نشود. برچسب Nexium آمریکا برای ساشه ۵ mg حجم آب ۵ mL و برای ۱۰ mg حجم آب ۱۵ mL و مصرف طی ۳۰ دقیقه گزارش می‌کند؛ دستور حجم خارجی به کیموبلاک منتقل نشود. تقسیم ساشه یا محاسبه غلظت یکنواخت از این اطلاعات مجاز نیست. تطبیق بروشور همراه بسته واقعی ضروری است."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:chymublock-kimazi-10",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "foreign_indication_only",
+        "contextFa": "برچسب مرجع آمریکایی برای شیرخوار ۱ ماه تا کمتر از ۱ سال فقط درمان کوتاه‌مدت ازوفاژیت فرسایشی ناشی از GERD اسیدی را پوشش می‌دهد؛ اثربخشی برای GERD صرفاً علامتی این سن ثابت نشده است. در زیر یک ماه ایمنی و اثربخشی ثابت نشده است."
       }
     },
     "family:nan-althera": {
@@ -43052,6 +43862,20 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "ageReview": {
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "sourceField": "ageGroupFa",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "scope": "manufacturer_product_not_pack_verified",
+        "contextFa": "بروشور این بسته «بالای ۳ سال» را ذکر می‌کند؛ توصیهٔ مصرف شخصی نیست.",
+        "reportedBoundary": {
+          "operator": ">",
+          "years": 3
+        },
+        "source": "https://abidipharma.com/product/bebewink-defense/"
       }
     },
     "pack:barij-baby-colic-120": {
@@ -45102,7 +45926,21 @@
         "compositionReference": "https://darumika.com/product/%D9%82%D8%B1%D8%B5-%D8%AC%D9%88%D8%B4%D8%A7%D9%86-%D8%A7%D9%88%D8%B1%DB%8C%DA%A9%D8%B3-%D8%A7%D9%88-%D8%A2%D8%B1-%D8%A7%D8%B3-%D9%87%D8%A7%DB%8C-%D9%87%D9%84%D8%AB-hi-health-orix-ors-efferve/"
       },
       "formReportedFa": "قرص جوشان",
-      "authorizationHolderReported": "های‌هلث"
+      "authorizationHolderReported": "های‌هلث",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:hihealth-orix-ors-orange-12",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "effervescent_tablet",
+          "verify_water_volume"
+        ],
+        "contextFa": "تعداد قرص جوشان و حجم آب را فقط از روی دستور همین لوله با داروساز بررسی کنید. دستور ساشه را به این محصول تعمیم ندهید. برای مهلت مصرف محلول آماده به راهنمای همین بسته مراجعه کنید."
+      }
     },
     "pack:sanostol-immuno-orange-155": {
       "group": "supplement",
@@ -45246,6 +46084,20 @@
         "approvalGranted": false,
         "formFa": "قرص جوشان",
         "storageFa": "در جای خشک و خنک، دور از دسترس کودکان نگهداری شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:natures-plenty-kids-multi-effervescent-strawberry-20",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "effervescent_tablet",
+          "verify_water_volume"
+        ],
+        "contextFa": "شکل جوشان برای حل‌شدن در آب است؛ حجم و تعداد بر اساس دستور همان بسته بررسی شود."
       }
     },
     "pack:bioformula-zincokid-chocolate-200": {
@@ -46735,7 +47587,20 @@
         "reportedCompositionFa": "کلسیم، منیزیم، روی و ویتامین D"
       },
       "formReportedFa": "فرآورده خوراکی",
-      "authorizationHolderReported": "Healthimin"
+      "authorizationHolderReported": "Healthimin",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:osteo-healthimin-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_form_and_dilution"
+        ],
+        "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از بازکردن، شکل فرآورده و نیاز به حل‌کردن یا رقیق‌سازی را با داروساز بررسی کنید."
+      }
     },
     "pack:pedicold-alborz-60": {
       "group": "medicine",
@@ -47956,6 +48821,19 @@
         "referenceLead": "https://statics.darukade.com/Images/Products/14525128737202421031.jpg",
         "reportedCompositionFa": "عصاره ریشه پلارگونیوم سیدوایدس (و زینک/ویتامین C در تیپ‌های مرتبط؛ روی برچسب تطبیق دهید)",
         "compositionScope": "reported_only"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:pelaroka-kids-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_age_label"
+        ],
+        "contextFa": "فقط طبق سن مجاز روی برچسب و مشورت پزشک یا داروساز مصرف شود."
       }
     },
     "pack:eurhovital-kids-fizz-cola-20": {
@@ -50654,6 +51532,19 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "فلوتیکازون پروپیونات",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:flutizox-jaber-mdi-125-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "model_specific_priming"
+        ],
+        "contextFa": "مصرف فقط مطابق نسخه پزشک یا راهنمای داروساز و بروشور رسمی بسته انجام شود. پیش از اولین مصرف یا پس از وقفه، روش آماده‌کردن اسپری و تعداد پاف آزمایشی را در بروشور همین مدل بررسی کنید. از دستور اسپری دیگر استفاده نکنید."
       }
     },
     "pack:salmex-sina-mdi-25-200": {
@@ -50783,6 +51674,20 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "فاموتیدین",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:pepsomid-omid-50",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "do_not_reconstitute_twice",
+          "final_volume_not_water"
+        ],
+        "contextFa": "مصرف فقط مطابق نسخه پزشک یا راهنمای داروساز و بروشور رسمی بسته انجام شود. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
       }
     },
     "pack:hydroxyzine-alborz-120": {
@@ -52410,6 +53315,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:nixetrin-1-shampoo-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_contact_time",
+          "rinse"
+        ],
+        "contextFa": "مصرف فقط مطابق نسخه پزشک یا راهنمای داروساز و بروشور رسمی بسته انجام شود. پیش از شروع، خشک یا مرطوب بودن مو، زمان تماس و روش شست‌وشو را از بروشور همین محصول بخوانید."
       }
     },
     "pack:laminin-baby-cleanser-200": {
@@ -52664,6 +53583,19 @@
         "compositionScope": "catalog_and_amounts",
         "quantifiedIngredientsFa": "اپرمیلاست",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:arvand-premilatic-20-tablets-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_before_crushing"
+        ],
+        "contextFa": "مصرف فقط مطابق نسخه پزشک یا راهنمای داروساز و بروشور رسمی بسته انجام شود. پیش از خردکردن یا حل‌کردن قرص روکش‌دار، مجاز بودن این کار را برای همین قرص از داروساز بپرسید."
       }
     },
     "pack:colda-maris-throat-carragelose-20": {
