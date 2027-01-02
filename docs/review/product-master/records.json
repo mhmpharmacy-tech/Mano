@@ -35179,7 +35179,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bromhexine-ema-safety-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:bromhexine-kharazmi-60",
@@ -35295,7 +35297,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bromhexine-ema-safety-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:bromhexine-kharazmi-120",
@@ -35389,7 +35393,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bromhexine-ema-safety-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:bromhexine-ramo-60",
@@ -35505,7 +35511,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bromhexine-ema-safety-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mucolin-toliddaru-60",
@@ -35599,7 +35607,9 @@
       ],
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "bromhexine-ema-safety-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:bromosil-daroupakhsh-60",
@@ -36162,7 +36172,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "guaifenesin-cd001831-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:guaiaphax-kharazmi-60",
@@ -36230,7 +36242,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "guaifenesin-cd001831-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:guaifenesin-amin-60",
@@ -36320,7 +36334,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "guaifenesin-cd001831-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:guaifenesin-ramo-60",
@@ -36408,7 +36424,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "guaifenesin-cd001831-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:guaifenesin-shahrdaru-60",
@@ -36486,7 +36504,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:stadin-g-raha-200",
@@ -36633,7 +36653,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:tidiflu-toliddaru-120",
@@ -37870,7 +37892,9 @@
       ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:stadin-dc-raha-200",
@@ -38022,7 +38046,9 @@
       ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱۲٫۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:stadin-d-raha-200",
@@ -38174,7 +38200,9 @@
       ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dextacold-c-amin-60",
@@ -38320,7 +38348,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg) + ۱۰۰ میلی‌گرم (mg) + ۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:stadex-raha-200",
@@ -38412,7 +38442,9 @@
       ],
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-phenylephrine-26143019-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:fourcold-tidi-120",

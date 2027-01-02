@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "ingredient_pharmacovigilance_safety_only",
+  "source": "https://www.ema.europa.eu/en/medicines/human/referrals/ambroxol-bromhexine-containing-medicines",
+  "outcomeFa": "ارزیابی اروپایی برم‌هگزین به خطر اندک واکنش‌های حساسیتی و واکنش‌های شدید پوستی، از جمله سندرم استیونز–جانسون، اشاره می‌کند.",
+  "limitsFa": "فقط هشدار در سطح ماده؛ نه شاهد اثربخشی، برآورد بروز در کودکان یا جایگزین بروشور بسته ایرانی.",
+  "pediatricEfficacyGrade": null,
+  "linkedProfileKeys": [
+    "family:bromhexine-kharazmi-60",
+    "family:bromhexine-kharazmi-120",
+    "family:bromhexine-ramo-60",
+    "family:mucolin-toliddaru-60",
+    "family:bromosil-daroupakhsh-60"
+  ]
+}
