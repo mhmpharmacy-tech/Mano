@@ -1,20 +1,18 @@
 {
   "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
   "source": "https://pubmed.ncbi.nlm.nih.gov/24890321/",
-  "study": "Systematic literature review, 13 studies across all skin care practices",
-  "population": "Healthy term infants aged 0–24 months",
-  "comparison": "Zinc oxide or petrolatum barrier ointments, with or without vitamin A",
-  "outcome": "Diaper dermatitis severity",
-  "effect": {
-    "direction": "Similar reported effects; no equivalence established",
-    "estimate": null
-  },
+  "outcomeFa": "مرور ۱۳ مطالعه مراقبت پوست در کودکان ترم صفر تا ۲۴ ماه، اثر مشابه پمادهای زینک اکساید یا پترولاتوم بر شدت التهاب پوشک گزارش کرد. پیشگیری با یک اقدام منفرد روشن نبود.",
+  "limitsFa": "شدت با بروز متفاوت است. مقایسه مستقیم غلظت ۱۰ و ۲۰ درصد یا تأیید فرمول کرم‌های ایران نیست؛ وجود و مقدار ماده تابع برچسب همان بسته است.",
+  "brandComparisonAllowed": false,
   "certainty": null,
-  "limitsFa": "دادهٔ شدت با اثبات پیشگیری متفاوت است. شاهدی برای مقایسه درصد زینک، برند یا انتخاب پماد خاص نیست.",
-  "limits": "Class context only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation. Pharmacist review required.",
   "linkedProfileKeys": [
-    "family:zinc-irandarou-oint-30",
-    "family:zinc-sobhan-oint-30",
-    "family:behzinc-behvazan-oint-30"
+    "base:irox-nappy-cream-10",
+    "base:irox-nappy-cream-20",
+    "family:firooz-zinc-10-50",
+    "family:hydroderm-diaper-75",
+    "base:firooz-nappy-cream-calendula",
+    "family:matilda-nappy-3in1",
+    "family:seagull-babyfirst-nappy"
   ]
 }

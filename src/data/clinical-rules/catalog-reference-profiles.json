@@ -41924,7 +41924,7 @@
       "genericOrActiveFa": "فیلترها نیازمند تطبیق برچسب",
       "classNameFa": "ضدآفتاب کودک",
       "dosageFormFa": "لوسیون ضدآفتاب",
-      "reportedStrengthFa": "SPF50+",
+      "reportedStrengthFa": "SPF50",
       "reportedPackFa": "100 میلی‌لیتر",
       "packOrigin": "catalog_reported",
       "manufacturerFa": "داروسازی پارس حیان",
@@ -41932,7 +41932,7 @@
       "manufacturerOrigin": "brand_reference_20261222",
       "brandOriginNoteFa": "تولید داخل (برند آردن متعلق به پارس حیان؛ روی بسته فیزیکی بررسی شود)",
       "compositionItems": [],
-      "indicationSummaryFa": "فهرست فروشگاه میلک نیوژن کودک ۱۰۰ میلی‌لیتر SPF50+؛ فیلترها و مشخصات UVA و آب بررسی شوند.",
+      "indicationSummaryFa": "میلک نیوژن کودک آردن سولاریس ۱۰۰ میلی‌لیتر SPF50؛ فیلترها و مشخصات UVA و مقاومت در برابر آب نیازمند بررسی‌اند.",
       "ageGroupFa": "نامشخص — برچسب سنی روی بسته واقعی و نظر داروساز بررسی شود",
       "administrationFa": "حدود ۱۵ تا ۲۰ دقیقه قبل از تماس با آفتاب روی پوست خشک استفاده و هر ۲ ساعت یا پس از تعریق و آب‌تنی تمدید شود. پیش از مصرف، دست‌ها را بشویید. دستور روی بسته را برای استفاده روی سطح خشک یا مرطوب و نیاز به آبکشی بررسی کنید.",
       "doseReferenceFa": "نامشخص / بدون دوز محاسبه‌پذیر در کاتالوگ — مقدار مصرف باید فقط از روی برچسب معتبر، نسخه پزشک یا راهنمای داروساز تعیین شود.",
@@ -41973,7 +41973,7 @@
       "labelScriptPriority": "needs_script_check",
       "labelScriptNoteFa": "زبان جلد تصویر هنوز ممیزی بصری نشده است؛ نسخه فارسی بازار ایران و جدول روی جعبه واقعی بررسی شود.",
       "reportedPackDisplayFa": "۱۰۰ میلی‌لیتر (mL)",
-      "reportedStrengthDisplayFa": "SPF50+",
+      "reportedStrengthDisplayFa": "SPF50",
       "genericOrActiveDisplayFa": "فیلترها نیازمند تطبیق برچسب"
     },
     {

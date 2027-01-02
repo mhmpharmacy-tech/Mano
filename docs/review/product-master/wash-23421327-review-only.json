@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/23421327/",
+  "outcomeFa": "در کارآزمایی ۳۰۷ نوزاد سالم ترم، داده کامل اتلاف آب از راه پوست برای ۲۴۲ نفر موجود بود. در روز ۱۴ شوینده آزموده‌شده نسبت به آب تنها از حاشیه عدم‌کمتری ۱٫۲ عبور نکرد (فاصله اطمینان ۹۵٪ تفاوت تعدیل‌شده: ۱٫۲۴− تا ۱٫۰۷).",
+  "limitsFa": "فقط برای انتخاب معیار سد پوستی هنگام شست‌وشوی بدن؛ نه ارزیابی مو، برتری شوینده، تعیین سن مجاز یا تأیید ترکیب و ایمنی برندهای فهرست.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "family:lovesea-kids-hairbody-pink-300",
+    "family:stemcell-kids-hairbody-250",
+    "family:elvina-baby-hairbody-250",
+    "family:adra-baby-gel-250",
+    "pack:irox-creamy-baby-body-wash",
+    "pack:eviderm-evikids-head-body-200",
+    "pack:firooz-baby-body-lavender-300"
+  ]
+}

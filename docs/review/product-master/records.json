@@ -7334,7 +7334,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "ایران آوندفر",
       "storageReview": {
@@ -7436,7 +7438,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "authorizationHolderReported": "ایران آوندفر",
       "storageReview": {
@@ -7532,7 +7536,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -24687,7 +24693,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fluoride-cd007868-review-only"
+      ],
       "formReportedFa": "خمیردندان",
       "authorizationHolderReported": "تولیدی بهداشتی روژین",
       "storageReview": {
@@ -24773,7 +24781,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fluoride-cd007868-review-only"
+      ],
       "formReportedFa": "خمیردندان",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -24924,7 +24934,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:firooz-zinc-10-50",
@@ -25171,7 +25183,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -25228,7 +25242,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -53507,7 +53523,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "diaper-24890321-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -53913,7 +53931,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "شامپو سر و بدن",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -53984,7 +54004,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "شامپو سر و بدن",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -54056,7 +54078,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:elvina-baby-hairbody-250",
@@ -54241,7 +54265,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "شوینده بدن",
       "authorizationHolderReported": "شمیم طبیعت آرا",
       "storageReview": {
@@ -54404,23 +54430,25 @@
       "licenseCountryCandidate": null,
       "age": null,
       "amountsByServing": [],
-      "strengthReported": "SPF50+",
+      "strengthReported": "SPF50",
       "storageBasis": "review",
       "evidenceIds": [],
       "formReportedFa": "لوسیون ضدآفتاب",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "sunProtectionReview": {
         "sourceKey": "family:ardene-solaris-newgen-kids-100",
-        "original": "SPF50+",
+        "original": "SPF50",
         "approvalGranted": false,
         "status": "catalog_transcription_only",
-        "referenceLead": "https://www.davacenter.com/product/ardene-solaris-newgen-suncreen/",
-        "reportedSPF": "SPF50+",
+        "referenceLead": "https://darunet.com/product/arden-solaris-milk-newgen/",
+        "reportedSPF": "SPF50",
         "filtersVerified": false,
         "spfNumber": 50,
-        "plusQualifier": true,
+        "plusQualifier": false,
         "metric": "SPF",
-        "ingredientConcentrationKnown": false
+        "ingredientConcentrationKnown": false,
+        "previousReported": "SPF50+",
+        "reconciliation": "Web and Android Milk Newgen 100 mL, PR #1097; not an independent filter or UVA verification."
       },
       "productIdentityReview": {
         "sourceKey": "family:ardene-solaris-newgen-kids-100",
@@ -56378,7 +56406,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fluoride-cd007868-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:irox-kids-dental-strawberry",
@@ -56476,7 +56506,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fluoride-cd007868-review-only"
+      ],
       "formReportedFa": "ژل دندان",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -69591,7 +69623,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "formReportedFa": "شامپو بدن",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -74240,7 +74274,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:eviderm-evikids-head-body-200",
         "status": "catalog_transcription_only",
@@ -75107,7 +75143,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "wash-23421327-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:firooz-baby-body-lavender-300",
