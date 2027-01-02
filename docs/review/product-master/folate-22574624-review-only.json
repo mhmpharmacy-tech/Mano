@@ -1,0 +1,29 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22574624/",
+  "evidenceType": "systematic_review",
+  "population": "Pediatric randomized trials; 26 studies in the review.",
+  "outcomeFa": "فولات سرم سریع‌تر از فولات گلبول قرمز به دریافت پاسخ داد. شواهد کافی برای بهبود رشد شیرخوار یا شاخص‌های خونی کودک فاقد کم‌خونی پیدا نشد.",
+  "limitsFa": "نشانگر آزمایشگاهی با منفعت بالینی یکی نیست. مرور سال ۲۰۱۲ معادل‌بودن شکل‌های فولات یا ترکیبات چندجزئی را ثابت نمی‌کند. برای تعیین دوز، سن یا درمان کمبود به کار نرود.",
+  "linkedProfileKeys": [
+    "base:multi-sanostol",
+    "base:sanostol-plus-zinc",
+    "base:alhavi-vitokid",
+    "base:kimiakala-lipiferr-forte",
+    "base:vivakids-ferosis-liposomal",
+    "base:eurhovital-zinc-plus",
+    "family:pediabest-multivitamin",
+    "family:liposofer-multi",
+    "family:kimazi-lipiferr-drops-30",
+    "family:shayegan-quatrekids-zinc-30",
+    "family:vitabiotics-wellkid-liposomal-iron-200",
+    "family:alltone-folimax-30",
+    "pack:bebewink-defense-strawberry-150",
+    "pack:natures-plenty-teens-multi-30",
+    "pack:intrapharm-folico-15",
+    "pack:bio-basics-children-30"
+  ]
+}

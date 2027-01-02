@@ -69,7 +69,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "micronutrients-cognition-42224478-review-only"
+        "micronutrients-cognition-42224478-review-only",
+        "folate-22574624-review-only"
       ],
       "productIdentityReview": {
         "sourceKey": "base:multi-sanostol",
@@ -186,6 +187,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید",
+          "150 mcg",
+          "هر 5 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "base:sanostol-plus-iron": {
@@ -326,7 +339,8 @@
       "strengthReported": "روی ۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "preventive-zinc-36994923-review-only"
+        "preventive-zinc-36994923-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -470,6 +484,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید",
+          "150 mcg",
+          "هر 5 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "base:vivakids-multivitamin-liquid": {
@@ -906,7 +932,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-a-35294044-38816049-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:eurhovital-baby-juice",
@@ -1055,7 +1083,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "infant-vitamin-d-33305822-review-only"
+        "infant-vitamin-d-33305822-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -1210,6 +1239,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک",
+          "100 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "base:meyer-mim-drops": {
@@ -2063,7 +2104,8 @@
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن؛ فرآورده ترکیبی)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-iron-36849195-review-only"
+        "oral-iron-36849195-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -2152,6 +2194,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک",
+          "80 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "base:abidi-ferro-fort-children": {
@@ -2448,7 +2502,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-iron-36849195-review-only"
+        "oral-iron-36849195-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -2555,6 +2610,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک (ویتامین B9)",
+          "150 mcg",
+          "هر 10 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -2619,7 +2686,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "preventive-zinc-36994923-review-only"
+        "preventive-zinc-36994923-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -2668,6 +2736,18 @@
           "no_dose"
         ],
         "contextFa": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک (B9)",
+          "150–200 mcg",
+          "هر 5 mL (اختلاف بین برچسب‌های سری ساخت)"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "اختلاف مقادیر سری ساخت؛ مقایسه عددی متوقف بماند."
       }
     },
     "base:vivakids-zinc-plus": {
@@ -25273,7 +25353,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "micronutrients-cognition-42224478-review-only"
+        "micronutrients-cognition-42224478-review-only",
+        "folate-22574624-review-only"
       ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "کیان سلامت پایدار",
@@ -25404,6 +25485,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک (B9)",
+          "200 mcg",
+          "هر 5 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:colicez-vitane": {
@@ -28334,7 +28427,8 @@
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
         "oral-iron-36849195-review-only",
-        "infant-vitamin-d-33305822-review-only"
+        "infant-vitamin-d-33305822-review-only",
+        "folate-22574624-review-only"
       ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
@@ -28477,6 +28571,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک",
+          "80 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:firooz-soap-aloe": {
@@ -30319,7 +30425,8 @@
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-iron-36849195-review-only"
+        "oral-iron-36849195-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -30420,6 +30527,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید (ویتامین B9)",
+          "80 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:hihealth-felip-fort-30": {
@@ -30652,7 +30771,8 @@
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [
-        "preventive-zinc-36994923-review-only"
+        "preventive-zinc-36994923-review-only",
+        "folate-22574624-review-only"
       ],
       "productIdentityReview": {
         "sourceKey": "family:shayegan-quatrekids-zinc-30",
@@ -30716,6 +30836,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "methylfolate_mass",
+        "asReported": [
+          "۵-متیل‌فولات",
+          "150 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:simorgh-ferrosomal-30": {
@@ -48306,7 +48438,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-iron-36849195-review-only"
+        "oral-iron-36849195-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -48409,6 +48542,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک (B9)",
+          "500 mcg",
+          "هر 5 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:majan-wheat-135": {
@@ -53836,7 +53981,9 @@
       ],
       "strengthReported": "امگا ۳ کل ۱۲۰۰ میلی‌گرم (mg)؛ EPA ۴۵۰ میلی‌گرم (mg)؛ DHA ۵۹۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)؛ مقدار ویتامین‌ها نیازمند تطبیق",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:bioformula-megakid-200",
@@ -58065,7 +58212,10 @@
       ],
       "strengthReported": "DHA ۴۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-a-35294044-38816049-review-only",
+        "omega-cognition-32070694-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/کلوی-کیدز/",
@@ -59410,7 +59560,9 @@
       ],
       "strengthReported": "۴۰۰ میکروگرم (mcg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "folate-22574624-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:alltone-folimax-30",
@@ -59473,6 +59625,18 @@
         "scope": "label_required",
         "contextFa": "کاربرد اختصاصی کودک و حداقل سن از برچسب خوانا تأیید نشده؛ صرف شکل قطره یا گزارش فروشگاه، مجوز توصیه به کودک نیست.",
         "preserveExistingIdentityReview": true
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید",
+          "400 mcg",
+          "هر 1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "family:dayonix-irofix-drops-30": {
@@ -64132,7 +64296,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "micronutrients-cognition-42224478-review-only"
+        "micronutrients-cognition-42224478-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -64336,6 +64501,18 @@
           }
         ],
         "limitsFa": "نسبت صورت به مخرج برای هر میلی‌لیتر از مقادیر ثبت‌شده محاسبه شده است. شکل شیمیایی و واحد اصلی حفظ شده‌اند. برای تعیین دوز کودک استفاده نشود."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید",
+          "100 mcg",
+          "20 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "pack:barij-baby-colic-120": {
@@ -65655,7 +65832,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "micronutrients-cognition-42224478-review-only"
+        "micronutrients-cognition-42224478-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -65969,6 +66147,18 @@
           ]
         ],
         "limitsFa": "جدول مربوط به سه کپسول نوجوانان است."
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "اسید فولیک",
+          "400 mcg",
+          "3 capsules"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "pack:artiman-zingaman-120": {
@@ -66547,7 +66737,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "folate-22574624-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:intrapharm-folico-15",
         "status": "catalog_transcription_only",
@@ -66588,6 +66780,18 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "folateBasisReview": {
+        "basis": "dietary_folate_equivalents",
+        "asReported": [
+          "فولات (B9)",
+          "400 mcg DFE",
+          "1 mL"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "pack:bsk-clever-kids-200-30": {
@@ -69349,7 +69553,8 @@
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "micronutrients-cognition-42224478-review-only"
+        "micronutrients-cognition-42224478-review-only",
+        "folate-22574624-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -69441,6 +69646,18 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer",
         "sourceCategory": "other"
+      },
+      "folateBasisReview": {
+        "basis": "folic_acid_mass",
+        "asReported": [
+          "فولیک اسید",
+          "100 mcg",
+          "هر 1 قرص"
+        ],
+        "source": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+        "conversionApplied": false,
+        "crossBasisComparisonAllowed": false,
+        "holdReasonFa": "مقایسه فقط پس از تطبیق شکل ماده، واحد و مبنای هر وعده؛ معادل فولات غذایی با جرم اسید فولیک یکسان نیست."
       }
     },
     "pack:vitarol-kharazmi-d3-30": {
@@ -71104,7 +71321,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:daymond-pediamond-dha-vitamin-d-30",
@@ -71321,7 +71540,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-a-35294044-38816049-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:darou-afshan-pedia-ad-plus-k",
@@ -75233,7 +75454,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "vitamin-a-35294044-38816049-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurhovital-ad3k2-30",
