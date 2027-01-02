@@ -7365,6 +7365,19 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "ستیریزین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/d8710bc9-08de-4877-9108-d96410638c40.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-amin",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن"
+        ],
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:cetirizine-daroupakhsh": {
@@ -7407,7 +7420,20 @@
         "storageScope": "pharmacist_only"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن"
+        ],
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
+      }
     },
     "family:cetirizine-nixada": {
       "group": "medicine",
@@ -7469,6 +7495,19 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "ستیریزین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/574ea24a-add6-4283-9c9c-b4093a9350ca.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-nixada",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن"
+        ],
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:ketotifen-alborz": {
@@ -7531,6 +7570,18 @@
         "comparisonGroupFa": "antihistamine | آنتاگونیست H1 با خاصیت تثبیت ماست سل",
         "reportedCompositionFa": "کتوتیفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/2e9a32a6-087b-438f-994b-5cbd2784a66b.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketotifen-alborz",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:amiten-amin": {
@@ -7593,6 +7644,18 @@
         "comparisonGroupFa": "antihistamine | آنتاگونیست H1 با خاصیت تثبیت ماست سل",
         "reportedCompositionFa": "کتوتیفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/0bee11ef-ebb7-40b0-8eb1-d39cb0fe6cae.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amiten-amin",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:ketotifen-kharazmi-60": {
@@ -7647,6 +7710,18 @@
         "comparisonGroupFa": "antihistamine | آنتاگونیست H1 با خاصیت تثبیت ماست سل",
         "reportedCompositionFa": "کتوتیفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/02a1b4cc-79e2-4291-b075-5d20ea7825c7.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketotifen-kharazmi-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:ketotifen-abidi": {
@@ -7709,6 +7784,18 @@
         "comparisonGroupFa": "antihistamine | آنتاگونیست H1 با خاصیت تثبیت ماست سل",
         "reportedCompositionFa": "کتوتیفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/00db7ece-9b94-44a8-8eeb-54abf3d7c405.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketotifen-abidi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:zadikid-alhavi": {
@@ -7774,6 +7861,18 @@
         "comparisonGroupFa": "antihistamine | آنتاگونیست H1 با خاصیت تثبیت ماست سل",
         "reportedCompositionFa": "کتوتیفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dbafccbe-27ab-4471-adc3-05f691d79fbc.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zadikid-alhavi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:ketof-behestan": {
@@ -7825,6 +7924,18 @@
         "approvalGranted": false,
         "event": "dry_powder_opening",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketof-behestan",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
       }
     },
     "family:amoxicillin-kowsar": {
@@ -8342,7 +8453,19 @@
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "100 mg/5 mL"
       },
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cefixime-tehranchemie",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد."
+      }
     },
     "family:afaxim-afachemi": {
       "group": "medicine",
@@ -8408,6 +8531,18 @@
         "comparisonGroupFa": "antibiotic | سفالوسپورین خوراکی نسل سوم",
         "reportedCompositionFa": "سفیکسیم",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/a765cc57-14da-40e1-8da5-5162b89d4261.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
       }
     },
     "family:loprax-exir": {
@@ -8463,6 +8598,18 @@
         "comparisonGroupFa": "antibiotic | سفالوسپورین خوراکی نسل سوم",
         "reportedCompositionFa": "سفیکسیم",
         "referenceLead": "https://pillix.ir/medicine/med-29kk"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loprax-exir",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
       }
     },
     "family:cefixigen-behestan": {
@@ -8515,6 +8662,18 @@
         "reportedCompositionFa": "سفیکسیم",
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "100 mg/5 mL"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cefixigen-behestan",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
       }
     },
     "family:clavicillin-kowsar": {
@@ -8586,6 +8745,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
         "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/04/AW.LIF_.SUS_.CLAV_.01-1404-01-27.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clavicillin-kowsar",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
       }
     },
     "family:clavonate-arad": {
@@ -8644,6 +8815,18 @@
         "approvalGranted": false,
         "event": "preparation",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clavonate-arad",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
       }
     },
     "family:coamoxiclav-jaber": {
@@ -8715,6 +8898,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
         "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
         "referenceLead": "https://pillix.ir/medicine/med-skpz"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-jaber",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
       }
     },
     "family:zimexir-exir": {
@@ -8781,6 +8976,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک ماکرولید (آزالید)",
         "reportedCompositionFa": "آزیترومایسین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/f01a4db0-947e-4896-a188-e694e19ce9e8.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zimexir-exir",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
       }
     },
     "family:azithromycin-toliddaru": {
@@ -8835,7 +9042,19 @@
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "200 mg/5 mL"
       },
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-toliddaru",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
+      }
     },
     "family:azithromycin-farabi": {
       "group": "medicine",
@@ -8901,6 +9120,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک ماکرولید (آزالید)",
         "reportedCompositionFa": "آزیترومایسین",
         "referenceLead": "https://pillix.ir/medicine/med-wjia"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
       }
     },
     "family:ondansetron-exir": {
@@ -8964,6 +9195,18 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست گیرنده 5-HT3؛ ضدتهوع",
         "reportedCompositionFa": "اندانسترون",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dfe0da5f-18c3-44bf-9632-4792ab742e23.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ondansetron-exir",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "استفراغ مختل‌کننده جبران خوراکی آب در موارد منتخب گاستروانتریت حاد"
+        ],
+        "contextFa": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست. در گاستروانتریت حاد، محلول خوراکی جبران آب و الکترولیت (ORS) درمان پایه است؛ اندانسترون فقط در موارد منتخب استفراغ مداوم مختل‌کننده ORS با ارزیابی بالینی مطرح می‌شود."
       }
     },
     "family:ondansetron-asa": {
@@ -9026,6 +9269,18 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست گیرنده 5-HT3؛ ضدتهوع",
         "reportedCompositionFa": "اندانسترون",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/08f8d4f6-deb8-46fa-94ff-5780a5df2d75.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ondansetron-asa",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "استفراغ مختل‌کننده جبران خوراکی آب در موارد منتخب گاستروانتریت حاد"
+        ],
+        "contextFa": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست. در گاستروانتریت حاد، محلول خوراکی جبران آب و الکترولیت (ORS) درمان پایه است؛ اندانسترون فقط در موارد منتخب استفراغ مداوم مختل‌کننده ORS با ارزیابی بالینی مطرح می‌شود."
       }
     },
     "family:ondansetron-daroupakhsh": {
@@ -9067,7 +9322,19 @@
         "reportedCompositionFa": "اندانسترون"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "استفراغ مختل‌کننده جبران خوراکی آب در موارد منتخب گاستروانتریت حاد"
+        ],
+        "contextFa": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست. در گاستروانتریت حاد، محلول خوراکی جبران آب و الکترولیت (ORS) درمان پایه است؛ اندانسترون فقط در موارد منتخب استفراغ مداوم مختل‌کننده ORS با ارزیابی بالینی مطرح می‌شود."
+      }
     },
     "family:simethicone-amin": {
       "group": "medicine",
@@ -9504,7 +9771,19 @@
         "reportedCompositionFa": "لاکتولوز"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی اکسیر"
+      "authorizationHolderReported": "داروسازی اکسیر",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-exir",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      }
     },
     "family:lactulose-shahrdaru": {
       "group": "medicine",
@@ -9544,7 +9823,19 @@
         ],
         "reportedCompositionFa": "لاکتولوز"
       },
-      "formReportedFa": "شربت خوراکی"
+      "formReportedFa": "شربت خوراکی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-shahrdaru",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      }
     },
     "family:lactulose-yarateb": {
       "group": "medicine",
@@ -9585,7 +9876,19 @@
         "reportedCompositionFa": "لاکتولوز"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "یارا طب خاورمیانه"
+      "authorizationHolderReported": "یارا طب خاورمیانه",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-yarateb",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      }
     },
     "family:lactulose-razak": {
       "group": "medicine",
@@ -9646,6 +9949,18 @@
         "comparisonGroupFa": "gastrointestinal | ملین اسموتیک",
         "reportedCompositionFa": "لاکتولوز",
         "referenceLead": "https://pillix.ir/medicine/med-ditc"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-razak",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
       }
     },
     "family:lactulose-asa": {
@@ -9708,6 +10023,18 @@
         "comparisonGroupFa": "gastrointestinal | ملین اسموتیک",
         "reportedCompositionFa": "لاکتولوز",
         "referenceLead": "https://pillix.ir/medicine/med-gn0g"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-asa",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
       }
     },
     "family:lactulose-alborz": {
@@ -9757,6 +10084,18 @@
         "storageFa": "در دمای کمتر از ۳۰ درجه سانتی‌گراد، دور از نور و محافظت از یخ‌زدگی نگهداری شود.",
         "formFa": "شربت خوراکی",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-alborz",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
       }
     },
     "family:lactulose-ramo": {
@@ -9819,6 +10158,18 @@
         "comparisonGroupFa": "gastrointestinal | ملین اسموتیک",
         "reportedCompositionFa": "لاکتولوز",
         "referenceLead": "https://pillix.ir/medicine/med-9wyl"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-ramo",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
       }
     },
     "family:metronidazole-emad": {
@@ -9860,7 +10211,19 @@
         "reportedCompositionFa": "مترونیدازول"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "عماد درمان پارس"
+      "authorizationHolderReported": "عماد درمان پارس",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metronidazole-emad",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس طبق تجویز؛ اندیکاسیون و دوز اختصاصی نیازمند مرجع مستقل است."
+      }
     },
     "family:metronidazole-pakdaru": {
       "group": "medicine",
@@ -9901,7 +10264,19 @@
         "reportedCompositionFa": "مترونیدازول"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "داروسازی پاک دارو"
+      "authorizationHolderReported": "داروسازی پاک دارو",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metronidazole-pakdaru",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس طبق تجویز؛ اندیکاسیون و دوز اختصاصی نیازمند مرجع مستقل است."
+      }
     },
     "family:metromax-tehranchemie": {
       "group": "medicine",
@@ -9942,7 +10317,19 @@
         "reportedCompositionFa": "مترونیدازول"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metromax-tehranchemie",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس طبق تجویز؛ اندیکاسیون و دوز اختصاصی نیازمند مرجع مستقل است."
+      }
     },
     "family:metronidazole-alhavi": {
       "group": "medicine",
@@ -9983,7 +10370,19 @@
         "reportedCompositionFa": "مترونیدازول"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metronidazole-alhavi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس طبق تجویز؛ اندیکاسیون و دوز اختصاصی نیازمند مرجع مستقل است."
+      }
     },
     "family:nystat-jaber": {
       "group": "medicine",
@@ -13345,6 +13744,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
         "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/865771e7-45a1-494e-a376-3bb2b7e1cdcc.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
       }
     },
     "family:amoxicillin-loghman-125": {
@@ -13482,7 +13893,19 @@
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "125 mg + 31.25 mg/5 mL"
       },
-      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا"
+      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
+      }
     },
     "family:coamoxiclav-afachemi-125": {
       "group": "medicine",
@@ -13554,6 +13977,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک بتالاکتام + مهارکننده بتالاکتاماز",
         "reportedCompositionFa": "آموکسی‌سیلین + کلاوولانات",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/c7c0233e-d122-47d5-ad82-21b55e4e008c.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب اندیکاسیون و نسبت ترکیبات نیازمند بررسی نسخه است. در اوتیت میانی حاد تأییدشده، CDC مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی همزمان یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین را از شرایط انتخاب این ترکیب می‌داند."
       }
     },
     "family:faramox-bd-200": {
@@ -14916,6 +15351,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
         "referenceLead": "https://shayganpharma.com/wp-content/uploads/2025/08/Fexofenadine-Leaflet-QR-040515.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -14979,6 +15426,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/05/Leaflet_Fexofenadine_120ml_V01.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:fexofenadine-amin-120": {
@@ -15042,6 +15501,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
         "referenceLead": "https://aminpharma.com/wp-content/uploads/2024/06/Fexofenadine.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fexofenadine-amin-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:kidofast-alhavi-120": {
@@ -15083,7 +15554,19 @@
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kidofast-alhavi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
+      }
     },
     "family:allerband-darudarman-120": {
       "group": "medicine",
@@ -15147,6 +15630,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
         "referenceLead": "https://pillix.ir/medicine/med-j3qh"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:allerband-darudarman-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:allegrax-omid-100": {
@@ -15210,6 +15705,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "فکسوفنادین هیدروکلراید",
         "referenceLead": "https://pillix.ir/medicine/med-lyoc"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:allegrax-omid-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم آلرژی"
+        ],
+        "contextFa": "برچسب OTC آمریکا برای سوسپانسیون 30 mg/5 mL و علائم آلرژی از ۲ سال؛ زیر ۲ سال یا بیماری کلیوی نیازمند نظر پزشک. تعمیم این مرجع به درمان کهیر یا فرآورده نسخه‌ای مجاز نیست."
       }
     },
     "family:dezokid-alhavi-120": {
@@ -15251,7 +15758,21 @@
         "reportedCompositionFa": "دس لوراتادین"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dezokid-alhavi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک فصلی",
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن ایدیوپاتیک"
+        ],
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
+      }
     },
     "family:desloratadine-asa-60": {
       "group": "medicine",
@@ -15314,6 +15835,20 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "دس لوراتادین",
         "referenceLead": "https://pillix.ir/medicine/med-fqtq"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک فصلی",
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن ایدیوپاتیک"
+        ],
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -16066,7 +16601,19 @@
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برونکواسپاسم؛ نه جایگزین درمان استنشاقی حاد"
+        ],
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      }
     },
     "family:salbudic-caspian-120": {
       "group": "medicine",
@@ -16119,7 +16666,19 @@
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی کاسپین تأمین"
+      "authorizationHolderReported": "داروسازی کاسپین تأمین",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbudic-caspian-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برونکواسپاسم؛ نه جایگزین درمان استنشاقی حاد"
+        ],
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      }
     },
     "family:salbutamol-emad-120": {
       "group": "medicine",
@@ -16160,7 +16719,19 @@
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "عماد درمان پارس"
+      "authorizationHolderReported": "عماد درمان پارس",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-emad-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "برونکواسپاسم؛ نه جایگزین درمان استنشاقی حاد"
+        ],
+        "contextFa": "برچسب مرجع برای برونکواسپاسم از دو سالگی؛ درمان خوراکی جایگزین درمان استنشاقی حمله حاد نیست و برای سرفه ساده توصیه نمی‌شود."
+      }
     },
     "family:bromhexine-kharazmi-60": {
       "group": "medicine",
@@ -16223,6 +16794,18 @@
         "comparisonGroupFa": "respiratory | موکولیتیک",
         "reportedCompositionFa": "برم هگزین هیدروکلراید",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_Beltyl_-60ml_V04.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-kharazmi-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رقیق کردن ترشحات"
+        ],
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:bromhexine-kharazmi-120": {
@@ -16264,7 +16847,19 @@
         "reportedCompositionFa": "برم هگزین هیدروکلراید"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-kharazmi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رقیق کردن ترشحات"
+        ],
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:bromhexine-ramo-60": {
       "group": "medicine",
@@ -16327,6 +16922,18 @@
         "comparisonGroupFa": "respiratory | موکولیتیک",
         "reportedCompositionFa": "برم هگزین هیدروکلراید",
         "referenceLead": "https://pillix.ir/medicine/med-b2k7"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromhexine-ramo-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رقیق کردن ترشحات"
+        ],
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:mucolin-toliddaru-60": {
@@ -16368,7 +16975,19 @@
         "reportedCompositionFa": "برم هگزین هیدروکلراید"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "داروسازی تولید دارو"
+      "authorizationHolderReported": "داروسازی تولید دارو",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mucolin-toliddaru-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رقیق کردن ترشحات"
+        ],
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:bromosil-daroupakhsh-60": {
       "group": "medicine",
@@ -16409,7 +17028,19 @@
         "reportedCompositionFa": "برم هگزین هیدروکلراید"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "کارخانجات دارو پخش"
+      "authorizationHolderReported": "کارخانجات دارو پخش",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bromosil-daroupakhsh-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رقیق کردن ترشحات"
+        ],
+        "contextFa": "رقیق کردن ترشحات؛ مرجع نیوزیلند زیر شش سال منع مصرف و شش تا یازده سال فقط با توصیه متخصص؛ قابل تعمیم مستقیم به برچسب ایران نیست. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:dextromethorphan-exir-60": {
       "group": "medicine",
@@ -16450,7 +17081,19 @@
         "reportedCompositionFa": "دکسترومتورفان هیدروبروماید"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی اکسیر"
+      "authorizationHolderReported": "داروسازی اکسیر",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dextromethorphan-exir-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت سرفه"
+        ],
+        "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:dextromethorphan-exir-120": {
       "group": "medicine",
@@ -16513,6 +17156,18 @@
         "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
         "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
         "referenceLead": "https://pillix.ir/medicine/med-1z8e"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dextromethorphan-exir-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت سرفه"
+        ],
+        "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:dextromethorphan-amin-60": {
@@ -16576,6 +17231,18 @@
         "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
         "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
         "referenceLead": "https://pillix.ir/medicine/med-jzyc"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dextromethorphan-amin-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت سرفه"
+        ],
+        "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:dex-debet-alhavi-60": {
@@ -16617,7 +17284,19 @@
         "reportedCompositionFa": "دکسترومتورفان هیدروبروماید"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dex-debet-alhavi-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت سرفه"
+        ],
+        "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:dex-debet-alhavi-120": {
       "group": "medicine",
@@ -16680,6 +17359,18 @@
         "comparisonGroupFa": "respiratory | ضدسرفه مرکزی",
         "reportedCompositionFa": "دکسترومتورفان هیدروبروماید",
         "referenceLead": "https://pillix.ir/medicine/med-mytw"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dex-debet-alhavi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت سرفه"
+        ],
+        "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:guaiaphax-kharazmi-60": {
@@ -16721,7 +17412,19 @@
         "reportedCompositionFa": "گایافنزین"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guaiaphax-kharazmi-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کمک به رقیق شدن ترشحات"
+        ],
+        "contextFa": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:guaifenesin-amin-60": {
       "group": "medicine",
@@ -16784,6 +17487,18 @@
         "comparisonGroupFa": "respiratory | خلط آور",
         "reportedCompositionFa": "گایافنزین",
         "referenceLead": "https://pillix.ir/medicine/med-4xuz"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guaifenesin-amin-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کمک به رقیق شدن ترشحات"
+        ],
+        "contextFa": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:guaifenesin-ramo-60": {
@@ -16847,6 +17562,18 @@
         "comparisonGroupFa": "respiratory | خلط آور",
         "reportedCompositionFa": "گایافنزین",
         "referenceLead": "https://ramopharmin.org/fa/products/cold-respiratory/guaifenesin-100-mg-5-ml-syrup/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guaifenesin-ramo-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کمک به رقیق شدن ترشحات"
+        ],
+        "contextFa": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
       }
     },
     "family:guaifenesin-shahrdaru-60": {
@@ -16888,7 +17615,19 @@
         "reportedCompositionFa": "گایافنزین"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "لابراتوارهای شهردارو"
+      "authorizationHolderReported": "لابراتوارهای شهردارو",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:guaifenesin-shahrdaru-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کمک به رقیق شدن ترشحات"
+        ],
+        "contextFa": "کمک به رقیق شدن ترشحات؛ سن مجاز بسته ایرانی تایید نشده. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      }
     },
     "family:stadin-g-raha-200": {
       "group": "medicine",
@@ -17268,6 +18007,18 @@
         "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر بتا۲ (SABA)",
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
         "referenceLead": "https://pillix.ir/medicine/med-zj13"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رفع برونکواسپاسم"
+        ],
+        "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
       }
     },
     "family:astalin-rayan-neb-2p5": {
@@ -17307,6 +18058,18 @@
         "referenceLead": "https://pillix.ir/medicine/med-tzcb",
         "status": "indexed_listing_only",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رفع برونکواسپاسم"
+        ],
+        "contextFa": "رفع برونکواسپاسم؛ در برچسب مرجع منتخب از دو سالگی؛ سن و غلظت فرآورده ایرانی تأیید نشده است."
       }
     },
     "family:pulmicort-cobel-neb-05": {
@@ -17356,6 +18119,18 @@
         "approvalGranted": false,
         "event": "foil_opening",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-05",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل و پیشگیری آسم؛ نه رفع فوری حمله"
+        ],
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:pulmicort-cobel-neb-025": {
@@ -17409,6 +18184,18 @@
         "approvalGranted": false,
         "event": "foil_opening",
         "requiresPackCheck": true
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pulmicort-cobel-neb-025",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل و پیشگیری آسم؛ نه رفع فوری حمله"
+        ],
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:budecort-koushan-neb-05": {
@@ -17452,6 +18239,18 @@
         "manufacturer": "Cipla",
         "manufacturingCountry": "هند",
         "packCount": "40 VIAL, دوز تک در 1 جعبه"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:budecort-koushan-neb-05",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل و پیشگیری آسم؛ نه رفع فوری حمله"
+        ],
+        "contextFa": "کنترل و پیشگیری آسم؛ در برچسب مرجع آمریکا برای ۱۲ ماه تا ۸ سال. برای رفع فوری برونکواسپاسم نیست."
       }
     },
     "family:combiprasal-pars-neb-2p5": {
@@ -17968,6 +18767,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://pillix.ir/medicine/med-2cw3"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loterix-kimazi-4-gran",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:actolukast-4-gran": {
@@ -18016,6 +18828,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://pillix.ir/medicine/med-oude"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:actolukast-4-gran",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:montelukast-daroupakhsh-5-chew": {
@@ -18064,6 +18889,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://pillix.ir/medicine/med-fgu4"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:montelukast-daroupakhsh-5-chew",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:montex-aburaihan-5-chew": {
@@ -18112,6 +18950,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://pillix.ir/medicine/med-ht03"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:montex-aburaihan-5-chew",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:actolukast-5-chew": {
@@ -18169,6 +19020,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://www.actoverco.com/product/%D8%A7%DA%A9%D8%AA%D9%88%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA-%D9%85%D9%88%D9%86%D8%AA%D9%87-%D9%84%D9%88%DA%A9%D8%A7%D8%B3%D8%AA/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:actolukast-5-chew",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:airokast-abidi-5-chew": {
@@ -18232,6 +19096,19 @@
         "comparisonGroupFa": "respiratory | آنتاگونیست گیرنده لکوترین CysLT1",
         "reportedCompositionFa": "مونته لوکاست (به صورت سدیم)",
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2019/08/Airokast-brochure.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:airokast-abidi-5-chew",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان نگهدارنده آسم",
+          "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
+        ],
+        "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
       }
     },
     "family:momenix-jaber-nasal-15": {
@@ -18635,6 +19512,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "فلوتیکازون پروپیونات",
         "referenceLead": "https://pillix.ir/medicine/med-bkqz"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fluticomax-nasal-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم رینیت غیرآلرژیک دائمی"
+        ],
+        "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
       }
     },
     "family:apo-fluticasone-osveh-nasal-120": {
@@ -18677,6 +19566,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "فلوتیکازون پروپیونات",
         "referenceLead": "https://pillix.ir/medicine/med-m9e4"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apo-fluticasone-osveh-nasal-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "علائم رینیت غیرآلرژیک دائمی"
+        ],
+        "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
       }
     },
     "family:flixotide-armad-mdi-125": {
@@ -18716,6 +19617,18 @@
         "referenceLead": "https://pillix.ir/medicine/med-tecc",
         "status": "catalog_only_exact_listing_unavailable",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:flixotide-armad-mdi-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل آسم؛ نه حمله حاد"
+        ],
+        "contextFa": "کنترل آسم؛ نه حمله حاد. مرجع منتخب از ۴ سالگی؛ قابل تعمیم مستقیم به قدرت‌های ایرانی نیست."
       }
     },
     "family:catosin-plus-sina-mdi-25-125": {
@@ -18795,6 +19708,18 @@
         "comparisonGroupFa": "respiratory | ICS + LABA",
         "reportedCompositionFa": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
         "referenceLead": "https://pillix.ir/medicine/med-buxr"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل آسم؛ نه حمله حاد"
+        ],
+        "contextFa": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل."
       }
     },
     "family:seroflo-koushan-mdi-25-125": {
@@ -18854,6 +19779,18 @@
         "comparisonGroupFa": "respiratory | ICS + LABA",
         "reportedCompositionFa": "سالمترول (به صورت زینافوات) + فلوتیکازون پروپیونات",
         "referenceLead": "https://pillix.ir/medicine/med-23sm"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seroflo-koushan-mdi-25-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کنترل آسم؛ نه حمله حاد"
+        ],
+        "contextFa": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل."
       }
     },
     "family:clobiotic-sina-5": {
@@ -18924,6 +19861,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی بیوتیک چشمی",
         "reportedCompositionFa": "کلرامفنیکل",
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس چشم"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
       }
     },
     "family:clobiotic-sina-10": {
@@ -18994,6 +19943,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی بیوتیک چشمی",
         "reportedCompositionFa": "کلرامفنیکل",
         "referenceLead": "https://sinadarou.com/product/%D9%83%D9%84%D9%88%D8%A8%DB%8C%D9%88%D8%AA%DB%8C%DA%A9-%DA%A9%D9%84%D8%B1%D8%A7%D9%85%D9%81%D9%86%DB%8C%DA%A9%D9%84/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-10",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس چشم"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ سن و مجوز بسته بررسی شود. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
       }
     },
     "family:ciplex-sina-5": {
@@ -19064,6 +20025,18 @@
         "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
         "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "referenceLead": "https://pillix.ir/medicine/med-ldf7"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس چشم"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
       }
     },
     "family:ciplex-sina-10": {
@@ -19134,6 +20107,18 @@
         "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
         "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "referenceLead": "https://sinadarou.com/product/%D8%B3%D9%8A%D9%BE%D9%84%D9%83%D8%B3-%D8%B3%DB%8C%D9%BE%D8%B1%D9%88%D9%81%D9%84%D9%88%DA%A9%D8%B3%D8%A7%D8%B3%DB%8C%D9%86/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-10",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس چشم"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
       }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
@@ -19192,6 +20177,18 @@
         "comparisonGroupFa": "ophthalmic | فلوروکینولون چشمی",
         "reportedCompositionFa": "سیپروفلوکساسین (به صورت هیدروکلراید)",
         "referenceLead": "https://pillix.ir/medicine/med-i7zs"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس چشم"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ رژیم زخم قرنیه با کونژکتیویت متفاوت است. در کونژکتیویت ویروسی، آنتی‌بیوتیک موضعی اثربخشی ندارد؛ موارد خفیف باکتریایی ممکن است خودمحدودشونده باشند. انتخاب دارو نیازمند تشخیص و ارزیابی شدت است."
       }
     },
     "family:ketoftalmic-sina-5": {
@@ -19262,6 +20259,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
         "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
         "referenceLead": "https://sinadarou.com/product/%D9%83%D8%AA%D9%88%D9%81%D8%AA%D8%A7%D9%84%D9%85%DB%8C%D9%83-%DA%A9%D8%AA%D9%88%D8%AA%DB%8C%D9%81%D9%86/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoftalmic-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "خارش آلرژیک چشم"
+        ],
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:ketozifen-behvazan-5": {
@@ -19321,6 +20330,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
         "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
         "referenceLead": "https://pillix.ir/medicine/med-zvmf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "خارش آلرژیک چشم"
+        ],
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:ketson-toliddaru-5": {
@@ -19380,6 +20401,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی‌هیستامین چشمی H1",
         "reportedCompositionFa": "کتوتیفن (به صورت فومارات)",
         "referenceLead": "https://pillix.ir/medicine/med-h9zf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "خارش آلرژیک چشم"
+        ],
+        "contextFa": "خارش آلرژیک چشم؛ خودمراقبتی طبق مرجع از سه سالگی؛ زیر سه سال ارزیابی پزشک."
       }
     },
     "family:olantin-sina-5": {
@@ -19450,6 +20483,18 @@
         "comparisonGroupFa": "ophthalmic | آنتی هیستامین چشمی",
         "reportedCompositionFa": "اولوپاتادین (به صورت هیدروکلراید)",
         "referenceLead": "https://pillix.ir/medicine/med-ewd1"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:olantin-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "خارش ناشی از آلرژی"
+        ],
+        "contextFa": "خارش ناشی از آلرژی؛ حداقل سن و دفعات وابسته به غلظت و برچسب."
       }
     },
     "family:sinatears-sina-10": {
@@ -19711,6 +20756,18 @@
         "comparisonGroupFa": "otic | آنتی بیوتیک آمینوگلیکوزیدی ترکیبی با کورتیکواستروئید",
         "reportedCompositionFa": "پلی‌میکسین B + نئومایسین سولفات + هیدروکورتیزون",
         "referenceLead": "https://pillix.ir/medicine/med-joij"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mixacort-sina-5",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت حساس مجرای خارجی گوش"
+        ],
+        "contextFa": "عفونت حساس مجرای خارجی گوش"
       }
     },
     "family:otisept-sina-10": {
@@ -19783,6 +20840,18 @@
         "comparisonGroupFa": "otic | اسیدی کننده موضعی همراه کورتیکواستروئید",
         "reportedCompositionFa": "هیدروکورتیزون + استیک اسید",
         "referenceLead": "https://pillix.ir/medicine/med-41a9"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:otisept-sina-10",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "التهاب و عفونت مجرای خارجی گوش"
+        ],
+        "contextFa": "التهاب و عفونت مجرای خارجی گوش؛ نیازمند تشخیص"
       }
     },
     "family:ciprosonate-sina-otic": {
@@ -19848,6 +20917,19 @@
           "value": 1,
           "unit": "month"
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciprosonate-sina-otic",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "اوتیت خارجی",
+          "اوتیت میانی با لوله تهویه طبق مجوز فرآورده"
+        ],
+        "contextFa": "اوتیت خارجی یا اوتیت میانی با لوله تهویه طبق مجوز فرآورده"
       }
     },
     "family:hydrocortisone-irandarou-cream-15": {
@@ -27806,6 +28888,18 @@
         "comparisonGroupFa": "antibiotic | سفالوسپورین نسل اول",
         "reportedCompositionFa": "سفالکسین",
         "referenceLead": "https://pillix.ir/medicine/med-r99p"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-dana-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-dana-250": {
@@ -27861,6 +28955,18 @@
         "comparisonGroupFa": "antibiotic | سفالوسپورین نسل اول",
         "reportedCompositionFa": "سفالکسین",
         "referenceLead": "https://pillix.ir/medicine/med-8z3x"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-dana-250",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-jaber-125": {
@@ -27917,6 +29023,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-jaber-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-jaber-250": {
@@ -27973,6 +29091,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-jaber-250",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-loghman-125": {
@@ -28029,6 +29159,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-loghman-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-loghman-250": {
@@ -28085,6 +29227,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-loghman-250",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-kowsar-125": {
@@ -28141,6 +29295,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-kowsar-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:cephalexin-kowsar-250": {
@@ -28197,6 +29363,18 @@
           "inUse": "پس از بازشدن/آماده‌سازی: صفحه اختصاصی پیلیکس، در متن عمومی تک‌نگار سفالکسین، نگهداری سوسپانسیون آماده در یخچال را گزارش می‌کند. محدوده عددی دما و پایداری اختصاصی این برند تأیید نشده‌اند.",
           "discard": "مهلت دورریختن: مرجع عمومی سفالکسین در صفحه محصول: ۱۴ روز در یخچال؛ نه مهلت تأییدشده همین برند. صرفاً برای بازبینی داروساز تا دریافت بروشور اصلی."
         }
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cephalexin-kowsar-250",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ برای نمونه اندیکاسیون عفونت تنفسی در برچسب منتخب از یک سالگی ذکر شده است. در فارنژیت GAS تأییدشده، جایگزین در برخی بیماران دارای حساسیت غیر فوری به پنی‌سیلین است، نه در حساسیت فوری؛ انتخاب خط اول معمول پنی‌سیلین یا آموکسی‌سیلین است."
       }
     },
     "family:bsk-colief-30": {
@@ -28729,6 +29907,18 @@
         "storageFa": "زیر ۳۰ درجه، دور از نور و یخ‌زدگی. پس از هر بار مصرف در بطری را محکم ببندید.",
         "formFa": "شربت خوراکی",
         "approvalGranted": false
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-kimazi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "یبوست کودک"
+        ],
+        "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
       }
     },
     "family:neotadine-abidi-120": {
@@ -28792,6 +29982,20 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "دس لوراتادین",
         "referenceLead": "https://abidipharma.com/wp-content/uploads/2024/02/Dr.Abidi-Neotadin-Leaflet.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:neotadine-abidi-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک فصلی",
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن ایدیوپاتیک"
+        ],
+        "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
       }
     },
     "family:cetirizine-abidi-60": {
@@ -28856,6 +30060,19 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "ستیریزین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/38464217-bac9-437d-ad20-8ac16c3e644e.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cetirizine-abidi-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک دائمی",
+          "کهیر مزمن"
+        ],
+        "contextFa": "مرجع نسخه‌ای آمریکا: رینیت آلرژیک دائمی در ۶ تا ۲۳ ماه و کهیر مزمن در ۶ ماه تا ۵ سال در برچسب انتخابی؛ کاربرد در سنین دیگر نیازمند مرجع متناسب است. زیر ۶ ماه ایمنی و اثربخشی ثابت نشده است. مجوز ایران مستقل بررسی شود."
       }
     },
     "family:nystatin-kimazi": {
