@@ -8032,7 +8032,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "storageReview": {
         "sourceKey": "base:irox-sweet-sleep-hair-body",
         "storageFa": "در دمای اتاق، دور از دسترس کودکان نگهداری شود.",
@@ -8211,6 +8213,11 @@
           "سولفات"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "base:irox-baby-body-lotion": {
@@ -26723,6 +26730,11 @@
           "شی باتر"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "family:babyline-hair-body-shampoo": {
@@ -28475,7 +28487,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "formReportedFa": "صابون",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -28618,6 +28632,11 @@
         "catalogPack": "300 میلی‌لیتر",
         "sourceTermsForReview": [],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "family:firooz-soap-blueberry": {
@@ -28630,7 +28649,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "formReportedFa": "صابون",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -56283,6 +56304,11 @@
           "سولفات"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "family:adra-baby-gel-250": {
@@ -56397,7 +56423,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "formReportedFa": "پن غیرصابونی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -56462,7 +56490,9 @@
       "amountsByServing": [],
       "strengthReported": "SPF50",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-nevi-10865273-review-only"
+      ],
       "formReportedFa": "لوسیون ضدآفتاب",
       "authorizationHolderReported": "داروسازی پارس حیان",
       "sunProtectionReview": {
@@ -56635,7 +56665,9 @@
       "amountsByServing": [],
       "strengthReported": "SPF35",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "sunscreen-nevi-10865273-review-only"
+      ],
       "formReportedFa": "کرم ضدآفتاب",
       "authorizationHolderReported": "طناز گستر آسیا (فرمولاسیون فرانسه)",
       "sunProtectionReview": {
@@ -72242,6 +72274,11 @@
         "audience": "pharmacist_review_only",
         "directionsSource": "https://iroxcare.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D8%A8%DA%86%D9%87-%D8%A7%DB%8C%D8%B1%D9%88%DA%A9%D8%B3/",
         "directionsFa": "روی موی خیس آرام ماساژ داده و پس از چند دقیقه کاملاً آبکشی شود."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:irox-kids-anti-dandruff-200": {
@@ -72823,6 +72860,11 @@
           "آلوئه ورا"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:babyland-lavender-shampoo-200": {
@@ -72891,6 +72933,11 @@
           "اسطوخودوس"
         ],
         "limitsFa": "واژه‌های منبع ممکن است مربوط به ترکیبات فاقدشده یا توضیح عمومی باشند. وجود ماده و تطابق بسته تأیید نشده است."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:babyland-detangling-200": {
@@ -76699,7 +76746,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:sivand-calendula-vitamin-e-baby-soap",
         "status": "catalog_transcription_only",
@@ -76819,6 +76868,11 @@
         "status": "market_identity_candidate",
         "catalogPack": "۲۰۰ میلی‌لیتر",
         "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:facedoux-keratosome-urea-5-75": {
@@ -79026,7 +79080,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "storageReview": {
         "sourceKey": "pack:firooz-glycerin-soap-100",
         "storageFa": "در جای خشک و خنک و دور از دسترس اطفال نگهداری شود.",
@@ -79212,6 +79268,11 @@
         "status": "market_identity_candidate",
         "catalogPack": "۲۰۰ میلی‌لیتر",
         "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:babyland-wheat-germ-200": {
@@ -79278,6 +79339,11 @@
         "status": "market_identity_candidate",
         "catalogPack": "۲۰۰ میلی‌لیتر",
         "limitsFa": "تطبیق عنوان منبع با فهرست اولیه؛ ترکیبات کامل و سن مصرف تأیید نشده‌اند."
+      },
+      "scalpEvidenceGapReview": {
+        "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+        "scope": "pharmacist_review_only",
+        "noteFa": "مرور مطالعات ۲۰۰۰ تا ۲۰۱۵ برای شیرخواران سالم ترم تا شش ماه، مطالعه‌ای برای مراقبت مو و پوست سر نیافت. نتیجه شست‌وشوی بدن به شامپو منتقل نشود. بررسی مطالعات جدیدتر و گروه سنی همین بسته لازم است."
       }
     },
     "pack:firooz-oil-vitamin-e-200": {
@@ -79742,7 +79808,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-wash-29055852-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:laminin-baby-cleanser-200",
         "status": "catalog_transcription_only",

@@ -1,0 +1,21 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29055852/",
+  "linkedProfileKeys": [
+    "base:irox-sweet-sleep-hair-body",
+    "family:firooz-soap-aloe",
+    "family:firooz-soap-blueberry",
+    "family:medipain-baby-syndet-100",
+    "pack:sivand-calendula-vitamin-e-baby-soap",
+    "pack:firooz-glycerin-soap-100",
+    "pack:laminin-baby-cleanser-200"
+  ],
+  "certainty": null,
+  "brandGrade": null,
+  "evidenceType": "systematic_review",
+  "population": "Healthy term infants 0–6 months; 26 papers across all topics, search through 2015",
+  "scope": "Body cleansing only; no scalp, sleep, eczema treatment or brand inference. No age authorization.",
+  "outcome": "Skin outcomes of tested washes versus water",
+  "effect": "Limited comparable data did not detect significant differences. Heterogeneous endpoints; not an equivalence test.",
+  "limitations": "No interchangeability of soap, syndet and liquid formulations. No product safety clearance."
+}
