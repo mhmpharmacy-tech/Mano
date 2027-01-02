@@ -1,0 +1,48 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/36994923/",
+  "population": "Preventive supplementation, children aged 6 months to 12 years",
+  "outcomes": [
+    {
+      "outcome": "height",
+      "measure": "SMD",
+      "estimate": 0.12,
+      "ci95": [
+        0.09,
+        0.14
+      ],
+      "studies": 74,
+      "n": 20720,
+      "certainty": "moderate"
+    },
+    {
+      "outcome": "at least one vomiting episode",
+      "measure": "RR",
+      "estimate": 1.29,
+      "ci95": [
+        1.14,
+        1.46
+      ],
+      "studies": 5,
+      "n": 35192,
+      "certainty": "high"
+    }
+  ],
+  "limitsFa": "اثر کوچک بر قد بر حسب انحراف معیار است نه سانتی‌متر. پیامد پیشگیری با درمان اسهال یا افزایش اشتها فرق دارد. ترکیب همزمان با آهن و تفاوت مقدار روی عنصری مانع تعمیم مستقیم است؛ سن پژوهش مجوز مصرف نیست.",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:sanostol-plus-zinc",
+    "base:sandrous-multivitamin-zinc",
+    "base:eurhovital-zinc-plus",
+    "base:vivakids-zinc-plus",
+    "base:alhavi-neo-zinc",
+    "base:abyan-liqo-zinc",
+    "family:shayegan-quatrekids-zinc-30",
+    "family:pediabest-zinc-plus-multi-150",
+    "pack:magnum-zincomax-200",
+    "pack:behestan-zinc-gluconate-orange-120",
+    "pack:bioformula-zincokid-chocolate-200",
+    "pack:healthimin-zinc-gluconate-120"
+  ]
+}

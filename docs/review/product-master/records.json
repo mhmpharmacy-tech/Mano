@@ -202,7 +202,9 @@
       ],
       "strengthReported": "آهن ۱۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "restriction": "matching Iranian 155 mL carton only",
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
@@ -321,7 +323,9 @@
       ],
       "strengthReported": "روی ۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:sanostol-plus-zinc",
@@ -1048,7 +1052,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:alhavi-vitokid",
@@ -1214,7 +1220,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
       "storageReview": {
@@ -1370,7 +1378,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "Meyer Organics انگلستان (زیرمجموعه Vitabiotics)",
       "storageReview": {
@@ -1612,7 +1622,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:sandrous-multivitamin-zinc",
         "status": "catalog_transcription_only",
@@ -2048,7 +2060,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن؛ فرآورده ترکیبی)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:kimiakala-lipiferr-forte",
@@ -2431,7 +2445,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:vivakids-ferosis-liposomal",
@@ -2600,7 +2616,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:eurhovital-zinc-plus",
@@ -2666,7 +2684,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:vivakids-zinc-plus",
@@ -2760,7 +2780,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:alhavi-neo-zinc",
@@ -3165,7 +3187,9 @@
       ],
       "strengthReported": "۵ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:abyan-liqo-zinc",
@@ -3363,7 +3387,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:alhavi-adokid",
         "status": "catalog_transcription_only",
@@ -3460,7 +3486,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:eurhovital-ad-drops",
@@ -3576,7 +3604,9 @@
       ],
       "strengthReported": "A ۱۵۰۰ واحد بین‌المللی (IU) + D ۴۰۰ واحد بین‌المللی (IU) / میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "sourceReview": {
         "status": "foreign_manufacturer_page_pack_match_pending",
         "source": "https://vitapharmed.ch/en-gb/products/vitamin-ad-drop-0",
@@ -3693,7 +3723,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "base:pediabest-ad-drops",
         "status": "catalog_transcription_only",
@@ -3837,7 +3869,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:hihealth-camvit-ad",
@@ -4049,7 +4083,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:kharazmi-adsol",
@@ -4140,7 +4176,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "formReportedFa": "قطره خوراکی",
       "authorizationHolderReported": "امید دارو سلامت",
       "storageReview": {
@@ -27110,7 +27148,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only",
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:zadiron-30",
         "status": "catalog_transcription_only",
@@ -27203,7 +27244,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only",
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/قطره-لیپوزوفر-مولتی/",
@@ -29050,7 +29094,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vivakids-ferosis-drops-30",
@@ -29162,7 +29208,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:kimazi-lipiferr-drops-30",
@@ -29280,7 +29328,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:hihealth-felip-fort-30",
@@ -29384,7 +29434,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:hihealth-felip-30",
         "status": "catalog_transcription_only",
@@ -29489,7 +29541,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:shayegan-quatrekids-zinc-30",
         "status": "catalog_transcription_only",
@@ -29570,7 +29624,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:simorgh-ferrosomal-30",
         "status": "catalog_transcription_only",
@@ -29900,7 +29956,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:vitane-vitaglobin-drops-30",
         "status": "catalog_transcription_only",
@@ -30001,7 +30059,10 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only",
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/قطره-آدزوفر/",
@@ -30381,7 +30442,9 @@
       ],
       "strengthReported": "۱۵ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:eadeh-sunactin-forte-30",
@@ -30492,7 +30555,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitane-kids-plus-drops-30",
@@ -31197,7 +31262,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:alhavi-zitokid-15",
@@ -31315,7 +31382,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "formReportedFa": "شربت",
       "authorizationHolderReported": "کیان سلامت پایدار",
       "storageReview": {
@@ -31494,7 +31563,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitane-multi-iron-zinc-30",
@@ -47116,7 +47187,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:vitabiotics-wellkid-liposomal-iron-200",
@@ -53462,7 +53535,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:meyer-kidicare-200",
@@ -57215,7 +57290,9 @@
       ],
       "strengthReported": "۱۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "sourceReview": {
         "status": "manufacturer_page_review_only",
         "source": "https://bsk.ir/products/قطره-لیپوزوفر-فورت/",
@@ -57320,7 +57397,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "sourceReview": {
         "status": "foreign_manufacturer_page_pack_match_pending",
         "source": "https://vitapharmed.ch/en-gb/products/multivitamin-drop-0",
@@ -57557,7 +57636,9 @@
       ],
       "strengthReported": "۷ میلی‌گرم (mg) / ۱ میلی‌لیتر (mL) (آهن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:dayonix-irofix-drops-30",
         "status": "catalog_transcription_only",
@@ -58656,7 +58737,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:dayonix-irofix-syrup-150",
         "status": "catalog_transcription_only",
@@ -58769,7 +58852,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:vitane-vitaglobin-tonic-200",
         "status": "catalog_transcription_only",
@@ -58849,7 +58934,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:vitabiotics-feroglobin-b12-liquid-200",
         "status": "catalog_transcription_only",
@@ -59120,7 +59207,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:dayonix-irofix-forte-drops-30",
@@ -59652,7 +59741,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:eurho-vital-minajuice-200",
@@ -60857,7 +60948,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:magnum-zincomax-200",
@@ -61175,7 +61268,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bebewink-ad-dha-30",
@@ -62579,7 +62674,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vanda-hemosom-plus-150",
@@ -64004,7 +64101,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:alltone-and-infants-30",
@@ -65603,7 +65702,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:behestan-zinc-gluconate-orange-120",
         "status": "catalog_transcription_only",
@@ -66339,7 +66440,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bioformula-zincokid-chocolate-200",
@@ -66555,7 +66658,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:pediabest-multi-iron-zinc-30",
@@ -68687,7 +68792,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:vitokid-alhavi-multivitamin-30",
         "status": "catalog_transcription_only",
@@ -68964,7 +69071,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "infant-vitamin-d-33305822-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:bioformula-vitamin-d3-babies-15",
         "status": "catalog_transcription_only",
@@ -71062,7 +71171,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preventive-zinc-36994923-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:healthimin-zinc-gluconate-120",
         "status": "catalog_transcription_only",
@@ -72077,7 +72188,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:bioprosyn-liposomal-iron-30",
         "status": "catalog_transcription_only",
@@ -72236,7 +72349,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "pack:bioformula-lipokid-15",
         "status": "catalog_transcription_only",
@@ -73575,7 +73690,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-iron-36849195-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:vitane-irovit-lipo-forte-30",

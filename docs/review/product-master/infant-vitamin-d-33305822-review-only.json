@@ -1,0 +1,54 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_ingredient_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/33305822/",
+  "population": "Term breastfed infants; direct infant vitamin D supplementation (400 IU/day study arm only) vs placebo or no supplementation",
+  "outcomes": [
+    {
+      "outcome": "25(OH)D below 50 nmol/L",
+      "measure": "RR",
+      "estimate": 0.57,
+      "ci95": [
+        0.41,
+        0.8
+      ],
+      "studies": 4,
+      "n": 274,
+      "certainty": "low"
+    },
+    {
+      "outcome": "25(OH)D below 30 nmol/L up to six months",
+      "measure": "RR",
+      "estimate": 0.41,
+      "ci95": [
+        0.16,
+        1.05
+      ],
+      "studies": 2,
+      "n": 122,
+      "certainty": "very low"
+    }
+  ],
+  "limitsFa": "شواهد کاهش ناکفایتی با شواهد کمبود شدیدتر یا راشیتیسم یکسان نیست. مقدار پژوهشی دستور مصرف نیست. درج ۴۰۰ واحد برای یک میلی‌لیتر یا سه قطره مبنای مقایسه روزانه نیست؛ قطره‌چکان، اجزای همراه و سن هر بسته جدا بررسی شوند.",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:alhavi-vitokid",
+    "base:alhavi-adokid",
+    "base:eurhovital-ad-drops",
+    "base:vivakids-ad-drops",
+    "base:pediabest-ad-drops",
+    "base:hihealth-camvit-ad",
+    "base:kharazmi-adsol",
+    "base:dayonix-kidssi-ad",
+    "family:zadiron-30",
+    "family:liposofer-multi",
+    "family:bsk-adzofer-30",
+    "family:vitane-kids-plus-drops-30",
+    "family:alhavi-zitokid-15",
+    "family:vivakids-multivitamin-drops-30",
+    "pack:bebewink-ad-dha-30",
+    "pack:alltone-and-infants-30",
+    "pack:vitokid-alhavi-multivitamin-30",
+    "pack:bioformula-vitamin-d3-babies-15"
+  ]
+}
