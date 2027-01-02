@@ -3317,6 +3317,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "vitamin_ad"
+      },
+      "sourceReview": {
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_24042525/%D9%82%D8%B7%D8%B1%D9%87-%D9%88%DB%8C%D8%AA%D8%A7%D9%85%DB%8C%D9%86-%D8%A2%2B%D8%AF-%D9%87%DA%AF%D9%85%D8%AA%D8%A7%D9%86-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C-%D8%BA%D8%B1%D8%A8-%D8%AD%D8%AC%D9%85-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "منبع مقدار را بر لیتر نوشته است. تبدیل به میلی‌لیتر متوقف شد."
       }
     },
     "base:kharazmi-adsol": {
@@ -4376,6 +4385,36 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "probiotics"
+      },
+      "sourceReview": {
+        "source": "https://mosbatesabz.com/product/gostaresh-milad-pharmed-prokid-sachets/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "لاکتوباسیلوس اسیدوفیلوس",
+            "Over 1.0 billion",
+            "reported daily serving"
+          ],
+          [
+            "لاکتوباسیلوس رامنوسوس",
+            "Over 0.5 billion",
+            "reported daily serving"
+          ],
+          [
+            "بیفیدوباکتریوم لاکتیس",
+            "Over 3.5 billion",
+            "reported daily serving"
+          ],
+          [
+            "بیفیدوباکتریوم بیفیدوم",
+            "Over 1.5 billion",
+            "reported daily serving"
+          ]
+        ],
+        "limitsFa": "پودر ده‌تایی از کپسول جدا بماند. سویه و واحد شمارش تأیید نشده."
       }
     },
     "base:gmp-protect-pouya": {
@@ -6213,7 +6252,13 @@
       "manufacturerReported": "داروسازی امین",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ملاتونین",
+          "2.5 mg",
+          "1 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -6285,6 +6330,31 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retail_reference",
         "sourceCategory": "sleep"
+      },
+      "amountReview": {
+        "sourceKey": "base:amivital-melatonin-25",
+        "source": "https://mosbatesabz.com/product/amivital-melatonin-2-5-mg-oral-drop/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "sourceReview": {
+        "source": "https://mosbatesabz.com/product/amivital-melatonin-2-5-mg-oral-drop/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "ملاتونین",
+            "2.5 mg",
+            "1 mL"
+          ]
+        ],
+        "limitsFa": "غلظت مختص نسخه ۲٫۵ است. سن و دوز کودک بررسی نشده.",
+        "reportedStorage": {
+          "unopened": "below 30°C; protect from light and freezing"
+        }
       }
     },
     "base:vitaviva-melatonight": {
@@ -7196,6 +7266,29 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/nutricia-aptamil-1milk-powder-400g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "روغن ماهی",
+            "شیر بدون چربی",
+            "پروتئین",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:aptamil-2": {
@@ -7205,7 +7298,18 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "انرژی",
+          "460 kcal",
+          "100 g powder"
+        ],
+        [
+          "پروتئین",
+          "15.4 g",
+          "100 g powder"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -7282,6 +7386,43 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "amountReview": {
+        "sourceKey": "base:aptamil-2",
+        "source": "https://asamdaroo.com/product/nutricia-aptamil-2-milk-powder-400-g/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/nutricia-aptamil-2-milk-powder-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "انرژی",
+            "460 kcal",
+            "100 g powder"
+          ],
+          [
+            "پروتئین",
+            "15.4 g",
+            "100 g powder"
+          ]
+        ],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین آب پنیر",
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:aptamil-3": {
@@ -7364,6 +7505,29 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/nutricia-aptamil-3-milk-powder-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "روغن ماهی",
+            "شیر بدون چربی",
+            "پروتئین",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:aptamil-pepti-1": {
@@ -7423,6 +7587,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-1-%D8%B3%DB%8C%D9%86%D8%A6%D9%88-%D9%86%D9%88%D8%AA%D8%B1%DB%8C%D8%B4%DB%8C%D8%A7-400-%DA%AF%D8%B1%D9%85/product_7849872",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:aptamil-pepti-2": {
@@ -7503,6 +7683,25 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%D9%BE%D8%AA%DB%8C-2-aptamil-pepti-2-milk-powder/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "GOS",
+            "FOS"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:nan-optipro-1": {
@@ -7598,6 +7797,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/optipro",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "DHA",
+            "ARA",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:nan-optipro-2": {
@@ -7685,6 +7905,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/optipro",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "DHA",
+            "ARA",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:nan-optipro-3": {
@@ -7773,6 +8014,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/optipro",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "DHA",
+            "ARA",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:nan-ha-1": {
@@ -7849,6 +8111,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DA%86-%D8%A2-1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_11497361",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "روغن ماهی",
+            "سویا",
+            "مالتودکسترین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-1": {
@@ -7858,7 +8141,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پروتئین",
+          "9.7 g",
+          "100 g powder"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -7937,6 +8226,37 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "amountReview": {
+        "sourceKey": "base:bebelac-1",
+        "source": "https://asamdaroo.com/product/milupa-bebelac-1-milk-powder-for-infants-from-birth-onwards-400-g/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/milupa-bebelac-1-milk-powder-for-infants-from-birth-onwards-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "پروتئین",
+            "9.7 g",
+            "100 g powder"
+          ]
+        ],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-2": {
@@ -8025,6 +8345,28 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/milupa-bebelac-2-milk-powder-for-infants-from-6-months-onwards-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "روغن ماهی",
+            "سویا",
+            "شیر بدون چربی",
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-3": {
@@ -8113,6 +8455,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-3-%D9%85%DB%8C%D9%86%DB%8C-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "گلوتن",
+            "آهن",
+            "کلسیم",
+            "ویتامین D"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-ar": {
@@ -8200,6 +8563,22 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DB%8C-%D8%A2%D8%B1-%C2%A0-400-%DA%AF%D8%B1%D9%85/product_10390510",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-lf": {
@@ -8288,6 +8667,24 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-lf-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D9%87%D8%A7%D9%84-%D9%88-%D8%B9%D8%AF%D9%85-%D8%AA%D8%AD%D9%85%D9%84-%D9%84%D8%A7%DA%A9/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:bebelac-comfort": {
@@ -8356,6 +8753,22 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroosell.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%DA%A9%D8%A7%D9%85%D9%81%D9%88%D8%B1%D8%AA-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%86%D8%A7%D8%B1%D8%A7%D8%AD%D8%AA%DB%8C-%D9%87%D8%A7%DB%8C/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:biomil-plus-1": {
@@ -8465,6 +8878,26 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.fasska.com/en/produits/biomil_plus_1/30",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "GOS",
+            "FOS",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:biomil-2": {
@@ -8474,7 +8907,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پروتئین",
+          "13.6 g",
+          "100 g powder"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "foreign_only",
       "evidenceIds": [],
@@ -8576,6 +9015,39 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "amountReview": {
+        "sourceKey": "base:biomil-2",
+        "source": "https://asamdaroo.com/product/fassbel-biomil-2-milk-powder-follow-up-formula-from-6-to-12-months-400-g/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/fassbel-biomil-2-milk-powder-follow-up-formula-from-6-to-12-months-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "پروتئین",
+            "13.6 g",
+            "100 g powder"
+          ]
+        ],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:biomil-soy": {
@@ -8654,6 +9126,22 @@
           "high_risk_infant_review"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. نسبت آب و پودر را دقیقاً طبق جدول قوطی رعایت کنید و پیمانه را سرصاف بردارید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://salamdaro.ir/product/biomil-milk-soy/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:supramil-1": {
@@ -8743,6 +9231,28 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-1-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "گلوتن",
+            "GOS",
+            "FOS",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:supramil-2": {
@@ -8838,6 +9348,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%B3%D9%88%D9%BE%D8%B1%D8%A7%D9%85%DB%8C%D9%84-2-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "گلوتن",
+            "GOS",
+            "FOS",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "base:guigoz-1": {
@@ -8927,6 +9458,26 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/nestle-guigoz-1-milk-powder-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "infant_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-wheat-milk": {
@@ -8998,6 +9549,25 @@
         "approvalGranted": false,
         "scope": "retail_only",
         "contextFa": "گزارش‌شده در منابع فروشگاهی: ۶ ماه به بالا؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/nestle-cerelac-with-milk-400gr/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "گندم",
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-wheat-apple-milk": {
@@ -9071,6 +9641,25 @@
         "approvalGranted": false,
         "scope": "food_age_lead_only",
         "contextFa": "سازنده گندم و سیب را در راهنمای عمومی ۸–۱۰ ماه مطرح می‌کند؛ سن دقیق بسته ۴۰۰ g و نوع شیر/میوه و شکر احراز نشده؛ توصیه مقاله جای برچسب نیست."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/cerelac-wheat-apple-with-milk-metal/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "سیب"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-rice-milk": {
@@ -9133,6 +9722,25 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "برنج",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-wheat-date-milk": {
@@ -9210,6 +9818,25 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://digionlinepharmacy.com/product/cerelac-wheat-and-date/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "خرما"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:tru-vital-rice-milk": {
@@ -9284,6 +9911,24 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://sabads.com/product/%D8%BA%D8%AF%D8%A7%DB%8C-%D9%85%DA%A9%D9%85%D9%84-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-%D8%B3%D8%B1%D8%A2%D9%84-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D8%A8%D8%B1%D9%86%D8%AC-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "۵ ساشهٔ ۵۰ گرمی",
+          "sourceMentionsOnly": [
+            "برنج"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:trulac-wheat-milk": {
@@ -9366,6 +10011,24 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroomaroo.com/product/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B4%DB%8C%D8%B1-%D8%AA%D8%B1%D9%88%D9%84%D8%A7%DA%A9-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": null,
+          "sourceMentionsOnly": [
+            "گندم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:pelargin-kids": {
@@ -10795,6 +11458,26 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/cerelac-wheat-fruits-with-milk-powder/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "آهن",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-wheat-honey-milk": {
@@ -10871,6 +11554,25 @@
         "approvalGranted": false,
         "scope": "honey_exclusion_not_approval",
         "contextFa": "۴۰۰ g و ۱۲+ ماه، گندم، شیر خشک، شکر و عسل در منابع گزارش شده. برای زیر ۱۲ ماه منع به علت عسل؛ این حد تأیید مصرف روتین بعد از یک سال نیست. مقدار قند افزوده و آهن نامعلوم."
+      },
+      "nutritionSourceReview": {
+        "source": "https://ebneyamin.ir/Store/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%B9%D8%B3%D9%84-%D8%A8%D9%87-%D9%87%D9%85%D8%B1%D8%A7%D9%87-%D8%B4%DB%8C%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "عسل"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-wheat-banana-milk": {
@@ -10935,6 +11637,28 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9/pid_66500777/%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%85%D9%88%D8%B2-%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "موز",
+            "گلوتن",
+            "آهن",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-multigrain-fruit": {
@@ -11008,6 +11732,24 @@
         "approvalGranted": false,
         "scope": "food_age_lead_only",
         "contextFa": "۴۰۰ g، ۱۲+ ماه گزارش شده؛ فروشنده گندم، شیر خشک، شکر، ذرت، کرانچی سیب/موز/هویج و بیفیدوباکتریوم لاکتیس ذکر کرده. فرمول و بافت و شناسه سویه/CFU تأیید نشده؛ به همه نسخه‌های چندغله تعمیم نشود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/cerelac-multi-grains-multi-fruits-milk-metal/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-almond-puree": {
@@ -11089,6 +11831,25 @@
           "verify_preparation"
         ],
         "contextFa": "سن مجاز را از روی همین بسته بررسی کنید و بافت غذا را متناسب با توان بلع کودک انتخاب کنید. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/nestle-cerelac-almond-powder-400gr/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "بادام",
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:cerelac-nutribiscuit": {
@@ -11154,6 +11915,24 @@
         "approvalGranted": false,
         "scope": "food_age_lead_only",
         "contextFa": "نستله ایران بسته ۸۰ g و بالای یک سال را معرفی کرده است. با غذای کمکی پودری یا جایگزین وعده اصلی یکسان نیست؛ شکر، نمک، آلرژن‌ها و بافت ایمن بررسی شوند."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/nutribiscuit",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "80 گرم",
+          "sourceMentionsOnly": [
+            "گندم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:acetaminophen-soha": {
@@ -19087,6 +19866,26 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://ebneyamin.ir/Store/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%86%D8%A6%D9%88%D8%B4%D9%88%D8%B1-370%DA%AF%D8%B1%D9%85-%D8%B3%DB%8C%D9%85%DB%8C%D9%84%D8%A7%DA%A9-%D9%BE%D9%88%D8%AF%D8%B1/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "different_pack_review_only",
+        "reportedComposition": [],
+        "limitsFa": "وزن در منبع ۳۷۰ گرم است. داده به بسته دیگر منتقل نشود.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "370 گرم",
+          "sourceMentionsOnly": [
+            "DHA",
+            "ARA",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:similac-total-comfort-1-400": {
@@ -19158,6 +19957,29 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=3",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "different_pack_review_only",
+        "reportedComposition": [],
+        "limitsFa": "وزن در منبع ۳۶۰ گرم است. داده به بسته دیگر منتقل نشود.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "360 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین",
+            "GOS",
+            "DHA",
+            "آهن",
+            "هیدرولیز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:similac-total-comfort-2-400": {
@@ -19229,6 +20051,22 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=4",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "different_pack_review_only",
+        "reportedComposition": [],
+        "limitsFa": "وزن در منبع ۳۶۰ گرم است. داده به بسته دیگر منتقل نشود.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "360 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:pediasure-fsmp-400": {
@@ -19315,6 +20153,27 @@
           "specialist_supervision"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D9%85%DA%A9%D9%85%D9%84-%D8%AF%D8%A7%D8%B1%D9%88%DB%8C%DB%8C/pid_37217311/%D9%BE%D9%88%D8%AF%D8%B1-%D9%85%DA%A9%D9%85%D9%84-%D8%BA%D8%B0%D8%A7%DB%8C%DB%8C-%D8%A7%D8%A8%D9%88%D8%AA-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%88%D8%A7%D9%86%DB%8C%D9%84-%D9%BE%D8%AF%DB%8C%D8%A7%D8%B4%D9%88%D8%B1-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_nutrition",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین",
+            "آهن",
+            "کلسیم"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:guigoz-2-400": {
@@ -19403,6 +20262,25 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/nestle-guigoz-2-powder-400gr/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "آهن",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:guigoz-3-400": {
@@ -19485,6 +20363,29 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://genesabz.com/product/15912/guigoz-milk-powder-3",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "سویا",
+            "شیر بدون چربی",
+            "پروتئین",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:biomil-plus-3-400": {
@@ -19494,7 +20395,18 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "پروتئین",
+          "13.9 g",
+          "100 g powder"
+        ],
+        [
+          "چربی",
+          "22.2 g",
+          "100 g powder"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -19567,6 +20479,42 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "amountReview": {
+        "sourceKey": "family:biomil-plus-3-400",
+        "source": "https://asamdaroo.com/product/fassbel-biomil-plus-3-for-children-from-1-to-3-years-400-g/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/fassbel-biomil-plus-3-for-children-from-1-to-3-years-400-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "پروتئین",
+            "13.9 g",
+            "100 g powder"
+          ],
+          [
+            "چربی",
+            "22.2 g",
+            "100 g powder"
+          ]
+        ],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:majan-rice-135": {
@@ -19627,6 +20575,25 @@
           "hygiene"
         ],
         "contextFa": "این فرنی آمادهٔ مصرف است و به افزودن آب یا شیر نیاز ندارد. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-135-%DA%AF%D8%B1%D9%85/product_729097",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "135 گرم",
+          "sourceMentionsOnly": [
+            "شیر بدون چربی",
+            "برنج"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:majan-grains-date": {
@@ -19695,6 +20662,28 @@
           "hygiene"
         ],
         "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7730&subcatid=&tabid=1",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "135 گرم",
+          "sourceMentionsOnly": [
+            "شیر بدون چربی",
+            "گندم",
+            "برنج",
+            "خرما",
+            "جو دوسر"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:zadiron-30": {
@@ -20145,6 +21134,25 @@
         "approvalGranted": false,
         "scope": "honey_exclusion_not_approval",
         "contextFa": "۱۳۵ g و ۱۲+ ماه طبق فروشنده؛ گندم، شیر و عسل مورد انتظار. مصرف زیر یک سال مجاز نیست؛ شرایط نگهداری بسته باز و قند افزوده بررسی شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.davacenter.com/product/majan-wheat-honey-with-milk-over-12-months-135g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "135 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "عسل"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:amorax-dana-125": {
@@ -35489,6 +36497,25 @@
           "hygiene"
         ],
         "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://mosbatesabz.com/product/kale-majan-wheat-puree-135-g/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "135 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:majan-almond-135": {
@@ -35543,6 +36570,26 @@
           "hygiene"
         ],
         "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.highshop.ir/index.aspx?act=view&catid=&fid=7729&subcatid=&tabid=",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "135 گرم",
+          "sourceMentionsOnly": [
+            "شیر بدون چربی",
+            "برنج",
+            "بادام"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:majan-kid-350": {
@@ -35617,6 +36664,26 @@
         "approvalGranted": false,
         "scope": "food_age_lead_only",
         "contextFa": "۳۵۰ g، بالای سه سال و چهار سویه بیفیدوباکتریا گزارش شده؛ کد سویه، CFU، قند، انرژی و آهن تأیید نشده. جایگزین شیر شیرخوار نیست؛ ادعای ارگانیک و ایمنی از فروشگاه تایید نشود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://ebneyamin.ir/Store/%D9%BE%D9%88%D8%AF%D8%B1-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%DB%8C%D8%AF-350-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "350 گرم",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "آهن",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:behestan-prospan-cherry-100": {
@@ -35863,6 +36930,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-1/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:truvital-2-400": {
@@ -35977,6 +37060,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:truvital-3-400": {
@@ -36035,6 +37134,27 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-3/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گلوتن",
+            "GOS",
+            "FOS",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -36097,6 +37217,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nutricia.com/products/allergy/pepti-junior",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptamil-ha2-400": {
@@ -36165,6 +37301,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://nidomarket.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D8%A7%DA%86-%D8%A2-2-400-%DA%AF%D8%B1%D9%85-aptamil-ha2/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptamil-pdf-400": {
@@ -36259,6 +37411,22 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://nidomarket.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-%D9%86%D9%88%D8%B2%D8%A7%D8%AF%D8%A7%D9%86-%D9%86%D8%A7%D8%B1%D8%B3-%D9%88-%DA%A9/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:biomil-plus-2-400": {
@@ -36354,6 +37522,26 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%DB%B2-%DB%B4%DB%B0%DB%B0-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گلوتن",
+            "DHA",
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:biomil-lf-400": {
@@ -36429,6 +37617,28 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%D9%84-%D8%A7%D9%81-%D9%81%D8%A7%D8%B3%D8%A8%D9%84/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "بادام",
+            "پروتئین",
+            "گلوتن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:biomil-ar-400": {
@@ -36514,6 +37724,28 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D8%A7%DB%8C-%D8%A2%D8%B1-%D9%81%D8%A7%D8%B3%DA%A9%D8%A7/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گلوتن",
+            "GOS",
+            "FOS",
+            "DHA",
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:bebjunior-400": {
@@ -36578,6 +37810,32 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9/pid_14202315/%D9%BE%D9%88%D8%AF%D8%B1-%D8%B4%DB%8C%D8%B1-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D8%A8%D8%A7-%D8%B7%D8%B9%D9%85-%D9%88%D8%A7%D9%86%DB%8C%D9%84-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-400-%DA%AF%D8%B1%D9%85/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین آب پنیر",
+            "شیر بدون چربی",
+            "مالتودکسترین",
+            "پروتئین",
+            "گلوتن",
+            "آهن",
+            "کلسیم",
+            "ویتامین D"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:pre-nan-400": {
@@ -36656,6 +37914,25 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%BE%D8%B1%DB%8C-%D9%86%D8%A7%D9%86-%D9%86%D8%B3%D8%AA%D9%84%D9%87-400-%DA%AF%D8%B1%D9%85/product_10544961",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:pre-aptamil-400": {
@@ -36740,6 +38017,22 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D9%BE%D8%B1%D9%87-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-400-%DA%AF%D8%B1%D9%85/product_12977917",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:bebelac-premature-400": {
@@ -36824,6 +38117,22 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://khayyampharmacy.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-premature-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:sma-pro-1-400": {
@@ -36929,6 +38238,26 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://digionlinepharmacy.com/product/sma-pro-first-infant-milk-from-birth/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز",
+            "پروتئین",
+            "DHA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:sma-pro-2-400": {
@@ -37026,6 +38355,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://digionlinepharmacy.com/product/sma-pro-follow-on-milk/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:supramil-3-400": {
@@ -37108,6 +38453,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.adamonline.com/en/product/800549-supramil-no-3-400gm",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptakid-pronutra-3plus-400": {
@@ -37177,6 +38538,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://asamdaroo.com/product/nutricia-aptakid-pronutra-milk-powder-for-children-3-years-onwards/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptamil-fms": {
@@ -37229,6 +38606,27 @@
           "preparation_and_hygiene"
         ],
         "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود. پیش از آماده‌سازی، نام کامل و شکل فرآورده را به تیم تغذیه نشان دهید. مقدار پودر، نوع و حجم مایع و زمان مصرف را از دستور اختصاصی تیم درمان بگیرید. از جدول شیر خشک معمولی استفاده نکنید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroomaroo.com/product/milk-aptamil-fms-200g-powder/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_nutrition",
+          "catalogPack": null,
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "گلوتن",
+            "کلسیم",
+            "هیدرولیز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:nan-ha-2": {
@@ -37325,6 +38723,24 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/nan-ha2",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 g",
+          "sourceMentionsOnly": [
+            "آهن"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:truvital-ar": {
@@ -37423,6 +38839,22 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroosanj.com/formula/trouvital/tro-004",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:alfamino-400-recall-review": {
@@ -37493,6 +38925,22 @@
         ],
         "excludeFromComparison": true,
         "contextFa": "پیش از بازکردن قوطی، شمارهٔ سری ساخت را با اطلاعیهٔ فراخوان ایران تطبیق دهید. اگر سری مشمول فراخوان است، از آن استفاده نکنید و برای جایگزین مناسب فوری با تیم درمان تماس بگیرید. در صورت ناخوانا بودن شماره یا تردید، ابتدا از داروساز استعلام کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.pezeshkanoghanoon.ir/041101143043223/%D8%AA%D9%88%D9%82%D9%81-%D9%81%D8%B1%D9%88%D8%B4-%D9%88-%D8%AC%D9%85%D8%B9-%D8%A2%D9%88%D8%B1%DB%8C-%D9%81%D9%88%D8%B1%DB%8C-%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D9%81%D8%A7%D9%85%DB%8C%D9%86%D9%88-%D8%A8%D8%A7-%D8%AF%D8%B3%D8%AA%D9%88%D8%B1-%D9%88%D8%B2%D8%A7%D8%B1%D8%AA-%D8%A8%D9%87%D8%AF%D8%A7%D8%B4%D8%AA",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "recall_scope_pending",
+        "reportedComposition": [],
+        "limitsFa": "دامنه فراخوان باید با سری ساخت و اطلاعیه رسمی تطبیق داده شود.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:bebelac-ha-400": {
@@ -37551,6 +38999,25 @@
           "verify_can_ratio"
         ],
         "contextFa": "پودر شیر استریل نیست. اگر کودک زیر دو ماه است، نارس به دنیا آمده یا ضعف ایمنی دارد، پیش از تهیه دربارهٔ روش ایمن و دمای آب با تیم درمان مشورت کنید. فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود. برای این فرمول، روش و دمای آماده‌سازی را با تیم درمان تطبیق دهید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D9%84%D8%A7%DA%A9-%D8%A7%DA%86-%D8%A2-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "هیدرولیز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:aptamil-ha1-400": {
@@ -37632,6 +39099,25 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله/سن در نام محصول دیده می‌شود؛ جدول رسمی روی قوطی/جعبه ملاک است"
+      },
+      "nutritionSourceReview": {
+        "source": "https://salamdaro.ir/product/nutricia-aptamil-ha1-milk/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "هیدرولیز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:biomil-plus-junior-400": {
@@ -37696,6 +39182,29 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%DB%8C%D9%88%D9%85%DB%8C%D9%84-%D9%BE%D9%84%D8%A7%D8%B3-%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%81%D8%A7%D8%B3%D8%A8%D9%84/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "پروتئین",
+            "گلوتن",
+            "DHA",
+            "آهن",
+            "کلسیم",
+            "ویتامین D"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:kidowit-junior-vitap-500": {
@@ -37759,6 +39268,22 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "nutritionSourceReview": {
+        "source": "https://mosbatesabz.com/product/vitap-junior-kidvit-powder/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "500 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:farabiotic-ramnoflor-drops-5": {
@@ -43662,6 +45187,28 @@
         "approvalGranted": false,
         "scope": "food_age_lead_only",
         "contextFa": "۴۰۰ g و از پایان ۸ ماهگی گزارش شده؛ تکه‌های خرما و شیر و گندم، بافت و آلرژن و سن دقیق بررسی شوند؛ با گندم خرمای ساده ادغام نشود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://rotbe1.ir/shop/%D8%B3%D8%B1%D9%84%D8%A7%DA%A9-%DA%AF%D9%86%D8%AF%D9%85-%D9%88-%D8%AA%DA%A9%D9%87-%D9%87%D8%A7%DB%8C-%D8%AE%D8%B1%D9%85%D8%A7-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-400-%DA%AF%D8%B1%D9%85/product_1487307",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "food",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "گندم",
+            "خرما",
+            "آهن",
+            "کلسیم",
+            "پروبیوتیک"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:lactulose-kimazi-120": {
@@ -44947,6 +46494,25 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.chemist.net/media/catalog/product/file/Althera_ds19035_1.pdf#page=2",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مرحله، کشور عرضه و نسخه ایرانی باید جداگانه تأیید شوند.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": null,
+          "sourceMentionsOnly": [
+            "DHA",
+            "ARA"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:nan-comfort": {
@@ -45022,6 +46588,22 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/nan-comfort",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:nan-expertpro-lf": {
@@ -45103,6 +46685,24 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://www.nestle.ir/fa/brands/nan-lf",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "400 گرم",
+          "sourceMentionsOnly": [
+            "لاکتوز"
+          ],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:sam-health-colostrum-lysine-30": {
@@ -45739,6 +47339,22 @@
           "verify_can_preparation"
         ],
         "contextFa": "فقط با نظر و پیگیری پزشک متخصص کودکان و دقیقاً مطابق دستور روی قوطی تهیه شود."
+      },
+      "nutritionSourceReview": {
+        "source": "https://salamdaro.ir/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D9%86%D8%A7%D9%86-%D8%A7%DB%8C-%D8%A2%D8%B1-%D9%86%D8%B3%D8%AA%D9%84%D9%87-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A7%D8%B2-%D8%A8%D8%AF%D9%88-%D8%AA%D9%88%D9%84%D8%AF/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه و جدول بسته ایران لازم است.",
+        "comparisonReview": {
+          "catalogCategory": "special_formula",
+          "catalogPack": "370 گرم",
+          "sourceMentionsOnly": [],
+          "presenceConfirmed": false,
+          "preparationVerified": false
+        }
       }
     },
     "family:dayonix-irofix-forte-drops-30": {
@@ -47605,6 +49221,18 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "omega3"
+      },
+      "sourceReview": {
+        "source": "https://ebneyamin.ir/Store/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A8%D8%A7%DB%8C%D9%88%DA%A9%D9%84-%DA%A9%DB%8C%D8%AF%D8%B2-%D8%B3%DB%8C-%D8%AA%DB%8C-%D8%A2%D8%B1-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "اختلاف مبنای ۵ و ۱۰ میلی‌لیتر میان دو منبع.",
+        "additionalSources": [
+          "https://digionlinepharmacy.com/product/biocol-kids-ctr/"
+        ]
       }
     },
     "pack:dr-browns-options-plus-narrow-120": {
@@ -47927,6 +49555,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer",
         "sourceCategory": "probiotics"
+      },
+      "sourceReview": {
+        "source": "https://www.farmaten.com/en/nutrition/nutrition-digestive-disorders/probiotics-and-prebiotics/neo-peques-probiotic-tutti-frutti-8-viales.html",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "ویال ده میلی‌لیتری با شربت بطری اشتباه نشود."
       }
     },
     "pack:vivakids-kidybiome-inulin-baby-15": {
@@ -49362,7 +50999,113 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین E",
+          "30 IU",
+          "3 capsules"
+        ],
+        [
+          "اسید فولیک",
+          "400 mcg",
+          "3 capsules"
+        ],
+        [
+          "پانتوتنیک اسید",
+          "10 mg",
+          "3 capsules"
+        ],
+        [
+          "کلسیم",
+          "100 mg",
+          "3 capsules"
+        ],
+        [
+          "منیزیم",
+          "50 mg",
+          "3 capsules"
+        ],
+        [
+          "زینک",
+          "15 mg",
+          "3 capsules"
+        ],
+        [
+          "ویتامین A",
+          "5000 IU",
+          "3 capsules"
+        ],
+        [
+          "ویتامین C",
+          "60 mg",
+          "3 capsules"
+        ],
+        [
+          "ویتامین D3",
+          "400 IU",
+          "3 capsules"
+        ],
+        [
+          "ویتامین B1",
+          "2 mg",
+          "3 capsules"
+        ],
+        [
+          "ویتامین B2",
+          "2 mg",
+          "3 capsules"
+        ],
+        [
+          "نیاسین",
+          "20 mg",
+          "3 capsules"
+        ],
+        [
+          "ویتامین B6",
+          "2 mg",
+          "3 capsules"
+        ],
+        [
+          "ویتامین B12",
+          "6 mcg",
+          "3 capsules"
+        ],
+        [
+          "بیوتین",
+          "300 mcg",
+          "3 capsules"
+        ],
+        [
+          "آهن",
+          "10 mg",
+          "3 capsules"
+        ],
+        [
+          "ید",
+          "150 mcg",
+          "3 capsules"
+        ],
+        [
+          "سلنیوم",
+          "100 mcg",
+          "3 capsules"
+        ],
+        [
+          "مس",
+          "2 mg",
+          "3 capsules"
+        ],
+        [
+          "منگنز",
+          "4 mg",
+          "3 capsules"
+        ],
+        [
+          "کروم",
+          "100 mcg",
+          "3 capsules"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -49556,6 +51299,128 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "multivitamin"
+      },
+      "amountReview": {
+        "sourceKey": "pack:natures-plenty-teens-multi-30",
+        "source": "https://asamdaroo.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "sourceReview": {
+        "source": "https://asamdaroo.com/product/natures-plenty-multivitamin-for-teenagers-30-capsules/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "ویتامین E",
+            "30 IU",
+            "3 capsules"
+          ],
+          [
+            "اسید فولیک",
+            "400 mcg",
+            "3 capsules"
+          ],
+          [
+            "پانتوتنیک اسید",
+            "10 mg",
+            "3 capsules"
+          ],
+          [
+            "کلسیم",
+            "100 mg",
+            "3 capsules"
+          ],
+          [
+            "منیزیم",
+            "50 mg",
+            "3 capsules"
+          ],
+          [
+            "زینک",
+            "15 mg",
+            "3 capsules"
+          ],
+          [
+            "ویتامین A",
+            "5000 IU",
+            "3 capsules"
+          ],
+          [
+            "ویتامین C",
+            "60 mg",
+            "3 capsules"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "3 capsules"
+          ],
+          [
+            "ویتامین B1",
+            "2 mg",
+            "3 capsules"
+          ],
+          [
+            "ویتامین B2",
+            "2 mg",
+            "3 capsules"
+          ],
+          [
+            "نیاسین",
+            "20 mg",
+            "3 capsules"
+          ],
+          [
+            "ویتامین B6",
+            "2 mg",
+            "3 capsules"
+          ],
+          [
+            "ویتامین B12",
+            "6 mcg",
+            "3 capsules"
+          ],
+          [
+            "بیوتین",
+            "300 mcg",
+            "3 capsules"
+          ],
+          [
+            "آهن",
+            "10 mg",
+            "3 capsules"
+          ],
+          [
+            "ید",
+            "150 mcg",
+            "3 capsules"
+          ],
+          [
+            "سلنیوم",
+            "100 mcg",
+            "3 capsules"
+          ],
+          [
+            "مس",
+            "2 mg",
+            "3 capsules"
+          ],
+          [
+            "منگنز",
+            "4 mg",
+            "3 capsules"
+          ],
+          [
+            "کروم",
+            "100 mcg",
+            "3 capsules"
+          ]
+        ],
+        "limitsFa": "جدول مربوط به سه کپسول نوجوانان است."
       }
     },
     "pack:artiman-zingaman-120": {
@@ -49699,6 +51564,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://darumika.com/product/%D8%B4%D8%B1%D8%A8%D8%AA-%D8%A7%D8%AA%D9%86%D8%B4%D9%86-%D9%88-%D9%81%D9%88%DA%A9%D9%88%D8%B3-%D8%A7%D8%B3%D9%85%D8%A7%D8%B1%D8%AA%DB%8C-%D9%85%DA%A9%D8%B3-150-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "آرژنین و فسفاتیدیل‌سرین گزارش شده‌اند. غلظت نامشخص است."
       }
     },
     "pack:alltone-and-infants-30": {
@@ -49834,7 +51708,68 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "زینک",
+          "2.47 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین A",
+          "0.09 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین C",
+          "4.5 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین E",
+          "1.8 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین D3",
+          "0.0036 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B1",
+          "0.15 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B3",
+          "1.8 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B5",
+          "0.6 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B6",
+          "0.15 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B7",
+          "0.0024 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B9",
+          "0.027 mg",
+          "5 gummies"
+        ],
+        [
+          "ویتامین B12",
+          "0.3 mcg",
+          "5 gummies"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -49906,6 +51841,84 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "multivitamin"
+      },
+      "amountReview": {
+        "sourceKey": "pack:gummy-galaxy-multi-60",
+        "source": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "sourceReview": {
+        "source": "https://baladdaroo.com/product/gummy-galaxy-multivitamin-gummies/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "زینک",
+            "2.47 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین A",
+            "0.09 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین C",
+            "4.5 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین E",
+            "1.8 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین D3",
+            "0.0036 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B1",
+            "0.15 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B3",
+            "1.8 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B5",
+            "0.6 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B6",
+            "0.15 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B7",
+            "0.0024 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B9",
+            "0.027 mg",
+            "5 gummies"
+          ],
+          [
+            "ویتامین B12",
+            "0.3 mcg",
+            "5 gummies"
+          ]
+        ],
+        "limitsFa": "جدول ریزمغذی‌ها بر مبنای پنج پاستیل است.",
+        "reportedManufacturer": "داروسازی آرام پیشداد ارس آزما"
       }
     },
     "pack:intrapharm-folico-15": {
@@ -50625,6 +52638,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pack",
         "sourceCategory": "omega3"
+      },
+      "sourceReview": {
+        "source": "https://www.davacenter.com/product/daana-omega-3-softgel-no-100/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "منابع نسخه A، D3 و E را نشان می‌دهند. وجود C در نسخه هدف تأیید نشد."
       }
     },
     "pack:hihealth-app-fizz-kids-20": {
@@ -51037,6 +53059,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "market_and_reviewed_pinned_cdn_pack",
         "sourceCategory": "zinc"
+      },
+      "sourceReview": {
+        "source": "https://asamdaroo.com/product/zinc-gluconate-oral-syrup-behestan-behdasht/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "مبنای روی عنصری و طعم نیازمند تطبیق است."
       }
     },
     "pack:vitane-liquid-orange-200": {
@@ -51631,6 +53662,16 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer",
         "sourceCategory": "multivitamin"
+      },
+      "sourceReview": {
+        "source": "https://digionlinepharmacy.com/product/kids-multi-vitamin-effervescent-tablet/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "جدول بدون مخرج روشن است. دستور مصرف مبنای محاسبه نیست.",
+        "reportedManufacturer": "افق تدبیر سلامت"
       }
     },
     "pack:bioformula-zincokid-chocolate-200": {
@@ -52038,6 +54079,16 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/c6c10456159a38a5747bd50142ba1c5d5fcffdad/docs/review/care-packshot-originals/IMG_6398.jpeg",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "archive_presence_only",
+        "reportedComposition": [],
+        "limitsFa": "فایل آرشیوی موجود است. سویه و CFU از نمای موجود در داده‌ها قابل تأیید نیست.",
+        "archiveBlob": "91533633d9557c00bf3939ca4bb85fe12070e499"
       }
     },
     "pack:bio-sleep-melatonin-180": {
@@ -52908,6 +54959,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://witalife.com/product/%D9%86%D9%88%D8%B1%D8%A7-%DA%A9%D9%84%D8%B3%DB%8C-%D9%BE%D9%84%D8%A7%D8%B3/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "حجم و جدول نمک‌های کلسیم نیازمند بررسی است."
       }
     },
     "pack:eurho-vital-gelee-royal-plus-200": {
@@ -52917,7 +54977,83 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "Vitamin D3 (600 IU)",
+          "15 mcg",
+          "5 mL"
+        ],
+        [
+          "Vitamin B2",
+          "0.7 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin C",
+          "60 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin E (15 IU)",
+          "10 mg",
+          "5 mL"
+        ],
+        [
+          "Zinc",
+          "5 mg",
+          "5 mL"
+        ],
+        [
+          "Niacin",
+          "8 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin A (1500 IU)",
+          "450 mcg",
+          "5 mL"
+        ],
+        [
+          "Pantothenic acid",
+          "3 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin B6",
+          "2 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin B1",
+          "1.5 mg",
+          "5 mL"
+        ],
+        [
+          "Vitamin B12",
+          "1.25 mcg",
+          "5 mL"
+        ],
+        [
+          "Vitamin K1",
+          "30 mcg",
+          "5 mL"
+        ],
+        [
+          "Folic acid",
+          "300 mcg",
+          "5 mL"
+        ],
+        [
+          "Royal Jelly",
+          "150 mg",
+          "5 mL"
+        ],
+        [
+          "Honey",
+          "120 mg",
+          "5 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -53007,6 +55143,99 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "multivitamin"
+      },
+      "amountReview": {
+        "sourceKey": "pack:eurho-vital-gelee-royal-plus-200",
+        "source": "https://salamdaro.ir/product/syrup-royal-jelly-plus-multivitamin/",
+        "status": "retail_partial_table_transcription_only",
+        "approvalGranted": false,
+        "noteFa": "فقط بازبینی داروساز. مبنای جدول معادل دستور مصرف یا آماده‌سازی نیست."
+      },
+      "sourceReview": {
+        "source": "https://salamdaro.ir/product/syrup-royal-jelly-plus-multivitamin/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "Vitamin D3 (600 IU)",
+            "15 mcg",
+            "5 mL"
+          ],
+          [
+            "Vitamin B2",
+            "0.7 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin C",
+            "60 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin E (15 IU)",
+            "10 mg",
+            "5 mL"
+          ],
+          [
+            "Zinc",
+            "5 mg",
+            "5 mL"
+          ],
+          [
+            "Niacin",
+            "8 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin A (1500 IU)",
+            "450 mcg",
+            "5 mL"
+          ],
+          [
+            "Pantothenic acid",
+            "3 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin B6",
+            "2 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin B1",
+            "1.5 mg",
+            "5 mL"
+          ],
+          [
+            "Vitamin B12",
+            "1.25 mcg",
+            "5 mL"
+          ],
+          [
+            "Vitamin K1",
+            "30 mcg",
+            "5 mL"
+          ],
+          [
+            "Folic acid",
+            "300 mcg",
+            "5 mL"
+          ],
+          [
+            "Royal Jelly",
+            "150 mg",
+            "5 mL"
+          ],
+          [
+            "Honey",
+            "120 mg",
+            "5 mL"
+          ]
+        ],
+        "limitsFa": "مبنای جدول پنج میلی‌لیتر است. وجود عسل و ژل رویال برای بررسی ثبت شد.",
+        "reportedLicenseCountry": "Germany per retailer"
       }
     },
     "pack:suprabion-calcitra-200": {
@@ -53217,6 +55446,31 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://ebneyamin.ir/Store/simosed-sleep-relax/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "retail_partial_table_review_only",
+        "reportedComposition": [
+          [
+            "گل ساعتی",
+            "48 mg",
+            "unspecified basis"
+          ],
+          [
+            "بادرنجبویه",
+            "45 mg",
+            "unspecified basis"
+          ],
+          [
+            "بابونه",
+            "7 mg",
+            "unspecified basis"
+          ]
+        ],
+        "limitsFa": "بابونه نیز در منبع آمده است. مبنای مقادیر روشن نیست."
       }
     },
     "pack:nutri-fizz-calcium-forte-500": {
@@ -53402,6 +55656,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://daroomaroo.com/product/سوسپانسیون-خوراکی-کلسی-رن-calciren-oral-suspension/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "unverified_catalog_lead",
+        "reportedComposition": [],
+        "limitsFa": "کلسی‌کر و شربت کلسیم ساده به کلسی‌رن تعمیم داده نشدند."
       }
     },
     "pack:vitokid-alhavi-multivitamin-30": {
@@ -54496,6 +56759,16 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://github.com/mhmpharmacy-tech/Mano/blob/a4e7d1e23fa6b4d4f7c87d2088360381a21a89c9/docs/review/care-packshot-originals/20261220-6487/IMG_6487.jpeg",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "archive_presence_only",
+        "reportedComposition": [],
+        "limitsFa": "وجود فایل آرشیو کنترل شد. مقدار بره‌موم و عسل تأیید نشد.",
+        "archiveBlob": "bc4b644bae21cf9fcddfe0cda09a620292e9d6bc"
       }
     },
     "pack:irox-baby-shampoo": {
@@ -56807,6 +59080,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://www.marketban.com/product/8000027638462",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "عنوان طعم پرتقال و حجم ۳۰ میلی‌لیتر را نشان می‌دهد. غلظت نامشخص است."
       }
     },
     "pack:vitabiotics-ultra-vitamin-d-30": {
@@ -57175,6 +59457,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "owner_supplied",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://biogo.de/en/products/gesunde-kinder-vitamin-d3-tropfen-30-ml-holland-barrett",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "منبع خارجی است. مبنای مقدار و تطابق بسته ایران نامعلوم است."
       }
     },
     "pack:pedia-d3-30": {
@@ -57386,6 +59677,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retailer_and_reviewed_pack",
         "sourceCategory": "probiotics"
+      },
+      "sourceReview": {
+        "source": "https://darunet.com/product/%D9%82%D8%B7%D8%B1%D9%87-%D9%84%D8%A7%DA%A9%D8%AA-%D8%A7%DB%8C%D9%86%D9%81%D9%86%D8%AA-%D9%88%DB%8C%D9%88%D8%A7%DA%A9%DB%8C%D8%AF%D8%B2/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تطبیق نسخه بیبی و سویه‌ها لازم است."
       }
     },
     "pack:vitabiotics-immunace-liquid-200": {
@@ -57623,6 +59923,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retailer_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://mer30daru.com/product/480761/vana-darou-gostar-royal-sleep-oral-drop/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "وجود ملاتونین گزارش شده است. غلظت از نام استخراج نشد."
       }
     },
     "pack:vitane-irovit-lipo-forte-30": {
@@ -57876,6 +60185,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retailer_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://bargesalamat.ir/Attentalin",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "منبع گل ساعتی، رازک و کوشاد را نیز گزارش می‌کند. تطبیق فرمول لازم است."
       }
     },
     "pack:norm-life-mct-oil-250": {
@@ -59755,6 +62073,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "retailer_and_reviewed_pack",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://ebneyamin.ir/Store/gostaresh-milad-pharmed-prodigest-pouya-30-caps/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "تعداد کل باکتری‌ها جایگزین مقدار هر سویه نمی‌شود."
       }
     },
     "pack:ardene-healing-soothing-50": {
@@ -59917,6 +62244,15 @@
         "timingScope": "catalog_context_only_not_pack_instruction",
         "archivedSourceStatus": "manufacturer",
         "sourceCategory": "other"
+      },
+      "sourceReview": {
+        "source": "https://digionlinepharmacy.com/product/proflor-pouya/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "status": "candidate_identity_only",
+        "reportedComposition": [],
+        "limitsFa": "صفحه کپسول از پنج قطره به عنوان مبنا نام می‌برد. انتقال مقدار متوقف شد."
       }
     },
     "pack:iramox-kosar-125": {
