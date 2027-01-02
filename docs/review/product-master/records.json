@@ -21619,7 +21619,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "giardiasis-CD007787-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metronidazole-emad",
@@ -21777,7 +21779,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "giardiasis-CD007787-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metronidazole-pakdaru",
@@ -21935,7 +21939,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "giardiasis-CD007787-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metromax-tehranchemie",
@@ -22093,7 +22099,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "giardiasis-CD007787-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:metronidazole-alhavi",
@@ -44855,7 +44863,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mebendazole-mehr-100",
@@ -44993,7 +45003,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "روزدارو",
       "amountReview": {
@@ -45110,7 +45122,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "داروسازی مداوا",
       "amountReview": {
@@ -45227,7 +45241,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mebendazole-nikan-100",
@@ -45365,7 +45381,10 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only",
+        "giardiasis-CD007787-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "ماه داروی حکیم",
       "amountReview": {
@@ -45483,7 +45502,10 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only",
+        "giardiasis-CD007787-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "سینا پیشگام دارو نوین",
       "amountReview": {
@@ -45601,7 +45623,10 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "ascariasis-CD010599-review-only",
+        "giardiasis-CD007787-review-only"
+      ],
       "formReportedFa": "قرص جویدنی خوراکی",
       "authorizationHolderReported": "رایان دارو ایرانیان",
       "amountReview": {
@@ -45870,7 +45895,9 @@
       ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "formReportedFa": "کپسول خوراکی",
       "authorizationHolderReported": "دارو بهداشت درنا",
       "amountReview": {
@@ -45939,7 +45966,9 @@
       ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "formReportedFa": "کپسول خوراکی",
       "authorizationHolderReported": "نوآوران فخر دارو",
       "amountReview": {
@@ -46008,7 +46037,9 @@
       ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "formReportedFa": "کپسول خوراکی",
       "authorizationHolderReported": "رش پارس",
       "amountReview": {
@@ -46077,7 +46108,9 @@
       ],
       "strengthReported": "۷۵ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mahbaflu-75",
@@ -46173,7 +46206,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "formReportedFa": "کپسول خوراکی",
       "authorizationHolderReported": "روژین دارو",
       "amountReview": {
@@ -46242,7 +46277,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:flubaan-tehrandaru-30",
@@ -46337,7 +46374,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "influenza-29186364-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mahbaflu-30",
@@ -54994,7 +55033,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-dana-125",
@@ -55086,7 +55127,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-dana-250",
@@ -55178,7 +55221,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-jaber-125",
@@ -55271,7 +55316,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-jaber-250",
@@ -55364,7 +55411,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-loghman-125",
@@ -55457,7 +55506,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-loghman-250",
@@ -55550,7 +55601,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-kowsar-125",
@@ -55643,7 +55696,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "skin-21339275-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:cephalexin-kowsar-250",

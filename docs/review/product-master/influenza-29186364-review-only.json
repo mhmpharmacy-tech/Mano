@@ -1,0 +1,29 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/29186364/",
+  "study": "Individual patient data meta-analysis, five randomized trials",
+  "population": "1598 pediatric influenza cases in the infected intention-to-treat population, not all 2561 participants",
+  "comparison": "Oseltamivir vs placebo",
+  "outcome": "Duration of influenza illness",
+  "effect": {
+    "measure": "restricted mean survival time difference in hours",
+    "estimate": -17.6,
+    "ci95": [
+      -34.7,
+      -0.62
+    ]
+  },
+  "certainty": null,
+  "safety": "Vomiting risk increased with oseltamivir.",
+  "limitsFa": "مختص آنفلوانزا است، نه هر سرماخوردگی. قدرت کپسول و میزان مصرف کودک از این نتیجه تعیین نمی‌شود.",
+  "limits": "Pharmacist review only; no local pack validation, brand scores, dose, minimum age, safety rating or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:asflu-dorna-75",
+    "family:influvir-fakhr-75",
+    "family:tamiflu-roche-75",
+    "family:mahbaflu-75",
+    "family:tamiflu-rojin-30",
+    "family:flubaan-tehrandaru-30",
+    "family:mahbaflu-30"
+  ]
+}
