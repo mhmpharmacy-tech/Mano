@@ -33,6 +33,10 @@ for (const file of readdirSync(here)) {
   const id = file.slice(0, -5);
   const source = JSON.parse(readFileSync(join(here, file), 'utf8'));
   sources.set(id, source);
+  if (source.evidenceType === 'protocol_only' &&
+      (source.resultsAvailable !== false || source.effect !== null)) {
+    errors.push(id + ': a protocol cannot supply clinical results');
+  }
   // Older reviews only have forward references.
   if (!Object.hasOwn(source, 'linkedProfileKeys')) continue;
   const keys = source.linkedProfileKeys;
@@ -63,5 +67,11 @@ if (process.argv[2]) {
   for (const key of active) if (!Object.hasOwn(master.records, key)) errors.push(key + ': absent from master');
   for (const [key] of records) if (!active.has(key)) errors.push(key + ': not active in baseline');
 }
-console.log(JSON.stringify({ profiles: records.length, amountProfiles, amountEntries, errors }, null, 2));
+const medicines = records.filter(([, r]) => r.group === 'medicine');
+const unlinked = medicines.filter(([, r]) => !r.evidenceIds?.length).map(([key]) => key);
+const protocolOnly = medicines.filter(([, r]) => Array.isArray(r.evidenceIds) &&
+  r.evidenceIds.length && r.evidenceIds.every(id => sources.get(id)?.evidenceType === 'protocol_only')
+).map(([key]) => key);
+const medicineCoverage = { total: medicines.length, unlinked, protocolOnly };
+console.log(JSON.stringify({ profiles: records.length, amountProfiles, amountEntries, medicineCoverage, errors }, null, 2));
 if (errors.length) process.exitCode = 1;

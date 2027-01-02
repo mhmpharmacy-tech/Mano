@@ -1,0 +1,21 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/24003241/",
+  "study": "Guaifenesin has no effect on sputum volume or sputum properties in adolescents and adults with acute respiratory tract infections.",
+  "population": "Adolescents and adults with acute respiratory infection",
+  "comparison": "Extended-release guaifenesin tablets vs placebo",
+  "outcome": "Sputum volume and physical properties",
+  "effect": {
+    "summary": "No measurable effect on these sputum outcomes."
+  },
+  "certainty": null,
+  "limitsFa": "قرص آهسته‌رهش بررسی شده است. اثر شربت در خردسالان یا کاهش سرفه از این پیامد معلوم نمی‌شود.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:guaiaphax-kharazmi-60",
+    "family:guaifenesin-amin-60",
+    "family:guaifenesin-ramo-60",
+    "family:guaifenesin-shahrdaru-60"
+  ],
+  "evidenceType": "published_findings"
+}

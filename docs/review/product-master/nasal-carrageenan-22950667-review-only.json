@@ -1,0 +1,19 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/22950667/",
+  "study": "Lessons learned from a double-blind randomised placebo-controlled study with a iota-carrageenan nasal spray as medical device in children with acute symptoms of common cold.",
+  "population": "Children with acute common cold",
+  "comparison": "Nasal iota-carrageenan vs placebo",
+  "outcome": "Cold symptoms",
+  "effect": {
+    "summary": "No symptom benefit demonstrated despite reduced nasal viral load."
+  },
+  "certainty": null,
+  "limitsFa": "نوع کاراژینان هر بسته نیازمند تطبیق است. بار ویروسی با بهبود علائم متفاوت است.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "pack:colda-maris-pro-20",
+    "pack:colda-maris-plus-20"
+  ],
+  "evidenceType": "published_findings"
+}

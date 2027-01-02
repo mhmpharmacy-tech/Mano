@@ -11381,7 +11381,9 @@
       ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:tylofen-exir",
@@ -11715,7 +11717,9 @@
       ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:volotil-kharazmi",
@@ -13936,7 +13940,9 @@
       ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:sasfen-pharmachemi",
@@ -14103,7 +14109,9 @@
       ],
       "strengthReported": "۱۲۰ میلی‌گرم (mg)/۵میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:novafen-children-alhavi",
@@ -14389,7 +14397,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:adwikid-alhavi",
@@ -22667,7 +22677,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:saline-ani-spray-065",
@@ -22763,7 +22775,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:saline-ramo-drop-065",
@@ -22845,7 +22859,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:normonix-jaber",
@@ -22942,7 +22958,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:soloride-kharazmi",
@@ -23039,7 +23057,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:rhinop-drop-065",
@@ -23334,7 +23354,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:db-saline-spray",
@@ -23432,7 +23454,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:saline-toliddaru-drop",
@@ -23515,7 +23539,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:saline-amin-drop",
@@ -23621,7 +23647,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:rinosaltin-sina",
@@ -23718,7 +23746,9 @@
       ],
       "strengthReported": "۰٫۶۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-32312677-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:rhinop-spray-065",
@@ -23912,7 +23942,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cyproheptadine-26019782-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:rasip-raha",
@@ -35264,7 +35296,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "bromhexine-ema-safety-review-only"
+        "bromhexine-ema-safety-review-only",
+        "bromhexine-28331610-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -35382,7 +35415,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [
-        "bromhexine-ema-safety-review-only"
+        "bromhexine-ema-safety-review-only",
+        "bromhexine-28331610-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -35478,7 +35512,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "bromhexine-ema-safety-review-only"
+        "bromhexine-ema-safety-review-only",
+        "bromhexine-28331610-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -35596,7 +35631,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [
-        "bromhexine-ema-safety-review-only"
+        "bromhexine-ema-safety-review-only",
+        "bromhexine-28331610-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -35692,7 +35728,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [
-        "bromhexine-ema-safety-review-only"
+        "bromhexine-ema-safety-review-only",
+        "bromhexine-28331610-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -36257,7 +36294,8 @@
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [
-        "guaifenesin-cd001831-review-only"
+        "guaifenesin-cd001831-review-only",
+        "guaifenesin-24003241-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -36327,7 +36365,8 @@
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "guaifenesin-cd001831-review-only"
+        "guaifenesin-cd001831-review-only",
+        "guaifenesin-24003241-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -36419,7 +36458,8 @@
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "guaifenesin-cd001831-review-only"
+        "guaifenesin-cd001831-review-only",
+        "guaifenesin-24003241-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -36509,7 +36549,8 @@
       "strengthReported": "۱۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
       "evidenceIds": [
-        "guaifenesin-cd001831-review-only"
+        "guaifenesin-cd001831-review-only",
+        "guaifenesin-24003241-review-only"
       ],
       "amountReview": {
         "status": "catalog_transcription_only",
@@ -36589,7 +36630,8 @@
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -36738,7 +36780,8 @@
       "strengthReported": "۱۲۵ میلی‌گرم (mg) + ۵۰ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -37880,7 +37923,8 @@
       "strengthReported": "۲۰۰ میکروگرم (mcg) + ۱ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "review",
       "evidenceIds": [
-        "asthma-41224524-review-only"
+        "asthma-41224524-review-only",
+        "ipratropium-9761804-review-only"
       ],
       "formReportedFa": "محلول استنشاقی نبولایزر",
       "productIdentityReview": {
@@ -37977,7 +38021,8 @@
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -38131,7 +38176,8 @@
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱۲٫۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -38285,7 +38331,8 @@
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -38433,7 +38480,8 @@
       "strengthReported": "۱۰ میلی‌گرم (mg) + ۱۰۰ میلی‌گرم (mg) + ۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -38527,7 +38575,8 @@
       "strengthReported": "۱۶۰ میلی‌گرم (mg) + ۱ میلی‌گرم (mg) + ۵ میلی‌گرم (mg) + ۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "oral-phenylephrine-26143019-review-only"
+        "oral-phenylephrine-26143019-review-only",
+        "phenylephrine-17264159-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -38665,7 +38714,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "wheeze-25212745-review-only"
+        "wheeze-25212745-review-only",
+        "montelukast-28567533-review-only"
       ],
       "formReportedFa": "گرانول خوراکی",
       "authorizationHolderReported": "کیمیاکالای رازی",
@@ -38757,7 +38807,8 @@
       "strengthReported": "۴ میلی‌گرم (mg)",
       "storageBasis": "review",
       "evidenceIds": [
-        "wheeze-25212745-review-only"
+        "wheeze-25212745-review-only",
+        "montelukast-28567533-review-only"
       ],
       "formReportedFa": "گرانول خوراکی",
       "authorizationHolderReported": "اکتوورکو",
@@ -41098,7 +41149,9 @@
       ],
       "strengthReported": "۱۴ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pva-40996204-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:sinatears-sina-10",
@@ -41172,7 +41225,9 @@
       "amountsByServing": [],
       "strengthReported": "۶٫۴ گرم (g) / ۹۳٫۶ گرم (g)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cerumen-38476567-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:phenolglycerin-kimiagar-10",
@@ -41331,7 +41386,9 @@
       "amountsByServing": [],
       "strengthReported": "۶٫۴ گرم (g) / ۹۳٫۶ گرم (g)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "cerumen-38476567-review-only"
+      ],
       "formReportedFa": "محلول قطره گوشی",
       "productIdentityReview": {
         "sourceKey": "family:phenolglycerin-hannan-10",
@@ -41479,7 +41536,9 @@
       ],
       "strengthReported": "۱۰۰۰۰ واحد بین‌المللی (IU) + ۵ میلی‌گرم (mg) + ۱۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otic-antibiotic-9366699-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mixacort-sina-5",
@@ -41576,7 +41635,9 @@
       ],
       "strengthReported": "۱% + ۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "otic-acid-14630756-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:otisept-sina-10",
@@ -42818,7 +42879,9 @@
       ],
       "strengthReported": "۰٫۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "mometasone-2033138-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mometasone-irandarou-cream-15",
@@ -43332,7 +43395,9 @@
       ],
       "strengthReported": "۱%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "tinea-25090020-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clotrimazole-pakdaru-sol-20",
@@ -43437,7 +43502,9 @@
       ],
       "strengthReported": "۱% + ۱%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "tinea-25090020-review-only"
+      ],
       "formReportedFa": "کرم موضعی",
       "productIdentityReview": {
         "sourceKey": "family:clotrimazole-hydrocortisone-tolid-15",
@@ -43516,7 +43583,9 @@
       ],
       "strengthReported": "۱% + ۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "tinea-25090020-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
@@ -43704,7 +43773,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "seborrhoea-25933684-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
@@ -43804,7 +43875,9 @@
       ],
       "strengthReported": "۲%",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "seborrhoea-25933684-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ketoconazole-daroupakhsh-lotion-20",
@@ -59173,7 +59246,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم بر میلی‌لیتر (میلی‌گرم (mg)/میلی‌لیتر (mL))",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:acetagrophen-drops-100",
@@ -59326,7 +59401,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rectal-fever-35634881-review-only"
+      ],
       "formReportedFa": "شیاف مقعدی",
       "authorizationHolderReported": "فارماشیمی",
       "amountReview": {
@@ -69174,7 +69251,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "pseudoephedrine-31274197-review-only"
+      ],
       "productIdentityReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:pedicold-alborz-60",
@@ -73946,7 +74025,9 @@
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (اورسودوکسی‌کولیک اسید)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "udca-36719881-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:bildex-raha-250",
@@ -74032,7 +74113,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فکسوفنادین)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:joyfast-ofogh-120",
@@ -74104,7 +74187,9 @@
       ],
       "strengthReported": "۱۰۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (ایبوپروفن)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fever-tan-2020-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:children-advalgin-abidi-120",
@@ -74176,7 +74261,9 @@
       ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-carrageenan-22950667-review-only"
+      ],
       "formReportedFa": "اسپری بینی",
       "authorizationHolderReported": "Sigma Pharm / MoNo chem-pharm",
       "storageReview": {
@@ -75065,7 +75152,9 @@
       ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) یوتاکاراژینان + ۰٫۴ میلی‌گرم کاپاکاراژینان در ۱ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "nasal-carrageenan-22950667-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:colda-maris-plus-20",
@@ -75233,7 +75322,9 @@
       ],
       "strengthReported": "۲۵ میکروگرم (mcg) در هر پاف (سالمترول)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "salmeterol-18646149-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:salmex-sina-mdi-25-200",
@@ -75305,7 +75396,9 @@
       ],
       "strengthReported": "۴۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (فاموتیدین)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "famotidine-12752346-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/pack:pepsomid-omid-50",
@@ -75376,7 +75469,9 @@
       ],
       "strengthReported": "۱۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL) (هیدروکسی‌زین)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "hydroxyzine-28480041-review-only"
+      ],
       "formReportedFa": "شربت خوراکی ۱۰ mg/5 mL",
       "authorizationHolderReported": "البرز دارو",
       "amountReview": {
@@ -75438,7 +75533,9 @@
       ],
       "strengthReported": "۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (امپرازول؛ پس از آماده‌سازی ساشه 180 میلی‌گرمی)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omeprazole-12970637-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:kidizol-ddp-90",
@@ -76008,7 +76105,8 @@
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "amoxicillin-aom-10657332-review-only"
+        "amoxicillin-aom-10657332-review-only",
+        "artic-pc-34562391-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -76100,7 +76198,8 @@
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "amoxicillin-aom-10657332-review-only"
+        "amoxicillin-aom-10657332-review-only",
+        "artic-pc-34562391-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -76192,7 +76291,8 @@
       "strengthReported": "۴۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "amoxicillin-aom-10657332-review-only"
+        "amoxicillin-aom-10657332-review-only",
+        "artic-pc-34562391-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -76475,7 +76575,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "desloratadine-15701213-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:lorextadin-kharazmi-120",
@@ -77100,7 +77202,8 @@
       "strengthReported": "دایمتیکون ۴٪",
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [
-        "lice-32918266-review-only"
+        "lice-32918266-review-only",
+        "lice-23548062-review-only"
       ],
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -77185,7 +77288,8 @@
       "strengthReported": "پرمترین ۱٪",
       "storageBasis": "review",
       "evidenceIds": [
-        "lice-32918266-review-only"
+        "lice-32918266-review-only",
+        "lice-23548062-review-only"
       ],
       "formReportedFa": "شامپو",
       "authorizationHolderReported": "نیکسترین",
@@ -77472,7 +77576,9 @@
       ],
       "strengthReported": "۲۰ میلی‌گرم (mg) در هر قرص",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "apremilast-38266683-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:arvand-premilatic-20-tablets-60",
@@ -77553,7 +77659,9 @@
       ],
       "strengthReported": "۱٫۲ میلی‌گرم (mg) در ۱ میلی‌لیتر (mL) (یوتاکاراژینان)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "throat-carrageenan-36109791-review-only"
+      ],
       "formReportedFa": "اسپری دهانی و حلقی",
       "authorizationHolderReported": "کلداماریس (سیگمافارم)",
       "storageReview": {

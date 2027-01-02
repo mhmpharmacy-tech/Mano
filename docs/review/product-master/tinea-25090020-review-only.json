@@ -1,0 +1,20 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/25090020/",
+  "study": "Topical antifungal treatments for tinea cruris and tinea corporis.",
+  "population": "Participants with tinea corporis or cruris in a systematic review",
+  "comparison": "Topical azoles vs antifungal and steroid combinations",
+  "outcome": "Clinical and mycological cure at end of treatment",
+  "effect": {
+    "summary": "Combination arms had higher clinical cure but similar mycological cure, with very low quality evidence."
+  },
+  "certainty": null,
+  "limitsFa": "شواهد گروهی است. کاهش علائم معادل ریشه‌کنی قارچ نیست و نوع کورتون یا پایهٔ محلول را تعیین نمی‌کند.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:clotrimazole-pakdaru-sol-20",
+    "family:clotrimazole-hydrocortisone-tolid-15",
+    "family:clotrimazole-betamethasone-caspian-15"
+  ],
+  "evidenceType": "published_findings"
+}

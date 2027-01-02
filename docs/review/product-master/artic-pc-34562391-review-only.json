@@ -28,6 +28,9 @@
     "family:amorax-dana-125",
     "family:amoxicillin-tehranchemie-125",
     "family:amoxicillin-loghman-125",
-    "family:faramox-bd-200"
+    "family:faramox-bd-200",
+    "pack:iramox-kosar-125",
+    "pack:iramox-bd-kosar-200",
+    "pack:iramox-bd-kosar-400"
   ]
 }

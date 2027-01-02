@@ -1,0 +1,18 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/2033138/",
+  "study": "Comparison of mometasone furoate 0.1% cream and hydrocortisone 1.0% cream in the treatment of childhood atopic dermatitis.",
+  "population": "48 children with moderate to severe atopic dermatitis",
+  "comparison": "Mometasone furoate cream vs hydrocortisone cream",
+  "outcome": "Clinical improvement over six weeks",
+  "effect": {
+    "summary": "Greater improvement with mometasone in this trial."
+  },
+  "certainty": null,
+  "limitsFa": "تفاوت قدرت کورتون‌ها و برنامهٔ مصرف مانع تعمیم به سایر فرآورده‌هاست.",
+  "limits": "Abstract-level context for pharmacist review only. No local pack verification, product ranking, age authorization, dosing or treatment recommendation.",
+  "linkedProfileKeys": [
+    "family:mometasone-irandarou-cream-15"
+  ],
+  "evidenceType": "published_findings"
+}
