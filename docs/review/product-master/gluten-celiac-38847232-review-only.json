@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38847232/",
+  "outcomeFa": "بر اساس موضع‌نامه ۲۰۲۴ گروه سلیاک ESPGHAN، زمان معرفی گلوتن در بازه بررسی‌شده از ۴ ماه کامل تا ۱۲ ماه، بروز تجمعی سلیاک را تغییر نمی‌دهد؛ بروز زودتر ممکن است.",
+  "limitsFa": "صرفاً برای بررسی پیشگیری از سلیاک، نه تعیین سن شروع غذای کمکی یا مجوز مصرف محصول. محدودیت عسل زیر یک سال مستقل است. سلیاک تشخیص‌داده‌شده و آلرژی گندم جدا هستند.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:cerelac-wheat-milk",
+    "family:cerelac-wheat-apple-milk",
+    "family:cerelac-wheat-date-milk",
+    "family:trulac-wheat-milk",
+    "family:cerelac-wheat-fruit-milk",
+    "family:cerelac-wheat-honey-milk",
+    "family:cerelac-wheat-banana-milk",
+    "family:cerelac-wheat-date-pieces",
+    "family:cerelac-nutribiscuit",
+    "family:majan-grains-date",
+    "family:majan-wheat-honey-135",
+    "family:majan-wheat-135"
+  ]
+}

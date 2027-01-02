@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/38766683/",
+  "outcomeFa": "موضع کمیته تغذیه ESPGHAN در ۲۰۲۴: شواهد بالینی برای توصیه فرمول‌های تخصصی به منظور درمان کولیک کافی نیست.",
+  "limitsFa": "نام کامفورت اثبات اثر نیست. نتیجه مربوط به کولیک را به یبوست، برگشت شیر یا حساسیت تعمیم ندهید. مرحله محصول و تغذیه با شیر مادر نباید بر این مبنا تغییر کنند.",
+  "certainty": null,
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "base:bebelac-comfort",
+    "family:similac-total-comfort-1-400",
+    "family:similac-total-comfort-2-400",
+    "family:nan-comfort"
+  ]
+}

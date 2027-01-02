@@ -8617,7 +8617,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:aptamil-3",
@@ -9124,7 +9126,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نستله (Nestlé)",
       "storageReview": {
@@ -9565,7 +9569,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "میلوپا / نوتریشیا (Milupa / Nutricia)",
       "storageReview": {
@@ -9883,7 +9889,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "comfort-colic-38766683-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/base:bebelac-comfort",
@@ -10676,7 +10684,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -10766,7 +10776,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -10939,7 +10951,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -11127,7 +11141,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:trulac-wheat-milk",
@@ -12950,7 +12966,10 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "complementary-anaemia-35753314-review-only",
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -13034,7 +13053,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -13129,7 +13150,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -13215,7 +13238,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "complementary-anaemia-35753314-review-only"
+      ],
       "formReportedFa": "پودر غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -13306,7 +13331,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "edition_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "complementary-anaemia-35753314-review-only"
+      ],
       "edition": {
         "key": "family:cerelac-almond-puree",
         "pack": "400 g",
@@ -13406,7 +13433,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "بیسکوئیت کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -26238,7 +26267,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preterm-after-discharge-27958643-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:similac-neosure-400",
@@ -26329,7 +26360,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "comfort-colic-38766683-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:similac-total-comfort-1-400",
@@ -26423,7 +26456,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "comfort-colic-38766683-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "family:similac-total-comfort-2-400",
@@ -26724,7 +26759,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:guigoz-3-400",
@@ -26840,7 +26877,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:biomil-plus-3-400",
@@ -27037,7 +27076,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "پوره غذایی کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -27622,7 +27663,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "فرنی آمادهٔ مصرف",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -47303,7 +47346,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "فرنی",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -47956,7 +48001,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "formReportedFa": "پودر شیر کودکان در حال رشد",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -48199,7 +48246,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preterm-after-discharge-27958643-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:aptamil-pdf-400",
@@ -48628,7 +48677,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "formReportedFa": "پودر شیر کودکان در حال رشد",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -48718,7 +48769,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preterm-inpatient-31314903-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:pre-nan-400",
@@ -48815,7 +48868,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preterm-inpatient-31314903-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:pre-aptamil-400",
@@ -48915,7 +48970,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "preterm-inpatient-31314903-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/family:bebelac-premature-400",
@@ -49253,7 +49310,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:supramil-3-400",
@@ -50000,7 +50059,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "growing-milk-36501090-review-only"
+      ],
       "formReportedFa": "پودر",
       "authorizationHolderReported": "فاسکا بلژیک (Fasska) / تولید قراردادی داخل",
       "storageReview": {
@@ -56850,7 +56911,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "gluten-celiac-38847232-review-only"
+      ],
       "formReportedFa": "غذای غله‌ای کودک",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -58327,7 +58390,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "comfort-colic-38766683-review-only"
+      ],
       "storageReview": {
         "sourceKey": "family:nan-comfort",
         "storageFa": "پیش از بازشدن: طبق صفحه رسمی نستله ایران برای NAN Comfort چهارصد گرمی، جای خشک و خنک تا انقضای چاپ‌شده؛ از گرمای طولانی اجتناب شود؛ تطبیق بسته واقعی لازم است. | پس از بازشدن/آماده‌سازی: درب قوطی بعد از هر مصرف محکم بسته شود؛ جای خشک و خنک. شیر آماده هر وعده فوراً مصرف و باقیمانده دور ریخته شود. | مهلت دورریختن: طبق همان صفحه برای پودر قوطی بازشده تا ۳ هفته و پیش از انقضا؛ نه مهلت نگهداری شیر آماده.",

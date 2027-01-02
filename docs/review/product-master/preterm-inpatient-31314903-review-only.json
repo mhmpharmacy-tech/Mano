@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/31314903/",
+  "outcomeFa": "در نوزادان نارس، تفاوت میانگین سرعت وزن‌گیری در بیمارستان با فرمول غنی‌شده نسبت به استاندارد ۲٫۴۳ گرم بر کیلوگرم در روز بود (فاصله اطمینان ۹۵٪: ۱٫۶۰ تا ۳٫۲۶).",
+  "limitsFa": "این نتیجه درباره زمان بازگشت به وزن تولد، برنامه پس از ترخیص یا غلظت فرمول خاص نیست. تطبیق ترکیب بسته لازم است.",
+  "certainty": "low for in-hospital weight gain",
+  "brandComparisonAllowed": false,
+  "linkedProfileKeys": [
+    "family:pre-nan-400",
+    "family:pre-aptamil-400",
+    "family:bebelac-premature-400"
+  ]
+}
