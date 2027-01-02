@@ -11459,6 +11459,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:tylofen-exir",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:minophen-minoo": {
@@ -11606,6 +11620,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:minophen-minoo",
+        "ingredient": "استامینوفن",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:volotil-kharazmi": {
@@ -11759,6 +11787,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:volotil-kharazmi",
+        "ingredient": "استامینوفن",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:acetaminophen-shafa": {
@@ -11885,6 +11927,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:acetaminophen-shafa",
+        "ingredient": "استامینوفن",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:pediabest-iron": {
@@ -13463,6 +13519,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:acetaminophen-soha",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:acetaminophen-emad": {
@@ -13610,6 +13680,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:acetaminophen-emad",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:acetaminophen-kharazmi-susp": {
@@ -13757,6 +13841,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:sasfen-pharmachemi": {
@@ -13910,6 +14008,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:sasfen-pharmachemi",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:novafen-children-alhavi": {
@@ -14042,6 +14154,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:novafen-children-alhavi",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:acetaminophen-hakim": {
@@ -14168,6 +14294,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:acetaminophen-hakim",
+        "ingredient": "استامینوفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:adwikid-alhavi": {
@@ -14322,6 +14462,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:adwikid-alhavi",
+        "ingredient": "ایبوپروفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d522a3ac-dd43-4faa-b3f8-69313be1c829",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در صورت کاهش دریافت مایعات کودک، پیش از مصرف ایبوپروفن نیاز به مشورت پزشکی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ibukim-hakim": {
@@ -14449,6 +14603,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ibukim-hakim",
+        "ingredient": "ایبوپروفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d522a3ac-dd43-4faa-b3f8-69313be1c829",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در صورت کاهش دریافت مایعات کودک، پیش از مصرف ایبوپروفن نیاز به مشورت پزشکی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ibuprofen-kharazmi": {
@@ -14576,6 +14744,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "ingredient": "ایبوپروفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d522a3ac-dd43-4faa-b3f8-69313be1c829",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در صورت کاهش دریافت مایعات کودک، پیش از مصرف ایبوپروفن نیاز به مشورت پزشکی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ibuprofen-daroupakhsh": {
@@ -14724,6 +14906,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "ingredient": "ایبوپروفن",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d522a3ac-dd43-4faa-b3f8-69313be1c829",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در صورت کاهش دریافت مایعات کودک، پیش از مصرف ایبوپروفن نیاز به مشورت پزشکی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:cetirizine-amin": {
@@ -14878,6 +15074,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:cetirizine-amin",
+        "ingredient": "ستیریزین",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9d8e78ea-af98-4f7c-8db5-044b49582f80&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "احتمال خواب‌آلودگی با ستیریزین را در مشاوره لحاظ کنید.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:cetirizine-daroupakhsh": {
@@ -15012,6 +15222,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:cetirizine-daroupakhsh",
+        "ingredient": "ستیریزین",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9d8e78ea-af98-4f7c-8db5-044b49582f80&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "احتمال خواب‌آلودگی با ستیریزین را در مشاوره لحاظ کنید.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:cetirizine-nixada": {
@@ -15166,6 +15390,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:cetirizine-nixada",
+        "ingredient": "ستیریزین",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9d8e78ea-af98-4f7c-8db5-044b49582f80&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "احتمال خواب‌آلودگی با ستیریزین را در مشاوره لحاظ کنید.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ketotifen-alborz": {
@@ -15982,6 +16220,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxicillin-kowsar",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amoxicillin-farabi": {
@@ -16161,6 +16413,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxicillin-farabi",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amoxicillin-loghman": {
@@ -16341,6 +16607,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxicillin-loghman",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amorax-dana": {
@@ -16520,6 +16800,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amorax-dana",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:afamox-afachemi": {
@@ -16699,6 +16993,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:afamox-afachemi",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amoxil-jaber": {
@@ -16878,6 +17186,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxil-jaber",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:cefixime-tehranchemie": {
@@ -17034,6 +17356,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:cefixime-tehranchemie",
+        "ingredient": "سفیکسیم",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=54db9828-803c-4e82-8202-cee919330786",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون سفیکسیم غلظت‌های متفاوت دارد. حجم نسخه باید با غلظت پس از آماده‌سازی همان بسته تطبیق داده شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:afaxim-afachemi": {
@@ -17204,6 +17540,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:afaxim-afachemi",
+        "ingredient": "سفیکسیم",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=54db9828-803c-4e82-8202-cee919330786",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون سفیکسیم غلظت‌های متفاوت دارد. حجم نسخه باید با غلظت پس از آماده‌سازی همان بسته تطبیق داده شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:loprax-exir": {
@@ -17363,6 +17713,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:loprax-exir",
+        "ingredient": "سفیکسیم",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=54db9828-803c-4e82-8202-cee919330786",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون سفیکسیم غلظت‌های متفاوت دارد. حجم نسخه باید با غلظت پس از آماده‌سازی همان بسته تطبیق داده شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:cefixigen-behestan": {
@@ -17518,6 +17882,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:cefixigen-behestan",
+        "ingredient": "سفیکسیم",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/downloadpdffile.cfm?setId=54db9828-803c-4e82-8202-cee919330786",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون سفیکسیم غلظت‌های متفاوت دارد. حجم نسخه باید با غلظت پس از آماده‌سازی همان بسته تطبیق داده شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:clavicillin-kowsar": {
@@ -17710,6 +18088,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:clavicillin-kowsar",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:clavonate-arad": {
@@ -17889,6 +18281,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:clavonate-arad",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:coamoxiclav-jaber": {
@@ -18081,6 +18487,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:coamoxiclav-jaber",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:zimexir-exir": {
@@ -18262,6 +18682,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:zimexir-exir",
+        "ingredient": "آزیترومایسین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6fb42ed-7dac-4a7b-9964-d367dd47dd5c",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "پیش از مصرف، سابقه طولانی بودن QT و اختلال ریتم بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:azithromycin-toliddaru": {
@@ -18432,6 +18866,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:azithromycin-toliddaru",
+        "ingredient": "آزیترومایسین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6fb42ed-7dac-4a7b-9964-d367dd47dd5c",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "پیش از مصرف، سابقه طولانی بودن QT و اختلال ریتم بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:azithromycin-farabi": {
@@ -18614,6 +19062,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:azithromycin-farabi",
+        "ingredient": "آزیترومایسین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6fb42ed-7dac-4a7b-9964-d367dd47dd5c",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "پیش از مصرف، سابقه طولانی بودن QT و اختلال ریتم بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ondansetron-exir": {
@@ -18768,6 +19230,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ondansetron-exir",
+        "ingredient": "اندانسترون",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e862601-1d8a-455b-8ce5-1a32478b309f",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در سندرم مادرزادی QT طولانی از مصرف پرهیز شود. اختلالات الکترولیتی نیاز به ارزیابی پایش قلبی دارند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ondansetron-asa": {
@@ -18921,6 +19397,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ondansetron-asa",
+        "ingredient": "اندانسترون",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e862601-1d8a-455b-8ce5-1a32478b309f",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در سندرم مادرزادی QT طولانی از مصرف پرهیز شود. اختلالات الکترولیتی نیاز به ارزیابی پایش قلبی دارند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:ondansetron-daroupakhsh": {
@@ -19052,6 +19542,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:ondansetron-daroupakhsh",
+        "ingredient": "اندانسترون",
+        "formFa": "محلول خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7e862601-1d8a-455b-8ce5-1a32478b309f",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در سندرم مادرزادی QT طولانی از مصرف پرهیز شود. اختلالات الکترولیتی نیاز به ارزیابی پایش قلبی دارند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:simethicone-amin": {
@@ -19226,6 +19730,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:simethicone-amin",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dimetin-toliddaru": {
@@ -19387,6 +19905,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dimetin-toliddaru",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dimetimax-shahrdaru": {
@@ -19561,6 +20093,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dicolic-kharazmi": {
@@ -19711,6 +20257,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dicolic-kharazmi",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dicolic-gut-kharazmi": {
@@ -19872,6 +20432,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salinal-sehat": {
@@ -20023,6 +20597,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salinal-sehat",
+        "ingredient": "سایمتیکون",
+        "formFa": "سوسپانسیون قطره خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=966f0506-c2d2-4d3c-bd2d-c5a6b1e0a157",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع قطره سوسپانسیون، تکان دادن پیش از مصرف ذکر شده است. قطره‌چکان و غلظت برند محلی کنترل شوند.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-exir": {
@@ -20140,6 +20728,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-exir",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-shahrdaru": {
@@ -20256,6 +20858,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-shahrdaru",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-yarateb": {
@@ -20373,6 +20989,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-yarateb",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-razak": {
@@ -20511,6 +21141,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-razak",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-asa": {
@@ -20650,6 +21294,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-asa",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-alborz": {
@@ -20776,6 +21434,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-alborz",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:lactulose-ramo": {
@@ -20915,6 +21587,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:lactulose-ramo",
+        "ingredient": "لاکتولوز",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e75c335b-f19e-42e2-a24f-d891a52d3d34",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در برچسب مرجع حاوی گالاکتوز، نیاز به رژیم کم‌گالاکتوز منع مصرف است. ترکیب برند محلی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metronidazole-emad": {
@@ -21059,6 +21745,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metronidazole-emad",
+        "ingredient": "مترونیدازول",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e20c14eb-5361-4a93-ab46-a7bd9aeb9b98&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مترونیدازول می‌تواند اثر وارفارین را افزایش دهد. در مصرف هم‌زمان، پایش INR بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metronidazole-pakdaru": {
@@ -21203,6 +21903,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metronidazole-pakdaru",
+        "ingredient": "مترونیدازول",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e20c14eb-5361-4a93-ab46-a7bd9aeb9b98&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مترونیدازول می‌تواند اثر وارفارین را افزایش دهد. در مصرف هم‌زمان، پایش INR بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metromax-tehranchemie": {
@@ -21347,6 +22061,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metromax-tehranchemie",
+        "ingredient": "مترونیدازول",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e20c14eb-5361-4a93-ab46-a7bd9aeb9b98&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مترونیدازول می‌تواند اثر وارفارین را افزایش دهد. در مصرف هم‌زمان، پایش INR بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metronidazole-alhavi": {
@@ -21491,6 +22219,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metronidazole-alhavi",
+        "ingredient": "مترونیدازول",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=e20c14eb-5361-4a93-ab46-a7bd9aeb9b98&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مترونیدازول می‌تواند اثر وارفارین را افزایش دهد. در مصرف هم‌زمان، پایش INR بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:nystat-jaber": {
@@ -21649,6 +22391,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:nystat-jaber",
+        "ingredient": "نیستاتین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون خوراکی نیستاتین برای درمان عفونت قارچی سیستمیک مناسب نیست.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:nystatin-emad": {
@@ -21808,6 +22564,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:nystatin-emad",
+        "ingredient": "نیستاتین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سوسپانسیون خوراکی نیستاتین برای درمان عفونت قارچی سیستمیک مناسب نیست.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:saline-ani-spray-065": {
@@ -26966,6 +27736,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amorax-dana-125",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amoxicillin-tehranchemie-125": {
@@ -27131,6 +27915,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:coamoxiclav-tehranchemie-125": {
@@ -27324,6 +28122,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:coamoxiclav-tehranchemie-125",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:amoxicillin-loghman-125": {
@@ -27505,6 +28317,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:coamoxiclav-shafa-125": {
@@ -27684,6 +28510,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:coamoxiclav-shafa-125",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:coamoxiclav-afachemi-125": {
@@ -27877,6 +28717,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:coamoxiclav-afachemi-125",
+        "ingredient": "آموکسی‌سیلین و کلاوولانات",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6339bcdb-060f-4558-9f42-6bf7f935e138",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه زردی کلستاتیک یا اختلال کبدی مرتبط با آموکسی‌سیلین و کلاوولانات از موارد منع مصرف این ترکیب است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:faramox-bd-200": {
@@ -28047,6 +28901,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:faramox-bd-200",
+        "ingredient": "آموکسی‌سیلین",
+        "formFa": "پودر تهیه سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=992d7829-34d1-4c88-8a5c-1a92d001d194",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت شدید به آموکسی‌سیلین یا سایر بتالاکتام‌ها از موارد منع مصرف در برچسب مرجع است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -30867,6 +31735,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:fexofenadine-shayegan-120",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:fexofenadine-kharazmi-120": {
@@ -31007,6 +31889,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:fexofenadine-kharazmi-120",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:fexofenadine-amin-120": {
@@ -31147,6 +32043,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:fexofenadine-amin-120",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:kidofast-alhavi-120": {
@@ -31262,6 +32172,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:kidofast-alhavi-120",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:allerband-darudarman-120": {
@@ -31403,6 +32327,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:allerband-darudarman-120",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:allegrax-omid-100": {
@@ -31543,6 +32481,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:allegrax-omid-100",
+        "ingredient": "فکسوفنادین",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=fe864426-c0d6-492a-96be-cd44fd9ca054&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "مصرف هم‌زمان با آب‌میوه یا آنتی‌اسیدهای آلومینیوم یا منیزیم بررسی و از آن پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dezokid-alhavi-120": {
@@ -31675,6 +32627,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dezokid-alhavi-120",
+        "ingredient": "دس لوراتادین",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت به دسلوراتادین، لوراتادین یا اجزای فرآورده بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:desloratadine-asa-60": {
@@ -31829,6 +32795,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:desloratadine-asa-60",
+        "ingredient": "دس لوراتادین",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=41d5e0d4-6188-847b-e063-6294a90a2e2f",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "سابقه حساسیت به دسلوراتادین، لوراتادین یا اجزای فرآورده بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -32167,6 +33147,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "ingredient": "دومپریدون",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents?UNLID=962453821202610362427",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای تهوع و استفراغ در بریتانیا، سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم هر دو لازم‌اند. با بازبینی علمی ارسالی صفحه ۱۳ همخوان است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:domperidone-nona-100": {
@@ -32287,6 +33281,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:domperidone-nona-100",
+        "ingredient": "دومپریدون",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents?UNLID=962453821202610362427",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای تهوع و استفراغ در بریتانیا، سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم هر دو لازم‌اند. با بازبینی علمی ارسالی صفحه ۱۳ همخوان است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:motilomid-omid-100": {
@@ -32432,6 +33440,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:motilomid-omid-100",
+        "ingredient": "دومپریدون",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents?UNLID=962453821202610362427",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای تهوع و استفراغ در بریتانیا، سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم هر دو لازم‌اند. با بازبینی علمی ارسالی صفحه ۱۳ همخوان است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:domperidone-ofogh-200": {
@@ -32573,6 +33595,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:domperidone-ofogh-200",
+        "ingredient": "دومپریدون",
+        "formFa": "سوسپانسیون خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/domperidone-for-nausea-and-vomiting-lack-of-efficacy-in-children-reminder-of-contraindications-in-adults-and-adolescents?UNLID=962453821202610362427",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای تهوع و استفراغ در بریتانیا، سن حداقل ۱۲ سال و وزن حداقل ۳۵ کیلوگرم هر دو لازم‌اند. با بازبینی علمی ارسالی صفحه ۱۳ همخوان است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -32737,6 +33773,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metoclopramide-amin-15": {
@@ -32903,6 +33953,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metoclopramide-amin-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metoclopramide-behsa-15": {
@@ -33069,6 +34133,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metoclopramide-behsa-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:metoclopramide-hakim-15": {
@@ -33216,6 +34294,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:metoclopramide-hakim-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:plamid-gut-kharazmi-15": {
@@ -33367,6 +34459,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:plazilin-zahravi-15": {
@@ -33514,6 +34620,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:plazilin-zahravi-15",
+        "ingredient": "متوکلوپرامید",
+        "formFa": "قطره خوراکی",
+        "source": "https://www.gov.uk/drug-safety-update/metoclopramide-risk-of-neurological-adverse-effects?UNLID=1071332682026927194451",
+        "jurisdiction": "UK MHRA",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در بریتانیا زیر یک سال منع مصرف دارد. در سنین ۱ تا ۱۸ سال فقط خط دوم برای پیشگیری از تهوع و استفراغ تأخیری شیمی‌درمانی یا درمان تهوع و استفراغ ایجادشده پس از عمل، حداکثر پنج روز. مسیر مجاز هر کاربرد جداگانه بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salbutamol-kharazmi-120": {
@@ -33667,6 +34787,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salbutamol-kharazmi-120",
+        "ingredient": "سالبوتامول",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=378461f2-7271-44a3-9da3-b39970b65d3a",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای شکل شربت، عوارض قلبی‌عروقی از جمله تغییر ضربان قلب بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salbudic-caspian-120": {
@@ -33832,6 +34966,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salbudic-caspian-120",
+        "ingredient": "سالبوتامول",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=378461f2-7271-44a3-9da3-b39970b65d3a",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای شکل شربت، عوارض قلبی‌عروقی از جمله تغییر ضربان قلب بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salbutamol-emad-120": {
@@ -33985,6 +35133,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salbutamol-emad-120",
+        "ingredient": "سالبوتامول",
+        "formFa": "شربت خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=378461f2-7271-44a3-9da3-b39970b65d3a",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "برای شکل شربت، عوارض قلبی‌عروقی از جمله تغییر ضربان قلب بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:bromhexine-kharazmi-60": {
@@ -35415,6 +36577,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:stadin-g-raha-200",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:tidiflu-toliddaru-120": {
@@ -35545,6 +36721,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:tidiflu-toliddaru-120",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salbutamol-jaber-mdi-200": {
@@ -35673,6 +36863,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salbutamol-jaber-mdi-200",
+        "ingredient": "سالبوتامول",
+        "formFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "تشدید ناگهانی برونکواسپاسم پس از استنشاق نیازمند قطع فرآورده و ارزیابی فوری است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:asmasol-arang-mdi-200": {
@@ -35812,6 +37016,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:asmasol-arang-mdi-200",
+        "ingredient": "سالبوتامول",
+        "formFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "تشدید ناگهانی برونکواسپاسم پس از استنشاق نیازمند قطع فرآورده و ارزیابی فوری است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:starix-pars-mdi-200": {
@@ -35940,6 +37158,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:starix-pars-mdi-200",
+        "ingredient": "سالبوتامول",
+        "formFa": "اسپری استنشاقی با دوز اندازه‌گیری‌شده",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7c6ae06-b1a8-4bf1-934d-439572e19931",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "تشدید ناگهانی برونکواسپاسم پس از استنشاق نیازمند قطع فرآورده و ارزیابی فوری است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:salbutamol-ghazi-neb-2p5": {
@@ -36088,6 +37320,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:salbutamol-ghazi-neb-2p5",
+        "ingredient": "سالبوتامول",
+        "formFa": "محلول استنشاقی نبولایزر",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4c532be-1f41-60d3-e053-2995a90a98be",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "تشدید ناگهانی برونکواسپاسم پس از استنشاق نیازمند قطع فرآورده و ارزیابی فوری است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:astalin-rayan-neb-2p5": {
@@ -36220,6 +37466,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:astalin-rayan-neb-2p5",
+        "ingredient": "سالبوتامول",
+        "formFa": "محلول استنشاقی نبولایزر",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d4c532be-1f41-60d3-e053-2995a90a98be",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "تشدید ناگهانی برونکواسپاسم پس از استنشاق نیازمند قطع فرآورده و ارزیابی فوری است.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:pulmicort-cobel-neb-05": {
@@ -36704,6 +37964,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:stadin-dc-raha-200",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:stadin-d-raha-200": {
@@ -36837,6 +38111,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:stadin-d-raha-200",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:dextacold-c-amin-60": {
@@ -36974,6 +38262,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:dextacold-c-amin-60",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:stadex-raha-200": {
@@ -37198,6 +38500,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:fourcold-tidi-120",
+        "ingredient": "استامینوفن",
+        "formFa": "شربت خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=851228ea-eaf3-452b-a9ce-8cd244a0eaf3",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "هم‌پوشانی استامینوفن با سایر محصولات، به‌ویژه ترکیبات سرماخوردگی، از نظر خطر آسیب کبدی بررسی شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:loterix-kimazi-4-gran": {
@@ -43645,6 +44961,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:mebendazole-mehr-100",
+        "ingredient": "مبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "از مصرف هم‌زمان مبندازول و مترونیدازول به علت خطر واکنش‌های شدید پوستی پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:mebendazole-rouz-100": {
@@ -43748,6 +45078,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:mebendazole-rouz-100",
+        "ingredient": "مبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "از مصرف هم‌زمان مبندازول و مترونیدازول به علت خطر واکنش‌های شدید پوستی پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:mebendazole-modava-100": {
@@ -43851,6 +45195,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:mebendazole-modava-100",
+        "ingredient": "مبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "از مصرف هم‌زمان مبندازول و مترونیدازول به علت خطر واکنش‌های شدید پوستی پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:mebendazole-nikan-100": {
@@ -43975,6 +45333,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:mebendazole-nikan-100",
+        "ingredient": "مبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a8c46363-f739-4f6e-bca8-1ce5e8d3f78d",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "از مصرف هم‌زمان مبندازول و مترونیدازول به علت خطر واکنش‌های شدید پوستی پرهیز شود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:albendazole-cipla-400": {
@@ -44079,6 +45451,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:albendazole-cipla-400",
+        "ingredient": "آلبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9ac95554-94c9-1f38-8f49-ec11979e4ba4&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در دوره‌های سیستمیک ۲۸ روزه، شمارش سلول‌های خون در شروع دوره و هر دو هفته بررسی شود. این برنامه به رژیم تک‌دوز تعمیم داده نشود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:alenda-sina-400": {
@@ -44183,6 +45569,20 @@
         "approvalGranted": false,
         "doseCalculationAllowed": false,
         "limitsFa": "شماره صفحه از ابتدای PDF است. اشاره به ماده ممکن است در فهرست، هشدار یا بحث داروی ترکیبی باشد. برند، شکل، سن و دوز باید جداگانه بررسی شوند."
+      },
+      "officialSafetyReview": {
+        "sourceKey": "family:alenda-sina-400",
+        "ingredient": "آلبندازول",
+        "formFa": "قرص جویدنی خوراکی",
+        "source": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=9ac95554-94c9-1f38-8f49-ec11979e4ba4&type=display",
+        "jurisdiction": "US DailyMed",
+        "reviewedOn": "2027-01-02",
+        "noteFa": "در دوره‌های سیستمیک ۲۸ روزه، شمارش سلول‌های خون در شروع دوره و هر دو هفته بررسی شود. این برنامه به رژیم تک‌دوز تعمیم داده نشود.",
+        "scope": "selected_safety_point_only",
+        "iranLabelVerified": false,
+        "approvalGranted": false,
+        "doseCalculationAllowed": false,
+        "audience": "pharmacist_review_only"
       }
     },
     "family:kingazole-rayan-400": {
