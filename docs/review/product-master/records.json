@@ -5631,6 +5631,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/5acdb06c-80bf-48eb-841d-8d6cf6572f95.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tylofen-exir",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:minophen-minoo": {
@@ -5687,6 +5699,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/e641935d-15e3-4108-bea9-91dce8c43f94.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:minophen-minoo",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:volotil-kharazmi": {
@@ -5749,6 +5773,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/a9536fe7-a8d1-4734-90a8-7e4af97b3578.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:volotil-kharazmi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:acetaminophen-shafa": {
@@ -5784,7 +5820,19 @@
         "reportedCompositionFa": "استامینوفن"
       },
       "formReportedFa": "محلول خوراکی",
-      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا"
+      "authorizationHolderReported": "لابراتوار داروسازی و بهداشتی شفا",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-shafa",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
+      }
     },
     "family:pediabest-iron": {
       "group": "supplement",
@@ -6697,6 +6745,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/3c753620-11e0-49b2-bc8e-741c15368b49.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-soha",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:acetaminophen-emad": {
@@ -6753,6 +6813,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/4a76a247-fd18-4e24-b8f2-11d15c42d77a.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-emad",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:acetaminophen-kharazmi-susp": {
@@ -6809,6 +6881,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://kharazmipharm.com/folder/pdf//leaflet_velotyl_120_suspansion.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-kharazmi-susp",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:sasfen-pharmachemi": {
@@ -6871,6 +6955,18 @@
         "comparisonGroupFa": "analgesic | مسکن و تب‌بر غیر NSAID",
         "reportedCompositionFa": "استامینوفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/bc910306-ff66-4ac3-ac1c-1b262e9e5242.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:sasfen-pharmachemi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
       }
     },
     "family:novafen-children-alhavi": {
@@ -6912,7 +7008,19 @@
         "reportedCompositionFa": "استامینوفن"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "الحاوی"
+      "authorizationHolderReported": "الحاوی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:novafen-children-alhavi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
+      }
     },
     "family:acetaminophen-hakim": {
       "group": "medicine",
@@ -6947,7 +7055,19 @@
         "reportedCompositionFa": "استامینوفن"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "دارو سازی حکیم"
+      "authorizationHolderReported": "دارو سازی حکیم",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:acetaminophen-hakim",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ تطبیق سن و اندیکاسیون با برچسب ایران لازم است."
+      }
     },
     "family:adwikid-alhavi": {
       "group": "medicine",
@@ -7009,6 +7129,18 @@
         "comparisonGroupFa": "analgesic | NSAID؛ مسکن و تب‌بر",
         "reportedCompositionFa": "ایبوپروفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/34b487a3-93cd-47cc-9192-ac23e442e7ae.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:adwikid-alhavi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
       }
     },
     "family:ibukim-hakim": {
@@ -7044,7 +7176,19 @@
         "reportedCompositionFa": "ایبوپروفن"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "دارو سازی حکیم"
+      "authorizationHolderReported": "دارو سازی حکیم",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibukim-hakim",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      }
     },
     "family:ibuprofen-kharazmi": {
       "group": "medicine",
@@ -7079,7 +7223,19 @@
         "reportedCompositionFa": "ایبوپروفن"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      }
     },
     "family:ibuprofen-daroupakhsh": {
       "group": "medicine",
@@ -7135,6 +7291,18 @@
         "comparisonGroupFa": "analgesic | NSAID؛ مسکن و تب‌بر",
         "reportedCompositionFa": "ایبوپروفن",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/ffcf0ab1-deb6-4f46-ae8c-7bfcffd8298c.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین موقت درد و تب"
+        ],
+        "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
       }
     },
     "family:cetirizine-amin": {
@@ -7723,6 +7891,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://cosarpharm.com/wp-content/uploads/2025/05/AW.LIF_.IRAM_.00-qr-code-1404-02-17.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-kowsar",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:amoxicillin-farabi": {
@@ -7788,6 +7968,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://farabipharma.ir/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-farabi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:amoxicillin-loghman": {
@@ -7854,6 +8046,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%DB%8C%D9%84%DB%8C%D9%86-%D8%AC%D8%B9%D8%A8%D9%87.png"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-loghman",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:amorax-dana": {
@@ -7919,6 +8123,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/2cf71895-8ceb-452f-a552-4f13920e9fa4.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amorax-dana",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند. بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد."
       }
     },
     "family:afamox-afachemi": {
@@ -7984,6 +8200,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://afachemi.com/products/afamox-suspension/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afamox-afachemi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:amoxil-jaber": {
@@ -8049,6 +8277,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/sus/%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C%20%D8%B3%DB%8C%D9%84%DB%8C%D9%86.png"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxil-jaber",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:cefixime-tehranchemie": {
@@ -8893,6 +9133,18 @@
         "comparisonGroupFa": "gastrointestinal | ضدنفخ",
         "reportedCompositionFa": "سایمتیکون",
         "referenceLead": "https://pillix.ir/medicine/med-tlmr"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:simethicone-amin",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
       }
     },
     "family:dimetin-toliddaru": {
@@ -8946,6 +9198,18 @@
         "comparisonGroupFa": "gastrointestinal | ضدنفخ",
         "reportedCompositionFa": "سایمتیکون",
         "referenceLead": "https://pillix.ir/medicine/med-fve8"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dimetin-toliddaru",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
       }
     },
     "family:dimetimax-shahrdaru": {
@@ -9012,6 +9276,18 @@
         "comparisonGroupFa": "gastrointestinal | ضدنفخ",
         "reportedCompositionFa": "سایمتیکون",
         "referenceLead": "https://pillix.ir/medicine/med-b8c6"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
       }
     },
     "family:dicolic-kharazmi": {
@@ -9055,7 +9331,19 @@
         "strengthBasis": "per_mL",
         "reportedStrength": "40 mg/mL"
       },
-      "authorizationHolderReported": "داروسازی خوارزمی"
+      "authorizationHolderReported": "داروسازی خوارزمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dicolic-kharazmi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      }
     },
     "family:dicolic-gut-kharazmi": {
       "group": "medicine",
@@ -9108,6 +9396,18 @@
         "comparisonGroupFa": "gastrointestinal | ضدنفخ",
         "reportedCompositionFa": "سایمتیکون",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/leaflet_DicolicGut_30ml_V03.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
       }
     },
     "family:salinal-sehat": {
@@ -9151,7 +9451,19 @@
         "strengthBasis": "per_mL",
         "reportedStrength": "40 mg/mL"
       },
-      "authorizationHolderReported": "صحت دارو پارس"
+      "authorizationHolderReported": "صحت دارو پارس",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salinal-sehat",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم گاز"
+        ],
+        "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      }
     },
     "family:lactulose-exir": {
       "group": "medicine",
@@ -9736,6 +10048,18 @@
         "comparisonGroupFa": "oral_antifungal | ضدقارچ پلی ان",
         "reportedCompositionFa": "نیستاتین",
         "referenceLead": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5212/ModuleViewer/view/15504/112"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nystat-jaber",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کاندیدیاز حفره دهان (مرجع خارجی)"
+        ],
+        "contextFa": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی. برچسب سوسپانسیون خوراکی آمریکا درمان کاندیدیاز حفره دهان را ذکر می‌کند؛ برای قارچ سیستمیک مناسب نیست. این برچسب دستور بازسازی پودر ایرانی محسوب نمی‌شود."
       }
     },
     "family:nystatin-emad": {
@@ -9802,6 +10126,18 @@
         "comparisonGroupFa": "oral_antifungal | ضدقارچ پلی ان",
         "reportedCompositionFa": "نیستاتین",
         "referenceLead": "https://www.daroosazi.com/drug-brands/nystatin-emad-100000u-ml-12ml-for-susp/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:nystatin-emad",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "کاندیدیاز حفره دهان (مرجع خارجی)"
+        ],
+        "contextFa": "کاندیدیاز؛ مرجع سوسپانسیون آماده خوراکی نه دستور بازسازی پودر ایرانی. برچسب سوسپانسیون خوراکی آمریکا درمان کاندیدیاز حفره دهان را ذکر می‌کند؛ برای قارچ سیستمیک مناسب نیست. این برچسب دستور بازسازی پودر ایرانی محسوب نمی‌شود."
       }
     },
     "family:saline-ani-spray-065": {
@@ -9858,6 +10194,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-2nti"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-ani-spray-065",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:saline-ramo-drop-065": {
@@ -9902,6 +10250,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-um0a"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-ramo-drop-065",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:normonix-jaber": {
@@ -9959,6 +10319,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pharmindo.com/wp-content/uploads/2024/10/noromix-spray.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:normonix-jaber",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:soloride-kharazmi": {
@@ -10016,6 +10388,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-wnti"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:soloride-kharazmi",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:rhinop-drop-065": {
@@ -10072,6 +10456,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-ewgn"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:rhinop-drop-065",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:saline-ani-spray-09": {
@@ -10129,6 +10525,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-hyjd"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-ani-spray-09",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:rhinop-spray-09": {
@@ -10187,6 +10595,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:rhinop-spray-09",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:db-saline-spray": {
@@ -10245,6 +10665,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/22/%D8%B3%D8%AF%DB%8C%D9%85%20%DA%A9%D9%84%D8%B1%D8%A7%DB%8C%D8%AF"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:db-saline-spray",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:saline-toliddaru-drop": {
@@ -10290,6 +10722,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-50m8"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-toliddaru-drop",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:saline-amin-drop": {
@@ -10356,6 +10800,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-3kqr"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:saline-amin-drop",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:rinosaltin-sina": {
@@ -10413,6 +10869,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://pillix.ir/medicine/med-7xlz"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:rinosaltin-sina",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:rhinop-spray-065": {
@@ -10471,6 +10939,18 @@
         "comparisonGroupFa": "nasal | سالین بینی",
         "reportedCompositionFa": "سدیم کلراید",
         "referenceLead": "https://iranavandfarpharma.com/wp%2Dcontent/uploads/file/Rhnop%30%2E%39%2Epdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:rhinop-spray-065",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "پاکسازی و مرطوب کردن بینی"
+        ],
+        "contextFa": "پاکسازی و مرطوب کردن بینی؛ غلظت و تونیسیتی باید بررسی شود."
       }
     },
     "family:pediabest-appetite": {
@@ -12716,6 +13196,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/dc380988-073f-425e-8694-a8b29ec11c66.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amorax-dana-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند. بروشور اولیهٔ همین قدرت و بسته در منابع بررسی‌شده به دست نیامد."
       }
     },
     "family:amoxicillin-tehranchemie-125": {
@@ -12769,7 +13261,19 @@
         "strengthBasis": "per_5_mL_after_reconstitution",
         "reportedStrength": "125 mg/5 mL"
       },
-      "authorizationHolderReported": "داروسازی تهران شیمی"
+      "authorizationHolderReported": "داروسازی تهران شیمی",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-tehranchemie-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
+      }
     },
     "family:coamoxiclav-tehranchemie-125": {
       "group": "medicine",
@@ -12908,6 +13412,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://www.loghmanpharma.com/wp-content/uploads/2024/06/%D8%A8%D8%A7%D8%B2%D8%B3%D8%A7%D8%B2%DB%8C-%D8%A2%D9%85%D9%88%DA%A9%D8%B3%DB%8C-%D8%B3%D9%88%D8%B3%D9%BE%D8%A7%D9%86%D8%B3.png"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:amoxicillin-loghman-125",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:coamoxiclav-shafa-125": {
@@ -13094,6 +13610,18 @@
         "comparisonGroupFa": "antibiotic | آنتی‌بیوتیک آمینوپنی‌سیلین",
         "reportedCompositionFa": "آموکسی‌سیلین",
         "referenceLead": "https://pillix.ir/medicine/med-98oj"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:faramox-bd-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی حساس؛ انتخاب درمان بر پایه محل عفونت و حساسیت میکروبی، نه صرفاً تب یا سرماخوردگی. در اوتیت میانی حاد تأییدشده، در صورت نیاز به آنتی‌بیوتیک و نبود مصرف آموکسی‌سیلین در ۳۰ روز اخیر، کونژکتیویت چرکی یا سابقه اوتیت عودکننده بدون پاسخ به آموکسی‌سیلین، آموکسی‌سیلین انتخاب اولیه معمول است؛ برخی موارد خفیف با نظر پزشک قابل مشاهده و پیگیری هستند."
       }
     },
     "family:vivakids-ferosis-drops-30": {
@@ -14849,6 +15377,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "لوراتادین",
         "referenceLead": "https://pillix.ir/medicine/med-kjdm"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loratadine-tehranchemie-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم رینیت آلرژیک"
+        ],
+        "contextFa": "تسکین علائم رینیت آلرژیک؛ سن و موارد مصرف بسته نیازمند تطبیق است."
       }
     },
     "family:loratadine-nixada-60": {
@@ -14912,6 +15452,18 @@
         "comparisonGroupFa": "antihistamine | آنتی‌هیستامین H1 نسل دوم",
         "reportedCompositionFa": "لوراتادین",
         "referenceLead": "https://pillix.ir/medicine/med-36h8"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loratadine-nixada-60",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "تسکین علائم رینیت آلرژیک"
+        ],
+        "contextFa": "تسکین علائم رینیت آلرژیک؛ سن و موارد مصرف بسته نیازمند تطبیق است."
       }
     },
     "family:domperidone-sinapishgam-120": {
@@ -16527,6 +17079,18 @@
         "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر گیرنده بتا۲ (SABA)",
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
         "referenceLead": "https://www.jaber-pharma.com/fa-IR/DouranPortal/5205/ModuleViewer/view/15472/8"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-jaber-mdi-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رفع برونکواسپاسم"
+        ],
+        "contextFa": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست."
       }
     },
     "family:asmasol-arang-mdi-200": {
@@ -16582,6 +17146,18 @@
         "comparisonGroupFa": "respiratory | آگونیست کوتاه‌اثر گیرنده بتا۲ (SABA)",
         "reportedCompositionFa": "سالبوتامول (به صورت سولفات)",
         "referenceLead": "https://zibalife.ir/drug-search/app/img/2d848a95-7bbf-4d50-b36d-e9d9eef36c75.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:asmasol-arang-mdi-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رفع برونکواسپاسم"
+        ],
+        "contextFa": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست."
       }
     },
     "family:starix-pars-mdi-200": {
@@ -16625,7 +17201,19 @@
         "strengthBasis": "per_metered_dose",
         "reportedStrength": "100 µg/dose"
       },
-      "authorizationHolderReported": "دارو درمان سلامت پارس"
+      "authorizationHolderReported": "دارو درمان سلامت پارس",
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:starix-pars-mdi-200",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رفع برونکواسپاسم"
+        ],
+        "contextFa": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست."
+      }
     },
     "family:salbutamol-ghazi-neb-2p5": {
       "group": "medicine",
@@ -17702,6 +18290,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "مومتازون فوروآت",
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/momenix.jpg"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:momenix-jaber-nasal-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک"
+        ],
+        "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
       }
     },
     "family:mometomax-nasal-20": {
@@ -17772,6 +18372,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "مومتازون فوروآت",
         "referenceLead": "https://donyayebehdasht.com/fa/Product/item/%D9%85%D8%AD%D8%B5%D9%88%D9%84%D8%A7%D8%AA/%D8%AF%D8%A7%D8%B1%D9%88%D9%87%D8%A7/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C%20%D8%A8%DB%8C%D9%86%DB%8C/92/%D9%85%D9%88%D9%85%D8%AA%D8%A7%D8%B2%D9%88%D9%86"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mometomax-nasal-20",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک"
+        ],
+        "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
       }
     },
     "family:megacort-nasal-15": {
@@ -17829,6 +18441,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "مومتازون فوروآت",
         "referenceLead": "https://pillix.ir/medicine/med-ipvh"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:megacort-nasal-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک"
+        ],
+        "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
       }
     },
     "family:ravizone-raha-nasal-20": {
@@ -17899,6 +18523,18 @@
         "comparisonGroupFa": "nasal | کورتیکواستروئید داخل بینی",
         "reportedCompositionFa": "مومتازون فوروآت",
         "referenceLead": "https://rahapharm.com/CAT/RAVISON.pdf"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ravizone-raha-nasal-20",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک"
+        ],
+        "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
       }
     },
     "family:restanex-sina-nasal-20": {
@@ -17945,6 +18581,18 @@
         "manufacturer": "لابراتوارهای سینا دارو",
         "manufacturingCountry": "ایران",
         "packCount": "1 BOTTLE, اسپری در 1 جعبه"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:restanex-sina-nasal-20",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "رینیت آلرژیک"
+        ],
+        "contextFa": "رینیت آلرژیک؛ حداقل سن وابسته به مجوز و اندیکاسیون."
       }
     },
     "family:fluticomax-nasal-200": {
@@ -19263,6 +19911,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://pillix.ir/medicine/med-e6fp"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hydrocortisone-irandarou-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:hydrocortisone-toliddaru-cream-15": {
@@ -19326,6 +19986,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://pillix.ir/medicine/med-nucc"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hydrocortisone-toliddaru-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:dermid-pouber-cream-15": {
@@ -19377,6 +20049,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://pillix.ir/medicine/med-kr8z"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dermid-pouber-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:hydrocortisone-jaber-oint-15": {
@@ -19443,6 +20127,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://www.jaber-pharma.com/_douranportal/images/products/boroshor/ointments/%D9%87%DB%8C%D8%AF%D8%B1%D9%88%DA%A9%D9%88%D8%B1%D8%AA%DB%8C%D8%B2%D9%88%D9%86.png"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hydrocortisone-jaber-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:hydrocortisone-irandarou-oint-15": {
@@ -19508,6 +20204,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://pillix.ir/medicine/med-7kog"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hydrocortisone-irandarou-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:hydrocortisone-kharazmi-oint-15": {
@@ -19561,6 +20269,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "هیدروکورتیزون استات",
         "referenceLead": "https://pillix.ir/medicine/med-a7w2"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:hydrocortisone-kharazmi-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:betamethasone-aburaihan-cream-15": {
@@ -19612,6 +20332,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "بتامتازون والرات",
         "referenceLead": "https://pillix.ir/medicine/med-ovcd"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:betamethasone-aburaihan-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:betazone-caspian-oint-15": {
@@ -19663,6 +20395,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "بتامتازون والرات",
         "referenceLead": "https://pillix.ir/medicine/med-6b6o"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:betazone-caspian-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:betamethasone-behsa-oint-15": {
@@ -19726,6 +20470,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "بتامتازون والرات",
         "referenceLead": "https://pillix.ir/medicine/med-yy4s"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:betamethasone-behsa-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:betamethasone-behsa-cream-15": {
@@ -19777,6 +20533,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "بتامتازون والرات",
         "referenceLead": "https://pillix.ir/medicine/med-f760"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:betamethasone-behsa-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:mometasone-irandarou-cream-15": {
@@ -19828,6 +20596,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "مومتازون فوروآت",
         "referenceLead": "https://pillix.ir/medicine/med-gnlr"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mometasone-irandarou-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:triamcinolone-irandarou-oint-15": {
@@ -19891,6 +20671,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "تریامسینولون استوناید",
         "referenceLead": "https://pillix.ir/medicine/med-hsfq"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:triamcinolone-irandarou-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:trimizan-behvazan-oint-15": {
@@ -19954,6 +20746,18 @@
         "comparisonGroupFa": "dermatologic | کورتیکواستروئید موضعی",
         "reportedCompositionFa": "تریامسینولون استوناید",
         "referenceLead": "https://pillix.ir/medicine/med-3ilw"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:trimizan-behvazan-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتوز پاسخ دهنده به استروئید"
+        ],
+        "contextFa": "درماتوز پاسخ دهنده به استروئید؛ قدرت و حداقل سن وابسته به غلظت و شکل و مجوز."
       }
     },
     "family:clotrimazole-tehranchemie-cream-15": {
@@ -20011,6 +20815,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کلوتریمازول",
         "referenceLead": "https://pillix.ir/medicine/med-8s95"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clotrimazole-tehranchemie-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:clotrimazole-parsdaru-cream-15": {
@@ -20068,6 +20884,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کلوتریمازول",
         "referenceLead": "https://pillix.ir/medicine/med-p6jp"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clotrimazole-parsdaru-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:clotrimazole-pakdaru-sol-20": {
@@ -20125,6 +20953,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کلوتریمازول",
         "referenceLead": "https://pillix.ir/medicine/med-do9i"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clotrimazole-pakdaru-sol-20",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:clotrimazole-hydrocortisone-tolid-15": {
@@ -20285,6 +21125,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کتوکونازول",
         "referenceLead": "https://pillix.ir/medicine/med-m6ck"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoconazole-daroupakhsh-cream-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:ketoconazole-behvazan-shampoo-100": {
@@ -20342,6 +21194,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کتوکونازول",
         "referenceLead": "https://behvazan.com/product/ketozanol-2-shampoo/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoconazole-behvazan-shampoo-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:ketoconazole-daroupakhsh-lotion-20": {
@@ -20387,6 +21251,18 @@
         "comparisonGroupFa": "dermatologic | ضدقارچ آزولی موضعی",
         "reportedCompositionFa": "کتوکونازول",
         "referenceLead": "https://pillix.ir/medicine/med-3u5i"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketoconazole-daroupakhsh-lotion-20",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت قارچی حساس"
+        ],
+        "contextFa": "عفونت قارچی حساس؛ تشخیص و محل و شکل دارویی تعیین کننده است."
       }
     },
     "family:afirocin-oint-15": {
@@ -20444,6 +21320,18 @@
         "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
         "reportedCompositionFa": "موپیروسین",
         "referenceLead": "https://iranavandfar.com/wp-content/uploads/2020/12/Afirocin-2-Mupirocin.png"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afirocin-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی موضعی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
       }
     },
     "family:mupirocin-daroupakhsh-oint-15": {
@@ -20501,6 +21389,18 @@
         "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
         "reportedCompositionFa": "موپیروسین",
         "referenceLead": "https://pillix.ir/medicine/med-feii"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mupirocin-daroupakhsh-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی موضعی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
       }
     },
     "family:mupirocin-najo-oint-15": {
@@ -20558,6 +21458,18 @@
         "comparisonGroupFa": "dermatologic | آنتی بیوتیک موضعی",
         "reportedCompositionFa": "موپیروسین",
         "referenceLead": "https://pillix.ir/medicine/med-0jqs"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mupirocin-najo-oint-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت باکتریایی موضعی حساس"
+        ],
+        "contextFa": "عفونت باکتریایی موضعی حساس؛ مصرف غیرضروری خطر مقاومت دارد. در زردزخم موضعی و عفونت ثانویه اگزما معیار انتخاب یکسان نیست؛ NICE در اگزمای دارای عفونت ثانویه بدون بدحالی سیستمیک مصرف روتین آنتی‌بیوتیک موضعی یا خوراکی را توصیه نمی‌کند."
       }
     },
     "family:zinc-irandarou-oint-30": {
@@ -20603,6 +21515,18 @@
         "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
         "reportedCompositionFa": "زینک اکساید",
         "referenceLead": "https://pillix.ir/medicine/med-ogmm"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zinc-irandarou-oint-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "محافظت پوست در برابر رطوبت و تحریک پوشک"
+        ],
+        "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
       }
     },
     "family:zinc-sobhan-oint-30": {
@@ -20660,6 +21584,18 @@
         "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
         "reportedCompositionFa": "زینک اکساید",
         "referenceLead": "https://pillix.ir/medicine/med-yuy9"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zinc-sobhan-oint-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "محافظت پوست در برابر رطوبت و تحریک پوشک"
+        ],
+        "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
       }
     },
     "family:behzinc-behvazan-oint-30": {
@@ -20717,6 +21653,18 @@
         "comparisonGroupFa": "dermatologic | محافظ سد پوستی",
         "reportedCompositionFa": "زینک اکساید",
         "referenceLead": "https://pillix.ir/medicine/med-rll8"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:behzinc-behvazan-oint-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "محافظت پوست در برابر رطوبت و تحریک پوشک"
+        ],
+        "contextFa": "محافظت پوست در برابر رطوبت و تحریک پوشک."
       }
     },
     "family:exidel-aburaihan-cream-30": {
@@ -20776,6 +21724,18 @@
         "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
         "reportedCompositionFa": "پیمکرولیموس",
         "referenceLead": "https://www.aburaihan.com/product/eczidel/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:exidel-aburaihan-cream-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتیت آتوپیک"
+        ],
+        "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
       }
     },
     "family:pimoderm-tehranchemie-cream-15": {
@@ -20842,6 +21802,18 @@
         "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
         "reportedCompositionFa": "پیمکرولیموس",
         "referenceLead": "https://pillix.ir/medicine/med-qjty"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-15",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتیت آتوپیک"
+        ],
+        "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
       }
     },
     "family:pimoderm-tehranchemie-cream-30": {
@@ -20908,6 +21880,18 @@
         "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
         "reportedCompositionFa": "پیمکرولیموس",
         "referenceLead": "https://pillix.ir/medicine/med-d6t1"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pimoderm-tehranchemie-cream-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتیت آتوپیک"
+        ],
+        "contextFa": "درماتیت آتوپیک؛ سن و مجوز بررسی شود. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
       }
     },
     "family:tacril-tehranchemie-003-30": {
@@ -20969,6 +21953,18 @@
         "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
         "reportedCompositionFa": "تاکرولیموس",
         "referenceLead": "https://pillix.ir/medicine/med-ewau"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tacril-tehranchemie-003-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتیت آتوپیک"
+        ],
+        "contextFa": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
       }
     },
     "family:tacril-tehranchemie-01-30": {
@@ -21030,6 +22026,18 @@
         "comparisonGroupFa": "dermatologic | مهارکننده کلسینورین",
         "reportedCompositionFa": "تاکرولیموس",
         "referenceLead": "https://pillix.ir/medicine/med-cnyj"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tacril-tehranchemie-01-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درماتیت آتوپیک"
+        ],
+        "contextFa": "درماتیت آتوپیک؛ غلظت و سن تعیین کننده است. گزینه حفظ‌کننده از مصرف استروئید در موارد منتخب اگزما، به‌ویژه نواحی حساس مانند صورت و پلک با نظر پزشک؛ نه درمان خط اول روتین. محدودیت سن، قدرت و اندیکاسیون برچسب اختصاصی حفظ شود."
       }
     },
     "family:mebendazole-mehr-100": {
@@ -21092,6 +22100,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "مبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-s1qd"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-mehr-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
       }
     },
     "family:mebendazole-rouz-100": {
@@ -21133,6 +22153,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "مبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-h2si"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-rouz-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
       }
     },
     "family:mebendazole-modava-100": {
@@ -21174,6 +22206,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "مبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-18nx"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-modava-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
       }
     },
     "family:mebendazole-nikan-100": {
@@ -21236,6 +22280,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "مبندازول",
         "referenceLead": "https://www.mofidpharma.com/ProductDetail/10"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-nikan-100",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
       }
     },
     "family:albendazole-cipla-400": {
@@ -21277,6 +22333,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "آلبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-vc0m"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:albendazole-cipla-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
       }
     },
     "family:alenda-sina-400": {
@@ -21318,6 +22386,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "آلبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-giof"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:alenda-sina-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
       }
     },
     "family:kingazole-rayan-400": {
@@ -21359,6 +22439,18 @@
         "comparisonGroupFa": "antiparasitic | ضدانگل بنزیمیدازولی",
         "reportedCompositionFa": "آلبندازول",
         "referenceLead": "https://pillix.ir/medicine/med-r30p"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kingazole-rayan-400",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت انگلی وابسته به گونه"
+        ],
+        "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
       }
     },
     "family:cloviraz-razan-120": {
@@ -21422,6 +22514,18 @@
         "comparisonGroupFa": "antiviral | آنالوگ نوکلئوزیدی ضدویروس",
         "reportedCompositionFa": "آسیکلوویر",
         "referenceLead": "https://razanpharmed.com/wp-content/uploads/2025/09/10-1.webp"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cloviraz-razan-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت‌های حساس هرپس و واریسلا"
+        ],
+        "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
       }
     },
     "family:zoviramin-amin-120": {
@@ -21488,6 +22592,18 @@
         "comparisonGroupFa": "antiviral | آنالوگ نوکلئوزیدی ضدویروس",
         "reportedCompositionFa": "آسیکلوویر",
         "referenceLead": "https://aminpharma.com/product/%D8%B2%D9%88%D9%88%D8%A8%D8%B1%D8%A7%D9%85%DB%8C%D9%86/"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "عفونت‌های حساس هرپس و واریسلا"
+        ],
+        "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
       }
     },
     "family:asflu-dorna-75": {
@@ -21529,6 +22645,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-c21n"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:asflu-dorna-75",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:influvir-fakhr-75": {
@@ -21570,6 +22699,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-l2on"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:influvir-fakhr-75",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:tamiflu-roche-75": {
@@ -21611,6 +22753,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-x0jx"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tamiflu-roche-75",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:mahbaflu-75": {
@@ -21679,6 +22834,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-erxq"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mahbaflu-75",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:tamiflu-rojin-30": {
@@ -21720,6 +22888,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-bjsu"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:tamiflu-rojin-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:flubaan-tehrandaru-30": {
@@ -21788,6 +22969,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://www.tehrandarou.com/en/products/332"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:flubaan-tehrandaru-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:mahbaflu-30": {
@@ -21856,6 +23050,19 @@
         "comparisonGroupFa": "antiviral | مهارکننده نورآمینیداز ویروس آنفلوانزا",
         "reportedCompositionFa": "اسلتامیویر (به صورت فسفات)",
         "referenceLead": "https://pillix.ir/medicine/med-oj5b"
+      },
+      "indicationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mahbaflu-30",
+        "sourceField": "indicationSummaryFa",
+        "topicsFa": [
+          "درمان آنفلوانزا",
+          "پیشگیری از آنفلوانزا"
+        ],
+        "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
       }
     },
     "family:magnum-immumax-200": {
