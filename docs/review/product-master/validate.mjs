@@ -16,6 +16,9 @@ for (const [key, record] of records) {
   if (record.amountsByServing.length) amountProfiles++;
   for (const entry of record.amountsByServing) {
     amountEntries++;
+    if (Array.isArray(entry) && (entry[2] === 'طبق برچسب' || String(entry[1]).includes('گزارش تعارض'))) {
+      errors.push(key + ': unresolved amount belongs in servingBasisReview');
+    }
     if (!Array.isArray(entry) || entry.length !== 3 ||
         entry.some(value => typeof value !== 'string' || !value.trim())) {
       errors.push(key + ': invalid amount tuple');

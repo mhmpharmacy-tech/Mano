@@ -1,0 +1,22 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/32070694/",
+  "outcomeFa": "فراتحلیل ۲۹ کارآزمایی با ۴۲۴۷ شرکت‌کننده جوان، در تحلیل اصلی اثر کلی مکمل امگا ۳ را بر عملکرد آزمون‌های شناختی در هشت حوزه نشان نداد.",
+  "limitsFa": "یافته‌های زیرگروه غنی از EPA برای برخی حوزه‌ها برای رتبه‌بندی برندها کافی نیست. ترکیبات همراه، مقدار، نسبت اسیدهای چرب و جمعیت باید جدا بررسی شوند. مجموع امگا ۳ الزاماً برابر جمع EPA و DHA نیست.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "base:eurhovital-omega3-plus",
+    "base:eurhovital-omega3-zinc-kids",
+    "base:sanostol-omega3",
+    "base:pediabest-omega3",
+    "base:eternivit-omega3",
+    "family:apovital-omega3-150",
+    "family:dana-omega3-plus-kids-100",
+    "family:eurhovital-omega3-max-200",
+    "family:vitabiotics-ultra-omega-d-250",
+    "family:nova-liposomag-omega3-120",
+    "pack:dana-omega3-plus-acde-60"
+  ]
+}

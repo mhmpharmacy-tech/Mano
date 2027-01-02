@@ -1,0 +1,15 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/26956579/",
+  "outcomeFa": "مرور ۳۷ مطالعه مداخله‌ای؛ در زیرگروه فرمول وی با هیدرولیز گسترده در برابر فرمول استاندارد شیر گاو، نسبت شانس اگزما در صفر تا چهار سالگی ۱٫۱۲ (فاصله اطمینان ۹۵٪: ۰٫۸۸ تا ۱٫۴۲) بود. کاهش خطر ثابت نشد.",
+  "limitsFa": "پیشگیری از اگزما با درمان حساسیت تشخیص‌داده‌شده به پروتئین شیر گاو متفاوت است. خطر سوگیری و تعارض منافع در مطالعات مطرح بود. نوع پروتئین و نسخه آلترآ نیازمند تطبیق بسته است. به HA یا فرمول آمینواسیدی تعمیم داده نشود.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "base:aptamil-pepti-1",
+    "base:aptamil-pepti-2",
+    "family:aptamil-pepti-junior-400",
+    "family:nan-althera"
+  ]
+}

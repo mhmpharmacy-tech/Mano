@@ -4474,8 +4474,8 @@
       "amountsByServing": [
         [
           "زینک گلوکونات",
-          "5 mg در هر ساشه",
-          "طبق برچسب"
+          "5 mg",
+          "هر ساشه"
         ]
       ],
       "strengthReported": null,
@@ -4555,6 +4555,19 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "زینک گلوکونات",
+            "5 mg در هر ساشه",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "reported_basis_extracted",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "base:zisttakhmir-kidilact-zinc"
       }
     },
     "base:zisttakhmir-kidiguard": {
@@ -5432,7 +5445,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "base:eurhovital-omega3-plus",
@@ -5514,7 +5529,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:eurhovital-omega3-zinc-kids",
@@ -5671,7 +5688,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "productIdentityReview": {
         "status": "archived_identity_discrepancy",
         "sourceKey": "base:sanostol-omega3",
@@ -5869,7 +5888,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "کیان سلامت پایدار (تحت لیسانس Pedorifamp پرتغال)",
       "storageReview": {
@@ -5992,7 +6013,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "formReportedFa": "شربت خوراکی",
       "authorizationHolderReported": "روشا زیست پارسین (تحت لیسانس انگلستان)",
       "storageReview": {
@@ -6302,21 +6325,6 @@
           "کلسیم",
           "250 mg",
           "هر وعده استاندارد سازنده (معادل 10 mL / دو قاشق چای‌خوری؛ نیازمند کنترل حجم مرجع جعبه)"
-        ],
-        [
-          "منیزیم",
-          "75 mg",
-          "طبق برچسب"
-        ],
-        [
-          "زینک (روی)",
-          "2 mg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین D3",
-          "200 IU",
-          "طبق برچسب"
         ]
       ],
       "strengthReported": null,
@@ -6369,6 +6377,29 @@
         "approvalGranted": false,
         "scope": "label_required",
         "contextFa": "سن مصرف هر سه فرآورده باید در همه گروه‌های سنی با بروشور همان بسته ایران تطبیق داده شود. نیاز تغذیه‌ای و سقف دریافت روزانه شامل غذا و مکمل است؛ از این اعداد مقدار مصرف شربت برای کودک به دست نمی‌آید."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "منیزیم",
+            "75 mg",
+            "طبق برچسب"
+          ],
+          [
+            "زینک (روی)",
+            "2 mg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین D3",
+            "200 IU",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "base:kharazmi-calcicare"
       }
     },
     "base:vitalogic-osteo-wellchild": {
@@ -8631,7 +8662,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "hydrolysate-eczema-26956579-review-only"
+      ],
       "formReportedFa": "پودر شیر خشک",
       "authorizationHolderReported": "نوتریشیا (Nutricia / Danone)",
       "storageReview": {
@@ -8706,7 +8739,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "hydrolysate-eczema-26956579-review-only"
+      ],
       "storageReview": {
         "sourceKey": "base:aptamil-pepti-2",
         "storageFa": "شواهد ۲۰۲۶۱۲۲۳: طبق صفحه بریتانیا: جای خنک و خشک، نه یخچال؛ چهار هفته پس از بازشدن.",
@@ -29804,23 +29839,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "آهن",
-          "15 mg (در دوز استاندارد سازنده)",
-          "طبق برچسب"
-        ],
-        [
-          "اسید فولیک",
-          "500 mcg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین B12",
-          "2 mcg",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -29868,6 +29887,29 @@
           "no_dose"
         ],
         "contextFa": "مقدار ترکیبات، سن، دستور برچسب و دریافت همزمان سایر مکمل‌ها بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "آهن",
+            "15 mg (در دوز استاندارد سازنده)",
+            "طبق برچسب"
+          ],
+          [
+            "اسید فولیک",
+            "500 mcg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین B12",
+            "2 mcg",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:vitane-vitaglobin-drops-30"
       }
     },
     "family:bsk-adzofer-30": {
@@ -47821,7 +47863,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "hydrolysate-eczema-26956579-review-only"
+      ],
       "formReportedFa": "پودر فرمول تخصصی",
       "storageReview": {
         "status": "catalog_transcription_only",
@@ -51476,21 +51520,6 @@
           "کلسیم",
           "250 mg",
           "هر وعده اعلام‌شده سازنده (معادل 10 mL / دو قاشق چای‌خوری؛ نیازمند کنترل حجم مرجع جعبه)"
-        ],
-        [
-          "منیزیم",
-          "75 mg",
-          "طبق برچسب"
-        ],
-        [
-          "زینک (روی)",
-          "2 mg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین D3",
-          "200 IU",
-          "طبق برچسب"
         ]
       ],
       "strengthReported": null,
@@ -51547,6 +51576,29 @@
           "no_dose"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "منیزیم",
+            "75 mg",
+            "طبق برچسب"
+          ],
+          [
+            "زینک (روی)",
+            "2 mg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین D3",
+            "200 IU",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:kharazmi-calcicare-200"
       }
     },
     "family:arian-calcipower-300": {
@@ -51682,7 +51734,9 @@
       ],
       "strengthReported": "امگا ۳ کل ۱۲۰۰ میلی‌گرم (mg)؛ EPA ۴۵۰ میلی‌گرم (mg)؛ DHA ۵۹۰ میلی‌گرم (mg)؛ A ۲۵۰ میکروگرم (mcg)؛ D ۱۰ میکروگرم (mcg)؛ E ۱۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:apovital-omega3-150",
@@ -51942,26 +51996,13 @@
           "DHA",
           "6 mg",
           "هر کپسول"
-        ],
-        [
-          "ویتامین A",
-          "800 IU",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین D3",
-          "400 IU",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین E",
-          "30 IU",
-          "طبق برچسب"
         ]
       ],
       "strengthReported": "EPA ۹ میلی‌گرم (mg)؛ DHA ۶ میلی‌گرم (mg)؛ A ۸۰۰ واحد بین‌المللی (IU)؛ D3 ۴۰۰ واحد بین‌المللی (IU)؛ E ۳۰ واحد بین‌المللی (IU) / کپسول (گزارش فروشگاهی؛ نیازمند تطبیق)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dana-omega3-plus-kids-100",
@@ -52021,6 +52062,29 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین A",
+            "800 IU",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین E",
+            "30 IU",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:dana-omega3-plus-kids-100"
       }
     },
     "family:eurhovital-omega3-max-200": {
@@ -52067,7 +52131,9 @@
       ],
       "strengthReported": "امگا ۳ کل ۲۸۸۰ میلی‌گرم (mg)؛ EPA ۱۲۴۰ میلی‌گرم (mg)؛ DHA ۱۰۹۰ میلی‌گرم (mg)؛ A ۸۳۳ واحد بین‌المللی (IU)؛ D ۴۰۰ واحد بین‌المللی (IU)؛ E ۱۰ میلی‌گرم (mg) / ۱۰ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:eurhovital-omega3-max-200",
@@ -52198,7 +52264,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "productIdentityReview": {
         "sourceKey": "family:vitabiotics-ultra-omega-d-250",
         "status": "catalog_transcription_only",
@@ -52270,16 +52338,12 @@
       "manufacturerReported": "جهان فارمد آریا",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "امگا ۳ لیپوزومال",
-          "گزارش تعارض: کل 1000 mg",
-          "هر 5 mL در برابر EPA 75 mg + DHA 50 mg / 5 mL"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": "امگا ۳ کل ۱۰۰۰ میلی‌گرم (mg) / ۵ میلی‌لیتر (mL)؛ مقدار تفکیکی EPA و DHA نامشخص",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:nova-liposomag-omega3-120",
@@ -52340,6 +52404,19 @@
         "approvalGranted": false,
         "scope": "stage_not_minimum_age",
         "contextFa": "عبارت مرحله کودک/بالای ۱ سال در نام محصول دیده می‌شود؛ برچسب رسمی بررسی شود"
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "امگا ۳ لیپوزومال",
+            "گزارش تعارض: کل 1000 mg",
+            "هر 5 mL در برابر EPA 75 mg + DHA 50 mg / 5 mL"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:nova-liposomag-omega3-120"
       }
     },
     "family:kasra-vitargin-200": {
@@ -53439,48 +53516,7 @@
       "manufacturerReported": "خرمشهر دارو",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "ویتامین A",
-          "1500 IU",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین D3",
-          "300 IU",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین E",
-          "7 mg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین C",
-          "40 mg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین‌های گروه B",
-          "B1 0.5 mg، B2 0.5 mg، B3 6 mg، B6 1 mg، B9 0.15 mg، B12 1 mcg",
-          "طبق برچسب"
-        ],
-        [
-          "آهن (گلوکونات)",
-          "10 mg",
-          "طبق برچسب"
-        ],
-        [
-          "زینک (گلوکونات)",
-          "5 mg",
-          "طبق برچسب"
-        ],
-        [
-          "مس",
-          "200 mcg؛ سلنیوم — 20 mcg",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -53511,6 +53547,54 @@
           "requires_label_or_clinical_review"
         ],
         "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود. نام و ترکیب روی بطری را با توصیهٔ داروساز تطبیق دهید. دستور تکان‌دادن را روی برچسب بخوانید و برای اندازه‌گیری از وسیلهٔ مدرج با واحد مناسب استفاده کنید."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین D3",
+            "300 IU",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین E",
+            "7 mg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین C",
+            "40 mg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین‌های گروه B",
+            "B1 0.5 mg، B2 0.5 mg، B3 6 mg، B6 1 mg، B9 0.15 mg، B12 1 mcg",
+            "طبق برچسب"
+          ],
+          [
+            "آهن (گلوکونات)",
+            "10 mg",
+            "طبق برچسب"
+          ],
+          [
+            "زینک (گلوکونات)",
+            "5 mg",
+            "طبق برچسب"
+          ],
+          [
+            "مس",
+            "200 mcg؛ سلنیوم — 20 mcg",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:supplex-multivitamin-mineral-300"
       }
     },
     "family:hydroderm-diaper-75": {
@@ -57109,16 +57193,6 @@
           "ویتامین E",
           "6 mg",
           "هر 1 mL"
-        ],
-        [
-          "ویتامین B1 ، B2 ، B3 2 mg، B5 1.5 mg، B6 0.2 mg / 1 mL",
-          "0.3 mg",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین B9 (فولیک اسید) ، بیوتین 5 mcg، B12 0.4 mcg / 1 mL",
-          "60 mcg",
-          "طبق برچسب"
         ]
       ],
       "strengthReported": null,
@@ -57238,6 +57312,24 @@
         "approvalGranted": false,
         "scope": "retail_only",
         "contextFa": "منابع فروشگاهی برای شیرخواران گزارش می‌کنند؛ سن و مقدار مصرف اختصاصی ایران تأیید نشده."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین B1 ، B2 ، B3 2 mg، B5 1.5 mg، B6 0.2 mg / 1 mL",
+            "0.3 mg",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین B9 (فولیک اسید) ، بیوتین 5 mcg، B12 0.4 mcg / 1 mL",
+            "60 mcg",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "family:vivakids-multivitamin-drops-30"
       }
     },
     "family:alltone-folimax-30": {
@@ -57932,7 +58024,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "hydrolysate-eczema-26956579-review-only"
+      ],
       "storageReview": {
         "sourceKey": "family:nan-althera",
         "storageFa": "شواهد ۲۰۲۶۱۲۲۳: برای قوطی ۴۰۰ گرمی بریتانیا: سه هفته، پس از بستن مجدد در جای خنک و خشک.",
@@ -59426,23 +59520,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "آهن عنصری",
-          "۱۰ میلی‌گرم (فریک پیروفسفات ریزپوشانی‌شده)",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین A",
-          "۴۵۰ و D: ۱۰ میکروگرم؛ ویتامین C: ۴۰ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "مس",
-          "۰٫۳۴ و منگنز: ۰٫۳۸ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -59496,6 +59574,29 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "آهن عنصری",
+            "۱۰ میلی‌گرم (فریک پیروفسفات ریزپوشانی‌شده)",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین A",
+            "۴۵۰ و D: ۱۰ میکروگرم؛ ویتامین C: ۴۰ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "مس",
+            "۰٫۳۴ و منگنز: ۰٫۳۸ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:eurho-vital-minajuice-200"
       }
     },
     "pack:doobis-protein-child-chocolate-300": {
@@ -59627,23 +59728,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "A",
-          "۴۰۰ میکروگرم؛ D: ۱۰ میکروگرم؛ E: ۵ میلی‌گرم α-TE؛ K: ۴۵ میکروگرم؛ C: ۶۰ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "کلسیم",
-          "۱۲۰، منیزیم: ۶۰، آهن: ۷، روی: ۵، منگنز: ۱ و مس: ۰٫۵ میلی‌گرم؛ ید: ۷۵، کروم: ۲۰ و مولیبدن: ۲۰ میکروگرم",
-          "طبق برچسب"
-        ],
-        [
-          "B1",
-          "۰٫۷، B2: ۰٫۸، نیاسین: ۹، B6: ۰٫۸ و پانتوتنیک اسید: ۴ میلی‌گرم؛ فولیک‌اسید: ۲۰۰، B12: ۲ و بیوتین: ۲۵ میکروگرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -59696,6 +59781,29 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "A",
+            "۴۰۰ میکروگرم؛ D: ۱۰ میکروگرم؛ E: ۵ میلی‌گرم α-TE؛ K: ۴۵ میکروگرم؛ C: ۶۰ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "کلسیم",
+            "۱۲۰، منیزیم: ۶۰، آهن: ۷، روی: ۵، منگنز: ۱ و مس: ۰٫۵ میلی‌گرم؛ ید: ۷۵، کروم: ۲۰ و مولیبدن: ۲۰ میکروگرم",
+            "طبق برچسب"
+          ],
+          [
+            "B1",
+            "۰٫۷، B2: ۰٫۸، نیاسین: ۹، B6: ۰٫۸ و پانتوتنیک اسید: ۴ میلی‌گرم؛ فولیک‌اسید: ۲۰۰، B12: ۲ و بیوتین: ۲۵ میکروگرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:eurho-vital-multiplus-kids-60"
       }
     },
     "pack:fisher-kinder-multi-zinc-200": {
@@ -59906,23 +60014,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "ویتامین A",
-          "۱۳۳ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۳۰ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "B1",
-          "۰٫۵، B2: ۰٫۸، نیاسین: ۶، B6: ۰٫۵ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۸۰ و B12: ۱ میکروگرم",
-          "طبق برچسب"
-        ],
-        [
-          "آهن",
-          "۴ میلی‌گرم؛ روی: ۲٫۵ میلی‌گرم؛ مس: ۱۵۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -59964,6 +60056,29 @@
         "approvalGranted": false,
         "scope": "foreign_only",
         "contextFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۶ ماه تا ۴ سال. این بازه برای بستهٔ ایران تأیید نشده است."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین A",
+            "۱۳۳ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۳۰ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "B1",
+            "۰٫۵، B2: ۰٫۸، نیاسین: ۶، B6: ۰٫۵ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۸۰ و B12: ۱ میکروگرم",
+            "طبق برچسب"
+          ],
+          [
+            "آهن",
+            "۴ میلی‌گرم؛ روی: ۲٫۵ میلی‌گرم؛ مس: ۱۵۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:vitabiotics-wellbaby-multivitamin-liquid-150"
       }
     },
     "pack:eurho-vital-fokusplus-kids-60": {
@@ -60271,23 +60386,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "ویتامین B12",
-          "۱٫۵ میکروگرم",
-          "طبق برچسب"
-        ],
-        [
-          "فولیک‌اسید",
-          "۱۵۰ میکروگرم",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین C",
-          "۳۰ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -60341,6 +60440,29 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین B12",
+            "۱٫۵ میکروگرم",
+            "طبق برچسب"
+          ],
+          [
+            "فولیک‌اسید",
+            "۱۵۰ میکروگرم",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین C",
+            "۳۰ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:eurho-vital-b12-folic-c-30"
       }
     },
     "pack:vitabiotics-wellkid-multivitamin-liquid-150": {
@@ -60350,23 +60472,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "ویتامین A",
-          "۲۰۰ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۱۲ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "B1",
-          "۰٫۷، B2: ۰٫۸، نیاسین: ۸، B6: ۰٫۸ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۱۰۰ و B12: ۲٫۵ میکروگرم",
-          "طبق برچسب"
-        ],
-        [
-          "آهن",
-          "۵ میلی‌گرم؛ روی: ۴ میلی‌گرم؛ مس: ۱۵۰ و ید: ۴۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -60406,6 +60512,29 @@
         "approvalGranted": false,
         "scope": "foreign_only",
         "contextFa": "بازهٔ درج‌شده روی برچسب بریتانیا: ۴ تا ۱۲ سال. این بازه برای بستهٔ ایران تأیید نشده است."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین A",
+            "۲۰۰ میکروگرم RE؛ D3: ۱۰ میکروگرم (۴۰۰ واحد)؛ E: ۵ میلی‌گرم α-TE؛ C: ۱۲ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "B1",
+            "۰٫۷، B2: ۰٫۸، نیاسین: ۸، B6: ۰٫۸ و پانتوتنات: ۲ میلی‌گرم؛ فولیک‌اسید: ۱۰۰ و B12: ۲٫۵ میکروگرم",
+            "طبق برچسب"
+          ],
+          [
+            "آهن",
+            "۵ میلی‌گرم؛ روی: ۴ میلی‌گرم؛ مس: ۱۵۰ و ید: ۴۰ میکروگرم؛ عصارهٔ مالت جو: ۵۰۰ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:vitabiotics-wellkid-multivitamin-liquid-150"
       }
     },
     "pack:magnum-zincomax-200": {
@@ -60506,18 +60635,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "کلسیم",
-          "۱۲۵ میلی‌گرم؛ روی: ۵ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "ویتامین D3",
-          "۱۰ میکروگرم (۴۰۰ واحد)؛ ال‌آرژینین: ۲۵۰ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -60570,6 +60688,24 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "کلسیم",
+            "۱۲۵ میلی‌گرم؛ روی: ۵ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "ویتامین D3",
+            "۱۰ میکروگرم (۴۰۰ واحد)؛ ال‌آرژینین: ۲۵۰ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:eurho-vital-argizink-plus-30"
       }
     },
     "pack:ams-pedia-well-multi-30": {
@@ -60717,8 +60853,18 @@
       "amountsByServing": [
         [
           "DHA",
-          "۱۰۰ میلی‌گرم؛ ویتامین A: ۱۵۰۰ واحد بین‌المللی؛ ویتامین D3: ۴۰۰ واحد بین‌المللی.",
-          "طبق برچسب"
+          "100 mg",
+          "هر 1 mL"
+        ],
+        [
+          "ویتامین A",
+          "1500 IU",
+          "هر 1 mL"
+        ],
+        [
+          "ویتامین D3",
+          "400 IU",
+          "هر 1 mL"
         ]
       ],
       "strengthReported": null,
@@ -60778,6 +60924,21 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "DHA",
+            "۱۰۰ میلی‌گرم؛ ویتامین A: ۱۵۰۰ واحد بین‌المللی؛ ویتامین D3: ۴۰۰ واحد بین‌المللی.",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "secondary_listing_candidate_only",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:bebewink-ad-dha-30",
+        "source": "https://ebneyamin.ir/Store/%D9%82%D8%B7%D8%B1%D9%87-%D8%A2%D8%AF-%D9%88-%D8%AF%DB%8C-%D8%A7%DA%86-%D8%A2-%D8%A8%D8%A8-%D9%88%DB%8C%D9%86%DA%A9-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1/",
+        "limitsFa": "مبنای یک میلی‌لیتر از فهرست داروخانه، نه توصیه مصرف یا تأیید بسته."
       }
     },
     "pack:biocol-kids-ctr-orange-150": {
@@ -64617,7 +64778,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "omega-cognition-32070694-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:dana-omega3-plus-acde-60",
@@ -64911,13 +65074,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "B1",
-          "۰٫۵، B2: ۰٫۶، B6: ۰٫۵ و نیکوتینامید: ۸ میلی‌گرم؛ B12: ۱٫۵ میکروگرم.",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -64979,6 +65136,19 @@
           "measurement_and_label"
         ],
         "contextFa": "طبق راهنمای شرکت، بطری را تکان دهید و در آن را پس از هر بار استفاده محکم ببندید."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "B1",
+            "۰٫۵، B2: ۰٫۶، B6: ۰٫۵ و نیکوتینامید: ۸ میلی‌گرم؛ B12: ۱٫۵ میکروگرم.",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:simorgh-simovit-multivitamin-30"
       }
     },
     "pack:biocol-kids-gst-apple-90": {
@@ -65053,8 +65223,8 @@
       "amountsByServing": [
         [
           "ال‌آرژینین",
-          "۲۰۰ میلی‌گرم در ۵ میلی‌لیتر",
-          "طبق برچسب"
+          "200 mg",
+          "هر 5 mL"
         ]
       ],
       "strengthReported": null,
@@ -65100,6 +65270,19 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ال‌آرژینین",
+            "۲۰۰ میلی‌گرم در ۵ میلی‌لیتر",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "reported_basis_extracted",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:behestan-l-arginine-strawberry-200"
       }
     },
     "pack:behestan-zinc-gluconate-orange-120": {
@@ -65194,23 +65377,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "A",
-          "۱۵۰۰ و D3: ۱۰۰ واحد؛ E: ۳ و C: ۳۰ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "B1 و B2",
-          "هرکدام ۱٫۵ میلی‌گرم؛ B6: ۱ میلی‌گرم؛ B12: ۱٫۵ میکروگرم؛ نیکوتینامید: ۵ میلی‌گرم",
-          "طبق برچسب"
-        ],
-        [
-          "ال‌لیزین هیدروکلراید",
-          "۴۰ میلی‌گرم؛ فروس گلوکونات: ۴۲٫۸۵ میلی‌گرم (جرم نمک، نه آهن عنصری).",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -65264,6 +65431,29 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "A",
+            "۱۵۰۰ و D3: ۱۰۰ واحد؛ E: ۳ و C: ۳۰ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "B1 و B2",
+            "هرکدام ۱٫۵ میلی‌گرم؛ B6: ۱ میلی‌گرم؛ B12: ۱٫۵ میکروگرم؛ نیکوتینامید: ۵ میلی‌گرم",
+            "طبق برچسب"
+          ],
+          [
+            "ال‌لیزین هیدروکلراید",
+            "۴۰ میلی‌گرم؛ فروس گلوکونات: ۴۲٫۸۵ میلی‌گرم (جرم نمک، نه آهن عنصری).",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:vitane-liquid-orange-200"
       }
     },
     "pack:hihealth-orix-ors-orange-12": {
@@ -65838,13 +66028,7 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "A",
-          "۱۰۰۰، D3: ۴۰۰ و E: ۱۰ واحد؛ C: ۳۸ میلی‌گرم",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -65902,6 +66086,19 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "A",
+            "۱۰۰۰، D3: ۴۰۰ و E: ۱۰ واحد؛ C: ۳۸ میلی‌گرم",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:bioformula-zincokid-chocolate-200"
       }
     },
     "pack:gmp-prokid-capsules-10": {
@@ -66275,9 +66472,9 @@
       "age": null,
       "amountsByServing": [
         [
-          "Melatonin /5 mL",
+          "Melatonin",
           "2 mg",
-          "طبق برچسب"
+          "هر 5 mL"
         ]
       ],
       "strengthReported": null,
@@ -66323,6 +66520,19 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "Melatonin /5 mL",
+            "2 mg",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "reported_basis_extracted",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:bio-sleep-melatonin-180"
       }
     },
     "pack:vita-khosh-arginine-200": {
@@ -66480,13 +66690,7 @@
       "manufacturerReported": "وانا دارو گستر",
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [
-        [
-          "/6 mL as printed",
-          "500 mg",
-          "طبق برچسب"
-        ]
-      ],
+      "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
       "evidenceIds": [],
@@ -66517,6 +66721,19 @@
           "growth_curve"
         ],
         "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "/6 mL as printed",
+            "500 mg",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "hold_for_exact_basis_or_conflict",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:arginine-chocolate-180"
       }
     },
     "pack:bio-basics-children-30": {
@@ -75537,7 +75754,9 @@
       ],
       "strengthReported": "۱۲۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "amoxicillin-aom-10657332-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:iramox-kosar-125",
@@ -75627,7 +75846,9 @@
       ],
       "strengthReported": "۲۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "amoxicillin-aom-10657332-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:iramox-bd-kosar-200",
@@ -75717,7 +75938,9 @@
       ],
       "strengthReported": "۴۰۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "amoxicillin-aom-10657332-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:iramox-bd-kosar-400",
@@ -76838,8 +77061,8 @@
       "amountsByServing": [
         [
           "ویتامین C",
-          "۲۵۰ میلی‌گرم در ۵ میلی‌لیتر",
-          "طبق برچسب"
+          "250 mg",
+          "هر 5 mL"
         ]
       ],
       "strengthReported": "۲۵۰ میلی‌گرم (mg) در ۵ میلی‌لیتر (mL)",
@@ -76891,6 +77114,19 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "servingBasisReview": {
+        "previous": [
+          [
+            "ویتامین C",
+            "۲۵۰ میلی‌گرم در ۵ میلی‌لیتر",
+            "طبق برچسب"
+          ]
+        ],
+        "status": "reported_basis_extracted",
+        "approvalGranted": false,
+        "comparisonAuthorized": false,
+        "sourceKey": "pack:vitaland-vitamin-c-syrup-200"
       }
     },
     "pack:simorgh-calmerz-orange-syrup-200": {

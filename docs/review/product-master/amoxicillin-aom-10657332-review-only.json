@@ -1,0 +1,14 @@
+{
+  "status": "review_only_not_for_runtime",
+  "scope": "pharmacist_category_context_only",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/10657332/",
+  "outcomeFa": "در کارآزمایی دوسوکور ۲۴۰ کودک ۶ ماه تا ۲ سال با اوتیت میانی حاد، تداوم علائم در روز چهارم با آموکسی‌سیلین نسبت به دارونما ۱۳ واحد درصد کمتر بود (فاصله اطمینان ۹۵٪: ۱ تا ۲۵). در مدت درد یا گریه تفاوت معنی‌دار نبود.",
+  "limitsFa": "سن شرکت‌کنندگان حداقل سن مصرف نیست؛ مطالعه درباره ماده است نه برتری غلظت‌ها، انتخاب آنتی‌بیوتیک یا دوز این بسته‌ها.",
+  "brandComparisonAllowed": false,
+  "certainty": null,
+  "linkedProfileKeys": [
+    "pack:iramox-kosar-125",
+    "pack:iramox-bd-kosar-200",
+    "pack:iramox-bd-kosar-400"
+  ]
+}
