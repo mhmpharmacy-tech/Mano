@@ -3266,6 +3266,24 @@
         "approvalGranted": false,
         "scope": "risk_population",
         "contextFa": "در نوزاد نارس، کودک با نقص ایمنی شدید، بیماری بحرانی یا کاتتر ورید مرکزی از توصیه خودکار پروبیوتیک خودداری شود؛ تصمیم تخصصی بیمارستانی با ارزیابی خطر و فرآورده مشخص انجام شود."
+      },
+      "sourceReview": {
+        "status": "retail_qualitative_only",
+        "source": "https://ebneyamin.ir/Store/ساشه-کیدی-لاکت-زیست-تخمیر/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "15 sachets standard not zinc",
+        "reportedComposition": [],
+        "limitsFa": "تعداد سویه، CFU و FOS قطعی نیست؛ بسته واقعی تطبیق شود.",
+        "reportedManufacturer": "زیست تخمیر",
+        "reportedIngredients": [
+          "گروه‌های لاکتوباسیلوس، بیفیدوباکتریوم",
+          "FOS"
+        ],
+        "reportedStorage": {
+          "retailCandidate": "2–8°C"
+        }
       }
     },
     "base:zisttakhmir-kidilact-zinc": {
@@ -5583,6 +5601,38 @@
         "approvalGranted": false,
         "scope": "sleep_guidance",
         "contextFa": "طبق اجماع IPSA سال ۲۰۲۵، ملاتونین در کودکان دارای تکامل معمول زیر ۲ سال جز استثناهای نادر تحت نظارت تخصصی نباید مصرف شود. این مرز سنی مجوز مصرف خودکار در سنین بالاتر نیست؛ ارزیابی پزشک و برچسب محصول ضروری است."
+      },
+      "sourceReview": {
+        "status": "retail_indexed_composition_pack_match_pending",
+        "source": "https://ebneyamin.ir/shop-2/page/19/?per_page=25&shop_view=list&stock_status=onsale",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL",
+        "reportedComposition": [
+          [
+            "ملاتونین",
+            "2.3 mg",
+            "1 mL"
+          ],
+          [
+            "ویتامین B6",
+            "4.8 mg",
+            "1 mL"
+          ]
+        ],
+        "limitsFa": "صفحه فهرست فروشگاه است، نه بروشور؛ سن و مدت مشخص نیست؛ دوز خودکار فعال نشود.",
+        "reportedManufacturer": "داروسازی خوارزمی"
+      },
+      "ingredientEvidenceReview": {
+        "status": "review_only_not_for_runtime",
+        "approvalGranted": false,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/37457117/",
+        "study": "systematic review and meta-analysis",
+        "certainty": "very low overall",
+        "population": "age 5–20 with chronic idiopathic insomnia after insufficient sleep hygiene",
+        "effect": "sleep duration MD +30.33 min (95% CI 18.96–41.70); latency MD −18.03 min (95% CI −26.61 to −9.44)",
+        "limitsFa": "مصرف خط اول نیست؛ سن مطالعه حداقل سن محصول نیست."
       }
     },
     "base:amivital-melatonin-25": {
@@ -43532,6 +43582,26 @@
         "scope": "retail_only",
         "contextFa": "داروخانه‌های ایران بازه ۶ ماه تا ۵ سال را گزارش می‌کنند؛ سن مجاز بسته واقعی و اندیکاسیون باید توسط داروساز تطبیق شوند.",
         "preserveExistingIdentityReview": true
+      },
+      "sourceReview": {
+        "status": "manufacturer_retail_iron_form_conflict",
+        "source": "https://dayonixpharma.com/irofix-forte/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL per retailer",
+        "reportedComposition": [
+          [
+            "آهن میکروکپسوله طبق سازنده",
+            "15 mg",
+            "1 mL"
+          ]
+        ],
+        "limitsFa": "سازنده microencapsulated و خرده‌فروش liposomal ذکر کرده؛ این دو معادل خودکار نیستند. نوع و آهن المنتال بسته واقعی تأیید شود.",
+        "additionalSources": [
+          "https://darunex.com/product/aerofix-forte-dionics-pharma-drops/"
+        ],
+        "reportedAge": "6 months–5 years per retailer only"
       }
     },
     "family:acetagrophen-drops-100": {
@@ -44300,7 +44370,43 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "فسفاتیدیل کولین",
+          "25 mg",
+          "1 tablet"
+        ],
+        [
+          "فسفاتیدیل سرین",
+          "10 mg",
+          "1 tablet"
+        ],
+        [
+          "روی",
+          "5 mg",
+          "1 tablet"
+        ],
+        [
+          "ویتامین B12",
+          "2.5 mcg",
+          "1 tablet"
+        ],
+        [
+          "ویتامین E",
+          "8 mg",
+          "1 tablet"
+        ],
+        [
+          "ویتامین C",
+          "60 mg",
+          "1 tablet"
+        ],
+        [
+          "ویتامین D",
+          "20 mcg",
+          "1 tablet"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -44357,6 +44463,75 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "manufacturer_table_pack_match_pending",
+        "source": "https://hakimanteb.com/en/a-food-supplement-for-strengthen-concentration-and-learning-in-children/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "60 chewable tablets",
+        "reportedComposition": [
+          [
+            "فسفاتیدیل کولین",
+            "25 mg",
+            "1 tablet"
+          ],
+          [
+            "فسفاتیدیل سرین",
+            "10 mg",
+            "1 tablet"
+          ],
+          [
+            "روی",
+            "5 mg",
+            "1 tablet"
+          ],
+          [
+            "ویتامین B12",
+            "2.5 mcg",
+            "1 tablet"
+          ],
+          [
+            "ویتامین E",
+            "8 mg",
+            "1 tablet"
+          ],
+          [
+            "ویتامین C",
+            "60 mg",
+            "1 tablet"
+          ],
+          [
+            "ویتامین D",
+            "20 mcg",
+            "1 tablet"
+          ]
+        ],
+        "limitsFa": "سن ۴ سال به بالا؛ بعد غذا، جویدنی طبق صفحه فارسی دارنده پروانه. مقدار ماده در مطالعه ADHD با محصول برابر نیست.",
+        "additionalSources": [
+          "https://hakimanteb.com/en/products/fokusplus-kids-2/",
+          "https://hakimanteb.com/products/تقویت-حافظه-یادگیری/"
+        ],
+        "reportedAge": "4 years and above",
+        "reportedFoodTiming": "after food; chewable"
+      },
+      "amountReview": {
+        "status": "manufacturer_table_transcription_only",
+        "sourceKey": "pack:eurho-vital-fokusplus-kids-60",
+        "source": "https://hakimanteb.com/en/a-food-supplement-for-strengthen-concentration-and-learning-in-children/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
+      },
+      "ingredientEvidenceReview": {
+        "status": "review_only_not_for_runtime",
+        "approvalGranted": false,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/33539192/",
+        "study": "systematic review and meta-analysis",
+        "certainty": "low",
+        "population": "children with ADHD; phosphatidylserine vs placebo",
+        "effect": "inattention ES 0.36 (95% CI 0.07–0.64); overall ADHD and hyperactivity not significant",
+        "limitsFa": "فرمول و مقدار مطالعه با محصول متفاوت است؛ نمره اثربخشی برند صادر نشود."
       }
     },
     "pack:apovital-immu-aktiv-family-200": {
@@ -44428,6 +44603,30 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "foreign_qualitative_only",
+        "source": "https://www.apovital.de/produkte/apovital-immu-aktiv-family/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "200 mL",
+        "reportedComposition": [],
+        "limitsFa": "صفحه آلمان نام ترکیبات دارد اما جدول کمی و حداقل سن از متن قابل استخراج نیست.",
+        "reportedIngredients": [
+          "آهن",
+          "روی",
+          "سلنیوم",
+          "مس",
+          "منگنز",
+          "ید",
+          "ویتامین D",
+          "ویتامین B6",
+          "ویتامین A",
+          "بیوتین",
+          "نیاسین",
+          "پانتوتنیک اسید"
+        ]
       }
     },
     "pack:eurho-vital-b12-folic-c-30": {
@@ -44767,6 +44966,60 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_serving_basis_unresolved",
+        "source": "https://mosbatesabz.com/product/ams-multi-vitamin-pedia-well-drops/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL raspberry",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "1500 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین C",
+            "35 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B1",
+            "0.5 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B2",
+            "0.6 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B3",
+            "8 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین E",
+            "5 IU",
+            "reported serving; volume unspecified"
+          ]
+        ],
+        "limitsFa": "حجم وعده و سن شروع باید از برچسب تایید شود.",
+        "additionalSources": [
+          "https://asamdaroo.com/product/قطره-مولتی-30-میلی-گرمی-پدیاول/"
+        ],
+        "reportedManufacturer": "پاک سلامت تأمین (retail)",
+        "reportedLicenseCountry": "US (retail)",
+        "reportedStorage": {
+          "afterOpening": "refrigerated; duration unspecified"
+        }
       }
     },
     "pack:bebewink-ad-dha-30": {
@@ -45292,7 +45545,88 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "ویتامین C",
+          "40 mg",
+          "20 mL"
+        ],
+        [
+          "زینک گلوکونات (جرم نمک)",
+          "20.8 mg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B1",
+          "0.55 mg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B2",
+          "0.7 mg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B3",
+          "8 mg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B5",
+          "3 mg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B6",
+          "0.7 mg",
+          "20 mL"
+        ],
+        [
+          "فولیک اسید",
+          "100 mcg",
+          "20 mL"
+        ],
+        [
+          "ویتامین B12",
+          "1.25 mcg",
+          "20 mL"
+        ],
+        [
+          "بیوتین",
+          "25 mcg",
+          "20 mL"
+        ],
+        [
+          "آسرولا",
+          "80 mg",
+          "20 mL"
+        ],
+        [
+          "فروکتوالیگوساکارید",
+          "500 mg",
+          "20 mL"
+        ],
+        [
+          "لاکتوفرین",
+          "25 mg",
+          "20 mL"
+        ],
+        [
+          "ریشی",
+          "20 mg",
+          "20 mL"
+        ],
+        [
+          "گون",
+          "40 mg",
+          "20 mL"
+        ],
+        [
+          "چغندر",
+          "40 mg",
+          "20 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -45368,6 +45702,13 @@
           "years": 3
         },
         "source": "https://abidipharma.com/product/bebewink-defense/"
+      },
+      "amountReview": {
+        "status": "catalog_transcription_only",
+        "sourceKey": "pack:bebewink-defense-strawberry-150",
+        "source": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "approvalGranted": false,
+        "noteFa": "رونویسی متن ثبت‌شده کاتالوگ از بروشور https://abidipharma.com/wp-content/uploads/2024/07/Bebewink-Defense_Leaflet_Abidi.pdf ؛ بروشور در این نوبت مستقیماً بازیابی نشد؛ جرم نمک زینک گلوکونات معادل روی المنتال نیست."
       }
     },
     "pack:barij-baby-colic-120": {
@@ -45545,6 +45886,79 @@
           "calibrated_device"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      },
+      "sourceReview": {
+        "status": "retail_D3_discrepancy_hold",
+        "source": "https://mosbatesabz.com/product/dr-kids-zinc-liquid-supplement-300-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "300 mL",
+        "reportedComposition": [
+          [
+            "روی به فرم سیترات",
+            "5 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین C",
+            "60 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B1",
+            "0.6 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B2",
+            "0.6 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B3",
+            "8 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B5",
+            "2.5 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "بیوتین",
+            "20 mcg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "فولیک اسید",
+            "150 mcg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین B12",
+            "2 mcg",
+            "5 mL per Mosbatesabz"
+          ],
+          [
+            "ویتامین K2",
+            "15 mcg",
+            "5 mL per Mosbatesabz"
+          ]
+        ],
+        "limitsFa": "D3 در مثبت سبز 250 IU در 5 mL و شفا سنتر 500 IU بدون مبنای حجم مشخص است. اختلاف حفظ شود.",
+        "additionalSources": [
+          "https://shafacenter.com/product/dr-kids-zinc-plus-multivitamins-liquied-supplement-300-ml/"
+        ],
+        "reportedFoodTiming": "after food per retailer",
+        "reportedStorage": {
+          "unopened": "below 25°C; protected from light and moisture"
+        }
       }
     },
     "pack:vanda-hemosom-plus-150": {
@@ -45607,6 +46021,40 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_iron_basis_pending",
+        "source": "https://asamdaroo.com/product/vanda-pharmed-hemosom-plus-suspension-150-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "150 mL strawberry",
+        "reportedComposition": [
+          [
+            "پیروفسفات فریک (عبارت منبع)",
+            "15 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B12",
+            "10 mcg",
+            "5 mL"
+          ],
+          [
+            "فولیک اسید",
+            "150 mcg",
+            "5 mL"
+          ]
+        ],
+        "limitsFa": "مقدار 15 mg مشخص نیست جرم نمک است یا آهن المنتال؛ تبدیل دوز ممنوع.",
+        "additionalSources": [
+          "https://mosbatesabz.com/product/vanda-pharmed-hemosom-plus-suspension/"
+        ],
+        "reportedManufacturer": "وندا فارمد",
+        "reportedAge": "over 3 years per retailer",
+        "reportedStorage": {
+          "unopened": "below 25°C; protect from light and moisture"
+        }
       }
     },
     "pack:pediamond-lactoferrin-orange-30": {
@@ -45616,7 +46064,13 @@
       "manufacturerReported": null,
       "licenseCountryCandidate": null,
       "age": null,
-      "amountsByServing": [],
+      "amountsByServing": [
+        [
+          "لاکتوفرین",
+          "20 mg",
+          "2 mL"
+        ]
+      ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
       "evidenceIds": [],
@@ -45669,6 +46123,44 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_table_pack_match_pending",
+        "source": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "30 mL orange",
+        "reportedComposition": [
+          [
+            "لاکتوفرین",
+            "20 mg",
+            "2 mL"
+          ]
+        ],
+        "limitsFa": "محصول به‌عنوان درمان کم‌خونی یا افزایش ایمنی تأیید نشده.",
+        "reportedManufacturer": "داروسازی دیموند",
+        "reportedAge": "under 4 years; lower age unspecified",
+        "reportedStorage": {
+          "unopened": "below 30°C; protect from light and moisture"
+        }
+      },
+      "amountReview": {
+        "status": "retail_table_transcription_only",
+        "sourceKey": "pack:pediamond-lactoferrin-orange-30",
+        "source": "https://mosbatesabz.com/product/daymond-pedia-mond-lactoferrin-oral-drop/",
+        "approvalGranted": false,
+        "noteFa": "رونویسی جدول فقط جهت بازبینی داروساز؛ تأیید برچسب یا دوز نیست."
+      },
+      "ingredientEvidenceReview": {
+        "status": "review_only_not_for_runtime",
+        "approvalGranted": false,
+        "source": "https://pubmed.ncbi.nlm.nih.gov/41567074/",
+        "study": "systematic review and meta-analysis",
+        "certainty": null,
+        "population": "children with or without anemia; lactoferrin plus iron vs iron alone",
+        "effect": "serum ferritin MD +3.52 mcg/L (95% CI 0.66–6.38); hemoglobin no significant difference",
+        "limitsFa": "شواهد ترکیب آهن و لاکتوفرین است، نه این قطره به تنهایی؛ حکم درمان یا تقویت ایمنی صادر نشود."
       }
     },
     "pack:abian-liqo-mune-250": {
@@ -45732,6 +46224,103 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_serving_and_botanical_identity_unresolved",
+        "source": "https://asamdaroo.com/product/abian-pharmed-liqo-mune-syrup-250-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "250 mL orange",
+        "reportedComposition": [
+          [
+            "ویتامین D3",
+            "800 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین C",
+            "100 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B1",
+            "3 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B6",
+            "1.5 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B12",
+            "1.8 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "روی",
+            "7 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "سلنیوم",
+            "40 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "منیزیم",
+            "20 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "منگنز",
+            "1 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ید",
+            "50 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "مس",
+            "500 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "کروم",
+            "8 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "بتاکاروتن",
+            "1.5 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ال کارنیتین",
+            "5 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "عصاره آسرولا",
+            "105 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "قارچ شیتاکه",
+            "50 mg",
+            "reported serving; volume unspecified"
+          ]
+        ],
+        "limitsFa": "متن الدربری و جدول سنجد 50 mg ذکر می‌کند؛ گونه و حجم مبنا تأیید نشده.",
+        "reportedManufacturer": "ابیان فارمد",
+        "reportedAge": "1 year and above per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C; dry and protected from light",
+          "afterOpening": "cap tightly; duration unspecified"
+        }
       }
     },
     "pack:abian-liqo-multi-strawberry-250": {
@@ -45809,6 +46398,107 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_serving_basis_unresolved",
+        "source": "https://asamdaroo.com/product/abian-pharmed-liqo-multi-syrup-250-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "250 mL strawberry",
+        "reportedComposition": [
+          [
+            "ویتامین A پالمیتات",
+            "1200 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین D3",
+            "400 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین E",
+            "2.22 IU",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین C",
+            "50 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B1",
+            "1 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B2",
+            "1 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B3",
+            "6 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B6",
+            "500 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "فولیک اسید",
+            "150 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B12",
+            "1 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "ویتامین B5",
+            "2 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "سلنیوم",
+            "20 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "روی",
+            "3 mg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "بیوتین",
+            "8 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "منگنز",
+            "500 mcg",
+            "reported serving; volume unspecified"
+          ],
+          [
+            "کروم",
+            "20 mcg",
+            "reported serving; volume unspecified"
+          ]
+        ],
+        "limitsFa": "حجم جدول مشخص نیست؛ نباید ۵ میلی‌لیتر فرض شود. کلسیم 107.38 mg در شفا سنتر درج شده ولی آسام دارو ندارد.",
+        "additionalSources": [
+          "https://shafacenter.com/product/abian-pharm-lico-multi-syrup-250ml/",
+          "https://www.ramin24.com/products/77501"
+        ],
+        "reportedManufacturer": "ابیان فارمد",
+        "reportedAge": "1 year and above per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C; avoid light, moisture, freezing",
+          "afterOpening": "cap tightly; duration unspecified"
+        }
       }
     },
     "pack:abian-liqo-royal-jelly-250": {
@@ -45872,6 +46562,73 @@
           "timing_not_established"
         ],
         "contextFa": "مقدار و زمان مصرف فقط بر اساس سن، رژیم غذایی و توصیه پزشک یا داروساز تعیین شود."
+      },
+      "sourceReview": {
+        "status": "retail_partial_table_pack_match_pending",
+        "source": "https://asamdaroo.com/product/abian-pharmed-liqo-royal-syrup-250-ml/",
+        "observedOn": "2027-01-02",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "reportedPack": "250 mL pineapple",
+        "reportedComposition": [
+          [
+            "ویتامین A",
+            "800 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین D",
+            "100 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین E",
+            "5 IU",
+            "5 mL"
+          ],
+          [
+            "ویتامین C",
+            "30 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B3",
+            "9 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B6",
+            "1 mg",
+            "5 mL"
+          ],
+          [
+            "ویتامین B5",
+            "3 mg",
+            "5 mL"
+          ],
+          [
+            "بیوتین",
+            "75 mcg",
+            "5 mL"
+          ],
+          [
+            "ژل رویال",
+            "150 mg",
+            "5 mL"
+          ],
+          [
+            "عسل",
+            "300 mg",
+            "5 mL"
+          ]
+        ],
+        "limitsFa": "مقادیر با اعشار مبهم B1 B2 B12 و فولیک اسید حذف شدند. حساسیت به ژل رویال و وجود عسل بررسی شود.",
+        "reportedManufacturer": "ابیان فارمد",
+        "reportedAge": "4 years and above per retailer",
+        "reportedStorage": {
+          "unopened": "below 30°C; protected from light and moisture",
+          "afterOpening": "cap tightly; duration unspecified"
+        }
       }
     },
     "pack:natures-plenty-teens-multi-30": {
