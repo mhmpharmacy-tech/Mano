@@ -83,7 +83,20 @@
         "reportedCompositionFa": "مولتی‌ویتامین"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "شرکت داروسازی روژین"
+      "authorizationHolderReported": "شرکت داروسازی روژین",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:multi-sanostol",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "no_dose"
+        ],
+        "contextFa": "بررسی توسط داروساز؛ هیچ دوز اجرایی تأیید نشده است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "base:sanostol-plus-iron": {
       "group": "supplement",
@@ -986,6 +999,20 @@
         "reviewQuestionFa": "ایمنی مکمل‌های آهن و تمایز اشکال مختلف",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:pharmanutra-sideral-gocce",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "elemental_iron",
+          "basis"
+        ],
+        "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید."
       }
     },
     "base:eurhovital-ferrokids": {
@@ -1405,6 +1432,20 @@
         "reviewQuestionFa": "ایمنی مکمل‌های آهن و تمایز اشکال مختلف",
         "scope": "not_an_indication",
         "contextFa": "مرجع بین‌المللی ایمنی مکمل‌های آهن اطفال برای پیشگیری یا کمک به درمان کم‌خونی فقر آهن؛ بدون استنتاج دوز از فرم لیپوزومال به نمک‌های دیگر."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-ferosis-liposomal",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "elemental_iron",
+          "basis"
+        ],
+        "contextFa": "مقدار دقیق آهن المنتال در هر میلی‌لیتر یا هر قطره را از برچسب فیزیکی نسخه ایران بررسی کرده و در درب ایمن کودک (Child-Resistant) دور از دسترس نگهداری کنید. در بلع اضافی منتظر بروز علائم نمانید، استفراغ القا نکنید و بسته محصول را برای ارزیابی همراه داشته باشید."
       }
     },
     "base:eurhovital-zinc-plus": {
@@ -2252,6 +2293,20 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "تأمین نیاز تغذیه‌ای و پیشگیری طبق برنامه محلی، نه درمان خودکار کمبود و نه توصیه عمومی به همه شیرخواران."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:vivakids-ad-drops",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "vitamin_form",
+          "label"
+        ],
+        "contextFa": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود."
       }
     },
     "base:pediabest-ad-drops": {
@@ -2610,6 +2665,20 @@
         ],
         "scope": "conditional_review_not_pack_approval",
         "contextFa": "تأمین نیاز تغذیه‌ای و پیشگیری طبق برنامه محلی، نه درمان خودکار کمبود و نه توصیه عمومی به همه شیرخواران."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:dayonix-kidssi-ad",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "vitamin_form",
+          "label"
+        ],
+        "contextFa": "برچسب ایران، سن، فرم شیمیایی، مقدار هر mL و شرایط نگهداری پس از بازکردن تأیید شوند؛ دوز ارائه نشود."
       }
     },
     "base:zisttakhmir-pedilact": {
@@ -4562,6 +4631,19 @@
         "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
         "scope": "not_an_indication",
         "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:arsham-baby-sleep",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "sleep_assessment"
+        ],
+        "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "base:kharazmi-meldox": {
@@ -4673,6 +4755,19 @@
         "reviewQuestionFa": "ایمنی ترکیبات خواب و عدم تعمیم شواهد ملاتونین",
         "scope": "not_an_indication",
         "contextFa": "بازبینی تخصصی ایمنی ملاتونین و فرآورده‌های خواب کودکان؛ شواهد مربوط به ملاتونین به شربت‌های گیاهی، ترکیبات نامعلوم یا محصولات ایران قابل تعمیم خودکار نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "base:amivital-melatonin-25",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "sleep_assessment"
+        ],
+        "contextFa": "علت مشکل خواب و برنامه رفتاری متناسب با سن با پزشک بررسی شود؛ برای آرام کردن گریه نوزاد از فرآورده خواب استفاده نشود. در صورت تجویز، هدف درمان و زمان بازبینی پاسخ و عوارض مشخص شود؛ مصرف طولانی‌مدت خودسرانه یا جایگزینی با فرآورده گیاهی مجاز نیست. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "base:vitaviva-melatonight": {
@@ -8189,6 +8284,19 @@
         "comparisonGroupFa": "فرآورده‌های سرفه و سرماخوردگی کودکان (گیاهی و ترکیبی: آویشن، پیچک، پلارگونیوم و شربت‌های سرفه)",
         "reportedCompositionFa": "عصاره آویشن شیرازی (Zataria multiflora؛ استانداردشده بر حسب تیمول و کارواکرول)",
         "referenceLead": "https://sabads.com/product-category/pharmaceutical-supplement/therapeutic-supplements/childrens-supplements/kids-cold-syrup/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bronchotidi-toliddaru",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "cough_screen"
+        ],
+        "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:pelargin-drops": {
@@ -9495,6 +9603,20 @@
           "تسکین موقت درد و تب"
         ],
         "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:adwikid-alhavi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "suspension",
+          "food"
+        ],
+        "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است."
       }
     },
     "family:ibukim-hakim": {
@@ -9542,6 +9664,20 @@
           "تسکین موقت درد و تب"
         ],
         "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibukim-hakim",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "suspension",
+          "food"
+        ],
+        "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:ibuprofen-kharazmi": {
@@ -9589,6 +9725,20 @@
           "تسکین موقت درد و تب"
         ],
         "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibuprofen-kharazmi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "suspension",
+          "food"
+        ],
+        "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:ibuprofen-daroupakhsh": {
@@ -9657,6 +9807,20 @@
           "تسکین موقت درد و تب"
         ],
         "contextFa": "تسکین موقت درد و تب؛ سن و شرایط استفاده نیازمند تطبیق برچسب است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ibuprofen-daroupakhsh",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "suspension",
+          "food"
+        ],
+        "contextFa": "سوسپانسیون مطابق برچسب تکان داده شود؛ غذا یا شیر در صورت ناراحتی معده طبق مرجع قابل بررسی است."
       }
     },
     "family:cetirizine-amin": {
@@ -10146,6 +10310,19 @@
           "علائم آلرژی"
         ],
         "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketotifen-kharazmi-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "syrup_strength"
+        ],
+        "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:ketotifen-abidi": {
@@ -10388,6 +10565,19 @@
           "علائم آلرژی"
         ],
         "contextFa": "درمان علامتی آلرژی بر اساس SmPC محلول خوراکی ایرلند؛ برچسب و سن مجاز شربت ایران تأیید نشده است. برای رفع حمله حاد آسم نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketof-behestan",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "syrup_strength"
+        ],
+        "contextFa": "غلظت و اجزای شربت ایرانی از برچسب واقعی بررسی شود؛ دوز قرص به شربت تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:amoxicillin-kowsar": {
@@ -11085,6 +11275,20 @@
           "عفونت باکتریایی حساس"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:afaxim-afachemi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "reconstitution",
+          "storage"
+        ],
+        "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است."
       }
     },
     "family:loprax-exir": {
@@ -11152,6 +11356,20 @@
           "عفونت باکتریایی حساس"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ ایمنی و اثربخشی زیر شش ماه در مرجع آمریکا اثبات نشده است. صفحه سازنده وجود محصول را تأیید می‌کند، اما بخش نگهداری و دستور تهیه در متن عمومی صفحه حاوی اطلاعات قابل استناد نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loprax-exir",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "reconstitution",
+          "storage"
+        ],
+        "contextFa": "غلظت پس از بازسازی و دستور نگهداری بسته واقعی بررسی شود؛ دوز و مدت درمان وابسته به اندیکاسیون و عملکرد کلیوی است."
       }
     },
     "family:cefixigen-behestan": {
@@ -11644,6 +11862,20 @@
           "عفونت باکتریایی حساس"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-toliddaru",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "reconstitution",
+          "storage"
+        ],
+        "contextFa": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
       }
     },
     "family:azithromycin-farabi": {
@@ -11722,6 +11954,20 @@
           "عفونت باکتریایی حساس"
         ],
         "contextFa": "عفونت باکتریایی حساس؛ اندیکاسیون و سن وابسته به تشخیص و برچسب است. در فارنژیت ناشی از GAS در برچسب Zithromax آمریکا، از دو سالگی تنها در صورت نامناسب بودن درمان خط اول مطرح است؛ مقاومت منطقه‌ای و نوع حساسیت باید بررسی شوند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:azithromycin-farabi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "reconstitution",
+          "storage"
+        ],
+        "contextFa": "دستور بازسازی و غلظت نهایی و شرایط نگهداری بسته واقعی بررسی شود؛ رژیم درمان بر اساس اندیکاسیون تعیین می‌شود. اگر داروخانه سوسپانسیون را آماده کرده، دوباره آب اضافه نکنید. برای پودر، نوع و حجم مایع را با داروساز بررسی کنید. حجم نهایی روی بطری مقدار آب افزودنی نیست. تاریخ آماده‌سازی و زمان دورریختن را روی بطری بنویسید."
       }
     },
     "family:ondansetron-exir": {
@@ -11797,6 +12043,20 @@
           "استفراغ مختل‌کننده جبران خوراکی آب در موارد منتخب گاستروانتریت حاد"
         ],
         "contextFa": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست. در گاستروانتریت حاد، محلول خوراکی جبران آب و الکترولیت (ORS) درمان پایه است؛ اندانسترون فقط در موارد منتخب استفراغ مداوم مختل‌کننده ORS با ارزیابی بالینی مطرح می‌شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ondansetron-exir",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "solution_strength",
+          "indication"
+        ],
+        "contextFa": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود."
       }
     },
     "family:ondansetron-asa": {
@@ -11871,6 +12131,20 @@
           "استفراغ مختل‌کننده جبران خوراکی آب در موارد منتخب گاستروانتریت حاد"
         ],
         "contextFa": "اندیکاسیون وابسته به وضعیت بالینی است؛ تعمیم به هر نوع استفراغ کودک مجاز نیست. در گاستروانتریت حاد، محلول خوراکی جبران آب و الکترولیت (ORS) درمان پایه است؛ اندانسترون فقط در موارد منتخب استفراغ مداوم مختل‌کننده ORS با ارزیابی بالینی مطرح می‌شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ondansetron-asa",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "solution_strength",
+          "indication"
+        ],
+        "contextFa": "محلول خوراکی؛ غلظت و اندیکاسیون واقعی نسخه و بسته بررسی شود."
       }
     },
     "family:ondansetron-daroupakhsh": {
@@ -12002,6 +12276,20 @@
           "تسکین علائم گاز"
         ],
         "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:simethicone-amin",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_shaking",
+          "device"
+        ],
+        "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
       }
     },
     "family:dimetin-toliddaru": {
@@ -12067,6 +12355,20 @@
           "تسکین علائم گاز"
         ],
         "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dimetin-toliddaru",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device",
+          "no_volume_transfer"
+        ],
+        "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:dimetimax-shahrdaru": {
@@ -12145,6 +12447,20 @@
           "تسکین علائم گاز"
         ],
         "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dimetimax-shahrdaru",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_shaking",
+          "device"
+        ],
+        "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
       }
     },
     "family:dicolic-kharazmi": {
@@ -12265,6 +12581,20 @@
           "تسکین علائم گاز"
         ],
         "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dicolic-gut-kharazmi",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "verify_shaking",
+          "device"
+        ],
+        "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود."
       }
     },
     "family:salinal-sehat": {
@@ -12320,6 +12650,20 @@
           "تسکین علائم گاز"
         ],
         "contextFa": "تسکین علائم گاز؛ اثبات درمان کولیک نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salinal-sehat",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device",
+          "no_volume_transfer"
+        ],
+        "contextFa": "قبل مصرف تکان داده شود و ابزار مدرج همان بسته استفاده شود؛ حجم مرجع به غلظت ایرانی تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:lactulose-exir": {
@@ -12373,6 +12717,20 @@
           "یبوست کودک"
         ],
         "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-exir",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device",
+          "concentration"
+        ],
+        "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:lactulose-shahrdaru": {
@@ -12425,6 +12783,20 @@
           "یبوست کودک"
         ],
         "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-shahrdaru",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device",
+          "concentration"
+        ],
+        "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:lactulose-yarateb": {
@@ -12478,6 +12850,20 @@
           "یبوست کودک"
         ],
         "contextFa": "یبوست کودک؛ اثر معمولاً پس از یک تا دو روز؛ مرجع آموزشی بریتانیا نه برچسب ایران. در یبوست عملکردی کودکان، راهنمای ESPGHAN/NASPGHAN 2026 برای PEG توصیه قوی و برای لاکتولوز جایگاه درمانی قائل است؛ انتخاب دارو بر اساس وضعیت کودک و دسترسی انجام شود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:lactulose-yarateb",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device",
+          "concentration"
+        ],
+        "contextFa": "با ابزار مدرج اندازه گیری شود؛ غلظت بسته و دستور پزشک بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:lactulose-razak": {
@@ -15032,6 +15418,19 @@
           "ingredientReview": "partial_no_dose"
         },
         "reportedCompositionFa": "بابونه، مریم‌گلی و پروویتامین B5"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dentikid-barij",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "gum_application"
+        ],
+        "contextFa": "فقط به صورت موضعی و در مقدار کم طبق بروشور استفاده شود؛ از مصرف محصولات حاوی بنزوکائین در کودکان خودداری شود. پیش از تماس با لثه دست‌ها را بشویید و روش استفاده از اپلیکاتور یا انگشت را روی بسته بررسی کنید."
       }
     },
     "family:adt-baby-vanilla": {
@@ -15066,6 +15465,19 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://sabads.com/product/baby-adt-gel/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:adt-baby-vanilla",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "gum_application"
+        ],
+        "contextFa": "فقط به صورت موضعی و در مقدار کم طبق بروشور استفاده شود؛ از مصرف محصولات حاوی بنزوکائین در کودکان خودداری شود. پیش از تماس با لثه دست‌ها را بشویید و روش استفاده از اپلیکاتور یا انگشت را روی بسته بررسی کنید."
       }
     },
     "family:vione-bubblegum-60": {
@@ -16349,6 +16761,19 @@
         "reportedCompositionFa": "فروکتوالیگوساکارید و پروبیوتیک",
         "compositionReference": "https://behestan-chc.com/wp-content/uploads/2024/11/Behestan_Behdasht-Product-List_v2.pdf#page=6",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:pediasure-fsmp-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "specialist_supervision"
+        ],
+        "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
       }
     },
     "family:guigoz-2-400": {
@@ -16620,6 +17045,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://rotbe1.ir/shop/%D9%81%D8%B1%D9%86%DB%8C-%D8%A8%D8%B1%D9%86%D8%AC-%D9%85%D8%A7%D8%AC%D8%A7%D9%86-%DA%A9%D8%A7%D9%84%D9%87-%D9%85%D9%82%D8%AF%D8%A7%D8%B1-135-%DA%AF%D8%B1%D9%85/product_729097"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-rice-135",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "ready_to_eat",
+          "hygiene"
+        ],
+        "contextFa": "این فرنی آمادهٔ مصرف است و به افزودن آب یا شیر نیاز ندارد. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
       }
     },
     "family:majan-grains-date": {
@@ -16674,6 +17113,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://www.highshop.ir/index.aspx?act=view&catid=1&fid=7730&subcatid=2&tabid=1"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-grains-date",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "serving",
+          "hygiene"
+        ],
+        "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
       }
     },
     "family:zadiron-30": {
@@ -17085,6 +17538,23 @@
         },
         "reportedCompositionFa": "آرد گندم و عسل",
         "compositionReference": "https://mosbatesabz.com/product/kaleh-majan-wheat-and-honey-puree-135-g/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-wheat-honey-135",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "ready_to_eat",
+          "hygiene",
+          "honey_under_12_months_exclusion"
+        ],
+        "contextFa": "به کودک زیر ۱۲ ماه ندهید. این فرنی آمادهٔ مصرف است و به افزودن آب یا شیر نیاز ندارد. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید.",
+        "safetyReference": "https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:amorax-dana-125": {
@@ -18094,7 +18564,21 @@
         "generalReference": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "دارو افشان شایگان"
+      "authorizationHolderReported": "دارو افشان شایگان",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:shayegan-quatrekids-zinc-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "composition",
+          "no_dose"
+        ],
+        "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:simorgh-ferrosomal-30": {
       "group": "supplement",
@@ -19125,7 +19609,21 @@
         "reportedCompositionFa": "ویتامین A + D3 + ویتامین‌های گروه B + روی + کروم + سلنیوم"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "دارو درمان سپهر"
+      "authorizationHolderReported": "دارو درمان سپهر",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitane-immusense-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "composition",
+          "no_dose"
+        ],
+        "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:alhavi-zitokid-15": {
       "group": "supplement",
@@ -19954,6 +20452,20 @@
           "کهیر مزمن ایدیوپاتیک"
         ],
         "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dezokid-alhavi-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "concentration",
+          "device"
+        ],
+        "contextFa": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:desloratadine-asa-60": {
@@ -20031,6 +20543,20 @@
           "کهیر مزمن ایدیوپاتیک"
         ],
         "contextFa": "برچسب نسخه‌ای آمریکا: رینیت آلرژیک فصلی از ۲ سال، رینیت دائمی و کهیر مزمن ایدیوپاتیک از ۶ ماه. زیر ۶ ماه تأیید نشده؛ مجوز و شکل تجاری ایرانی باید مستقل بررسی شوند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:desloratadine-asa-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "concentration",
+          "device"
+        ],
+        "contextFa": "غلظت و وسیله مدرج بسته واقعی بررسی شود؛ دوز بزرگسال به کودک تعمیم داده نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:loratadine-tehranchemie-60": {
@@ -20222,7 +20748,22 @@
         "reportedCompositionFa": "دومپریدون"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "سینا پیشگام دارو نوین"
+      "authorizationHolderReported": "سینا پیشگام دارو نوین",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-sinapishgam-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "age",
+          "weight",
+          "authorization"
+        ],
+        "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:domperidone-nona-100": {
       "group": "medicine",
@@ -20263,7 +20804,22 @@
         "reportedCompositionFa": "دومپریدون"
       },
       "formReportedFa": "سوسپانسیون خوراکی",
-      "authorizationHolderReported": "نونا دارو پارس"
+      "authorizationHolderReported": "نونا دارو پارس",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-nona-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "age",
+          "weight",
+          "authorization"
+        ],
+        "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:motilomid-omid-100": {
       "group": "medicine",
@@ -20329,6 +20885,21 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2",
         "reportedCompositionFa": "دومپریدون",
         "referenceLead": "https://pillix.ir/medicine/med-j89d"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:motilomid-omid-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "age",
+          "weight",
+          "authorization"
+        ],
+        "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند."
       }
     },
     "family:domperidone-ofogh-200": {
@@ -20391,6 +20962,21 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2",
         "reportedCompositionFa": "دومپریدون",
         "referenceLead": "https://pillix.ir/medicine/med-2tvv"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:domperidone-ofogh-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "age",
+          "weight",
+          "authorization"
+        ],
+        "contextFa": "سن، وزن، مجوز جاری و غلظت بسته بررسی شوند."
       }
     },
     "family:metoclopramide-daroupakhsh-15": {
@@ -20458,6 +21044,19 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
         "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
         "referenceLead": "https://pillix.ir/medicine/med-yhfw"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:metoclopramide-daroupakhsh-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "drops_not_ml"
+        ],
+        "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است."
       }
     },
     "family:metoclopramide-amin-15": {
@@ -20739,6 +21338,19 @@
         "comparisonGroupFa": "gastrointestinal | آنتاگونیست D2 و پروکینتیک",
         "reportedCompositionFa": "متوکلوپرامید هیدروکلراید",
         "referenceLead": "https://kharazmipharm.com/wp-content/uploads/2025/04/Leaflet_PlamidGut_15ml_V04.pdf"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:plamid-gut-kharazmi-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "drops_not_ml"
+        ],
+        "contextFa": "قطره را معادل میلی لیتر فرض نکنید؛ غلظت و ابزار سنجش بسته ضروری است."
       }
     },
     "family:plazilin-zahravi-15": {
@@ -21432,6 +22044,19 @@
           "تسکین موقت سرفه"
         ],
         "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dextromethorphan-exir-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "duplicate_ingredient"
+        ],
+        "contextFa": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:dextromethorphan-exir-120": {
@@ -21665,6 +22290,19 @@
           "تسکین موقت سرفه"
         ],
         "contextFa": "تسکین موقت سرفه؛ مرجع ترکیبی فقط برای هشدار ماده موثره، نه تایید سن یا دوز شربت ایرانی. برای سرماخوردگی ویروسی معمول کودک، شواهد اثربخشی داروهای خوراکی سرفه و سرماخوردگی محدود است؛ مصرف روتین توصیه خودکار نشود."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:dex-debet-alhavi-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "duplicate_ingredient"
+        ],
+        "contextFa": "از مصرف تکراری ماده در ترکیبات سرماخوردگی جلوگیری شود؛ سن و غلظت بسته بررسی شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
       }
     },
     "family:dex-debet-alhavi-120": {
@@ -22273,6 +22911,20 @@
           "رفع برونکواسپاسم"
         ],
         "contextFa": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:salbutamol-jaber-mdi-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "spacer",
+          "strength"
+        ],
+        "contextFa": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
       }
     },
     "family:asmasol-arang-mdi-200": {
@@ -22395,6 +23047,20 @@
           "رفع برونکواسپاسم"
         ],
         "contextFa": "رفع برونکواسپاسم؛ جایگزین درمان ضدالتهابی آسم نیست."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:starix-pars-mdi-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "spacer",
+          "strength"
+        ],
+        "contextFa": "تکنیک استنشاق، سازگاری اسپیسر و قدرت هر پاف طبق برچسب دستگاه واقعی بررسی شود؛ به شربت یا نبولایزر تعمیم داده نشود. در صورت تجویز اسپری pMDI سازگار با اسپیسر، هر پاف جداگانه داده شود؛ ماسک یا دهانی متناسب با توانایی کودک انتخاب شود. تکنیک و آماده‌سازی دستگاه با داروساز تمرین شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
       }
     },
     "family:salbutamol-ghazi-neb-2p5": {
@@ -23335,6 +24001,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:loterix-kimazi-4-gran",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "granule_sachet"
+        ],
+        "contextFa": "روش بازکردن ساشه و مخلوط‌کردن گرانول را در بروشور همین محصول بررسی کنید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:actolukast-4-gran": {
@@ -23396,6 +24077,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:actolukast-4-gran",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "granule_sachet"
+        ],
+        "contextFa": "روش بازکردن ساشه و مخلوط‌کردن گرانول را در بروشور همین محصول بررسی کنید. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:montelukast-daroupakhsh-5-chew": {
@@ -23457,6 +24153,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:montelukast-daroupakhsh-5-chew",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewable_tablet"
+        ],
+        "contextFa": "روش مصرف قرص جویدنی را در بروشور همین محصول بررسی کنید. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:montex-aburaihan-5-chew": {
@@ -23518,6 +24229,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:montex-aburaihan-5-chew",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewable_tablet"
+        ],
+        "contextFa": "روش مصرف قرص جویدنی را در بروشور همین محصول بررسی کنید. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:actolukast-5-chew": {
@@ -23588,6 +24314,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:actolukast-5-chew",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewable_tablet"
+        ],
+        "contextFa": "روش مصرف قرص جویدنی را در بروشور همین محصول بررسی کنید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:airokast-abidi-5-chew": {
@@ -23664,6 +24405,21 @@
           "رینیت آلرژیک فقط در صورت عدم پاسخ یا عدم تحمل گزینه‌های دیگر"
         ],
         "contextFa": "درمان نگهدارنده آسم در شرایط مناسب؛ در رینیت آلرژیک طبق هشدار FDA برای عدم پاسخ یا عدم تحمل گزینه‌های دیگر محفوظ بماند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:airokast-abidi-5-chew",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewable_tablet"
+        ],
+        "contextFa": "روش مصرف قرص جویدنی را در بروشور همین محصول بررسی کنید.",
+        "safetyReference": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=482dcc92-b47f-4ea6-854a-f5ac2aea7842",
+        "basis": "General reference only; not Iranian pack approval or dose authorization"
       }
     },
     "family:momenix-jaber-nasal-15": {
@@ -24214,6 +24970,19 @@
           "علائم رینیت غیرآلرژیک دائمی"
         ],
         "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:fluticomax-nasal-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "nasal_pump"
+        ],
+        "contextFa": "فقط داخل بینی؛ آماده‌سازی پمپ و تکنیک مصرف طبق برچسب دستگاه واقعی بررسی شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
       }
     },
     "family:apo-fluticasone-osveh-nasal-120": {
@@ -24268,6 +25037,19 @@
           "علائم رینیت غیرآلرژیک دائمی"
         ],
         "contextFa": "علائم رینیت غیرآلرژیک دائمی از چهار سالگی در برچسب منتخب آمریکا؛ برچسب ایران تأیید نشده است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apo-fluticasone-osveh-nasal-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "nasal_pump"
+        ],
+        "contextFa": "فقط داخل بینی؛ آماده‌سازی پمپ و تکنیک مصرف طبق برچسب دستگاه واقعی بررسی شود. پیش از اولین استفاده یا پس از وقفه، دستور آماده‌کردن پمپ را در بروشور همین مدل بررسی کنید."
       }
     },
     "family:flixotide-armad-mdi-125": {
@@ -24410,6 +25192,20 @@
           "کنترل آسم؛ نه حمله حاد"
         ],
         "contextFa": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:catosin-plus-sina-mdi-25-125",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "mouth_rinse",
+          "delivered_dose"
+        ],
+        "contextFa": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود."
       }
     },
     "family:seroflo-koushan-mdi-25-125": {
@@ -24481,6 +25277,20 @@
           "کنترل آسم؛ نه حمله حاد"
         ],
         "contextFa": "کنترل آسم؛ نه درمان حمله حاد. مرجع HFA آمریکا از ۱۲ سالگی؛ سن و قدرت ایرانی نیازمند تطبیق مستقل."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:seroflo-koushan-mdi-25-125",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "mouth_rinse",
+          "delivered_dose"
+        ],
+        "contextFa": "شستشوی دهان پس از مصرف؛ مقدار تحویلی از دهانه و مقدار اندازه‌گیری‌شده یکسان فرض نشوند. پس از مصرف استروئید استنشاقی، در کودک قادر به شستشو، دهان با آب شسته و آب بیرون ریخته شود؛ در خردسالان روش مناسب با پزشک یا داروساز بررسی شود."
       }
     },
     "family:clobiotic-sina-5": {
@@ -24576,6 +25386,19 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_tip"
+        ],
+        "contextFa": "نوک قطره چکان با چشم تماس نداشته باشد."
       }
     },
     "family:clobiotic-sina-10": {
@@ -24671,6 +25494,19 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clobiotic-sina-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_tip"
+        ],
+        "contextFa": "نوک قطره چکان با چشم تماس نداشته باشد."
       }
     },
     "family:ciplex-sina-5": {
@@ -24766,6 +25602,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_form",
+          "lens"
+        ],
+        "contextFa": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود."
       }
     },
     "family:ciplex-sina-10": {
@@ -24861,6 +25711,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciplex-sina-10",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_form",
+          "lens"
+        ],
+        "contextFa": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود."
       }
     },
     "family:ciprofloxacin-dana-unitdose-05": {
@@ -24944,6 +25808,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ciprofloxacin-dana-unitdose-05",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_form",
+          "lens"
+        ],
+        "contextFa": "دستور قطره و پماد جداگانه بررسی شود؛ لنز در عفونت استفاده نشود."
       }
     },
     "family:ketoftalmic-sina-5": {
@@ -25123,6 +26001,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketozifen-behvazan-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_tip",
+          "lens"
+        ],
+        "contextFa": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود. قبل از مصرف، محل مصرف را روی برچسب کنترل کنید. نوک قطره‌چکان را به پوست یا سطوح نزنید."
       }
     },
     "family:ketson-toliddaru-5": {
@@ -25207,6 +26099,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:ketson-toliddaru-5",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "eye_tip",
+          "lens"
+        ],
+        "contextFa": "فقط چشمی؛ نوک قطره‌چکان آلوده نشود؛ لنز خارج و حداقل ده دقیقه بعد مجدداً گذاشته شود طبق مرجع. مبنای غلظت کتوتیفن آزاد یا نمک در بسته ایرانی بررسی شود. قبل از مصرف، محل مصرف را روی برچسب کنترل کنید. نوک قطره‌چکان را به پوست یا سطوح نزنید."
       }
     },
     "family:olantin-sina-5": {
@@ -27542,6 +28448,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "رونویسی غلظت گزارش‌شده؛ مبنای وزنی یا حجمی و برچسب مستقل تأیید نشده؛ بدون تبدیل یا دستور دوز."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:clotrimazole-betamethasone-caspian-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "site",
+          "duration"
+        ],
+        "contextFa": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود."
       }
     },
     "family:ketoconazole-daroupakhsh-cream-30": {
@@ -28200,6 +29120,19 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zinc-irandarou-oint-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "diaper_care"
+        ],
+        "contextFa": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود. در هر تعویض پوشک، پوست به‌آرامی تمیز و خشک و لایه محافظ تجدید شود؛ مالش شدید برای پاک کردن تمام لایه قبلی ضروری نیست. پیش از استعمال دست‌ها را بشویید. دارو را بدون دستور پزشک با کرم دیگری مخلوط نکنید."
       }
     },
     "family:zinc-sobhan-oint-30": {
@@ -28282,6 +29215,19 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zinc-sobhan-oint-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "diaper_care"
+        ],
+        "contextFa": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود. در هر تعویض پوشک، پوست به‌آرامی تمیز و خشک و لایه محافظ تجدید شود؛ مالش شدید برای پاک کردن تمام لایه قبلی ضروری نیست. پیش از استعمال دست‌ها را بشویید. دارو را بدون دستور پزشک با کرم دیگری مخلوط نکنید."
       }
     },
     "family:behzinc-behvazan-oint-30": {
@@ -28448,6 +29394,20 @@
         "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
         "approvalGranted": false,
         "noteFa": "بدون تبدیل درصد به mg/mL یا mg/g؛ عنوان و غلظت ثبت‌شده منابع مستقل نیستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:exidel-aburaihan-cream-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "site",
+          "duration"
+        ],
+        "contextFa": "محل، سن، غلظت، مدت و دستور برچسب بررسی شود."
       }
     },
     "family:pimoderm-tehranchemie-cream-15": {
@@ -28944,6 +29904,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-mehr-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewing"
+        ],
+        "contextFa": "توانایی جویدن و دستور برچسب بررسی شود."
       }
     },
     "family:mebendazole-rouz-100": {
@@ -28997,6 +29970,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-rouz-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewing"
+        ],
+        "contextFa": "توانایی جویدن و دستور برچسب بررسی شود. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
       }
     },
     "family:mebendazole-modava-100": {
@@ -29050,6 +30036,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-modava-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewing"
+        ],
+        "contextFa": "توانایی جویدن و دستور برچسب بررسی شود. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
       }
     },
     "family:mebendazole-nikan-100": {
@@ -29124,6 +30123,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان کرم حساس؛ رژیم وابسته به گونه انگل و سن."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mebendazole-nikan-100",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "chewing"
+        ],
+        "contextFa": "توانایی جویدن و دستور برچسب بررسی شود."
       }
     },
     "family:albendazole-cipla-400": {
@@ -29177,6 +30189,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:albendazole-cipla-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "food_by_indication"
+        ],
+        "contextFa": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
       }
     },
     "family:alenda-sina-400": {
@@ -29230,6 +30255,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:alenda-sina-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "food_by_indication"
+        ],
+        "contextFa": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
       }
     },
     "family:kingazole-rayan-400": {
@@ -29283,6 +30321,19 @@
           "عفونت انگلی وابسته به گونه"
         ],
         "contextFa": "درمان وابسته به گونه انگل؛ رژیم عفونت بافتی با روده ای متفاوت است."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:kingazole-rayan-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "food_by_indication"
+        ],
+        "contextFa": "مصرف با غذا وابسته به اندیکاسیون و هدف جذب سیستمیک است. پیش از تغییر شکل دارو یا مخلوط‌کردن آن با غذا یا مایعات، روش مجاز را از داروساز بپرسید."
       }
     },
     "family:cloviraz-razan-120": {
@@ -29358,6 +30409,20 @@
           "عفونت‌های حساس هرپس و واریسلا"
         ],
         "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:cloviraz-razan-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "hydration",
+          "reconstitution"
+        ],
+        "contextFa": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود."
       }
     },
     "family:zoviramin-amin-120": {
@@ -29436,6 +30501,20 @@
           "عفونت‌های حساس هرپس و واریسلا"
         ],
         "contextFa": "عفونت‌های حساس هرپس و واریسلا؛ انتخاب درمان وابسته به سن و وضعیت بالینی است. طبق CDC/AAP مصرف روتین آسیکلوویر خوراکی برای آبله‌مرغان معمول بدون عارضه در کودک سالم توصیه نمی‌شود؛ افراد پرخطر یا بیماری شدید نیازمند تصمیم تخصصی هستند."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:zoviramin-amin-120",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "hydration",
+          "reconstitution"
+        ],
+        "contextFa": "آب‌رسانی مناسب و غلظت واقعی بررسی شود؛ دستور بازسازی پودر باید از برچسب همان بسته استخراج شود و از برچسب سوسپانسیون آماده استنباط نشود."
       }
     },
     "family:asflu-dorna-75": {
@@ -29889,6 +30968,20 @@
           "پیشگیری از آنفلوانزا"
         ],
         "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:flubaan-tehrandaru-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "swallowing",
+          "pharmacist_review"
+        ],
+        "contextFa": "قدرت کپسول و توانایی بلع بررسی شود؛ آماده‌سازی مایع از کپسول تنها طبق دستور معتبر و با نظارت داروساز."
       }
     },
     "family:mahbaflu-30": {
@@ -29970,6 +31063,20 @@
           "پیشگیری از آنفلوانزا"
         ],
         "contextFa": "درمان یا پیشگیری آنفلوانزا؛ این دو اندیکاسیون رژیم متفاوت دارند. در بیمار بستری، بیماری شدید یا پیشرونده و افراد پرخطر با آنفلوانزای محتمل یا قطعی، درمان سریع اهمیت دارد و گذشت ۴۸ ساعت به‌تنهایی مانع درمان نیست؛ در سرماخوردگی غیرآنفلوانزایی کاربرد ندارد."
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:mahbaflu-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "swallowing",
+          "pharmacist_review"
+        ],
+        "contextFa": "قدرت کپسول و توانایی بلع بررسی شود؛ آماده‌سازی مایع از کپسول تنها طبق دستور معتبر و با نظارت داروساز."
       }
     },
     "family:magnum-immumax-200": {
@@ -30268,6 +31375,20 @@
         },
         "reportedCompositionFa": "آرد گندم، برنج، ذرت و جو",
         "compositionReference": "https://asamdaroo.com/product/kale-majan-wheat-puree-135-g/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-wheat-135",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "serving",
+          "hygiene"
+        ],
+        "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
       }
     },
     "family:majan-almond-135": {
@@ -30308,6 +31429,20 @@
           "unit": "g",
           "sourceField": "reportedPackFa"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:majan-almond-135",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "serving",
+          "hygiene"
+        ],
+        "contextFa": "پیش از سرو، روش مصرف و سن مجاز را روی همین بسته بخوانید. دست‌ها را بشویید. با قاشق تمیز فقط به اندازهٔ یک وعده در ظرف جداگانه بریزید. باقی‌ماندهٔ ظرف کودک را به بسته برنگردانید."
       }
     },
     "family:majan-kid-350": {
@@ -30737,6 +31872,20 @@
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "compositionReference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-3/"
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:truvital-3-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "can_ratio",
+          "age"
+        ],
+        "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:aptamil-pepti-junior-400": {
@@ -31226,6 +32375,20 @@
           "reference": "https://daroohome.com/p/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A8%D8%A8%D8%AC%D9%88%D9%86%DB%8C%D9%88%D8%B1-%D9%85%DB%8C%D9%84%D9%88%D9%BE%D8%A7/",
           "status": "partial_external_listing"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:bebjunior-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "can_ratio",
+          "age"
+        ],
+        "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:pre-nan-400": {
@@ -31775,6 +32938,20 @@
         "compositionReference": "https://aptakidclub.ir/about-aptakid/",
         "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aptakid-pronutra-3plus-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "can_ratio",
+          "age"
+        ],
+        "contextFa": "سن مجاز مصرف را روی همین بسته بررسی کنید. دست‌ها را بشویید و ظرف تمیز آماده کنید. ابتدا آب سالم را به مقدار و در دمای درج‌شده روی قوطی بریزید، سپس پودر را با پیمانهٔ همان قوطی اضافه کنید. باقی‌ماندهٔ وعده را دور بریزید."
       }
     },
     "family:aptamil-fms": {
@@ -33962,7 +35139,21 @@
         "reportedCompositionFa": "EPA + DHA + ویتامین D و E"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "ویتا آریا"
+      "authorizationHolderReported": "ویتا آریا",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:vitabiotics-ultra-omega-d-250",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "composition",
+          "no_dose"
+        ],
+        "contextFa": "برچسب و ترکیب کمی بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:nova-liposomag-omega3-120": {
       "group": "supplement",
@@ -34222,7 +35413,21 @@
         "reportedCompositionFa": "کلسیم + منیزیم + زینک + ویتامین D"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "سمر طب درمان"
+      "authorizationHolderReported": "سمر طب درمان",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:apovital-calcium-saft-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "composition",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:coral-calcium-d-citrate-180": {
       "group": "supplement",
@@ -34255,7 +35460,21 @@
         "reportedCompositionFa": "کلسیم سیترات + ویتامین D؛ مقدار کلسیم عنصری نیازمند تطبیق"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "گروه دارویی یاسین"
+      "authorizationHolderReported": "گروه دارویی یاسین",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:coral-calcium-d-citrate-180",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "composition",
+          "no_dose"
+        ],
+        "contextFa": "سن، ترکیب کمی، واحد مصرف و برچسب بررسی شود؛ دوز ارائه نشود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:abian-liquo-up-250": {
       "group": "supplement",
@@ -35842,7 +37061,20 @@
         "reportedCompositionFa": "آویشن + گل ختمی + بابونه آلمانی + عسل؛ مقادیر و مشخصات عصاره نیازمند تطبیق"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "داروسازی آرام پیشداد ارس‌آزما"
+      "authorizationHolderReported": "داروسازی آرام پیشداد ارس‌آزما",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "family:aras-co-night-60",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "cough_screen"
+        ],
+        "contextFa": "مراقبت حمایتی ایمن در کودکان کم‌سن شامل قطره/اسپری سالین بینی، بخور سرد و مایعات کافی است؛ پیش از مصرف هر شربت سرفه، وجود عسل، الکل، حداقل سن و ترکیبات دقیق برچسب فیزیکی ایران را با داروساز چک کنید. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "family:artiman-thyme-120": {
       "group": "cough",
@@ -39453,6 +40685,19 @@
         "compositionScope": "international_reference_only",
         "completeFormulaVerified": false,
         "requiresPackCheck": true
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:nutricia-nutrinidrink-vanilla-400",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "specialist_supervision"
+        ],
+        "contextFa": "تحت نظر پزشک یا متخصص تغذیه کودکان و مطابق دستور آماده‌سازی روی بسته استفاده شود. دست‌ها، ظرف و سطح کار را بشویید. نوع و مقدار مایع و دمای آن را از دستور همین بسته بخوانید."
       }
     },
     "pack:vitabiotics-wellbaby-multivitamin-liquid-150": {
@@ -40206,7 +41451,21 @@
         "reportedCompositionFa": "لاکتاز"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "اویوال"
+      "authorizationHolderReported": "اویوال",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:avival-pepazym-15",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "infant_review",
+          "device"
+        ],
+        "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:avival-mirabel-roll-on-40": {
       "group": "skin_care",
@@ -40419,7 +41678,20 @@
         "compositionReference": "https://vademecum.drasanvi.com/producto/sananitos-crecimiento-y-apetito-150-ml-032050296"
       },
       "formReportedFa": "مکمل مایع خوراکی",
-      "authorizationHolderReported": "دراسانوی"
+      "authorizationHolderReported": "دراسانوی",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:drasanvi-sananitos-appetite-150",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "growth_curve"
+        ],
+        "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:bebewink-defense-strawberry-150": {
       "group": "supplement",
@@ -41645,7 +42917,21 @@
         "compositionReference": "https://digionlinepharmacy.com/product/sega-nose/"
       },
       "formReportedFa": "شربت خوراکی",
-      "authorizationHolderReported": "سلامت گستر آرتیمان"
+      "authorizationHolderReported": "سلامت گستر آرتیمان",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:artiman-sega-nose-syrup-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "infant_review",
+          "device"
+        ],
+        "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:minoo-gripe-mixture-120": {
       "group": "colic_support",
@@ -41802,7 +43088,21 @@
         "reportedCompositionFa": "سایمتیکون و اسانس‌های شوید و رازیانه"
       },
       "formReportedFa": "قطره خوراکی",
-      "authorizationHolderReported": "گیاه اسانس"
+      "authorizationHolderReported": "گیاه اسانس",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:giah-essence-kolitic-30",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "infant_review",
+          "device"
+        ],
+        "contextFa": "قبل از مصرف در نوزادان، به‌ویژه زیر ۲ تا ۴ ماهگی، با پزشک کودکان مشورت و برچسب حجم پیمانه/قطره‌چکان کنترل شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:dineh-gripe-water-120": {
       "group": "colic_support",
@@ -43020,7 +44320,20 @@
         "reportedCompositionFa": "L-Arginine"
       },
       "formReportedFa": "مکمل مایع",
-      "authorizationHolderReported": "Vita Khosh"
+      "authorizationHolderReported": "Vita Khosh",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:vita-khosh-arginine-200",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "growth_curve"
+        ],
+        "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:pediamond-three-amino": {
       "group": "appetite_growth",
@@ -43102,7 +44415,20 @@
         "reportedCompositionFa": "500 mg/6 mL as printed"
       },
       "formReportedFa": "شربت",
-      "authorizationHolderReported": "وانا دارو گستر"
+      "authorizationHolderReported": "وانا دارو گستر",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:arginine-chocolate-180",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "growth_curve"
+        ],
+        "contextFa": "صرفاً بر اساس نیاز تغذیه‌ای کودک، منحنی رشد و مشورت پزشک یا داروساز مصرف شود. پیش از اندازه‌گیری، دستور تکان‌دادن را روی برچسب بررسی کنید. از وسیلهٔ مدرج همراه محصول استفاده کنید. اگر وسیله ندارید، از داروساز بخواهید وسیلهٔ مناسب بدهد."
+      }
     },
     "pack:bio-basics-children-30": {
       "group": "supplement",
@@ -45394,7 +46720,20 @@
         }
       },
       "formReportedFa": "محفظه استنشاقی",
-      "authorizationHolderReported": "فناور طب اسپادانا"
+      "authorizationHolderReported": "فناور طب اسپادانا",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:fteco-pediatric-spacer",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device_ifu"
+        ],
+        "contextFa": "فقط مطابق دفترچه راهنمای سازنده (IFU) و تحت نظارت مستقیم بزرگسالان استفاده شود. پیش از مونتاژ، تمیزی و سلامت قطعات را بررسی کنید. روش شست‌وشو و خشک‌کردن را از دفترچهٔ همین مدل بخوانید."
+      }
     },
     "pack:fteco-nasal-aspirator": {
       "group": "care_device",
@@ -45428,7 +46767,20 @@
         }
       },
       "formReportedFa": "پوآر بینی",
-      "authorizationHolderReported": "فناور طب اسپادانا"
+      "authorizationHolderReported": "فناور طب اسپادانا",
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:fteco-nasal-aspirator",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "device_ifu"
+        ],
+        "contextFa": "فقط مطابق دفترچه راهنمای سازنده (IFU) و تحت نظارت مستقیم بزرگسالان استفاده شود. پیش از مونتاژ، تمیزی و سلامت قطعات را بررسی کنید. روش شست‌وشو و خشک‌کردن را از دفترچهٔ همین مدل بخوانید."
+      }
     },
     "pack:babyland-kids-toothbrush-379": {
       "group": "oral_care",
@@ -45467,6 +46819,19 @@
           "reasonFa": "کالای غیردارویی؛ جنس و اجزای وسیله جدا از مواد مؤثره بررسی شود.",
           "status": "not_applicable"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:babyland-kids-toothbrush-379",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "model_ifu"
+        ],
+        "contextFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید."
       }
     },
     "pack:rejoy-reborn-toothbrush-202": {
@@ -45505,6 +46870,19 @@
           "reasonFa": "کالای غیردارویی؛ جنس و اجزای وسیله جدا از مواد مؤثره بررسی شود.",
           "status": "not_applicable"
         }
+      },
+      "administrationReview": {
+        "status": "catalog_transcription_only",
+        "audience": "pharmacist_review_only",
+        "approvalGranted": false,
+        "sourceFile": "src/data/clinical-rules/catalog-reference-profiles.json",
+        "sourceKey": "pack:rejoy-reborn-toothbrush-202",
+        "sourceField": "administrationFa",
+        "scope": "general_review_not_pack_instructions",
+        "reviewTags": [
+          "model_ifu"
+        ],
+        "contextFa": "روش استفاده و مراقبت را از راهنمای همین مدل بررسی کنید."
       }
     },
     "pack:misswake-kids-snowman-50": {
