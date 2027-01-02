@@ -24767,7 +24767,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:fexofenadine-shayegan-120",
@@ -24867,7 +24869,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:fexofenadine-kharazmi-120",
@@ -24967,7 +24971,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:fexofenadine-amin-120",
@@ -25067,7 +25073,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:kidofast-alhavi-120",
@@ -25142,7 +25150,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:allerband-darudarman-120",
@@ -25243,7 +25253,9 @@
       ],
       "strengthReported": "۳۰ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-12704355-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:allegrax-omid-100",
@@ -25343,7 +25355,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-23282979-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:dezokid-alhavi-120",
@@ -25421,7 +25435,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-23282979-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:desloratadine-asa-60",
@@ -29775,7 +29791,9 @@
       ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-20629597-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:momenix-jaber-nasal-15",
@@ -29872,7 +29890,9 @@
       ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-20629597-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:mometomax-nasal-20",
@@ -29981,7 +30001,9 @@
       ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-20629597-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:megacort-nasal-15",
@@ -30077,7 +30099,9 @@
       ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-20629597-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:ravizone-raha-nasal-20",
@@ -30186,7 +30210,9 @@
       ],
       "strengthReported": "۰٫۰۵%",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-20629597-review-only"
+      ],
       "percentReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:restanex-sina-nasal-20",
@@ -30271,7 +30297,9 @@
       ],
       "strengthReported": "۵۰ میکروگرم (mcg)/puff",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-8414833-review-only"
+      ],
       "formReportedFa": "اسپری بینی",
       "authorizationHolderReported": "لابراتوارهای دنیای بهداشت",
       "amountReview": {
@@ -30347,7 +30375,9 @@
       ],
       "strengthReported": "۵۰ میکروگرم (mcg)/puff",
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-8414833-review-only"
+      ],
       "formReportedFa": "اسپری بینی",
       "authorizationHolderReported": "داروسازی اسوه",
       "amountReview": {
@@ -46404,7 +46434,9 @@
       ],
       "strengthReported": "۲٫۵ میلی‌گرم (mg)/۵ میلی‌لیتر (mL)",
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "rhinitis-23282979-review-only"
+      ],
       "amountReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "family:neotadine-abidi-120",

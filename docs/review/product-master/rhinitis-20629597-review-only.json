@@ -1,0 +1,24 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/20629597/",
+  "study": "Randomized placebo-controlled phase only",
+  "population": "381 children aged 3–11 with perennial allergic rhinitis",
+  "comparison": "Intranasal mometasone furoate vs placebo",
+  "outcome": "Physician-rated total nasal symptom score change from baseline to day 15",
+  "effect": {
+    "meanMometasone": -2.8,
+    "meanPlacebo": -2.2,
+    "p": 0.02
+  },
+  "safety": "Epistaxis during blinded period: 7/190 vs 9/191; not a comparative safety grade.",
+  "limitsFa": "فقط دوره مقایسه با دارونما؛ نه اثبات اثر بلندمدت یا تعیین مقدار هر پاف.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. Different populations, designs and outcomes preclude ranking. No local pack validation, dosing advice or age permission.",
+  "linkedProfileKeys": [
+    "family:momenix-jaber-nasal-15",
+    "family:mometomax-nasal-20",
+    "family:megacort-nasal-15",
+    "family:ravizone-raha-nasal-20",
+    "family:restanex-sina-nasal-20"
+  ]
+}

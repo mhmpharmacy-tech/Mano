@@ -1,0 +1,23 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/8414833/",
+  "study": "Randomized double-blind trial",
+  "population": "250 children aged 4–11 with seasonal allergic rhinitis and unsatisfactory response to conventional therapy",
+  "comparison": "Aqueous intranasal fluticasone propionate (two arms) vs placebo",
+  "outcome": "Investigator-rated marked overall improvement at end of 14 days",
+  "effect": {
+    "measure": "percentage across two active arms, not pooled",
+    "activeRange": [
+      21,
+      29
+    ],
+    "placebo": 9
+  },
+  "limitsFa": "اسپری بینی پروپیونات است؛ نه فلوتیکازون فوروات یا اسپری ریوی. این درصدها نمره علائم بینی نیستند.",
+  "certainty": null,
+  "limits": "Abstract review for pharmacist only. Different populations, designs and outcomes preclude ranking. No local pack validation, dosing advice or age permission.",
+  "linkedProfileKeys": [
+    "family:fluticomax-nasal-200",
+    "family:apo-fluticasone-osveh-nasal-120"
+  ]
+}
