@@ -1,0 +1,27 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/37406354/",
+  "linkedProfileKeys": [
+    "family:pediasure-fsmp-400",
+    "pack:nutricia-nutrinidrink-vanilla-400",
+    "pack:karen-enterameal-pediatrics-vanilla-400"
+  ],
+  "evidenceType": "systematic_review_meta_analysis",
+  "population": "1116 children with or at risk of faltering growth, weighted mean age 5 years, oral supplementation for weighted mean 116 days",
+  "effect": {
+    "weightGainKgMD": 0.4,
+    "weightCI95": [
+      0.36,
+      0.44
+    ],
+    "heightGainCmMD": 0.3,
+    "heightCI95": [
+      0.03,
+      0.57
+    ]
+  },
+  "limitations": "Industry ties including Nutricia employment reported. Oral use only; no transfer to tube feeding, isolated protein or well-nourished children. Formulation and local eligibility must be checked.",
+  "scope": "Pharmacist review of category or ingredient only; not evidence for the Iranian pack, dose, minimum age, authorization or brand comparison.",
+  "certainty": null,
+  "brandGrade": null
+}

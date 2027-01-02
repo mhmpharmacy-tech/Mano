@@ -1,0 +1,27 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/27938461/",
+  "linkedProfileKeys": [
+    "family:majan-kid-350",
+    "family:aptakid-pronutra-3plus-400"
+  ],
+  "evidenceType": "systematic_review_meta_analysis",
+  "population": "Otherwise healthy children aged 6–47 months; fortified vs control milk; 15 articles",
+  "effect": {
+    "weightGainKgMD": 0.17,
+    "weightCI95": [
+      0.02,
+      0.31
+    ],
+    "anaemiaOR": 0.32,
+    "anaemiaCI95": [
+      0.15,
+      0.66
+    ],
+    "height": "No significant difference in height gain."
+  },
+  "limitations": "Fortification and duration varied. Confirm local composition; 3+ pack only partially overlaps trial ages, no extrapolation beyond 47 months. Not an infant formula indication.",
+  "scope": "Pharmacist review of category or ingredient only; not evidence for the Iranian pack, dose, minimum age, authorization or brand comparison.",
+  "certainty": null,
+  "brandGrade": null
+}

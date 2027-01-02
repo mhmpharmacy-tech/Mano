@@ -1,0 +1,25 @@
+{
+  "status": "review_only_not_for_runtime",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/39841980/",
+  "linkedProfileKeys": [
+    "pack:pediamond-lactoferrin-orange-30"
+  ],
+  "evidenceType": "systematic_review_meta_analysis",
+  "population": "Oral lactoferrin randomized trials in children under 18; 25 eligible studies, placebo comparison",
+  "effect": {
+    "upperRespiratoryInfectionOR": 0.61,
+    "uriCI95": [
+      0.27,
+      1.4
+    ],
+    "diarrheaOR": 0.56,
+    "diarrheaCI95": [
+      0.41,
+      0.75
+    ]
+  },
+  "limitations": "Upper respiratory estimate includes no effect. Do not equate with broader respiratory outcomes (PMID 34620326). Diarrhea occurrence is not treatment duration. No neonatal sepsis claim or equivalence to the local drops.",
+  "scope": "Pharmacist review of category or ingredient only; not evidence for the Iranian pack, dose, minimum age, authorization or brand comparison.",
+  "certainty": null,
+  "brandGrade": null
+}

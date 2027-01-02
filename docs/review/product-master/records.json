@@ -27518,7 +27518,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-nutrition-37406354-review-only"
+      ],
       "formReportedFa": "پودر مکمل غذایی",
       "authorizationHolderReported": "Abbott (آمریکا)",
       "storageReview": {
@@ -48608,7 +48610,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fortified-milk-27938461-review-only"
+      ],
       "formReportedFa": "پودر شیر کودکان در حال رشد",
       "authorizationHolderReported": "صنایع غذایی سولیکو (ماجان کاله)",
       "storageReview": {
@@ -50826,7 +50830,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "review",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "fortified-milk-27938461-review-only"
+      ],
       "formReportedFa": "پودر شیر کودکان در حال رشد",
       "productIdentityReview": {
         "status": "catalog_transcription_only",
@@ -62144,7 +62150,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "foreign_only",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-nutrition-37406354-review-only"
+      ],
       "pharmacistStorageReview": {
         "audience": "pharmacist_only",
         "source": "src/data/clinical-rules/storage-references-pharmacist.json#/entries/pack:nutricia-nutrinidrink-vanilla-400",
@@ -64475,7 +64483,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-nutrition-37406354-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:karen-enterameal-pediatrics-vanilla-400",
@@ -64852,7 +64862,9 @@
       ],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "oral-lactoferrin-39841980-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:pediamond-lactoferrin-orange-30",
@@ -76210,7 +76222,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "mct-cholestasis-37776587-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:norm-life-mct-oil-250",
@@ -76296,7 +76310,9 @@
       "amountsByServing": [],
       "strengthReported": null,
       "storageBasis": "source_flagged_exact",
-      "evidenceIds": [],
+      "evidenceIds": [
+        "mct-cholestasis-37776587-review-only"
+      ],
       "storageReview": {
         "status": "catalog_transcription_only",
         "sourceKey": "pack:simorgh-mct-oil-120",
