@@ -1,0 +1,29 @@
+{
+  "status": "review_only_not_for_runtime",
+  "study": "2025 systematic review and meta-analysis; abstract review",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/41101321/",
+  "population": "Children with functional constipation",
+  "comparison": "Polyethylene glycol versus lactulose (reference)",
+  "outcome": "Treatment success as defined in individual trials",
+  "effect": {
+    "measure": "RR",
+    "estimate": 1.35,
+    "ci95": [
+      1.11,
+      1.64
+    ],
+    "direction": "favors PEG"
+  },
+  "certainty": "low",
+  "limits": "Source certainty is specific to this comparison and endpoint. Do not treat earlier trials as independent replication without checking overlap. No local syrup validation, safety inference, dose, minimum age or brand ranking. Pharmacist review required.",
+  "linkedProfileKeys": [
+    "family:lactulose-exir",
+    "family:lactulose-shahrdaru",
+    "family:lactulose-yarateb",
+    "family:lactulose-razak",
+    "family:lactulose-asa",
+    "family:lactulose-alborz",
+    "family:lactulose-ramo",
+    "family:lactulose-kimazi-120"
+  ]
+}
