@@ -5385,7 +5385,12 @@
           "candidateOnlyFa": "برنج، شیر",
           "status": "label_required",
           "followUpFa": "منبع محصول برنج و شیر را معرفی می‌کند؛ جدول مواد ساشه یافت نشد.",
-          "catalogSourceChecked": "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/"
+          "catalogSourceChecked": "https://sabads.com/product/غدای-مکمل-تروویتال-سرآل-با-طعم-برنج-به-همراه-شیر/",
+          "modelReview": {
+            "reference": "https://nariix.com/%D8%AE%D8%B1%DB%8C%D8%AF/%D8%BA%D8%B0%D8%A7%DB%8C-%D9%85%D8%A7%D8%AF%D8%B1-%DA%A9%D9%88%D8%AF%DA%A9/pid_16743445/%D9%85%DA%A9%D9%85%D9%84-%D8%BA%D8%B0%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D8%B3%D8%B1%D8%A2%D9%84-%D8%A8%D8%B1%D9%86%D8%AC-%D8%B4%DB%8C%D8%B1-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-50-%DA%AF%D8%B1%D9%85-%D8%A8%D8%B3%D8%AA%D9%87-5-%D8%B9%D8%AF%D8%AF%DB%8C/",
+            "noteFa": "بسته پنج ساشه ۵۰ گرمی با عنوان برنج و شیر معرفی شده است؛ جدول مواد دیده نشد.",
+            "approvalGranted": false
+          }
         }
       }
     },
@@ -12574,7 +12579,12 @@
           "status": "label_required",
           "followUpFa": "ترکیبات شامپوی موی ۲۵۰ میلی‌لیتری قابل انتقال به مدل سر و بدن ۵۰۰ میلی‌لیتری نیست.",
           "followUpSource": "https://www.davacenter.com/product/baby-line-shampoo-250ml/",
-          "catalogSourceChecked": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/"
+          "catalogSourceChecked": "https://sabads.com/product/%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D9%84%D8%A7%DB%8C%D9%85-%D8%A8%DB%8C%D8%A8%DB%8C-%D9%84%D8%A7%DB%8C%D9%86-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%B3%D8%B1-%D9%88-%D8%A8%D8%AF%D9%86-%DA%A9%D9%88%D8%AF%DA%A9/",
+          "modelReview": {
+            "reference": "https://www.davacenter.com/product/baby-line-baby-care-bath-hair-body-500ml/",
+            "noteFa": "مدل Hair-Body 500 mL شناسایی شد؛ ترکیبات ژل شست‌وشوی ۲۵۰ میلی‌لیتری قابل انتقال نیست.",
+            "approvalGranted": false
+          }
         }
       }
     },
@@ -12611,7 +12621,12 @@
           "status": "label_required",
           "followUpFa": "منبع رول ۵۰ میلی‌لیتری را SPF50 نوشته است؛ علامت مثبت روی بسته نیاز به تطبیق دارد.",
           "catalogSourceChecked": "https://asamdaroo.com/product/my-kids-spf50-sunscreen-roll-on-50-ml/",
-          "candidateOnlyFa": "اتیل هگزیل متوکسینامات، گلیسیرین، هیالورونیک اسید، نیاسینامید، روغن آفتابگردان و کره کاکائو"
+          "candidateOnlyFa": "اتیل هگزیل متوکسینامات، گلیسیرین، هیالورونیک اسید، نیاسینامید، روغن آفتابگردان و کره کاکائو",
+          "modelReview": {
+            "reference": "https://mosbatesabz.com/product/my-kids-spf50-sunscreen-roll-on/",
+            "noteFa": "فهرست فروشگاه SPF50 است؛ علامت + برای این نسخه تأیید نشد.",
+            "approvalGranted": false
+          }
         }
       }
     },
@@ -24774,7 +24789,12 @@
           "referenceLead": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
           "status": "label_required",
           "followUpFa": "توضیح تغییر نیاز به پروتئین پس از شش ماهگی، جدول ترکیبات تروویتال ۲ نیست.",
-          "catalogSourceChecked": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/"
+          "catalogSourceChecked": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1%D8%AE%D8%B4%DA%A9-%D8%AA%D8%B1%D9%88%D9%88%DB%8C%D8%AA%D8%A7%D9%84-2/",
+          "modelReview": {
+            "reference": "https://www.daroosazi.com/drug-brands/truevital-2-milk-powder/",
+            "noteFa": "فرآورده مرحله دوم است؛ جدول مکمل مادران TrueMum مربوط به این قوطی نیست.",
+            "approvalGranted": false
+          }
         }
       }
     },
@@ -24945,7 +24965,7 @@
         "comparisonGroupFa": "شیر خشک تخصصی",
         "formFa": "پودر فرمول تخصصی",
         "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
-        "compositionScope": "needs_label",
+        "compositionScope": "international_reference_only",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 400,
@@ -24959,10 +24979,20 @@
           "packFa": "400 گرم",
           "formFa": "پودر فرمول تخصصی",
           "referenceLead": "https://payadaroo.com/wp-content/uploads/2021/11/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81-Aptamil-PDF-Milk-Powder-2.jpg",
-          "status": "label_required",
+          "status": "international_reference_only",
           "followUpFa": "فهرست ترکیبات نسخه PDF مخصوص پس از ترخیص در صفحه قابل دسترسی نبود.",
-          "catalogSourceChecked": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81/"
-        }
+          "catalogSourceChecked": "https://payadaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%BE%D8%AA%D8%A7%D9%85%DB%8C%D9%84-%D9%BE%DB%8C-%D8%AF%DB%8C-%D8%A7%D9%81/",
+          "modelReview": {
+            "reference": "https://datenportal-nutricia.milupa.de/produkt.APTAMIL_PDF__DE_12X400G.html",
+            "noteFa": "فرمول بازار آلمان ۴۰۰ گرم؛ انطباق با نسخه ایران احراز نشده است.",
+            "approvalGranted": false
+          },
+          "reference": "https://datenportal-nutricia.milupa.de/produkt.APTAMIL_PDF__DE_12X400G.html",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "لاکتوز، شیر بدون چربی، روغن‌های گیاهی، تری‌گلیسریدهای زنجیره متوسط، گالاکتوالیگوساکارید، پروتئین وی، چربی شیر و مالتودکسترین",
+        "compositionReference": "https://datenportal-nutricia.milupa.de/produkt.APTAMIL_PDF__DE_12X400G.html",
+        "completeFormulaVerified": false
       }
     },
     "family:biomil-plus-2-400": {
@@ -25725,8 +25755,20 @@
           "status": "pack_mismatch",
           "followUpFa": "اندازه قوطی در فهرست اصلی مشخص نیست؛ وزن ۴۰۰ گرم مبنای تطبیق قرار نگیرد.",
           "followUpSource": "https://www.youtube.com/watch?v=kVXdjurL3Pg",
-          "catalogSourceChecked": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/"
-        }
+          "catalogSourceChecked": "https://www.daroosazi.com/drug-brands/truevital-ar-milk-powder/",
+          "modelReview": {
+            "reference": "https://www.youtube.com/watch?v=kVXdjurL3Pg",
+            "noteFa": "معرفی نیکسان برای مدل AR؛ وزن بسته در این معرفی مشخص نشده است.",
+            "approvalGranted": false
+          },
+          "reference": "https://www.youtube.com/watch?v=kVXdjurL3Pg",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "نشاسته و پری‌بیوتیک‌ها",
+        "compositionReference": "https://www.youtube.com/watch?v=kVXdjurL3Pg",
+        "compositionScope": "partial_external_listing",
+        "completeFormulaVerified": false,
+        "requiresPackCheck": true
       }
     },
     "family:alfamino-400-recall-review": {
@@ -28052,7 +28094,13 @@
           "status": "pack_mismatch",
           "followUpFa": "۷۵ گرم در فایل بررسی و ۷۵ میلی‌لیتر در صفحه محصول؛ واحد یکسان نیست.",
           "followUpSource": "https://greenshopapp.com/product/2491284",
-          "catalogSourceChecked": "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/"
+          "catalogSourceChecked": "https://www.davacenter.com/product/%DA%A9%D8%B1%D9%85-%D8%B3%D9%88%D8%AE%D8%AA%DA%AF%DB%8C-%D9%BE%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9/",
+          "modelReview": {
+            "reference": "https://asamdaroo.com/product/hydroderm-safe-and-pure-baby-cream-75-g/",
+            "noteFa": "عنوان و متن ۷۵ میلی‌لیتر و نشانی منبع ۷۵ گرم است؛ واحد بسته قطعی نیست.",
+            "approvalGranted": false,
+            "candidateOnlyFa": "زینک اکساید، سرامید، عصاره لوپینوس آلبوس و کالاندولا"
+          }
         }
       }
     },
@@ -28699,7 +28747,7 @@
         "comparisonGroupFa": "ضدآفتاب کودک",
         "formFa": "اسپری ضدآفتاب",
         "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
-        "compositionScope": "needs_label",
+        "compositionScope": "partial_external_listing",
         "requiresPackCheck": true,
         "catalogPack": {
           "value": 150,
@@ -28713,11 +28761,21 @@
           "packFa": "150 میلی‌لیتر",
           "formFa": "اسپری ضدآفتاب",
           "referenceLead": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
-          "status": "label_required",
+          "status": "partial_external_listing",
           "followUpFa": "منبع به فیلترهای فیزیکی اشاره می‌کند اما نام فیلترها را مشخص نمی‌کند.",
           "followUpSource": "https://golshidpharmacy.com/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-spf50-%D8%AF%D9%88%D9%81%D8%A7%D8%B2-%DA%A9%D9%88%D8%AF%DA%A9%D8%A7%D9%86-%D8%A7%D9%84%D9%88%DB%8C%D9%86%D8%A7-150-%D9%85/",
-          "catalogSourceChecked": "https://www.davacenter.com/product/elvina-baby-sunscreen/"
-        }
+          "catalogSourceChecked": "https://www.davacenter.com/product/elvina-baby-sunscreen/",
+          "modelReview": {
+            "reference": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=14",
+            "noteFa": "صفحه ۱۴ کاتالوگ الوینا، Water Mist حجم ۱۵۰ میلی‌لیتر؛ فیلترهای اختصاصی UV تعیین نشده‌اند.",
+            "approvalGranted": false
+          },
+          "reference": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=14",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "آلانتوئین، زینک گلوکونات، بیزابولول، SolPerForm 100 و Moist 24",
+        "compositionReference": "https://sayateb.com/wp-content/uploads/2026/02/Elvina-Catalogue.pdf#page=14",
+        "completeFormulaVerified": false
       }
     },
     "family:aras-co-night-60": {
@@ -30877,7 +30935,13 @@
           "status": "label_required",
           "followUpFa": "عنوان فروشگاه برای تعیین نوع پروتئین کافی نیست. نسخه و وزن قوطی ایران باید تطبیق داده شود.",
           "followUpSource": "https://www.nestlehealthscience.co.uk/sites/default/files/2023-10/FS_NESTLE_SMA_ALTHERA.pdf#page=1",
-          "catalogSourceChecked": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/"
+          "catalogSourceChecked": "https://daroomaroo.com/product/%D8%B4%DB%8C%D8%B1-%D8%AE%D8%B4%DA%A9-%D8%A2%D9%84%D8%AA%D8%B1%D8%A7-%D9%81%D8%A7%D9%82%D8%AF-%D9%BE%D8%B1%D9%88%D8%AA%D8%A6%DB%8C%D9%86-%DA%AF%D8%A7%D9%88%DB%8C-althera-by-nan-milk-powder/",
+          "modelReview": {
+            "reference": "https://www.cowsmilkallergy.com/hcp/hypoallergenic-formulas/althera-hmo",
+            "noteFa": "منبع ویژه Althéra HMO است؛ نام روی بسته ایران برای تطبیق نسخه لازم است.",
+            "approvalGranted": false,
+            "candidateOnlyFa": "پروتئین وی با هیدرولیز گسترده، لاکتوز و الیگوساکاریدهای 2′-FL و LNnT"
+          }
         }
       }
     },
@@ -34056,7 +34120,12 @@
           "referenceLead": "https://asamdaroo.com/wp-content/uploads/2024/06/Hi-Health-App-Fizz-20-Effervescent-Tablets.jpg",
           "status": "label_required",
           "followUpFa": "صفحه برای اپ فیز با طعم کولا است؛ تطبیق نسخه کیدز احراز نشد.",
-          "catalogSourceChecked": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/"
+          "catalogSourceChecked": "https://asamdaroo.com/product/hi-health-app-fizz-20-effervescent-tablets/",
+          "modelReview": {
+            "reference": "https://sabads.com/product/hi-health-app-fizz-kids/",
+            "noteFa": "اپ فیز کیدز ۲۰ عددی با کد فروشگاهی ۸۱۸۹۵۰ شناسایی شد؛ جدول مواد در دسترس نبود.",
+            "approvalGranted": false
+          }
         }
       }
     },
@@ -36863,7 +36932,12 @@
           "status": "label_required",
           "followUpFa": "صفحه مدل بستنی Brave است؛ مواد مدل آب‌نبات‌چوبی به این مدل منتقل نشود.",
           "followUpSource": "https://darumika.com/product/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%D8%A8%DA%86%D9%87-%D8%B7%D8%B9%D9%85-%D8%A2%D8%A8%D9%86%D8%A8%D8%A7%D8%AA-%DA%86%D9%88%D8%A8%DB%8C-d-22259-loll/",
-          "catalogSourceChecked": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85"
+          "catalogSourceChecked": "https://www.technolife.com/product-167691/%D8%AE%D9%85%DB%8C%D8%B1-%D8%AF%D9%86%D8%AF%D8%A7%D9%86-%DA%98%D9%84%D9%87-%D8%A7%DB%8C-%DA%A9%D9%88%D8%AF%DA%A9-%D9%BE%D8%B1%D9%88%D8%AF%D9%86%D8%AA%DB%8C%D9%86-%D9%85%D8%AF%D9%84-%D8%A8%D8%B3%D8%AA%D9%86%DB%8C-%D8%B7%D8%B1%D8%AD-brave-%D9%88%D8%B2%D9%86-70-%DA%AF%D8%B1%D9%85",
+          "modelReview": {
+            "reference": "https://dalanypharmacy.com/products/prodentine-ice-cream-70g-gel-toothpaste/",
+            "noteFa": "مدل بستنی ۷۰ گرمی شناسایی شد؛ ترکیبات فلوراید مدل‌های دیگر به آن منتقل نشد.",
+            "approvalGranted": false
+          }
         }
       },
       "formReportedFa": "خمیردندان ژلی",
@@ -39798,10 +39872,10 @@
           "genericOrActiveFa"
         ],
         "ingredientLeadFa": "روغن بادام",
-        "compositionScope": "variant_check_required",
+        "compositionScope": "partial_external_listing",
         "completeFormulaVerified": false,
         "requiresPackCheck": true,
-        "compositionReference": "https://www.pinobaby.ir/product/%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%DA%AF%D8%B1%D9%87-%D8%A8%D8%A7%D8%B2-%DA%A9%D9%86-%DA%A9%D9%88%D8%AF%DA%A9-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D9%88%D9%87%D8%A7%DB%8C-%D9%81/",
+        "compositionReference": "https://mosbatesabz.com/product/seagull-baby-first-kids-detangling-spray/",
         "compositionAssessment": {
           "approvalGranted": false,
           "sourceKey": "pack:baby-first-detangling-150",
@@ -39810,9 +39884,17 @@
           "formFa": "اسپری",
           "referenceLead": "https://github.com/mhmpharmacy-tech/Mano/blob/4c8d00ec35b1c945e9bdcf4d1925d127e92b03a0/public/assets/images/review/kid-shelf-6530-6537/original-6531.webp",
           "candidateOnlyFa": "روغن بادام",
-          "status": "label_required",
-          "followUpFa": "اسپری سی‌گل و ضدآفتاب بیبی فرست با اسپری گره‌بازکن بیبی فرست تطبیق ندارند."
-        }
+          "status": "partial_external_listing",
+          "followUpFa": "اسپری سی‌گل و ضدآفتاب بیبی فرست با اسپری گره‌بازکن بیبی فرست تطبیق ندارند.",
+          "modelReview": {
+            "reference": "https://mosbatesabz.com/product/seagull-baby-first-kids-detangling-spray/",
+            "noteFa": "مدل Baby First Kids Detangling Spray حجم ۱۵۰ میلی‌لیتر.",
+            "approvalGranted": false
+          },
+          "reference": "https://mosbatesabz.com/product/seagull-baby-first-kids-detangling-spray/",
+          "ingredientReview": "partial_no_dose"
+        },
+        "reportedCompositionFa": "روغن آووکادو، دکسپانتنول، گلیسرین، دایمتیکون، ستریمونیوم کلرید، بهنتریمونیوم کلرید و گوار"
       },
       "formReportedFa": "اسپری",
       "authorizationHolderReported": "لابراتوار دکتر اخوی"
